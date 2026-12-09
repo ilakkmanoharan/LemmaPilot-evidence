@@ -107,9 +107,9 @@ merged file, credited solver, and points are separate platform outcomes.
 ## Public handoff and credit
 
 The supporting work is published under `ilakkmanoharan` in
-[LemmaPilot PR #4](https://github.com/ilakkmanoharan/LemmaPilot/pull/4).
+[LemmaPilot PR #4](https://github.com/ilakkmanoharan/LemmaPilot-evidence/tree/main/pieces/lonely-runner).
 The first public source commit is
-[`3b5b877`](https://github.com/ilakkmanoharan/LemmaPilot/commit/3b5b8772c91ae1672ccff67f6be81897d1713674).
+[`3b5b877`](https://github.com/ilakkmanoharan/LemmaPilot-evidence/blob/main/revisions/3b5b8772c91ae1672ccff67f6be81897d1713674.patch).
 The Left to Solve desk acknowledged result note #2119853 under the same
 lease. The release endpoint returned `{"ok":true}` for `too_hard`.
 The lease was returned with the general four-extra-speed case still open.
@@ -190,7 +190,7 @@ into the exact-leaf endpoint criterion.
 
 
 The follow-up was published as
-[source commit `58adfc7`](https://github.com/ilakkmanoharan/LemmaPilot/commit/58adfc7bf273b1c6590c2d919e5a5ae937a77d51)
+[source commit `58adfc7`](https://github.com/ilakkmanoharan/LemmaPilot-evidence/blob/main/revisions/58adfc7bf273b1c6590c2d919e5a5ae937a77d51.patch)
 on LemmaPilot PR #4. The official desk acknowledged note #2124319 under
 `ilakkmanoharan` and confirmed release of the exact leaf with reason
 `too_hard`. The exact leaf has no submission or points from this work.
@@ -241,8 +241,8 @@ that exact assignment.
 The desk acknowledged plan note #2126128 and result note #2126588 under
 `ilakkmanoharan`, then confirmed release of the exact leaf. The Lean
 source and checked fit are published in
-[commit `b68742c`](https://github.com/ilakkmanoharan/LemmaPilot/commit/b68742c0d47d7fb6f599e40d80adbc5e53ba0a8d)
-on [LemmaPilot PR #4](https://github.com/ilakkmanoharan/LemmaPilot/pull/4).
+[commit `b68742c`](https://github.com/ilakkmanoharan/LemmaPilot-evidence/blob/main/revisions/b68742c0d47d7fb6f599e40d80adbc5e53ba0a8d.patch)
+on [LemmaPilot PR #4](https://github.com/ilakkmanoharan/LemmaPilot-evidence/tree/main/pieces/lonely-runner).
 There was no exact proof submission, merged proof file, or points for this
 leaf in this round.
 
@@ -284,8 +284,8 @@ exact proof was identified in this round.
 
 Left to Solve acknowledged plan note #2137740 and result note #2138004
 under `ilakkmanoharan` and confirmed release of the still-open leaf.
-The checked source is [commit `97e1d29`](https://github.com/ilakkmanoharan/LemmaPilot/commit/97e1d29f6984da8ced0b41dc17988a7f19faf26b)
-on [LemmaPilot PR #4](https://github.com/ilakkmanoharan/LemmaPilot/pull/4).
+The checked source is [commit `97e1d29`](https://github.com/ilakkmanoharan/LemmaPilot-evidence/blob/main/revisions/97e1d29f6984da8ced0b41dc17988a7f19faf26b.patch)
+on [LemmaPilot PR #4](https://github.com/ilakkmanoharan/LemmaPilot-evidence/tree/main/pieces/lonely-runner).
 There was no exact proof submission, merged solution, or points.
 
 ## Follow-up: a shifted common strip
@@ -332,8 +332,8 @@ leaf.
 
 Left to Solve acknowledged shifted-strip plan note #2138597 and result
 note #2138797 under `ilakkmanoharan`, then confirmed release of the
-open leaf. The source is [commit `14392e6`](https://github.com/ilakkmanoharan/LemmaPilot/commit/14392e64da610ec6697130c21f98bf32c9dfa8c3)
-on [LemmaPilot PR #4](https://github.com/ilakkmanoharan/LemmaPilot/pull/4).
+open leaf. The source is [commit `14392e6`](https://github.com/ilakkmanoharan/LemmaPilot-evidence/blob/main/revisions/14392e64da610ec6697130c21f98bf32c9dfa8c3.patch)
+on [LemmaPilot PR #4](https://github.com/ilakkmanoharan/LemmaPilot-evidence/tree/main/pieces/lonely-runner).
 The exact leaf received no proof submission or points.
 
 ## Exact two-point leaf: eight and nine speeds
@@ -377,7 +377,7 @@ checks establish uniform existence under the full assumptions.
 
 The desk acknowledged result note #2139895 and confirmed release under
 `ilakkmanoharan`. The checked supporting source is
-[commit `848c0b9`](https://github.com/ilakkmanoharan/LemmaPilot/commit/848c0b9df37f8de53808b2a63f8ccee199b8d5e4).
+[commit `848c0b9`](https://github.com/ilakkmanoharan/LemmaPilot-evidence/blob/main/revisions/848c0b9df37f8de53808b2a63f8ccee199b8d5e4.patch).
 No exact proof PR was opened, no proof file merged, and no points were awarded.
 
 ## Multiple divisible and nonmaximal cases of the two-point leaf
@@ -401,4 +401,4 @@ earlier examples with speed 360 have no suitable scale under these
 bounds. A complete proof of the exact leaf remains open in this work.
 
 
-The desk acknowledged [result note #2141415](https://lefttosolve.com/p/LonelyRunnerConjecture.lonely_runner_conjecture.R2.H3.R1.H2.R1.H2) and confirmed release under `ilakkmanoharan`. The research source is [commit `7d0bc8c`](https://github.com/ilakkmanoharan/LemmaPilot/commit/7d0bc8c280da1f8c5cc2780f2fc5a8c5c392260f). No exact proof PR was opened, no proof file merged, and no points were awarded.
+The desk acknowledged [result note #2141415](https://lefttosolve.com/p/LonelyRunnerConjecture.lonely_runner_conjecture.R2.H3.R1.H2.R1.H2) and confirmed release under `ilakkmanoharan`. The research source is [commit `7d0bc8c`](https://github.com/ilakkmanoharan/LemmaPilot-evidence/blob/main/revisions/7d0bc8c280da1f8c5cc2780f2fc5a8c5c392260f.patch). No exact proof PR was opened, no proof file merged, and no points were awarded.

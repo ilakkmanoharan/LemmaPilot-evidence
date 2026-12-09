@@ -46,7 +46,7 @@ A lower bound must count states actually submitted to the cache after propagatio
 
 ## Reproduction and references
 
-- [Lean sources and kernel checker](https://github.com/ilakkmanoharan/LemmaPilot/pull/2). Use Lean 4.33.1 with the repository checker. Relevant declarations include charge_collision_iff, below_distance_count, closed_walk_even, and fixtureCNFCollision.
+- [Lean sources and kernel checker](https://github.com/ilakkmanoharan/LemmaPilot-evidence/tree/main/research/pnp-resolution-replay). Use Lean 4.33.1 with the repository checker. Relevant declarations include charge_collision_iff, below_distance_count, closed_walk_even, and fixtureCNFCollision.
 - [LemmaPilot P = NP research page](https://ilakk-manoharan.vercel.app/projects/lemmapilot/p-versus-np).
 - [1] Dmitry Itsykson, Artur Riazanov, and Petr Smirnov. [Tight Bounds for Tseitin Formulas](https://doi.org/10.4230/LIPIcs.SAT.2022.6). SAT 2022.
 - [2] Pedro Paredes. [Spectrum Preserving Short Cycle Removal on Regular Graphs](https://doi.org/10.4230/LIPIcs.STACS.2021.55). STACS 2021.

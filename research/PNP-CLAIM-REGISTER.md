@@ -6,7 +6,7 @@ Independent Researcher, Naperville, Illinois, USA · December 6, 2026
 
 P versus NP remains open. This write-up indexes 23 principal research claims. Lean-proved means Lean checked the stated result in its specified model. Lean-proved, conditional marks a verified implication with hypotheses that remain relevant. Computational check marks an executable observation. Open marks a claim still to be established.
 
-[SciLayer paper](https://sci-layer.vercel.app/articles/lemmapilot-pnp-claim-register) · [Project write-up](https://ilakk-manoharan.vercel.app/projects/lemmapilot/p-versus-np#claim-register) · [Lean and research files](https://github.com/ilakkmanoharan/LemmaPilot/tree/976fa28bb0f7f5009b1f2be19f96544b46733d45/research)
+[SciLayer paper](https://sci-layer.vercel.app/articles/lemmapilot-pnp-claim-register) · [Project write-up](https://ilakk-manoharan.vercel.app/projects/lemmapilot/p-versus-np#claim-register) · [Lean and research files](https://github.com/ilakkmanoharan/LemmaPilot-evidence/tree/main/research)
 
 ## The route to P = NP
 
