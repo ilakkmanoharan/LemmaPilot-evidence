@@ -1,0 +1,44 @@
+{
+  "id": "20261209T112610Z-c5b9aaf2146442958d1b418c2f9fb28a",
+  "observed_at": "2026-12-09T11:26:10.656457+00:00",
+  "selected": [
+    "square_parity_fork"
+  ],
+  "shape": {
+    "nodes": {
+      "measure": "residue_measurement",
+      "split": "residue_cases",
+      "square": "square_residue",
+      "parity": "parity_concept"
+    },
+    "links": {
+      "split.bound": "measure.bound",
+      "square.cases": "split.cases",
+      "parity.cases": "split.cases"
+    },
+    "exports": {
+      "square": "square.square",
+      "parity": "parity.parity"
+    },
+    "open_inputs": {},
+    "outputs": {
+      "square": "\u2200 n : Nat, SquareResidue n",
+      "parity": "\u2200 n : Nat, ParityCases n"
+    },
+    "branch_points": [
+      "split"
+    ],
+    "join_points": []
+  },
+  "checker": [
+    "lean"
+  ],
+  "source": "namespace LemmaPilotPieces\n\ndef SmallResidue (n : Nat) : Prop := n % 4 < 4\n\ndef ResidueCases (n : Nat) : Prop :=\n  n % 4 = 0 \u2228 n % 4 = 1 \u2228 n % 4 = 2 \u2228 n % 4 = 3\n\ndef SquareResidue (n : Nat) : Prop := (n * n) % 4 = 0 \u2228 (n * n) % 4 = 1\n\ndef ParityCases (n : Nat) : Prop := n % 2 = 0 \u2228 n % 2 = 1\n\nend LemmaPilotPieces\n\nopen LemmaPilotPieces\n\nnamespace LemmaPilotFit\nset_option linter.defProp false\n\ndef node_0 : \u2200 n : Nat, SmallResidue n := by\n  exact ((fun n => Nat.mod_lt n (by decide) : \u2200 n : Nat, SmallResidue n))\ndef node_1 : \u2200 n : Nat, ResidueCases n := by\n  exact (fun (bound : \u2200 n : Nat, SmallResidue n) => ((by\n    intro n\n    have h : n % 4 < 4 := bound n\n    unfold ResidueCases\n    omega : \u2200 n : Nat, ResidueCases n))) (node_0)\ndef node_2 : \u2200 n : Nat, SquareResidue n := by\n  exact (fun (cases : \u2200 n : Nat, ResidueCases n) => ((by\n    intro n\n    unfold SquareResidue\n    rw [Nat.mul_mod n n 4]\n    rcases cases n with h | h | h | h <;> rw [h] <;> decide : \u2200 n : Nat, SquareResidue n))) (node_1)\ndef node_3 : \u2200 n : Nat, ParityCases n := by\n  exact (fun (cases : \u2200 n : Nat, ResidueCases n) => ((by\n    intro n\n    have h : ResidueCases n := cases n\n    unfold ResidueCases at h\n    unfold ParityCases\n    omega : \u2200 n : Nat, ParityCases n))) (node_1)\ndef export_square : \u2200 n : Nat, SquareResidue n := node_2\ndef export_parity : \u2200 n : Nat, ParityCases n := node_3\nend LemmaPilotFit\n#print axioms LemmaPilotFit.node_0\n#print axioms LemmaPilotFit.node_1\n#print axioms LemmaPilotFit.node_2\n#print axioms LemmaPilotFit.node_3\n#print axioms LemmaPilotFit.export_square\n#print axioms LemmaPilotFit.export_parity\n",
+  "source_sha256": "375add3f1100ab0c8924cc6e5d161aaebb2a2221f3a988c30670a4918610deb5",
+  "status": "verified",
+  "axioms": [
+    "Quot.sound",
+    "propext"
+  ],
+  "diagnostics": "'LemmaPilotFit.node_0' does not depend on any axioms\n'LemmaPilotFit.node_1' depends on axioms: [propext, Quot.sound]\n'LemmaPilotFit.node_2' depends on axioms: [propext, Quot.sound]\n'LemmaPilotFit.node_3' depends on axioms: [propext, Quot.sound]\n'LemmaPilotFit.export_square' depends on axioms: [propext, Quot.sound]\n'LemmaPilotFit.export_parity' depends on axioms: [propext, Quot.sound]\n"
+}

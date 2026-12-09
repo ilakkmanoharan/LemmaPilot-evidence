@@ -1,0 +1,815 @@
+commit a38d211546f950b6cb2f1d2fe1c75edb5c5b0139
+Author:     ilakkuvaselvi manoharan <ilakkmanoharan2026@ilakkuvaselvis-MacBook-Air.local>
+AuthorDate: Sat Dec 5 12:16:42 2026 -0600
+Commit:     ilakkuvaselvi manoharan <ilakkmanoharan2026@ilakkuvaselvis-MacBook-Air.local>
+CommitDate: Sat Dec 5 12:16:42 2026 -0600
+
+    Verify decomposition certificates and benchmark indexed SAT joins
+
+diff --git a/research/pnp-resolution-replay/README.md b/research/pnp-resolution-replay/README.md
+index 5bf16ba..bf9a94b 100644
+--- a/research/pnp-resolution-replay/README.md
++++ b/research/pnp-resolution-replay/README.md
+@@ -314,3 +314,52 @@ decompositions.
+ This is a Lean formalization of the restricted decomposition approach.
+ For prior algorithms based on primal, dual, and incidence decompositions,
+ see [Samer and Szeider, Algorithms for Propositional Model Counting](https://www.ac.tuwien.ac.at/files/pub/SamerSzeider10.pdf).
++
++### Checked decomposition certificates and indexed joins
++
++**Result.** [SatDecompositionChecker.lean](SatDecompositionChecker.lean)
++checks clause coverage, running intersection, exact preservation of the
++input clause multiset (up to permutation), and the supplied maximum bag
++size. `checkDecomposition_spec` proves acceptance iff these conditions hold.
++`checkedSAT_spec` ties a returned decision to the original CNF. Lean checks
++positive and rejection cases, including an inconsistent formula correctly
++returned as UNSAT, a missing clause, an exceeded cap, a disconnected
++variable, and a misplaced clause. `overlapKey_spec` proves that equality of
++ordered intersection bits is exactly the compatibility check used by a
++list scan.
++
++[The benchmark](benchmark_narrow_sat.py) compares Python list scans,
++intersection-key hash sets, and the existing cost-trained neural solver.
++All three agreed with the expected answers on 12 instances from equality
++rings and XOR chains, SAT and UNSAT, at sizes 8, 24, and 64, with at most
++three variables per bag. Both DP variants get the same supplied path, while
++neural branching gets the same CNF clauses and no path. Training and
++certificate preparation are outside the timed regions. Each reported
++microsecond timing is the median of seven warmed runs on one machine.
++
++| Size-64 case | List-scan comparisons | Index rows inserted / lookups | Neural residual probes | Median ms scan / index / neural |
++| --- | ---: | ---: | ---: | ---: |
++| Equality ring SAT | 439 | 127 / 252 | 2 | 0.472 / 0.410 / 1.195 |
++| Equality ring UNSAT | 440 | 127 / 252 | 3 | 0.461 / 0.405 / 1.551 |
++| XOR chain SAT | 508 | 253 / 256 | 66 | 0.674 / 0.625 / 62.226 |
++| XOR chain UNSAT | 252 | 129 / 252 | 129 | 0.611 / 0.577 / 125.914 |
++
++The index had a lower median than scans on all 12 cases in this run, even
++though its insertions plus lookups sometimes exceeded the scan comparison
++count. These counters measure different operations. The ring neural runs
++needed just one split, followed by propagation, which explains their low
++probe counts. See [raw results](narrow-sat-benchmark.json). Run
++`python3 benchmark_narrow_sat.py` to reproduce the comparison.
++
++**Boundary.** The specification checks a supplied binary decomposition.
++The indexed key criterion is proved in Lean, while the benchmark
++implementation and its hash-table timing are Python evidence. The checker
++uses finite list passes, membership scans and permutation checking.
++Its exact bit cost is outside the current Lean work theorem. This small
++width-three experiment supplies neither a general performance ordering nor
++a polynomial bound for unrestricted SAT.
++
++**Plan.** Connect an executable indexed solver to the Lean table
++specification and count its work using a deterministic index. Then increase
++bag and separator sizes independently and include checker costs in the
++end-to-end comparison.
+diff --git a/research/pnp-resolution-replay/SatDecompositionChecker.lean b/research/pnp-resolution-replay/SatDecompositionChecker.lean
+new file mode 100644
+index 0000000..476540a
+--- /dev/null
++++ b/research/pnp-resolution-replay/SatDecompositionChecker.lean
+@@ -0,0 +1,90 @@
++import SatLogWidth
++
++namespace SatLogWidth
++
++def checkCovered (f : CNF) (b : List Nat) : Bool :=
++  f.all (fun c => c.all (fun l => b.contains l.1))
++
++def checkOverlap (xs ys allowed : List Nat) : Bool :=
++  xs.all (fun v => !ys.contains v || allowed.contains v)
++
++theorem checkCovered_spec (f : CNF) (b : List Nat) :
++    checkCovered f b = true ↔ covered f b := by
++  simp [checkCovered, covered, List.all_eq_true]
++
++theorem checkOverlap_spec (xs ys allowed : List Nat) :
++    checkOverlap xs ys allowed = true ↔
++      ∀ v ∈ xs, v ∈ ys → v ∈ allowed := by
++  simp [checkOverlap, List.all_eq_true, Bool.or_eq_true]
++  constructor
++  · intro h v hx hy
++    exact (h v hx).resolve_left (by simpa using hy)
++  · intro h v hx
++    by_cases hy : v ∈ ys
++    · exact Or.inr (h v hx hy)
++    · exact Or.inl (by simpa using hy)
++
++def checkTree : Tree → Bool
++  | .empty => true
++  | .node b f l r =>
++    checkCovered f b && checkTree l && checkTree r &&
++      checkOverlap (support l) b (bag l) &&
++      checkOverlap (support r) b (bag r) &&
++      checkOverlap (support l) (support r) b
++
++theorem checkTree_spec (t : Tree) : checkTree t = true ↔ valid t := by
++  induction t with
++  | empty => simp [checkTree, valid]
++  | node b f l r il ir =>
++    simp only [checkTree, valid, Bool.and_eq_true, checkCovered_spec, checkOverlap_spec,
++      il, ir, and_assoc]
++
++/-- Clause placement may reorder clauses, but must preserve the input
++    clause multiset. The width cap counts bag entries, including repeats. -/
++def checkDecomposition (f : CNF) (t : Tree) (cap : Nat) : Bool :=
++  checkTree t && (formula t).isPerm f && decide (width t ≤ cap)
++
++theorem checkDecomposition_spec (f : CNF) (t : Tree) (cap : Nat) :
++    checkDecomposition f t cap = true ↔
++      valid t ∧ (formula t).Perm f ∧ width t ≤ cap := by
++  simp [checkDecomposition, checkTree_spec, List.isPerm_iff, and_assoc]
++
++def checkedSAT (f : CNF) (t : Tree) (cap : Nat) : Option Bool :=
++  if checkDecomposition f t cap then some (decideSAT t) else none
++
++theorem checkedSAT_spec (f : CNF) (t : Tree) (cap : Nat) (answer : Bool)
++    (h : checkedSAT f t cap = some answer) :
++    valid t ∧ width t ≤ cap ∧ (answer = true ↔ ∃ m, holds f m) := by
++  unfold checkedSAT at h
++  split at h
++  next hc =>
++    have ⟨hv, hp, hw⟩ := (checkDecomposition_spec f t cap).mp hc
++    have he : decideSAT t = answer := Option.some.inj h
++    refine ⟨hv, hw, ?_⟩
++    rw [← he, decideSAT_spec t hv]
++    simp only [holds, hp.mem_iff]
++  next => contradiction
++
++def overlapKey (parent child : List Nat) (a : Assignment) : List Bool :=
++  (child.filter (fun v => parent.contains v)).map a
++
++theorem overlapKey_spec (parent child : List Nat) (a b : Assignment) :
++    overlapKey parent child a = overlapKey parent child b ↔
++      compatible parent child a b = true := by
++  rw [compatible_spec]
++  induction child with
++  | nil => simp [overlapKey]
++  | cons v vs ih =>
++    by_cases h : v ∈ parent <;> simp [overlapKey, List.mem_cons, h] at ih ⊢
++
++example : checkedSAT [[(1, true)], [(1, false)]] (exampleTree false) 1 = some false := by decide
++example : checkedSAT [[(1, true)]] (exampleTree false) 1 = none := by decide
++example : checkedSAT (formula (exampleTree false)) (exampleTree false) 0 = none := by decide
++example : checkTree (.node [] [] (exampleTree true) (exampleTree false)) = false := by decide
++example : checkTree (.node [] [[(1, true)]] .empty .empty) = false := by decide
++
++#print axioms checkDecomposition_spec
++#print axioms checkedSAT_spec
++#print axioms overlapKey_spec
++
++end SatLogWidth
+diff --git a/research/pnp-resolution-replay/benchmark_narrow_sat.py b/research/pnp-resolution-replay/benchmark_narrow_sat.py
+new file mode 100644
+index 0000000..b9257be
+--- /dev/null
++++ b/research/pnp-resolution-replay/benchmark_narrow_sat.py
+@@ -0,0 +1,127 @@
++"""Compare bottom-up scan and indexed joins with the existing neural solver."""
++from dataclasses import dataclass
++from itertools import product
++import json
++from statistics import median
++from time import perf_counter_ns
++
++from neural_dimacs_solver import solve
++from neural_exact_cache import canonical, train
++
++
++@dataclass(frozen=True)
++class Stage:
++    bag: tuple
++    clauses: tuple
++
++
++def parity_clause(variables, parity):
++    """Clauses excluding every assignment of the wrong parity."""
++    return tuple(
++        tuple(-v if bit else v for v, bit in zip(variables, bits))
++        for bits in product((False, True), repeat=len(variables))
++        if (sum(bits) % 2) != parity
++    )
++
++
++def instances(size):
++    for unsat in (False, True):
++        ring = [
++            Stage(tuple(sorted({1, v, v + 1})), parity_clause((v, v + 1), 0))
++            for v in range(1, size)
++        ]
++        ring.append(Stage((1, size), parity_clause((size, 1), int(unsat))))
++        yield "equality-ring", unsat, ring
++
++        chain = []
++        for i in range(1, size + 1):
++            variables = (i, i + 1, size + 1 + i)
++            clauses = parity_clause(variables, 0)
++            if unsat and i == size // 2:
++                clauses += parity_clause(variables, 1)
++            chain.append(Stage(variables, clauses))
++        yield "xor-chain", unsat, chain
++
++
++def checked_formula(stages):
++    """Validate the path certificate before passing its identical CNF to each solver."""
++    last = {}
++    for index, stage in enumerate(stages):
++        for v in stage.bag:
++            if v in last and last[v] != index - 1:
++                raise ValueError("disconnected variable occurrence")
++            last[v] = index
++        if any(abs(lit) not in stage.bag for c in stage.clauses for lit in c):
++            raise ValueError("clause outside its bag")
++    return tuple(c for stage in stages for c in stage.clauses)
++
++
++def solve_path(stages, indexed):
++    child_bag = ()
++    child_rows = [()]
++    counts = dict(rows=0, comparisons=0, inserts=0, lookups=0)
++    for stage in reversed(stages):
++        bag = stage.bag
++        shared = tuple(v for v in child_bag if v in bag)
++        parent_positions = tuple(bag.index(v) for v in shared)
++        child_positions = tuple(child_bag.index(v) for v in shared)
++        local = tuple(
++            tuple((bag.index(abs(lit)), lit > 0) for lit in clause)
++            for clause in stage.clauses
++        )
++        if indexed:
++            index = {tuple(row[i] for i in child_positions) for row in child_rows}
++            counts["inserts"] += len(child_rows)
++        kept = []
++        for row in product((False, True), repeat=len(bag)):
++            counts["rows"] += 1
++            if not all(any(row[i] == positive for i, positive in clause) for clause in local):
++                continue
++            key = tuple(row[i] for i in parent_positions)
++            if indexed:
++                counts["lookups"] += 1
++                match = key in index
++            else:
++                match = False
++                for child_row in child_rows:
++                    counts["comparisons"] += 1
++                    if key == tuple(child_row[i] for i in child_positions):
++                        match = True
++                        break
++            if match:
++                kept.append(row)
++        child_bag, child_rows = bag, kept
++    return bool(child_rows), counts
++
++
++def measure(call):
++    reference = call()
++    times = []
++    for _ in range(7):
++        start = perf_counter_ns()
++        actual = call()
++        times.append(perf_counter_ns() - start)
++        assert actual == reference
++    answer, counts = reference
++    return answer, dict(counts if isinstance(counts, dict) else vars(counts),
++                        median_us=round(median(times) / 1000, 1))
++
++
++def main():
++    model = train("cost")
++    result = []
++    for size in (8, 24, 64):
++        for family, unsat, stages in instances(size):
++            formula = canonical(checked_formula(stages))
++            scan, scan_counts = measure(lambda: solve_path(stages, False))
++            index, index_counts = measure(lambda: solve_path(stages, True))
++            neural, neural_counts = measure(lambda: solve(formula, model))
++            assert scan == index == neural == (not unsat), (family, size, unsat)
++            result.append(dict(family=family, size=size, sat=scan, clauses=len(formula),
++                               bag_size=max(len(s.bag) for s in stages),
++                               scan=scan_counts, index=index_counts, neural=neural_counts))
++    print(json.dumps(result, indent=2))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/research/pnp-resolution-replay/check.sh b/research/pnp-resolution-replay/check.sh
+index 028a9c6..86ea5f4 100644
+--- a/research/pnp-resolution-replay/check.sh
++++ b/research/pnp-resolution-replay/check.sh
+@@ -5,7 +5,7 @@ here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+ cd "$here"
+ build=$(mktemp -d "${TMPDIR:-/tmp}/pnp-replay.XXXXXX")
+ trap 'rm -rf "$build"' EXIT
+-for module in SatResolutionCache SatResolutionDag SatResolutionSlice SatResolutionParameters SatResolutionPigeonhole SatResolutionCritical SatResolutionRestriction SatResolutionStrong SatResolutionRup SatResolutionRupAdditions SatResolutionDrat SatResolutionCook SatNeuralCache SatRenamingCache SatAdaptiveCache SatCacheFrontier SatTseitinCache SatLogWidth
++for module in SatResolutionCache SatResolutionDag SatResolutionSlice SatResolutionParameters SatResolutionPigeonhole SatResolutionCritical SatResolutionRestriction SatResolutionStrong SatResolutionRup SatResolutionRupAdditions SatResolutionDrat SatResolutionCook SatNeuralCache SatRenamingCache SatAdaptiveCache SatCacheFrontier SatTseitinCache SatLogWidth SatDecompositionChecker
+ do
+     LEAN_PATH="$build" "$lean" --trust=0 -o "$build/$module.olean" "$here/$module.lean"
+ done
+diff --git a/research/pnp-resolution-replay/narrow-sat-benchmark.json b/research/pnp-resolution-replay/narrow-sat-benchmark.json
+new file mode 100644
+index 0000000..0dadd36
+--- /dev/null
++++ b/research/pnp-resolution-replay/narrow-sat-benchmark.json
+@@ -0,0 +1,362 @@
++[
++  {
++    "family": "equality-ring",
++    "size": 8,
++    "sat": true,
++    "clauses": 16,
++    "bag_size": 3,
++    "scan": {
++      "rows": 56,
++      "comparisons": 47,
++      "inserts": 0,
++      "lookups": 0,
++      "median_us": 55.7
++    },
++    "index": {
++      "rows": 56,
++      "comparisons": 0,
++      "inserts": 15,
++      "lookups": 28,
++      "median_us": 48.9
++    },
++    "neural": {
++      "probes": 2,
++      "key_literals": 32,
++      "hits": 0,
++      "misses": 2,
++      "units": 7,
++      "splits": 1,
++      "median_us": 80.6
++    }
++  },
++  {
++    "family": "xor-chain",
++    "size": 8,
++    "sat": true,
++    "clauses": 32,
++    "bag_size": 3,
++    "scan": {
++      "rows": 64,
++      "comparisons": 60,
++      "inserts": 0,
++      "lookups": 0,
++      "median_us": 85.5
++    },
++    "index": {
++      "rows": 64,
++      "comparisons": 0,
++      "inserts": 29,
++      "lookups": 32,
++      "median_us": 79.8
++    },
++    "neural": {
++      "probes": 10,
++      "key_literals": 464,
++      "hits": 0,
++      "misses": 10,
++      "units": 8,
++      "splits": 9,
++      "median_us": 947.9
++    }
++  },
++  {
++    "family": "equality-ring",
++    "size": 8,
++    "sat": false,
++    "clauses": 16,
++    "bag_size": 3,
++    "scan": {
++      "rows": 56,
++      "comparisons": 48,
++      "inserts": 0,
++      "lookups": 0,
++      "median_us": 55.2
++    },
++    "index": {
++      "rows": 56,
++      "comparisons": 0,
++      "inserts": 15,
++      "lookups": 28,
++      "median_us": 49.0
++    },
++    "neural": {
++      "probes": 3,
++      "key_literals": 32,
++      "hits": 1,
++      "misses": 2,
++      "units": 14,
++      "splits": 1,
++      "median_us": 90.2
++    }
++  },
++  {
++    "family": "xor-chain",
++    "size": 8,
++    "sat": false,
++    "clauses": 36,
++    "bag_size": 3,
++    "scan": {
++      "rows": 64,
++      "comparisons": 28,
++      "inserts": 0,
++      "lookups": 0,
++      "median_us": 78.9
++    },
++    "index": {
++      "rows": 64,
++      "comparisons": 0,
++      "inserts": 17,
++      "lookups": 28,
++      "median_us": 78.8
++    },
++    "neural": {
++      "probes": 17,
++      "key_literals": 1188,
++      "hits": 8,
++      "misses": 9,
++      "units": 14,
++      "splits": 8,
++      "median_us": 1662.8
++    }
++  },
++  {
++    "family": "equality-ring",
++    "size": 24,
++    "sat": true,
++    "clauses": 48,
++    "bag_size": 3,
++    "scan": {
++      "rows": 184,
++      "comparisons": 159,
++      "inserts": 0,
++      "lookups": 0,
++      "median_us": 172.0
++    },
++    "index": {
++      "rows": 184,
++      "comparisons": 0,
++      "inserts": 47,
++      "lookups": 92,
++      "median_us": 152.5
++    },
++    "neural": {
++      "probes": 2,
++      "key_literals": 96,
++      "hits": 0,
++      "misses": 2,
++      "units": 23,
++      "splits": 1,
++      "median_us": 332.4
++    }
++  },
++  {
++    "family": "xor-chain",
++    "size": 24,
++    "sat": true,
++    "clauses": 96,
++    "bag_size": 3,
++    "scan": {
++      "rows": 192,
++      "comparisons": 188,
++      "inserts": 0,
++      "lookups": 0,
++      "median_us": 251.7
++    },
++    "index": {
++      "rows": 192,
++      "comparisons": 0,
++      "inserts": 93,
++      "lookups": 96,
++      "median_us": 232.0
++    },
++    "neural": {
++      "probes": 26,
++      "key_literals": 3696,
++      "hits": 0,
++      "misses": 26,
++      "units": 24,
++      "splits": 25,
++      "median_us": 7707.9
++    }
++  },
++  {
++    "family": "equality-ring",
++    "size": 24,
++    "sat": false,
++    "clauses": 48,
++    "bag_size": 3,
++    "scan": {
++      "rows": 184,
++      "comparisons": 160,
++      "inserts": 0,
++      "lookups": 0,
++      "median_us": 174.2
++    },
++    "index": {
++      "rows": 184,
++      "comparisons": 0,
++      "inserts": 47,
++      "lookups": 92,
++      "median_us": 152.2
++    },
++    "neural": {
++      "probes": 3,
++      "key_literals": 96,
++      "hits": 1,
++      "misses": 2,
++      "units": 46,
++      "splits": 1,
++      "median_us": 360.3
++    }
++  },
++  {
++    "family": "xor-chain",
++    "size": 24,
++    "sat": false,
++    "clauses": 100,
++    "bag_size": 3,
++    "scan": {
++      "rows": 192,
++      "comparisons": 92,
++      "inserts": 0,
++      "lookups": 0,
++      "median_us": 227.2
++    },
++    "index": {
++      "rows": 192,
++      "comparisons": 0,
++      "inserts": 49,
++      "lookups": 92,
++      "median_us": 225.3
++    },
++    "neural": {
++      "probes": 49,
++      "key_literals": 10532,
++      "hits": 24,
++      "misses": 25,
++      "units": 46,
++      "splits": 24,
++      "median_us": 15763.8
++    }
++  },
++  {
++    "family": "equality-ring",
++    "size": 64,
++    "sat": true,
++    "clauses": 128,
++    "bag_size": 3,
++    "scan": {
++      "rows": 504,
++      "comparisons": 439,
++      "inserts": 0,
++      "lookups": 0,
++      "median_us": 471.9
++    },
++    "index": {
++      "rows": 504,
++      "comparisons": 0,
++      "inserts": 127,
++      "lookups": 252,
++      "median_us": 409.7
++    },
++    "neural": {
++      "probes": 2,
++      "key_literals": 256,
++      "hits": 0,
++      "misses": 2,
++      "units": 63,
++      "splits": 1,
++      "median_us": 1195.2
++    }
++  },
++  {
++    "family": "xor-chain",
++    "size": 64,
++    "sat": true,
++    "clauses": 256,
++    "bag_size": 3,
++    "scan": {
++      "rows": 512,
++      "comparisons": 508,
++      "inserts": 0,
++      "lookups": 0,
++      "median_us": 673.8
++    },
++    "index": {
++      "rows": 512,
++      "comparisons": 0,
++      "inserts": 253,
++      "lookups": 256,
++      "median_us": 625.2
++    },
++    "neural": {
++      "probes": 66,
++      "key_literals": 25216,
++      "hits": 0,
++      "misses": 66,
++      "units": 64,
++      "splits": 65,
++      "median_us": 62226.4
++    }
++  },
++  {
++    "family": "equality-ring",
++    "size": 64,
++    "sat": false,
++    "clauses": 128,
++    "bag_size": 3,
++    "scan": {
++      "rows": 504,
++      "comparisons": 440,
++      "inserts": 0,
++      "lookups": 0,
++      "median_us": 460.8
++    },
++    "index": {
++      "rows": 504,
++      "comparisons": 0,
++      "inserts": 127,
++      "lookups": 252,
++      "median_us": 404.5
++    },
++    "neural": {
++      "probes": 3,
++      "key_literals": 256,
++      "hits": 1,
++      "misses": 2,
++      "units": 126,
++      "splits": 1,
++      "median_us": 1551.2
++    }
++  },
++  {
++    "family": "xor-chain",
++    "size": 64,
++    "sat": false,
++    "clauses": 260,
++    "bag_size": 3,
++    "scan": {
++      "rows": 512,
++      "comparisons": 252,
++      "inserts": 0,
++      "lookups": 0,
++      "median_us": 610.6
++    },
++    "index": {
++      "rows": 512,
++      "comparisons": 0,
++      "inserts": 129,
++      "lookups": 252,
++      "median_us": 577.4
++    },
++    "neural": {
++      "probes": 129,
++      "key_literals": 74212,
++      "hits": 64,
++      "misses": 65,
++      "units": 126,
++      "splits": 64,
++      "median_us": 125913.7
++    }
++  }
++]
+diff --git a/research/pnp-resolution-replay/neural_dimacs_solver.py b/research/pnp-resolution-replay/neural_dimacs_solver.py
+new file mode 100644
+index 0000000..1f60356
+--- /dev/null
++++ b/research/pnp-resolution-replay/neural_dimacs_solver.py
+@@ -0,0 +1,134 @@
++"""Exact DIMACS SAT with adaptive neural ranking and residual memoization."""
++from __future__ import annotations
++import argparse
++from dataclasses import dataclass
++from pathlib import Path
++
++from neural_exact_cache import CONFLICT, Counts, canonical, features, forward, propagate, restrict, train
++
++
++class BinaryCache:
++    """Trie over an unambiguous bit encoding of a canonical residual."""
++
++    def __init__(self, width):
++        self.width = width
++        self.root = [None, None, None]
++
++    def node(self, formula):
++        node = self.root
++
++        def follow(bit):
++            nonlocal node
++            if node[bit] is None:
++                node[bit] = [None, None, None]
++            node = node[bit]
++
++        for clause in formula:
++            follow(1)
++            for literal in clause:
++                follow(1)
++                follow(int(literal > 0))
++                for bit in range(self.width - 1, -1, -1):
++                    follow((abs(literal) >> bit) & 1)
++            follow(0)
++        follow(0)
++        return node
++
++
++@dataclass
++class Frame:
++    memo: list
++    second: tuple | None
++
++
++def solve(formula, model, policy="neural"):
++    counts = Counts()
++    width = max((abs(lit).bit_length() for clause in formula for lit in clause), default=1)
++    cache = BinaryCache(width)
++    stack = []
++    while True:
++        key = propagate(formula, counts)
++        counts.probes += 1
++        counts.key_literals += sum(map(len, key))
++        memo = cache.node(key)
++        answer = memo[2]
++        if answer is not None:
++            counts.hits += 1
++        else:
++            counts.misses += 1
++            if key == CONFLICT:
++                answer = False
++            elif not key:
++                answer = True
++            else:
++                rows = features(key)
++                if policy == "occurrence":
++                    frequency = {}
++                    for clause in key:
++                        for lit in clause:
++                            frequency[abs(lit)] = frequency.get(abs(lit), 0) + 1
++                    variable = max(rows, key=lambda v: (frequency[v], -v))
++                else:
++                    variable = max(rows, key=lambda v: (forward(*model, rows[v])[1], -v))
++                counts.splits += 1
++                stack.append(Frame(memo, restrict(key, -variable)))
++                formula = restrict(key, variable)
++                continue
++            memo[2] = answer
++        while stack:
++            frame = stack[-1]
++            if answer or frame.second is None:
++                frame.memo[2] = answer
++                stack.pop()
++            else:
++                formula, frame.second = frame.second, None
++                break
++        else:
++            return answer, counts
++
++
++def parse_dimacs(text):
++    header = None
++    variable_count = None
++    clauses = []
++    current = []
++    for line in text.splitlines():
++        fields = line.split()
++        if not fields or fields[0] == "c":
++            continue
++        if fields[0] == "p":
++            if header is not None or len(fields) != 4 or fields[1] != "cnf":
++                raise ValueError("expected one p cnf header")
++            variable_count, header = map(int, fields[2:])
++            if variable_count < 0 or header < 0:
++                raise ValueError("negative DIMACS counts")
++            continue
++        if header is None:
++            raise ValueError("missing DIMACS header")
++        for token in fields:
++            literal = int(token)
++            if literal == 0:
++                clauses.append(tuple(sorted(set(current))))
++                current.clear()
++            elif abs(literal) <= variable_count:
++                current.append(literal)
++            else:
++                raise ValueError("literal exceeds declared variable count")
++    if current or header != len(clauses):
++        raise ValueError("incomplete DIMACS input or incorrect clause count")
++    return canonical(c for c in clauses if not any(-lit in c for lit in c))
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("formula", type=Path)
++    parser.add_argument("--policy", choices=("neural", "occurrence"), default="neural")
++    args = parser.parse_args()
++    try:
++        formula = parse_dimacs(args.formula.read_text())
++    except (OSError, ValueError) as error:
++        parser.error(str(error))
++    model = train("cost") if args.policy == "neural" else None
++    result, metrics = solve(formula, model, args.policy)
++    print("s SATISFIABLE" if result else "s UNSATISFIABLE")
++    print(f"c {metrics}")

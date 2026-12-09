@@ -1,0 +1,19 @@
+{
+  "kind": "proof",
+  "description": "Uses a common window for any three small extras, anchors the block, then absorbs an arbitrary sufficiently fast fourth extra.",
+  "sources": [
+    "grid_sampling.lean",
+    "large_speed_extension.lean"
+  ],
+  "inputs": {
+    "seed": "AnchoredSeed",
+    "slack": "ListSlackTransfer",
+    "small": "BoundedThreeWindow"
+  },
+  "outputs": {
+    "witness": "FarFourth"
+  },
+  "terms": {
+    "witness": "by\n  intro m a b c d hm hsmall hd\n  let vs := List.range' m 14 ++ [a,b,c]\n  let M : ℝ := (m : ℝ)+13\n  have hmR : (1018 : ℝ) ≤ m := by exact_mod_cast hm\n  have hmNat : 0 < m := by omega\n  have hmPos : (0 : ℝ) < m := by linarith\n  have hfast : 18 * M < (d : ℝ) := by\n    dsimp [M]\n    exact_mod_cast hd\n  have hbound : ∀ v ∈ vs, (v : ℝ) ≤ M := by\n    intro v hv\n    rcases List.mem_append.1 hv with hv | hv\n    · have hNat := (List.mem_range'_1.1 hv).2\n      have hb : v ≤ m + 13 := by omega\n      dsimp [M]\n      exact_mod_cast hb\n    · have hb := (hsmall v hv).2\n      have hbR : (v : ℝ) ≤ 16 := by exact_mod_cast hb\n      dsimp [M]\n      linarith\n  have hseed := seed m [a,b,c] (1/18) (1/17) (1/18) hmNat (by norm_num)\n    ((div_le_iff₀ hmPos).2 (by linarith)) (by norm_num)\n    ((div_le_iff₀ hmPos).2 (by linarith)) (small [a,b,c] hsmall)\n  have hw := slack vs d M (1/18) (by simp [vs]) (by dsimp [M]; linarith)\n    (by dsimp [M] at *; linarith) hbound (by norm_num) (by linarith) hseed\n  simpa [vs, LonelyRunner.ConsecutiveGridCertificate.block, List.append_assoc] using hw"
+  }
+}

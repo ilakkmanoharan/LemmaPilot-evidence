@@ -1,0 +1,22 @@
+{
+  "kind": "group",
+  "description": "Composition of consecutive_witness_family and consecutive_grid_comparison.",
+  "composed_from": [
+    "consecutive_witness_family",
+    "consecutive_grid_comparison"
+  ],
+  "nodes": {
+    "left_left_piece": "consecutive_residue_family",
+    "left_right_piece": "consecutive_residues_to_circle",
+    "right_piece": "consecutive_grid_comparison"
+  },
+  "links": {
+    "left_right_piece.residues": "left_left_piece.residues",
+    "right_piece.witnesses": "left_right_piece.witnesses"
+  },
+  "exports": {
+    "left_left_residues": "left_left_piece.residues",
+    "left_right_witnesses": "left_right_piece.witnesses",
+    "right_comparison": "right_piece.comparison"
+  }
+}

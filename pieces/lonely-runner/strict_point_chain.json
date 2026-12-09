@@ -1,0 +1,19 @@
+{
+  "kind": "group",
+  "description": "Composition of large_speed_extension and window_to_point.",
+  "composed_from": [
+    "large_speed_extension",
+    "window_to_point"
+  ],
+  "nodes": {
+    "left_piece": "large_speed_extension",
+    "right_piece": "window_to_point"
+  },
+  "links": {
+    "right_piece.window": "left_piece.window"
+  },
+  "exports": {
+    "left_window": "left_piece.window",
+    "right_point": "right_piece.point"
+  }
+}

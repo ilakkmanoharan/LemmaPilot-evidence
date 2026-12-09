@@ -1,0 +1,18 @@
+{
+  "kind": "proof",
+  "description": "Joins the free-speed window with the anchored block, proving the leased inequality for all starts with four fixed extra speeds.",
+  "sources": [
+    "grid_sampling.lean#anchor_fourteen",
+    "consecutive_grid_certificate.lean#block"
+  ],
+  "inputs": {
+    "anchor": "AnchorFourteen",
+    "free": "FixedFreeWindow"
+  },
+  "outputs": {
+    "circle": "FixedExtrasAllStarts"
+  },
+  "terms": {
+    "circle": "by\n  intro m hm\n  have hmR : (1018 : ℝ) ≤ m := by exact_mod_cast hm\n  have hmpos : (0 : ℝ) < m := by linarith\n  obtain ⟨t, ht, hblock⟩ := anchor (1/18) (1/17) m (1/19) hmpos (by norm_num)\n    ((div_le_iff₀ hmpos).2 (by linarith)) (by norm_num)\n    ((div_le_iff₀ hmpos).2 (by linarith))\n  refine ⟨t, (by norm_num : (0:ℝ) ≤ 1/18).trans ht.1, ?_⟩\n  intro v hv\n  change v ∈ List.range' m 14 ++ [1,2,3,19] at hv\n  rcases List.mem_append.1 hv with hv | hv\n  · obtain ⟨j, hj, rfl⟩ := List.mem_range'.1 hv\n    rw [dist_zero_right, UnitAddCircle.norm_eq]\n    push_cast\n    simpa using hblock j hj (round (t * (m + j)))\n  · exact free t ht v hv"
+  }
+}

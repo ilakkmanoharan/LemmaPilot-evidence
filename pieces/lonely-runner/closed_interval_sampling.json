@@ -1,0 +1,14 @@
+{
+  "kind": "measurement",
+  "description": "Computes the grid numerator by rounding the scaled left endpoint up.",
+  "sources": [
+    "grid_sampling.lean#LonelyRunner.GridSampling.ceil_mem"
+  ],
+  "inputs": {},
+  "outputs": {
+    "sample": "IntervalSampling"
+  },
+  "terms": {
+    "sample": "fun L R q => LonelyRunner.GridSampling.ceil_mem"
+  }
+}

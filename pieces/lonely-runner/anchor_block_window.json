@@ -1,0 +1,14 @@
+{
+  "kind": "lemma",
+  "description": "Anchors the fourteen consecutive speeds and budgets phase to keep a right-sided subinterval clear.",
+  "sources": [
+    "grid_sampling.lean#anchor_fourteen_window"
+  ],
+  "inputs": {},
+  "outputs": {
+    "window": "AnchoredBlockWindow"
+  },
+  "terms": {
+    "window": "fun L R m δ ℓ => LonelyRunner.GridSampling.anchor_fourteen_window"
+  }
+}

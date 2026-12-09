@@ -1,0 +1,31 @@
+{
+  "kind": "group",
+  "description": "Composition of shifted_strip_providers and shifted_strip_any_fourth.",
+  "composed_from": [
+    "shifted_strip_providers",
+    "shifted_strip_any_fourth"
+  ],
+  "nodes": {
+    "left_anchor": "anchor_fourteen",
+    "left_strip": "shifted_strip_clearance",
+    "left_fast": "shifted_fast",
+    "left_moderate": "shifted_moderate",
+    "left_small": "shifted_small_certificate",
+    "right_piece": "shifted_strip_any_fourth"
+  },
+  "links": {
+    "right_piece.anchor": "left_anchor.anchor",
+    "right_piece.strip": "left_strip.strip",
+    "right_piece.fast": "left_fast.fast",
+    "right_piece.moderate": "left_moderate.moderate",
+    "right_piece.small": "left_small.small"
+  },
+  "exports": {
+    "left_anchor": "left_anchor.anchor",
+    "left_strip": "left_strip.strip",
+    "left_fast": "left_fast.fast",
+    "left_moderate": "left_moderate.moderate",
+    "left_small": "left_small.small",
+    "right_witness": "right_piece.witness"
+  }
+}

@@ -1,0 +1,773 @@
+commit 60ddbd10dacfc7e43f5da716733ce0714507a829
+Author:     ilakkmanoharan <28582192+ilakkmanoharan@users.noreply.github.com>
+AuthorDate: Sat Dec 5 05:04:24 2026 -0600
+Commit:     ilakkmanoharan <28582192+ilakkmanoharan@users.noreply.github.com>
+CommitDate: Sat Dec 5 05:04:24 2026 -0600
+
+    Extend pigeonhole lower bounds to bounded-fan-in semantic clauses
+
+diff --git a/research/pnp-resolution-replay/README.md b/research/pnp-resolution-replay/README.md
+index cf09788..f0ed46a 100644
+--- a/research/pnp-resolution-replay/README.md
++++ b/research/pnp-resolution-replay/README.md
+@@ -51,3 +51,19 @@ At a fixed width threshold the greedy restriction removes at least a
+ For every 72 restrictions the surviving count is at most half the initial
+ count of that block. The smaller grid still has a wide line by the width
+ bottleneck. Reversing the count gives the exponential bound.
++
++## Bounded-fan-in semantic clause proofs
++
++The DAG proof now allows an arbitrary fan-in bound `r`. A derived clause can
++follow by any rule sound on the critical matchings, which includes ordinary
++Boolean semantic entailment from the same premises. The root bound for this
++system is at least `2^m` inference lines when
++`4(r+1)(2r+3)m ≤ n`, where `n` is the number of holes. This specializes to
++`144*m ≤ n` at fan-in three.
++
++`SatResolutionStrong.lean` checks admissibility of the usual functionality
++and onto axioms, the exponential bound with both sets of axioms, and a
++growing-fan-in family. For positive `k), that family allows `k` premises,
++uses at most `12(k+1)^3` holes, and still needs at least `2^k` lines.
++If fan-in can cover the entire input, one semantic inference suffices.
++The bound measures clausal inference lines under the stated fan-in condition.
+diff --git a/research/pnp-resolution-replay/SatResolutionCritical.lean b/research/pnp-resolution-replay/SatResolutionCritical.lean
+index 840fcca..9dd019b 100644
+--- a/research/pnp-resolution-replay/SatResolutionCritical.lean
++++ b/research/pnp-resolution-replay/SatResolutionCritical.lean
+@@ -290,7 +290,7 @@ theorem badResolution {n i : Nat} (hn : 0 < n) (v : Nat) (p q : Clause)
+       ((expand_correct hn critical _).mp hitQ)
+   · exact .inl ⟨place, critical, hit⟩
+ 
+-private theorem divModVar {n p h : Nat} (hh : h < n) :
++theorem divModVar {n p h : Nat} (hh : h < n) :
+     var n p h / n = p ∧ var n p h % n = h := by
+   have hn : 0 < n := by omega
+   constructor
+diff --git a/research/pnp-resolution-replay/SatResolutionRestriction.lean b/research/pnp-resolution-replay/SatResolutionRestriction.lean
+index 3b763e7..6da806c 100644
+--- a/research/pnp-resolution-replay/SatResolutionRestriction.lean
++++ b/research/pnp-resolution-replay/SatResolutionRestriction.lean
+@@ -165,40 +165,56 @@ theorem reduceTruth {n row column omitted : Nat} {place : Nat → Nat}
+ 
+ abbrev Lines := List (Option PositiveClause)
+ 
+-def Inference (n : Nat) (p q c : Option PositiveClause) : Prop :=
++def Inference (n : Nat) (parents : Lines) (c : Option PositiveClause) : Prop :=
+   ∀ i place, Critical n i place →
+-    RestrictedHits n place p → RestrictedHits n place q → RestrictedHits n place c
+-
+-/-- In reverse topological order, a node may cite any previously available
+-    pair of parents. An always true clause is stored as none. -/
+-inductive Dag (n : Nat) (base : Lines) : Lines → Prop
+-  | nil : Dag n base []
+-  | add {lines : Lines} {p q c : Option PositiveClause} :
+-      Dag n base lines → p ∈ lines ++ base → q ∈ lines ++ base →
+-      Inference n p q c → Dag n base (c :: lines)
+-
+-theorem restrictDag {n row column : Nat} (rBound : row ≤ n + 1) (hBound : column < n + 1)
+-    {base lines : Lines} (proof : Dag (n + 1) base lines)
++    (∀ p ∈ parents, RestrictedHits n place p) → RestrictedHits n place c
++
++/-- In reverse topological order, a node may cite up to the specified number of previously
++    available clauses. An always true clause is stored as none. -/
++inductive DagWith (arity n : Nat) (base : Lines) : Lines → Prop
++  | nil : DagWith arity n base []
++  | addMany {lines parents : Lines} {c : Option PositiveClause} :
++      DagWith arity n base lines → parents ⊆ lines ++ base → parents.length ≤ arity →
++      Inference n parents c → DagWith arity n base (c :: lines)
++
++abbrev Dag := DagWith 3
++
++theorem Dag.add {n : Nat} {base lines : Lines} {p q c : Option PositiveClause}
++    (prior : Dag n base lines) (hp : p ∈ lines ++ base) (hq : q ∈ lines ++ base)
++    (step : ∀ i place, Critical n i place →
++      RestrictedHits n place p → RestrictedHits n place q → RestrictedHits n place c) :
++    Dag n base (c :: lines) := by
++  refine .addMany (parents := [p, q]) prior ?_ (by simp) ?_
++  · intro d hd
++    rcases (show d = p ∨ d = q by simpa using hd) with rfl | rfl
++    · exact hp
++    · exact hq
++  · intro i place critical holds
++    exact step i place critical (holds p (by simp)) (holds q (by simp))
++
++theorem restrictDag {arity n row column : Nat} (rBound : row ≤ n + 1) (hBound : column < n + 1)
++    {base lines : Lines} (proof : DagWith arity (n + 1) base lines)
+     (wf : ∀ c ∈ lines ++ base, WellFormed (n + 1) c) :
+-    Dag n (base.map (reduce row column)) (lines.map (reduce row column)) ∧
++    DagWith arity n (base.map (reduce row column)) (lines.map (reduce row column)) ∧
+       ∀ c ∈ (lines.map (reduce row column)) ++ (base.map (reduce row column)), WellFormed n c := by
+   constructor
+   · induction proof with
+     | nil => exact .nil
+-    | @add lines p q c prior hp hq step ih =>
++    | @addMany lines parents c prior available arity step ih =>
+         have tail : ∀ d ∈ lines ++ base, WellFormed (n + 1) d :=
+           fun d hd => wf d (List.mem_cons_of_mem _ hd)
+-        have priorProof := ih tail
+-        have mapped (d : Option PositiveClause) (member : d ∈ lines ++ base) :
+-            reduce row column d ∈ lines.map (reduce row column) ++ base.map (reduce row column) := by
++        refine .addMany (parents := parents.map (reduce row column)) (ih tail) ?_
++          (by simpa using arity) ?_
++        · intro d hd
++          obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hd
+           rw [← List.map_append]
+-          exact List.mem_map.mpr ⟨d, member, rfl⟩
+-        refine .add priorProof (mapped p hp) (mapped q hq) ?_
+-        intro omitted place small hpTrue hqTrue
+-        apply (reduceTruth rBound hBound small (wf c List.mem_cons_self)).mpr
+-        exact step _ _ (liftCritical rBound hBound small)
+-          ((reduceTruth rBound hBound small (tail p hp)).mp hpTrue)
+-          ((reduceTruth rBound hBound small (tail q hq)).mp hqTrue)
++          exact List.mem_map.mpr ⟨p, available hp, rfl⟩
++        · intro omitted place small trueParents
++          apply (reduceTruth rBound hBound small (wf c List.mem_cons_self)).mpr
++          apply step _ _ (liftCritical rBound hBound small)
++          intro p hp
++          exact (reduceTruth rBound hBound small (tail p (available hp))).mp
++            (trueParents _ (List.mem_map.mpr ⟨p, hp, rfl⟩))
+   · intro c hc
+     rw [← List.map_append] at hc
+     obtain ⟨old, hOld, rfl⟩ := List.mem_map.mp hc
+@@ -215,9 +231,9 @@ def Plan.apply {n m : Nat} (plan : Plan n m) (c : Option PositiveClause) :
+   | .nil _ => c
+   | .matchPair row column _ _ later => later.apply (reduce row column c)
+ 
+-theorem restrictRepeated {n m : Nat} (plan : Plan n m) {base lines : Lines}
+-    (proof : Dag n base lines) (wf : ∀ c ∈ lines ++ base, WellFormed n c) :
+-    Dag m (base.map plan.apply) (lines.map plan.apply) ∧
++theorem restrictRepeated {arity n m : Nat} (plan : Plan n m) {base lines : Lines}
++    (proof : DagWith arity n base lines) (wf : ∀ c ∈ lines ++ base, WellFormed n c) :
++    DagWith arity m (base.map plan.apply) (lines.map plan.apply) ∧
+       ∀ c ∈ (lines.map plan.apply) ++ (base.map plan.apply), WellFormed m c := by
+   induction plan generalizing base lines with
+   | nil n => simpa [Plan.apply] using And.intro proof wf
+@@ -231,10 +247,10 @@ theorem Plan.empty {n m : Nat} (plan : Plan n m) : plan.apply (some []) = some [
+   | matchPair row column rBound hBound later ih =>
+       simpa [Plan.apply, reduce, restrictEdges] using ih
+ 
+-theorem restrictRefutation {n m : Nat} (plan : Plan n m) {base lines : Lines}
+-    (proof : Dag n base lines) (wf : ∀ c ∈ lines ++ base, WellFormed n c)
++theorem restrictRefutation {arity n m : Nat} (plan : Plan n m) {base lines : Lines}
++    (proof : DagWith arity n base lines) (wf : ∀ c ∈ lines ++ base, WellFormed n c)
+     (empty : some [] ∈ lines ++ base) :
+-    Dag m (base.map plan.apply) (lines.map plan.apply) ∧
++    DagWith arity m (base.map plan.apply) (lines.map plan.apply) ∧
+       some [] ∈ (lines.map plan.apply) ++ (base.map plan.apply) := by
+   refine ⟨(restrictRepeated plan proof wf).1, ?_⟩
+   rw [← List.map_append]
+@@ -244,7 +260,7 @@ open SatResolutionCache (Clause CNF)
+ open SatResolutionCritical (expand expandLiteral)
+ open SatResolutionSlice (PureTrace resolvent)
+ 
+-private theorem expandWellFormed (n : Nat) (hn : 0 < n) (c : Clause) :
++theorem expandWellFormed (n : Nat) (hn : 0 < n) (c : Clause) :
+     WellFormed n (some (expand n c)) := by
+   intro edges eq e he
+   cases eq
+@@ -347,18 +363,30 @@ private theorem badListNodup (n : Nat) (c : Option PositiveClause) : (badList n
+   | none => simp [badList]
+   | some edges => exact List.filter_sublist.nodup List.nodup_range
+ 
+-private theorem badListInference {n : Nat} {p q c : Option PositiveClause}
+-    (step : Inference n p q c) :
+-    (badList n c).length ≤ (badList n p).length + (badList n q).length := by
++private theorem badListInference {n : Nat} {parents : Lines} {c : Option PositiveClause}
++    (step : Inference n parents c) :
++    (badList n c).length ≤ (parents.flatMap (badList n)).length := by
+   classical
+-  have subset : badList n c ⊆ badList n p ++ badList n q := by
++  have subset : badList n c ⊆ parents.flatMap (badList n) := by
+     intro i hi
+     obtain ⟨place, critical, noC⟩ := mem_badList.mp hi
+-    by_cases yesP : RestrictedHits n place p
+-    · have noQ : ¬ RestrictedHits n place q := fun yesQ => noC (step _ _ critical yesP yesQ)
+-      exact List.mem_append.mpr (.inr (mem_badList.mpr ⟨place, critical, noQ⟩))
+-    · exact List.mem_append.mpr (.inl (mem_badList.mpr ⟨place, critical, yesP⟩))
+-  simpa using (badListNodup n c).length_le_of_subset subset
++    have notAll : ¬ ∀ p ∈ parents, RestrictedHits n place p :=
++      fun all => noC (step _ _ critical all)
++    simp only [Classical.not_forall] at notAll
++    obtain ⟨p, hp, noP⟩ := notAll
++    exact List.mem_flatMap.mpr ⟨p, hp, mem_badList.mpr ⟨place, critical, noP⟩⟩
++  exact (badListNodup n c).length_le_of_subset subset
++
++private theorem parentCount {n k : Nat} (parents : Lines)
++    (small : ∀ p ∈ parents, (badList n p).length ≤ k) :
++    (parents.flatMap (badList n)).length ≤ parents.length * k := by
++  induction parents with
++  | nil => simp
++  | cons p ps ih =>
++      have head := small p List.mem_cons_self
++      have tail := ih (fun p hp => small p (List.mem_cons_of_mem _ hp))
++      simp only [List.flatMap_cons, List.length_append, List.length_cons, Nat.add_mul, Nat.one_mul]
++      omega
+ 
+ private theorem baseSmall {n : Nat} {base : Lines} (good : BaseGood n base)
+     {c : Option PositiveClause} (mem : c ∈ base) : (badList n c).length ≤ 1 := by
+@@ -378,33 +406,35 @@ private theorem baseSmall {n : Nat} {base : Lines} (good : BaseGood n base)
+         exact unique.1 (same.symm ▸ hj)
+       simp [restEmpty]
+ 
+-private theorem dagBottleneck {n k : Nat} {base lines : Lines} (good : BaseGood n base)
+-    (hk : 1 ≤ k) (proof : Dag n base lines)
++private theorem dagBottleneck {a n k : Nat} {base lines : Lines} (good : BaseGood n base)
++    (hk : 1 ≤ k) (proof : DagWith a n base lines)
+     (crosses : ∃ c ∈ lines ++ base, k < (badList n c).length) :
+-    ∃ c ∈ lines, k < (badList n c).length ∧ (badList n c).length ≤ 2 * k := by
++    ∃ c ∈ lines, k < (badList n c).length ∧ (badList n c).length ≤ a * k := by
+   classical
+   induction proof with
+   | nil =>
+       obtain ⟨c, hc, big⟩ := crosses
+       have small := baseSmall good hc
+       omega
+-  | @add prior p q c _ hp hq step ih =>
++  | @addMany prior parents c _ available arity step ih =>
+       by_cases earlier : ∃ c ∈ prior ++ base, k < (badList n c).length
+       · obtain ⟨e, he, lower, upper⟩ := ih earlier
+         exact ⟨e, List.mem_cons_of_mem _ he, lower, upper⟩
+       · obtain ⟨e, he, lower⟩ := crosses
+         rcases List.mem_cons.mp he with rfl | old
+-        · have pSmall := Nat.le_of_not_gt (fun big => earlier ⟨p, hp, big⟩)
+-          have qSmall := Nat.le_of_not_gt (fun big => earlier ⟨q, hq, big⟩)
+-          have sum := badListInference step
+-          exact ⟨_, List.mem_cons_self, lower, by omega⟩
++        · have smallParents : ∀ p ∈ parents, (badList n p).length ≤ k := by
++            intro p hp
++            exact Nat.le_of_not_gt (fun big => earlier ⟨p, available hp, big⟩)
++          have limit := Nat.le_trans (parentCount parents smallParents)
++            (Nat.mul_le_mul_right k arity)
++          exact ⟨_, List.mem_cons_self, lower, Nat.le_trans (badListInference step) limit⟩
+         · exact False.elim (earlier ⟨e, old, lower⟩)
+ 
+-theorem dagWideLine {n k : Nat} {base lines : Lines} (good : BaseGood n base)
+-    (hk : 1 ≤ k) (small : k < n + 1) (proof : Dag n base lines)
++theorem dagWideLine {a n k : Nat} {base lines : Lines} (good : BaseGood n base)
++    (hk : 1 ≤ k) (small : k < n + 1) (proof : DagWith a n base lines)
+     (empty : some [] ∈ lines ++ base) :
+     ∃ c : PositiveClause, some c ∈ lines ∧
+-      (k + 1) * (n + 1 - 2 * k) ≤ c.eraseDups.length := by
++      (k + 1) * (n + 1 - a * k) ≤ c.eraseDups.length := by
+   have total : (badList n (some [])).length = n + 1 := by
+     have all := List.nodup_range (n := n + 1)
+     have covers : List.range (n + 1) ⊆ badList n (some []) := by
+@@ -421,7 +451,7 @@ theorem dagWideLine {n k : Nat} {base lines : Lines} (good : BaseGood n base)
+   | none => simp [badList] at low
+   | some edges =>
+       change k < (badRows n edges).length at low
+-      change (badRows n edges).length ≤ 2 * k at high
++      change (badRows n edges).length ≤ a * k at high
+       have width := SatResolutionCritical.widthFromBadRows n edges
+       exact ⟨edges, hc, Nat.le_trans (Nat.mul_le_mul (by omega) (by omega)) width⟩
+ 
+@@ -492,11 +522,11 @@ theorem gridNodup (n : Nat) : (grid n).Nodup := by
+         exact fresh (same.symm ▸ hq)
+   exact rowsNodup _ List.nodup_range
+ 
+-theorem dagGridWideLine {n k : Nat} {base lines : Lines} (good : BaseGood n base)
+-    (hk : 1 ≤ k) (small : k < n + 1) (proof : Dag n base lines)
++theorem dagGridWideLine {a n k : Nat} {base lines : Lines} (good : BaseGood n base)
++    (hk : 1 ≤ k) (small : k < n + 1) (proof : DagWith a n base lines)
+     (wf : ∀ c ∈ lines, WellFormed n c) (empty : some [] ∈ lines ++ base) :
+     ∃ c : PositiveClause, some c ∈ lines ∧
+-      (k + 1) * (n + 1 - 2 * k) ≤ supportedWidth (grid n) c := by
++      (k + 1) * (n + 1 - a * k) ≤ supportedWidth (grid n) c := by
+   have crosses : k < (badList n (some [])).length := by
+     have covers : List.range (n + 1) ⊆ badList n (some []) := by
+       intro i hi
+@@ -509,7 +539,7 @@ theorem dagGridWideLine {n k : Nat} {base lines : Lines} (good : BaseGood n base
+   | none => simp [badList] at low
+   | some edges =>
+       change k < (badRows n edges).length at low
+-      change (badRows n edges).length ≤ 2 * k at high
++      change (badRows n edges).length ≤ a * k at high
+       have unique : (badRows n edges).Nodup := List.filter_sublist.nodup List.nodup_range
+       obtain ⟨witness, noDup, covered, len, _⟩ :=
+         SatResolutionCritical.allEdges (badRows n edges) (fun _ h => h) unique
+@@ -602,19 +632,19 @@ private theorem countAfterRestriction (n w row column : Nat) (lines : Lines) :
+                   Nat.le_trans ih (Nat.le_succ _)
+               · simpa [wideLines, List.filterMap_cons, restrictEdges, satisfied, still, enough] using ih
+ 
+-structure Refutation (n : Nat) where
++structure Refutation (n : Nat) (arity : Nat := 3) where
+   base : Lines
+   lines : Lines
+-  dag : Dag n base lines
++  dag : DagWith arity n base lines
+   wf : ∀ c ∈ lines ++ base, WellFormed n c
+   good : BaseGood n base
+   empty : some [] ∈ lines ++ base
+ 
+-def Refutation.count {n : Nat} (proof : Refutation n) (w : Nat) : Nat :=
++def Refutation.count {arity n : Nat} (proof : Refutation n arity) (w : Nat) : Nat :=
+   (wideLines n w proof.lines).length
+ 
+-def Refutation.restrict {n : Nat} (proof : Refutation (n + 1))
+-    (row column : Nat) (rBound : row ≤ n + 1) (hBound : column < n + 1) : Refutation n where
++def Refutation.restrict {arity n : Nat} (proof : Refutation (n + 1) arity)
++    (row column : Nat) (rBound : row ≤ n + 1) (hBound : column < n + 1) : Refutation n arity where
+   base := proof.base.map (reduce row column)
+   lines := proof.lines.map (reduce row column)
+   dag := (restrictDag rBound hBound proof.dag proof.wf).1
+@@ -625,21 +655,31 @@ def Refutation.restrict {n : Nat} (proof : Refutation (n + 1))
+     rw [← List.map_append]
+     exact List.mem_map.mpr ⟨some [], proof.empty, by simp [reduce, restrictEdges]⟩
+ 
+-private theorem countPositive {t n : Nat} (pos : 0 < t) (large : 4 * t ≤ n)
+-    (proof : Refutation n) : 1 ≤ proof.count (t * t) := by
+-  obtain ⟨c, hc, width⟩ := dagGridWideLine proof.good (k := t) (by omega) (by omega)
++/-- A block of this many greedy restrictions halves the wide-line count.
++    The bound depends only on the maximum number of parents per inference. -/
++def discardBlock (arity : Nat) : Nat := (2 * (arity + 1) + 1) * (2 * (arity + 1))
++
++theorem discardBlockPositive (arity : Nat) : 0 < discardBlock arity :=
++  Nat.mul_pos (by omega) (by omega)
++
++private theorem countPositive {arity t n : Nat} (pos : 0 < t) (large : (arity + 1) * t ≤ n)
++    (proof : Refutation n arity) : 1 ≤ proof.count (t * t) := by
++  obtain ⟨c, hc, width⟩ := dagGridWideLine proof.good (k := t) (by omega) (by
++    have lower := Nat.mul_le_mul_right t (show 1 ≤ arity + 1 by omega)
++    simp only [Nat.one_mul] at lower; omega)
+     proof.dag (fun d hd => proof.wf d (List.mem_append.mpr (.inl hd))) proof.empty
+   have wide : t * t ≤ supportedWidth (grid n) c :=
++    have step : (arity + 1) * t = arity * t + t := by rw [Nat.add_mul, Nat.one_mul]
+     Nat.le_trans (Nat.mul_le_mul (by omega) (by omega)) width
+   have mem : c ∈ wideLines n (t * t) proof.lines :=
+     List.mem_filterMap.mpr ⟨some c, hc, by simp [wide]⟩
+   have len := List.length_pos_of_mem mem
+   exact len
+ 
+-private theorem greedyStep {n t : Nat} (pos : 0 < t) (small : n + 1 ≤ 8 * t)
+-    (proof : Refutation (n + 1)) :
+-    ∃ next : Refutation n,
+-      next.count (t * t) + 72 * next.count (t * t) ≤ 72 * proof.count (t * t) := by
++private theorem greedyStep {arity n t : Nat} (pos : 0 < t) (small : n + 1 ≤ 2 * (arity + 1) * t)
++    (proof : Refutation (n + 1) arity) :
++    ∃ next : Refutation n arity,
++      next.count (t * t) + (discardBlock arity) * next.count (t * t) ≤ (discardBlock arity) * proof.count (t * t) := by
+   let tracked := wideLines (n + 1) (t * t) proof.lines
+   have nonempty : grid (n + 1) ≠ [] := by
+     have positive : 0 < (grid (n + 1)).length := by
+@@ -653,60 +693,70 @@ private theorem greedyStep {n t : Nat} (pos : 0 < t) (small : n + 1 ≤ 8 * t)
+   let next := proof.restrict row col rBound hBound
+   have survivors : next.count (t * t) ≤ (tracked.filterMap (restrictEdges row col)).length :=
+     countAfterRestriction n (t * t) row col proof.lines
+-  have gridCap : (grid (n + 1)).length ≤ 72 * (t * t) := by
++  have gridCap : (grid (n + 1)).length ≤ (discardBlock arity) * (t * t) := by
+     rw [gridLength]
+     calc
+-      _ ≤ (9 * t) * (8 * t) := Nat.mul_le_mul (by omega) small
+-      _ = _ := by simp [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
++      _ ≤ ((2 * (arity + 1) + 1) * t) * (2 * (arity + 1) * t) := by
++        rw [Nat.add_mul (2 * (arity + 1)) 1 t, Nat.one_mul]
++        exact Nat.mul_le_mul (show n + 1 + 1 ≤ 2 * (arity + 1) * t + t by omega) small
++      _ = _ := by simp [discardBlock, Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+   have capacity := Nat.mul_le_mul gridCap
+     (show tracked.length - (tracked.filterMap (restrictEdges row col)).length ≤
+       tracked.length - next.count (t * t) by omega)
+   have product := Nat.le_trans killed capacity
+-  have rearranged : (72 * (t * t)) * (tracked.length - next.count (t * t)) =
+-      (t * t) * (72 * (tracked.length - next.count (t * t))) := by
++  have rearranged : ((discardBlock arity) * (t * t)) * (tracked.length - next.count (t * t)) =
++      (t * t) * ((discardBlock arity) * (tracked.length - next.count (t * t))) := by
+     simp [Nat.mul_assoc, Nat.mul_comm]
+   rw [rearranged] at product
+   have reduction := Nat.le_of_mul_le_mul_left product (Nat.mul_pos pos pos)
+-  have bound : next.count (t * t) + 72 * next.count (t * t) ≤ 72 * tracked.length := by
++  have bound : next.count (t * t) + (discardBlock arity) * next.count (t * t) ≤ (discardBlock arity) * tracked.length := by
+     have within : (tracked.filterMap (restrictEdges row col)).length ≤ tracked.length :=
+       List.length_filterMap_le _ _
++    have countLe : next.count (t * t) ≤ tracked.length := Nat.le_trans survivors within
++    have prodLe := Nat.mul_le_mul_left (discardBlock arity) countLe
++    have remainingLe : next.count (t * t) ≤ discardBlock arity *
++        (tracked.length - next.count (t * t)) := Nat.le_trans countLe reduction
++    rw [Nat.mul_sub_left_distrib] at remainingLe
+     omega
+   exact ⟨next, bound⟩
+ 
+-/-- After k greedy restrictions, the accumulated decrease is at least k/72
++/-- After k greedy restrictions, the accumulated decrease is at least k/D
+     times the number of wide clauses still present. -/
+-private theorem runGreedy {n k t : Nat} (pos : 0 < t) (small : n + k ≤ 8 * t)
+-    (proof : Refutation (n + k)) :
+-    ∃ next : Refutation n,
+-      k * next.count (t * t) + 72 * next.count (t * t) ≤ 72 * proof.count (t * t) := by
++private theorem runGreedy {arity n k t : Nat} (pos : 0 < t) (small : n + k ≤ 2 * (arity + 1) * t)
++    (proof : Refutation (n + k) arity) :
++    ∃ next : Refutation n arity,
++      k * next.count (t * t) + (discardBlock arity) * next.count (t * t) ≤ (discardBlock arity) * proof.count (t * t) := by
+   induction k with
+   | zero => exact ⟨proof, by simp⟩
+   | succ k ih =>
+       obtain ⟨one, step⟩ := greedyStep pos small proof
+       obtain ⟨last, accumulated⟩ := ih (by omega) one
+       have remaining : last.count (t * t) ≤ one.count (t * t) :=
+-        Nat.le_of_mul_le_mul_left (by omega : 72 * last.count (t * t) ≤ 72 * one.count (t * t))
+-          (by decide)
++        Nat.le_of_mul_le_mul_left (by omega : (discardBlock arity) * last.count (t * t) ≤ (discardBlock arity) * one.count (t * t))
++          (discardBlockPositive arity)
+       refine ⟨last, ?_⟩
+       rw [Nat.succ_mul]
+       omega
+ 
+-private theorem exponentialCount {t m : Nat} (pos : 0 < t) (small : 4 * t + 72 * m ≤ 8 * t)
+-    (proof : Refutation (4 * t + 72 * m)) : 2 ^ m ≤ proof.count (t * t) := by
++private theorem exponentialCount {arity t m : Nat} (pos : 0 < t) (small : (arity + 1) * t + (discardBlock arity) * m ≤ 2 * (arity + 1) * t)
++    (proof : Refutation ((arity + 1) * t + (discardBlock arity) * m) arity) : 2 ^ m ≤ proof.count (t * t) := by
+   induction m with
+   | zero => exact countPositive pos (by omega) proof
+   | succ m ih =>
+-      have eq : 4 * t + 72 * (m + 1) = (4 * t + 72 * m) + 72 := by omega
+-      generalize movedEq : (eq ▸ proof : Refutation ((4 * t + 72 * m) + 72)) = moved
++      have eq : (arity + 1) * t + (discardBlock arity) * (m + 1) = ((arity + 1) * t + (discardBlock arity) * m) + (discardBlock arity) := by rw [Nat.mul_succ, Nat.add_assoc]
++      generalize movedEq : (eq ▸ proof : Refutation (((arity + 1) * t + (discardBlock arity) * m) + (discardBlock arity)) arity) = moved
+       have same : moved.count (t * t) = proof.count (t * t) := by
+         subst moved
+-        cases eq
+-        rfl
+-      obtain ⟨smaller, bound⟩ := runGreedy (k := 72) pos (by omega) moved
++        have countCast {a b : Nat} (h : a = b) (p : Refutation a arity) :
++            (h ▸ p : Refutation b arity).count (t * t) = p.count (t * t) := by cases h; rfl
++        exact countCast eq proof
++      rw [eq] at small
++      obtain ⟨smaller, bound⟩ := runGreedy (k := discardBlock arity) pos small moved
+       have smallCount := ih (by omega) smaller
+       have doubled : 2 * smaller.count (t * t) ≤ moved.count (t * t) := by
+-        apply Nat.le_of_mul_le_mul_left (c := 72) _ (by decide)
+-        omega
++        apply Nat.le_of_mul_le_mul_left (c := discardBlock arity) _ (discardBlockPositive arity)
++        rw [← Nat.mul_assoc, Nat.mul_two, Nat.add_mul]
++        exact bound
+       rw [Nat.pow_succ, Nat.mul_comm (2 ^ m), ← same]
+       exact Nat.le_trans (Nat.mul_le_mul_left 2 smallCount) doubled
+ 
+@@ -726,8 +776,8 @@ def fromPigeonhole {n : Nat} (hn : 0 < n) {lines : CNF}
+     rw [← List.map_append]
+     exact List.mem_map.mpr ⟨[], empty, rfl⟩
+ 
+-private theorem reduceTo {n extra : Nat} (proof : Refutation (n + extra)) :
+-    ∃ smaller : Refutation n, smaller.lines.length = proof.lines.length := by
++private theorem reduceTo {arity n extra : Nat} (proof : Refutation (n + extra) arity) :
++    ∃ smaller : Refutation n arity, smaller.lines.length = proof.lines.length := by
+   induction extra with
+   | zero => exact ⟨proof, rfl⟩
+   | succ extra ih =>
+@@ -735,25 +785,52 @@ private theorem reduceTo {n extra : Nat} (proof : Refutation (n + extra)) :
+       obtain ⟨smaller, same⟩ := ih one
+       exact ⟨smaller, same.trans (List.length_map ..)⟩
+ 
+-/-- An unconditional exponential size lower bound for unary PHP with n
+-    holes, whenever n is at least 144*m. Input axioms are not charged. -/
++/-- Exponential lower bound for any fixed bound on the number of parents.
++    Inputs are not charged. -/
++theorem refutationExponentialWith {arity n m : Nat} (pos : 0 < m)
++    (enough : 2 * discardBlock arity * m ≤ n) (original : Refutation n arity) :
++    2 ^ m ≤ original.lines.length := by
++  let t := (4 * (arity + 1) + 2) * m
++  have blockEq : discardBlock arity = (arity + 1) * (4 * (arity + 1) + 2) := by
++    unfold discardBlock
++    calc
++      _ = (arity + 1) * (2 * (2 * (arity + 1) + 1)) := by
++        simp [Nat.mul_assoc, Nat.mul_comm]
++      _ = _ := by rw [Nat.mul_add, ← Nat.mul_assoc]
++  have first : (arity + 1) * t = discardBlock arity * m := by
++    dsimp [t]
++    rw [blockEq, Nat.mul_assoc]
++  have twice : 2 * discardBlock arity * m = (arity + 1) * t + discardBlock arity * m := by
++    rw [first, Nat.mul_assoc, Nat.two_mul]
++  have small : (arity + 1) * t + discardBlock arity * m ≤ 2 * (arity + 1) * t := by
++    rw [← twice, Nat.mul_assoc _ _ t, first, Nat.mul_assoc]
++    exact Nat.le_refl _
++  have start := Nat.le_trans (Nat.le_refl _) enough
++  rw [twice] at start
++  have eq : n = ((arity + 1) * t + discardBlock arity * m) +
++      (n - ((arity + 1) * t + discardBlock arity * m)) := by omega
++  generalize movedEq : (eq ▸ original : Refutation _ arity) = moved
++  have same : moved.lines.length = original.lines.length := by
++    subst moved
++    have transportLength {a b : Nat} (h : a = b) (r : Refutation a arity) :
++        (h ▸ r : Refutation b arity).lines.length = r.lines.length := by cases h; rfl
++    exact transportLength eq original
++  obtain ⟨trimmed, sameTrimmed⟩ := reduceTo moved
++  have positive : 0 < t := Nat.mul_pos (by omega) pos
++  have large := exponentialCount (t := t) (m := m) positive small trimmed
++  exact (sameTrimmed.trans same) ▸ Nat.le_trans large (wideLines_length _ _ _)
++
++theorem refutationExponential {n m : Nat} (pos : 0 < m) (enough : 144 * m ≤ n)
++    (original : Refutation n) : 2 ^ m ≤ original.lines.length :=
++  refutationExponentialWith pos enough original
++
++/-- The bound specializes to pure resolution on the original unary CNF. -/
+ theorem pigeonholeExponentialOfLe {n m : Nat} (pos : 0 < m) (enough : 144 * m ≤ n)
+     {lines : CNF} (proof : PureTrace (SatResolutionPigeonhole.formula n) lines)
+     (empty : [] ∈ lines ++ SatResolutionPigeonhole.formula n) :
+     2 ^ m ≤ lines.length := by
+-  let original := fromPigeonhole (n := n) (by omega) proof empty
+-  have eq : n = (4 * (18 * m) + 72 * m) + (n - 144 * m) := by omega
+-  generalize movedEq : (eq ▸ original : Refutation
+-    ((4 * (18 * m) + 72 * m) + (n - 144 * m))) = moved
+-  have same : moved.lines.length = lines.length := by
+-    subst moved
+-    have transportLength {a b : Nat} (h : a = b) (r : Refutation a) :
+-        (h ▸ r : Refutation b).lines.length = r.lines.length := by cases h; rfl
+-    rw [transportLength eq]
+-    simp [original, fromPigeonhole]
+-  obtain ⟨trimmed, sameTrimmed⟩ := reduceTo moved
+-  have large := exponentialCount (t := 18 * m) (m := m) (by omega) (by omega) trimmed
+-  exact (sameTrimmed.trans same) ▸ Nat.le_trans large (wideLines_length _ _ _)
++  simpa [fromPigeonhole] using refutationExponential pos enough
++    (fromPigeonhole (n := n) (by omega) proof empty)
+ 
+ theorem pigeonholeExponential {m : Nat} (pos : 0 < m) {lines : CNF}
+     (proof : PureTrace (SatResolutionPigeonhole.formula (144 * m)) lines)
+@@ -882,6 +959,8 @@ theorem pigeonholeSuperpolynomialReplay (c d : Nat) :
+ #print axioms restrictBase
+ #print axioms dagWideLine
+ #print axioms dagGridWideLine
++#print axioms refutationExponentialWith
++#print axioms refutationExponential
+ #print axioms pigeonholeExponentialOfLe
+ #print axioms pigeonholeReplayExponential
+ #print axioms pigeonholeSuperpolynomialResolution
+diff --git a/research/pnp-resolution-replay/SatResolutionStrong.lean b/research/pnp-resolution-replay/SatResolutionStrong.lean
+new file mode 100644
+index 0000000..a7ed3d5
+--- /dev/null
++++ b/research/pnp-resolution-replay/SatResolutionStrong.lean
+@@ -0,0 +1,222 @@
++import SatResolutionRestriction
++
++/-! The lower bound allows bounded-premise semantic clause inference.
++The axioms may also include any clauses satisfied by all critical matchings. -/
++
++namespace SatResolutionStrong
++
++open SatResolutionCache (Literal Clause CNF)
++open SatResolutionCritical (Critical ClauseTrue literalTrue expand expand_correct)
++open SatResolutionPigeonhole (pigeons holes formula pairs var)
++open SatResolutionRestriction (DagWith BaseGood Refutation discardBlock expandWellFormed initialBaseGood)
++
++/-- Clause inference may use semantic entailment on critical matchings.
++    Sound inference on all Boolean assignments is a special case. -/
++def CriticalEntails (n : Nat) (parents : CNF) (c : Clause) : Prop :=
++  ∀ i place, Critical n i place →
++    (∀ p ∈ parents, ClauseTrue n place p) → ClauseTrue n place c
++
++/-- Reverse topological order, with reusable premises and an explicit fan-in limit. -/
++inductive ClauseDagWith (arity n : Nat) (base : CNF) : CNF → Prop
++  | nil : ClauseDagWith arity n base []
++  | add {prior parents : CNF} {c : Clause} :
++      ClauseDagWith arity n base prior → parents ⊆ prior ++ base → parents.length ≤ arity →
++      CriticalEntails n parents c → ClauseDagWith arity n base (c :: prior)
++
++abbrev ClauseDag := ClauseDagWith 3
++
++def BooleanClauseTrue (assignment : Nat → Bool) (c : Clause) : Prop :=
++  ∃ l : Literal, l ∈ c ∧ assignment l.1 = l.2
++
++def BooleanEntails (parents : CNF) (c : Clause) : Prop :=
++  ∀ assignment : Nat → Bool,
++    (∀ p ∈ parents, BooleanClauseTrue assignment p) → BooleanClauseTrue assignment c
++
++theorem criticalOfBoolean {n : Nat} {parents : CNF} {c : Clause}
++    (sound : BooleanEntails parents c) : CriticalEntails n parents c := by
++  intro i place critical all
++  let assignment (v : Nat) : Bool := decide (v / n ≤ n ∧ place (v / n) = v % n)
++  have agree (d : Clause) : BooleanClauseTrue assignment d ↔ ClauseTrue n place d := by
++    have literal (l : Literal) : assignment l.1 = l.2 ↔ literalTrue n place l := by
++      rcases l with ⟨v, b⟩
++      cases b <;> simp [assignment, literalTrue]
++    constructor
++    · rintro ⟨l, hl, hv⟩
++      exact ⟨l, hl, (literal l).mp hv⟩
++    · rintro ⟨l, hl, hv⟩
++      exact ⟨l, hl, (literal l).mpr hv⟩
++  exact (agree c).mp (sound assignment (fun p hp => (agree p).mpr (all p hp)))
++
++theorem ClauseDagWith.addBoolean {arity n : Nat} {base prior parents : CNF} {c : Clause}
++    (proof : ClauseDagWith arity n base prior) (available : parents ⊆ prior ++ base)
++    (within : parents.length ≤ arity) (inference : BooleanEntails parents c) :
++    ClauseDagWith arity n base (c :: prior) :=
++  .add proof available within (criticalOfBoolean inference)
++
++theorem expandDag {arity n : Nat} (positive : 0 < n) {base lines : CNF}
++    (proof : ClauseDagWith arity n base lines) :
++    DagWith arity n (base.map fun c => some (expand n c)) (lines.map fun c => some (expand n c)) := by
++  induction proof with
++  | nil => exact .nil
++  | @add prior parents c _ available arity inference ih =>
++      refine .addMany (parents := parents.map (fun d => some (expand n d))) ih ?_
++        (by simpa using arity) ?_
++      · intro d hd
++        obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hd
++        rw [← List.map_append]
++        exact List.mem_map.mpr ⟨p, available hp, rfl⟩
++      · intro i place critical all
++        apply (expand_correct positive critical _).mpr
++        apply inference i place critical
++        intro p hp
++        exact (expand_correct positive critical p).mp
++          (all _ (List.mem_map.mpr ⟨p, hp, rfl⟩))
++
++/-- Extra axioms may encode any condition satisfied by every critical matching. -/
++def CriticalAxioms (n : Nat) (extras : CNF) : Prop :=
++  ∀ c ∈ extras, ∀ i place, Critical n i place → ClauseTrue n place c
++
++theorem baseWithExtras {n : Nat} (positive : 0 < n) {extras : CNF}
++    (allowed : CriticalAxioms n extras) :
++    BaseGood n (((formula n) ++ extras).map fun c => some (expand n c)) := by
++  intro c hc i j left right
++  obtain ⟨d, hd, rfl⟩ := List.mem_map.mp hc
++  rcases List.mem_append.mp hd with original | added
++  · exact initialBaseGood positive _ (List.mem_map.mpr ⟨d, original, rfl⟩) i j left right
++  · obtain ⟨place, critical, rejects⟩ := left
++    exact False.elim (rejects ((expand_correct positive critical d).mpr
++      (allowed d added i place critical)))
++
++/-- The same exponential bound holds with bounded-premise semantic inferences
++    and arbitrary critical-valid clausal axioms. -/
++theorem strongerExponentialWith {arity n m : Nat} (pos : 0 < m)
++    (enough : 2 * discardBlock arity * m ≤ n)
++    {extras lines : CNF} (allowed : CriticalAxioms n extras)
++    (proof : ClauseDagWith arity n (formula n ++ extras) lines)
++    (empty : [] ∈ lines ++ (formula n ++ extras)) : 2 ^ m ≤ lines.length := by
++  have scale : 0 < 2 * discardBlock arity * m :=
++    Nat.mul_pos (Nat.mul_pos (by decide) (SatResolutionRestriction.discardBlockPositive arity)) pos
++  have positive : 0 < n := Nat.lt_of_lt_of_le scale enough
++  let refutation : Refutation n arity := {
++    base := (formula n ++ extras).map fun c => some (expand n c)
++    lines := lines.map fun c => some (expand n c)
++    dag := expandDag positive proof
++    wf := by
++      intro c hc
++      rw [← List.map_append] at hc
++      obtain ⟨d, _, rfl⟩ := List.mem_map.mp hc
++      exact expandWellFormed n positive d
++    good := baseWithExtras positive allowed
++    empty := by
++      rw [← List.map_append]
++      exact List.mem_map.mpr ⟨[], empty, rfl⟩ }
++  simpa [refutation] using SatResolutionRestriction.refutationExponentialWith pos enough refutation
++
++theorem strongerExponential {n m : Nat} (pos : 0 < m) (enough : 144 * m ≤ n)
++    {extras lines : CNF} (allowed : CriticalAxioms n extras)
++    (proof : ClauseDag n (formula n ++ extras) lines)
++    (empty : [] ∈ lines ++ (formula n ++ extras)) : 2 ^ m ≤ lines.length :=
++  strongerExponentialWith pos enough allowed proof empty
++
++/-- Functionality forbids each pigeon from using two distinct holes. -/
++def functionality (n : Nat) : CNF :=
++  (pigeons n).flatMap fun p => (pairs (holes n)).map fun (h, k) =>
++    [(var n p h, false), (var n p k, false)]
++
++/-- Onto clauses require every hole to be occupied. -/
++def onto (n : Nat) : CNF :=
++  (holes n).map fun h => (pigeons n).map fun p => (var n p h, true)
++
++private theorem distinctPair {xs : List Nat} {h k : Nat} (unique : xs.Nodup)
++    (mem : (h, k) ∈ pairs xs) : h ∈ xs ∧ k ∈ xs ∧ h ≠ k := by
++  induction xs with
++  | nil => simp [pairs] at mem
++  | cons a tail ih =>
++      obtain ⟨fresh, tailUnique⟩ := List.nodup_cons.mp unique
++      rcases List.mem_append.mp mem with head | late
++      · obtain ⟨x, hx, eq⟩ := List.mem_map.mp head
++        cases eq
++        exact ⟨List.mem_cons_self, List.mem_cons_of_mem _ hx, fun h => fresh (h ▸ hx)⟩
++      · obtain ⟨hh, hk, ne⟩ := ih tailUnique late
++        exact ⟨List.mem_cons_of_mem _ hh, List.mem_cons_of_mem _ hk, ne⟩
++
++theorem functionalityValid (n : Nat) : CriticalAxioms n (functionality n) := by
++  intro c hc i place critical
++  obtain ⟨p, hp, inner⟩ := List.mem_flatMap.mp hc
++  obtain ⟨⟨h, k⟩, member, rfl⟩ := List.mem_map.mp inner
++  have ⟨hh, hk, distinct⟩ := distinctPair List.nodup_range member
++  have ⟨hDiv, hMod⟩ := SatResolutionCritical.divModVar (p := p) (List.mem_range.mp hh)
++  have ⟨kDiv, kMod⟩ := SatResolutionCritical.divModVar (p := p) (List.mem_range.mp hk)
++  by_cases occupied : place p = h
++  · refine ⟨(var n p k, false), by simp, ?_⟩
++    simp only [literalTrue, kDiv, kMod, Bool.false_eq_true, iff_false]
++    exact fun other => distinct (occupied.symm.trans other.2)
++  · exact ⟨(var n p h, false), by simp, by simp [literalTrue, hDiv, hMod, occupied]⟩
++
++theorem ontoValid (n : Nat) : CriticalAxioms n (onto n) := by
++  intro c hc i place critical
++  obtain ⟨h, hh, rfl⟩ := List.mem_map.mp hc
++  have inside : h < n := List.mem_range.mp hh
++  obtain ⟨p, hp, _, atHole⟩ := critical.onto h inside
++  have ⟨quot, rem⟩ := SatResolutionCritical.divModVar (p := p) inside
++  exact ⟨(var n p h, true), List.mem_map.mpr
++    ⟨p, List.mem_range.mpr (Nat.lt_succ_of_le hp), rfl⟩,
++    by simp [literalTrue, quot, rem, hp, atHole]⟩
++
++theorem functionalOntoExponentialWith {arity n m : Nat} (pos : 0 < m)
++    (enough : 2 * discardBlock arity * m ≤ n)
++    {lines : CNF} (proof : ClauseDagWith arity n (formula n ++ (functionality n ++ onto n)) lines)
++    (empty : [] ∈ lines ++ (formula n ++ (functionality n ++ onto n))) :
++    2 ^ m ≤ lines.length := by
++  apply strongerExponentialWith pos enough _ proof empty
++  intro c hc
++  exact (List.mem_append.mp hc).elim (fun h => functionalityValid n c h) (fun h => ontoValid n c h)
++
++theorem functionalOntoExponential {n m : Nat} (pos : 0 < m) (enough : 144 * m ≤ n)
++    {lines : CNF} (proof : ClauseDag n (formula n ++ (functionality n ++ onto n)) lines)
++    (empty : [] ∈ lines ++ (formula n ++ (functionality n ++ onto n))) :
++    2 ^ m ≤ lines.length := by
++  apply strongerExponential pos enough _ proof empty
++  intro c hc
++  exact (List.mem_append.mp hc).elim (fun h => functionalityValid n c h) (fun h => ontoValid n c h)
++
++/-- There is also a growing-fan-in family: with k parents allowed, a
++    cubic number of holes still forces at least 2^k inference lines. -/
++def holesForFanIn (k : Nat) : Nat := 2 * discardBlock k * k
++
++theorem holesForFanIn_cubic (k : Nat) : holesForFanIn k ≤ 12 * (k + 1) ^ 3 := by
++  have first : 2 * (k + 1) + 1 ≤ 3 * (k + 1) := by omega
++  have bound : discardBlock k ≤ (3 * (k + 1)) * (2 * (k + 1)) :=
++    Nat.mul_le_mul_right _ first
++  calc
++    _ ≤ 2 * ((3 * (k + 1)) * (2 * (k + 1))) * (k + 1) :=
++      Nat.mul_le_mul (Nat.mul_le_mul_left 2 bound) (by omega)
++    _ = _ := by simp [Nat.pow_succ, Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
++
++theorem growingFanInExponential {k : Nat} (positive : 0 < k) {lines : CNF}
++    (proof : ClauseDagWith k (holesForFanIn k)
++      (formula (holesForFanIn k) ++ (functionality (holesForFanIn k) ++ onto (holesForFanIn k))) lines)
++    (empty : [] ∈ lines ++
++      (formula (holesForFanIn k) ++ (functionality (holesForFanIn k) ++ onto (holesForFanIn k)))) :
++    2 ^ k ≤ lines.length :=
++  functionalOntoExponentialWith positive (Nat.le_refl _) proof empty
++
++/-- If a semantic rule may cite the entire input in one inference, line count
++    alone has no lower bound beyond one line on this family. -/
++theorem unboundedFanInOneLine (n : Nat) :
++    ClauseDagWith (formula n).length n (formula n) [[]] := by
++  refine .add (parents := formula n) .nil (fun _ h => h) (Nat.le_refl _) ?_
++  apply criticalOfBoolean
++  intro assignment premises
++  exact False.elim (SatResolutionPigeonhole.unsatisfiable n assignment premises)
++
++#print axioms criticalOfBoolean
++#print axioms strongerExponentialWith
++#print axioms strongerExponential
++#print axioms functionalOntoExponentialWith
++#print axioms functionalOntoExponential
++#print axioms holesForFanIn_cubic
++#print axioms growingFanInExponential
++#print axioms unboundedFanInOneLine
++
++end SatResolutionStrong
+diff --git a/research/pnp-resolution-replay/check.sh b/research/pnp-resolution-replay/check.sh
+index 59f19b6..d9f6e9d 100644
+--- a/research/pnp-resolution-replay/check.sh
++++ b/research/pnp-resolution-replay/check.sh
+@@ -5,7 +5,7 @@ here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+ cd "$here"
+ build=$(mktemp -d "${TMPDIR:-/tmp}/pnp-replay.XXXXXX")
+ trap 'rm -rf "$build"' EXIT
+-for module in SatResolutionCache SatResolutionDag SatResolutionSlice SatResolutionParameters SatResolutionPigeonhole SatResolutionCritical SatResolutionRestriction
++for module in SatResolutionCache SatResolutionDag SatResolutionSlice SatResolutionParameters SatResolutionPigeonhole SatResolutionCritical SatResolutionRestriction SatResolutionStrong
+ do
+     LEAN_PATH="$build" "$lean" --trust=0 -o "$build/$module.olean" "$here/$module.lean"
+ done

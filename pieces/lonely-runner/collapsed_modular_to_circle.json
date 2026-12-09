@@ -1,0 +1,8 @@
+{
+  "kind": "lemma",
+  "description": "Generalizes the fixed 1/19 modular-to-circle block to radius 1/p.",
+  "sources": ["collapsed_prime_shell.lean#residue_to_circle"],
+  "inputs": {},
+  "outputs": {"conversion": "ModularToCircleAtDenominator"},
+  "terms": {"conversion": "LonelyRunner.CollapsedPrimeShell.residue_to_circle"}
+}

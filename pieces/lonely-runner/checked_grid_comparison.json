@@ -1,0 +1,25 @@
+{
+  "kind": "group",
+  "description": "Composition of conditional_grid_comparison and consecutive_no_short_grid.",
+  "composed_from": [
+    "conditional_grid_comparison",
+    "consecutive_no_short_grid"
+  ],
+  "nodes": {
+    "left_left_left_piece": "consecutive_residue_family",
+    "left_left_right_piece": "consecutive_residues_to_circle",
+    "left_right_piece": "consecutive_grid_comparison",
+    "right_piece": "consecutive_no_short_grid"
+  },
+  "links": {
+    "left_left_right_piece.residues": "left_left_left_piece.residues",
+    "left_right_piece.witnesses": "left_left_right_piece.witnesses",
+    "left_right_piece.obstruction": "right_piece.obstruction"
+  },
+  "exports": {
+    "left_left_left_residues": "left_left_left_piece.residues",
+    "left_left_right_witnesses": "left_left_right_piece.witnesses",
+    "left_right_comparison": "left_right_piece.comparison",
+    "right_obstruction": "right_piece.obstruction"
+  }
+}

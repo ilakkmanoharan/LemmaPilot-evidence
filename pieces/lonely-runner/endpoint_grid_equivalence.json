@@ -1,0 +1,14 @@
+{
+  "kind": "lemma",
+  "description": "Reduces real witness existence to input-dependent rational endpoints, including single-point good components.",
+  "sources": [
+    "adaptive_endpoint_grid.lean#certificate_iff"
+  ],
+  "inputs": {},
+  "outputs": {
+    "criterion": "EndpointCriterion"
+  },
+  "terms": {
+    "criterion": "LonelyRunner.EndpointGrid.certificate_iff"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "measurement",
+  "description": "Gives an exact residue certificate at 2/35 for each block start congruent to 1018 modulo 35, with four fixed free speeds.",
+  "sources": [
+    "consecutive_grid_certificate.lean#consecutive_1018_shift_residue"
+  ],
+  "inputs": {},
+  "outputs": {
+    "residues": "ResidueFamily"
+  },
+  "terms": {
+    "residues": "LonelyRunner.ConsecutiveGridCertificate.consecutive_1018_shift_residue"
+  }
+}

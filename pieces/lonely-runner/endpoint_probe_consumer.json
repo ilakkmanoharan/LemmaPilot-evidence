@@ -1,0 +1,9 @@
+{
+  "kind": "proof",
+  "description": "Combines the exact-leaf endpoint criterion with a modular certificate for one input outside the three-bounded theorem.",
+  "inputs": {"criterion": "BlockEndpointCriterion", "certificate": "OutsideBoundedThreeProbe"},
+  "outputs": {"witness": "OutsideBoundedThreeWitness"},
+  "terms": {
+    "witness": "(criterion 1018 1 20 37 100000 (by decide) (by decide) (by decide) (by decide) (by decide)).2 certificate"
+  }
+}

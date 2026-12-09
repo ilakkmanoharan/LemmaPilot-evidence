@@ -1,0 +1,85 @@
+commit 855817f18695e91ef53afc465a5808221c829da6
+Author:     ilakkmanoharan <28582192+ilakkmanoharan@users.noreply.github.com>
+AuthorDate: Sat Dec 5 10:57:50 2026 -0600
+Commit:     ilakkmanoharan <28582192+ilakkmanoharan@users.noreply.github.com>
+CommitDate: Sat Dec 5 10:57:50 2026 -0600
+
+    Verify the adaptive renaming-cache frontier criterion
+
+diff --git a/research/pnp-resolution-replay/README.md b/research/pnp-resolution-replay/README.md
+index ede2ab2..e340b7a 100644
+--- a/research/pnp-resolution-replay/README.md
++++ b/research/pnp-resolution-replay/README.md
+@@ -241,3 +241,10 @@ hole choices across the expanded grids. This counts choices in a
+ symmetry-aware strategy. The Lean model uses Boolean grid constraints
+ and does not implement a general CNF canonicalizer or bound arbitrary
+ adaptive search.
++
++`SatCacheFrontier.frontierCacheLowerBound` counts at least `2^d` distinct
++keys for any full binary prefix of depth `d` whose frontier positions
++have pairwise non-isomorphic residuals. The states and branching choices
++are unrestricted. The hypotheses must hold for the residuals actually
++submitted to the cache after propagation and component decomposition.
++The theorem does not give a family that satisfies them for every splitter.
+diff --git a/research/pnp-resolution-replay/SatCacheFrontier.lean b/research/pnp-resolution-replay/SatCacheFrontier.lean
+new file mode 100644
+index 0000000..9cdc24f
+--- /dev/null
++++ b/research/pnp-resolution-replay/SatCacheFrontier.lean
+@@ -0,0 +1,43 @@
++import SatAdaptiveCache
++
++namespace SatCacheFrontier
++
++/-- The depth-indexed prefix of a binary splitting run. Its existence
++asserts that both branches survive to the required frontier. -/
++inductive FullPrefix (State : Type) : Nat → Type where
++  | leaf (state : State) : FullPrefix State 0
++  | split {d : Nat} (left right : FullPrefix State d) : FullPrefix State (d+1)
++
++def FullPrefix.frontier {State : Type} {d : Nat} : FullPrefix State d → List State
++  | .leaf s => [s]
++  | .split left right => left.frontier ++ right.frontier
++
++theorem FullPrefix.frontier_length {State : Type} {d : Nat} (run : FullPrefix State d) :
++    run.frontier.length = 2 ^ d := by
++  induction run with
++  | leaf => rfl
++  | split left right hl hr =>
++    simp only [frontier, List.length_append, hl, hr, Nat.pow_succ]
++    omega
++
++/-- If a run survives to this depth and every pair of frontier positions
++has non-isomorphic connected residuals, each position requires its own
++key. The branching choices can vary arbitrarily between nodes. -/
++theorem frontierCacheLowerBound {n d : Nat} {State Key : Type}
++    (run : FullPrefix State d) (residual : State → SatRenamingCache.Formula n)
++    (key : SatRenamingCache.Formula n → Key)
++    (sound : SatRenamingCache.SoundCanonicalKey key)
++    (separated : run.frontier.Pairwise fun s t =>
++      ¬ SatRenamingCache.OccurrenceRenaming (residual s) (residual t))
++    (probes : List Key)
++    (visited : run.frontier.map (key ∘ residual) ⊆ probes) :
++    2 ^ d ≤ probes.length := by
++  have distinct : (run.frontier.map (key ∘ residual)).Nodup := by
++    rw [List.nodup_iff_pairwise_ne, List.pairwise_map]
++    exact separated.imp fun h eq => h (sound _ _ eq)
++  simpa only [List.length_map, FullPrefix.frontier_length] using
++    distinct.length_le_of_subset visited
++
++#print axioms frontierCacheLowerBound
++
++end SatCacheFrontier
+diff --git a/research/pnp-resolution-replay/check.sh b/research/pnp-resolution-replay/check.sh
+index 5698ff7..c2b5878 100644
+--- a/research/pnp-resolution-replay/check.sh
++++ b/research/pnp-resolution-replay/check.sh
+@@ -5,7 +5,7 @@ here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+ cd "$here"
+ build=$(mktemp -d "${TMPDIR:-/tmp}/pnp-replay.XXXXXX")
+ trap 'rm -rf "$build"' EXIT
+-for module in SatResolutionCache SatResolutionDag SatResolutionSlice SatResolutionParameters SatResolutionPigeonhole SatResolutionCritical SatResolutionRestriction SatResolutionStrong SatResolutionRup SatResolutionRupAdditions SatResolutionDrat SatResolutionCook SatNeuralCache SatRenamingCache SatAdaptiveCache
++for module in SatResolutionCache SatResolutionDag SatResolutionSlice SatResolutionParameters SatResolutionPigeonhole SatResolutionCritical SatResolutionRestriction SatResolutionStrong SatResolutionRup SatResolutionRupAdditions SatResolutionDrat SatResolutionCook SatNeuralCache SatRenamingCache SatAdaptiveCache SatCacheFrontier
+ do
+     LEAN_PATH="$build" "$lean" --trust=0 -o "$build/$module.olean" "$here/$module.lean"
+ done

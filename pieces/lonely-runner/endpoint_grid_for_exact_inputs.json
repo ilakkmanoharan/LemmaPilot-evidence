@@ -1,0 +1,17 @@
+{
+  "kind": "proof",
+  "description": "Fits the endpoint criterion to every positive input of the exact consecutive-block leaf.",
+  "sources": [
+    "adaptive_endpoint_grid.lean",
+    "consecutive_grid_certificate.lean#block"
+  ],
+  "inputs": {
+    "criterion": "EndpointCriterion"
+  },
+  "outputs": {
+    "exact_inputs": "BlockEndpointCriterion"
+  },
+  "terms": {
+    "exact_inputs": "by\n  intro m a b c d hm ha hb hc hd\n  apply criterion _ (by simp [LonelyRunner.ConsecutiveGridCertificate.block])\n  intro v hv\n  rcases List.mem_append.1 hv with hv | hv\n  · exact hm.trans_le (List.mem_range'_1.1 hv).1\n  · simp only [List.mem_cons, List.not_mem_nil, or_false] at hv\n    rcases hv with rfl | rfl | rfl | rfl <;> assumption"
+  }
+}

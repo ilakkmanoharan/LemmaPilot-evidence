@@ -1,0 +1,27 @@
+{
+  "kind": "group",
+  "description": "Composition of window_and_slack_providers and varying_extras_far_fourth.",
+  "composed_from": [
+    "window_and_slack_providers",
+    "varying_extras_far_fourth"
+  ],
+  "nodes": {
+    "left_anchor": "anchor_fourteen",
+    "left_seed": "anchored_retained_seed",
+    "left_slack": "list_large_speed_slack",
+    "left_small": "bounded_extra_window",
+    "right_piece": "varying_extras_far_fourth"
+  },
+  "links": {
+    "left_seed.anchor": "left_anchor.anchor",
+    "right_piece.seed": "left_seed.seed",
+    "right_piece.slack": "left_slack.slack",
+    "right_piece.small": "left_small.window"
+  },
+  "exports": {
+    "left_seed": "left_seed.seed",
+    "left_slack": "left_slack.slack",
+    "left_window": "left_small.window",
+    "right_witness": "right_piece.witness"
+  }
+}

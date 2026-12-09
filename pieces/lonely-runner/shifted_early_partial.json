@@ -1,0 +1,22 @@
+{
+  "kind": "group",
+  "description": "Composition of exact_leaf_endpoint_search and shifted_early_endpoint_bridge.",
+  "composed_from": [
+    "exact_leaf_endpoint_search",
+    "shifted_early_endpoint_bridge"
+  ],
+  "nodes": {
+    "left_left_piece": "endpoint_grid_equivalence",
+    "left_right_piece": "endpoint_grid_for_exact_inputs",
+    "right_piece": "shifted_early_endpoint_bridge"
+  },
+  "links": {
+    "left_right_piece.criterion": "left_left_piece.criterion",
+    "right_piece.criterion": "left_right_piece.exact_inputs"
+  },
+  "exports": {
+    "left_left_criterion": "left_left_piece.criterion",
+    "left_right_exact_inputs": "left_right_piece.exact_inputs",
+    "right_witness": "right_piece.witness"
+  }
+}

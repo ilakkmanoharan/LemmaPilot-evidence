@@ -1,0 +1,13 @@
+{
+  "kind": "proof",
+  "description": "Uses the four residue cases to reproduce the square-mod-four benchmark conclusion.",
+  "inputs": {
+    "cases": "\u2200 n : Nat, ResidueCases n"
+  },
+  "outputs": {
+    "square": "\u2200 n : Nat, SquareResidue n"
+  },
+  "terms": {
+    "square": "by\n  intro n\n  unfold SquareResidue\n  rw [Nat.mul_mod n n 4]\n  rcases cases n with h | h | h | h <;> rw [h] <;> decide"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "group",
+  "description": "Anchor and restricted free-window adapter exposed as a retained-seed theorem.",
+  "nodes": {
+    "anchor": "anchor_fourteen",
+    "seed": "anchored_retained_seed"
+  },
+  "links": {
+    "seed.anchor": "anchor.anchor"
+  },
+  "exports": {
+    "seed": "seed.seed"
+  }
+}

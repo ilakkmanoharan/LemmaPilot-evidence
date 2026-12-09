@@ -1,0 +1,7 @@
+{
+  "run": "../../runs/20261209T115019Z-248e741f44b24e15900996f4ed9db47b.json",
+  "status": "rejected",
+  "instances": [
+    "left_ceil"
+  ]
+}

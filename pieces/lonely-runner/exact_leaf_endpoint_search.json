@@ -1,0 +1,19 @@
+{
+  "kind": "group",
+  "description": "Composition of endpoint_grid_equivalence and endpoint_grid_for_exact_inputs.",
+  "composed_from": [
+    "endpoint_grid_equivalence",
+    "endpoint_grid_for_exact_inputs"
+  ],
+  "nodes": {
+    "left_piece": "endpoint_grid_equivalence",
+    "right_piece": "endpoint_grid_for_exact_inputs"
+  },
+  "links": {
+    "right_piece.criterion": "left_piece.criterion"
+  },
+  "exports": {
+    "left_criterion": "left_piece.criterion",
+    "right_exact_inputs": "right_piece.exact_inputs"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "kind": "proof",
+  "description": "A common phase scale can handle several divisible speeds and faster nondivisible speeds subject to a weighted digit budget.",
+  "sources": ["collapsed_prime_shell.lean#bounded_shell"],
+  "inputs": {},
+  "outputs": {"witness": "BoundedPrimeShell"},
+  "terms": {"witness": "fun p m V z hp hV => LonelyRunner.CollapsedPrimeShell.bounded_shell hp hV z"}
+}

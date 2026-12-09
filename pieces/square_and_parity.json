@@ -1,0 +1,14 @@
+{
+  "kind": "proof",
+  "description": "Packages both branches as a joint theorem.",
+  "inputs": {
+    "square": "\u2200 n : Nat, SquareResidue n",
+    "parity": "\u2200 n : Nat, ParityCases n"
+  },
+  "outputs": {
+    "joint": "\u2200 n : Nat, SquareResidue n \u2227 ParityCases n"
+  },
+  "terms": {
+    "joint": "fun n => \u27e8square n, parity n\u27e9"
+  }
+}

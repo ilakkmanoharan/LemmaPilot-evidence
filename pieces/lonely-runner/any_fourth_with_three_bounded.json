@@ -1,0 +1,22 @@
+{
+  "kind": "proof",
+  "description": "Covers all fourth speeds when the other three are in 1 through 16, using the appropriate band or finite certificate.",
+  "sources": [
+    "grid_sampling.lean",
+    "bounded_extras_certificates.lean",
+    "consecutive_grid_certificate.lean"
+  ],
+  "inputs": {
+    "anchor": "AnchorFourteen",
+    "fast": "FastStrip",
+    "moderate": "ModerateFourthBand",
+    "small": "SmallFourthBand",
+    "exceptional": "ExceptionalFourthCertificate"
+  },
+  "outputs": {
+    "witness": "BoundedThreeAnyFourth"
+  },
+  "terms": {
+    "witness": "by\n  apply strip_transfer anchor fast moderate small (fun v => 1 ≤ v ∧ v ≤ 16)\n  · intro v hv t ht z\n    exact strip_clearance_wide v (Or.inl hv) t ht z\n  · intro m a b c hm hhi hsmall\n    obtain ⟨n,q,hcert⟩ := exceptional m a b c hm hhi hsmall\n    exact LonelyRunner.ConsecutiveGridCertificate.sound hcert"
+  }
+}

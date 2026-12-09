@@ -1,0 +1,19 @@
+{
+  "kind": "proof",
+  "description": "Keeps a window clear for the block and three bounded extras, then admits any fourth extra at least as fast as the largest block speed.",
+  "sources": [
+    "grid_sampling.lean#anchor_fourteen_window",
+    "grid_sampling.lean#clear_one_on_interval"
+  ],
+  "inputs": {
+    "anchor": "AnchoredBlockWindow",
+    "one": "OnePhaseWindow",
+    "small": "BoundedThreeWindow"
+  },
+  "outputs": {
+    "witness": "LargestFourth"
+  },
+  "terms": {
+    "witness": "by\n  intro m a b c d hm hsmall hd\n  let M : ℝ := (m : ℝ)+13\n  let ℓ := 1/(9*M)\n  have hmR : (1018 : ℝ) ≤ m := by exact_mod_cast hm\n  have hmP : (0 : ℝ) < m := by linarith\n  have hM : 0 < M := by dsimp [M]; linarith\n  have hdR : M ≤ (d : ℝ) := by dsimp [M]; exact_mod_cast hd\n  have hdP : (0 : ℝ) < d := hM.trans_le hdR\n  have hℓ : 0 ≤ ℓ := by dsimp [ℓ]; positivity\n  have hproduct : M*ℓ = 1/9 := by dsimp [ℓ]; field_simp\n  have hwidth : 1/(m : ℝ) ≤ 1/17-ℓ-1/18 := by\n    have hmInv : 1/(m : ℝ) ≤ 1/1018 := by\n      apply (div_le_iff₀ hmP).2\n      linarith\n    have hlen : ℓ ≤ 1/9162 := by\n      dsimp [ℓ]\n      apply (div_le_iff₀ (show 0 < 9*M by positivity)).2\n      dsimp [M]\n      linarith\n    linarith\n  obtain ⟨t, htL, htR, hblock⟩ :=\n    anchor (1/18) (1/17) m (1/19) ℓ hmP (by norm_num)\n      ((div_le_iff₀ hmP).2 (by linarith)) hℓ (by change 13*(1/17)+M*ℓ ≤ _; rw [hproduct]; norm_num) hwidth\n  have hphaseLen : t*(d : ℝ)+2*(1/19 : ℝ) ≤ (t+ℓ)*(d : ℝ) := by\n    have hu := mul_le_mul_of_nonneg_right hdR hℓ\n    rw [hproduct] at hu\n    rw [add_mul]\n    linarith\n  obtain ⟨x, hx, hnew⟩ := one (t*(d : ℝ)) ((t+ℓ)*(d : ℝ)) (1/19)\n    (by norm_num) (by norm_num) hphaseLen\n  let s := x/(d : ℝ)\n  have hs : s ∈ Set.Icc t (t+ℓ) :=\n    ⟨(le_div_iff₀ hdP).2 hx.1, (div_le_iff₀ hdP).2 hx.2⟩\n  have hs' : s ∈ Set.Icc ((1 : ℝ)/18) (1/17) := ⟨htL.trans hs.1, hs.2.trans htR⟩\n  refine ⟨s, (by norm_num : (0:ℝ) ≤ 1/18).trans hs'.1, ?_⟩\n  intro v hv\n  rw [dist_zero_right, UnitAddCircle.norm_eq]\n  change v ∈ List.range' m 14 ++ [a,b,c,d] at hv\n  rcases List.mem_append.1 hv with hv | hv\n  · obtain ⟨j, hj, rfl⟩ := List.mem_range'.1 hv\n    push_cast\n    simpa using hblock s hs j hj (round (s * (m+j)))\n  · have hsplit : v ∈ [a,b,c] ++ [d] := hv\n    rcases List.mem_append.1 hsplit with hsmallv | hdv\n    · exact (by norm_num : (1:ℝ)/19 ≤ 1/18).trans\n        (small [a,b,c] hsmall s hs' v hsmallv (round (s*(v : ℝ))))\n    · have he : v = d := by simpa using hdv\n      subst v\n      have hphase : s*(d : ℝ) = x := div_mul_cancel₀ _ hdP.ne'\n      rw [hphase]\n      exact hnew _"
+  }
+}

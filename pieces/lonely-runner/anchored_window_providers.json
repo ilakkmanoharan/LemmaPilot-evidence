@@ -1,0 +1,15 @@
+{
+  "kind": "group",
+  "description": "Exposes an anchored block window, the bounded-extra window measurement, and one-phase sampling.",
+  "nodes": {
+    "anchor": "anchor_block_window",
+    "one": "one_phase_window",
+    "small": "bounded_extra_window"
+  },
+  "links": {},
+  "exports": {
+    "anchor": "anchor.window",
+    "one": "one.one",
+    "small": "small.window"
+  }
+}

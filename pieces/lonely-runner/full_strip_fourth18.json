@@ -1,0 +1,14 @@
+{
+  "kind": "measurement",
+  "description": "Checks one endpoint row for each of 350 starts with the block, all 65 integer strip speeds, and speed 18.",
+  "sources": [
+    "wider_extras_certificates.lean#fourth18_full_certificate"
+  ],
+  "inputs": {},
+  "outputs": {
+    "exception": "FullStripException"
+  },
+  "terms": {
+    "exception": "by\n  intro m a b c hm hhi hsmall\n  obtain ⟨n,q,hcert⟩ := LonelyRunner.WiderExtras.fourth18_full_certificate m a b c hm hhi hsmall\n  exact LonelyRunner.ConsecutiveGridCertificate.sound hcert"
+  }
+}

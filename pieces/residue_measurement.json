@@ -1,0 +1,11 @@
+{
+  "kind": "measurement",
+  "description": "Computes the exact modulus-four bound for every natural number.",
+  "inputs": {},
+  "outputs": {
+    "bound": "\u2200 n : Nat, SmallResidue n"
+  },
+  "terms": {
+    "bound": "fun n => Nat.mod_lt n (by decide)"
+  }
+}

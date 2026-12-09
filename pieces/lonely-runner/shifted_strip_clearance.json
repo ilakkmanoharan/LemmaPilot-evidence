@@ -1,0 +1,11 @@
+{
+  "kind": "measurement",
+  "description": "Clears the shifted strip by placing each compatible speed in its declared integer lap.",
+  "inputs": {},
+  "outputs": {
+    "strip": "ShiftedStripClearance"
+  },
+  "terms": {
+    "strip": "by\n  intro v hv t ht z\n  let k := LonelyRunner.ShiftedStrip.lap v\n  have hlNat : 361*k+19 ≤ 20*v := by\n    dsimp [k, LonelyRunner.ShiftedStrip.lap]\n    have := hv.1\n    omega\n  have hiNat : 9*v ≤ 8*(19*k+18) := hv.2.2\n  have hlR : 361*(k : ℝ)+19 ≤ 20*v := by exact_mod_cast hlNat\n  have hhR : 9*(v : ℝ) ≤ 8*(19*(k : ℝ)+18) := by exact_mod_cast hiNat\n  have hlo := mul_le_mul_of_nonneg_right ht.1 (Nat.cast_nonneg v : (0:ℝ) ≤ v)\n  have hhi := mul_le_mul_of_nonneg_right ht.2 (Nat.cast_nonneg v : (0:ℝ) ≤ v)\n  apply LonelyRunner.GridSampling.clears_band (k := (k : ℤ)) _ _ z <;> push_cast <;> linarith"
+  }
+}

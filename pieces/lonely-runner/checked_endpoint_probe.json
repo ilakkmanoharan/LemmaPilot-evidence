@@ -1,0 +1,25 @@
+{
+  "kind": "group",
+  "description": "Composition of conditional_endpoint_probe and endpoint_probe_certificate.",
+  "composed_from": [
+    "conditional_endpoint_probe",
+    "endpoint_probe_certificate"
+  ],
+  "nodes": {
+    "left_left_left_piece": "endpoint_grid_equivalence",
+    "left_left_right_piece": "endpoint_grid_for_exact_inputs",
+    "left_right_piece": "endpoint_probe_consumer",
+    "right_piece": "endpoint_probe_certificate"
+  },
+  "links": {
+    "left_left_right_piece.criterion": "left_left_left_piece.criterion",
+    "left_right_piece.criterion": "left_left_right_piece.exact_inputs",
+    "left_right_piece.certificate": "right_piece.certificate"
+  },
+  "exports": {
+    "left_left_left_criterion": "left_left_left_piece.criterion",
+    "left_left_right_exact_inputs": "left_left_right_piece.exact_inputs",
+    "left_right_witness": "left_right_piece.witness",
+    "right_certificate": "right_piece.certificate"
+  }
+}

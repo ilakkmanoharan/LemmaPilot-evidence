@@ -1,0 +1,397 @@
+commit 7aacfeea1d1c1a875d9aa630587cc0ffb25ad763
+Author:     ilakkuvaselvi manoharan <ilakkmanoharan2026@ilakkuvaselvis-MacBook-Air.local>
+AuthorDate: Sat Dec 5 13:19:07 2026 -0600
+Commit:     ilakkuvaselvi manoharan <ilakkmanoharan2026@ilakkuvaselvis-MacBook-Air.local>
+CommitDate: Sat Dec 5 13:19:07 2026 -0600
+
+    Verify deterministic indexed SAT joins and benchmark larger separators
+
+diff --git a/research/pnp-resolution-replay/BenchmarkIndexedJoin.lean b/research/pnp-resolution-replay/BenchmarkIndexedJoin.lean
+new file mode 100644
+index 0000000..38f8117
+--- /dev/null
++++ b/research/pnp-resolution-replay/BenchmarkIndexedJoin.lean
+@@ -0,0 +1,38 @@
++import SatIndexedJoin
++
++open SatLogWidth
++
++/-- Sliding bags overlap on exactly k variables. Each stage places a clause
++    joining its two endpoint variables. The first two bags optionally place
++    conflicting units on their shared variable 2. -/
++def slidingTree (k : Nat) (unsat : Bool) : Tree :=
++  (List.range 12).foldr (fun offset child =>
++    let i := offset + 1
++    let b := (List.range (k+1)).map (i + ·)
++    let extra : CNF :=
++      if i == 1 then [[(2, true)]]
++      else if i == 2 && unsat then [[(2, false)]] else []
++    .node b ([(i, true), (i+k, true)] :: extra) child .empty) .empty
++
++def medianRunNs (run : Unit → Bool) (expected : Bool) : IO Nat := do
++  let mut times := []
++  for _ in [0:5] do
++    let start ← IO.monoNanosNow
++    unless run () == expected do
++      throw (IO.userError "unexpected SAT or checker result")
++    let stop ← IO.monoNanosNow
++    times := (stop - start) :: times
++  return (times.mergeSort)[2]!
++
++def main : IO Unit := do
++  IO.println "separator,bag,nodes,sat,checker_ns,scan_with_checker_ns,trie_with_checker_ns"
++  for k in [4,6,8,10,11] do
++    for unsat in [false,true] do
++      let t := slidingTree k unsat
++      let f := formula t
++      let cap := k+1
++      let answer := !unsat
++      let checker ← medianRunNs (fun () => checkDecomposition f t cap) true
++      let scan ← medianRunNs (fun () => checkedSAT f t cap == some answer) true
++      let trie ← medianRunNs (fun () => checkedIndexedSAT f t cap == some answer) true
++      IO.println s!"{k},{width t},{nodes t},{answer},{checker},{scan},{trie}"
+diff --git a/research/pnp-resolution-replay/README.md b/research/pnp-resolution-replay/README.md
+index bf9a94b..22a98e7 100644
+--- a/research/pnp-resolution-replay/README.md
++++ b/research/pnp-resolution-replay/README.md
+@@ -363,3 +363,56 @@ a polynomial bound for unrestricted SAT.
+ specification and count its work using a deterministic index. Then increase
+ bag and separator sizes independently and include checker costs in the
+ end-to-end comparison.
++
++### Deterministic indexed joins in Lean
++
++**Result.** [SatIndexedJoin.lean](SatIndexedJoin.lean) implements a bit trie,
++with one branch per Boolean value and an explicit terminal marker. At each
++edge, the solver computes the ordered bag intersection once and builds one
++trie from the projected child rows. Membership of a parent projection
++agrees with the existential scan of child rows. Lean proves equality of the
++whole indexed and scan tables, and equality of the checked SAT decisions,
++including rejection of invalid certificates.
++
++A lookup takes at most one step per bit plus one. Insertion takes exactly
++one recursive step per bit plus a terminal step. For maximum bag size w
++and T tree nodes, the indexed cost ledger reserves at most 6T*2^w slots,
++compared with 4T*2^(2w) for linear-scan joins in the previous ledger. The
++indexed slots cover node overhead, candidate rows, projection and
++insertion for child rows, and at most two lookups per candidate. With at
++most n+1 nodes, w <= k*floor(log2(n+1)) and charge c*(n+1)^3 per slot,
++Lean proves a bound of 6c*(n+1)^(k+4). The per-slot charge covers generating
++and testing rows, scanning identifiers for intersections, constructing
++keys from bag assignments, and traversing the trie. It is a defined cost
++model for the solver phase.
++
++The native Lean benchmark uses ten sliding-path inputs, both SAT and
++UNSAT at separator sizes 4, 6, 8, 10 and 11. Both solvers receive the same
++CNF and path certificate. The checker column measures validation alone.
++Both solver columns measure validation plus the solve. Each figure is
++the median of five runs on one machine. Formula and certificate
++construction are outside the timed region.
++
++| Separator | Case | Checker alone (ms) | Scan with checker (ms) | Trie with checker (ms) |
++| ---: | --- | ---: | ---: | ---: |
++| 4 | SAT | 0.009 | 0.177 | 0.094 |
++| 8 | SAT | 0.014 | 31.933 | 2.956 |
++| 10 | SAT | 0.017 | 496.208 | 15.215 |
++| 11 | SAT | 0.019 | 2013.585 | 35.120 |
++| 11 | UNSAT | 0.020 | 1822.928 | 32.982 |
++
++See the [raw data](indexed-join-benchmark.csv) and
++[Lean benchmark](BenchmarkIndexedJoin.lean). Reproduce with
++`./benchmark-indexed.sh /path/to/lean /path/to/leanc`.
++The [Left to Solve note](left-to-solve-h1-h3.txt) states H1–H3 for the
++unrestricted solver separately.
++
++**Boundary.** The indexed theorem bounds solver work in the charged model
++for a supplied decomposition. The checker was included in both timing
++columns, and its formal bit-cost bound remains separate. The benchmark
++covers sliding paths and compares the two Lean table solvers. Its timings
++do not establish a general speed ordering or an unrestricted SAT bound.
++
++**Plan.** Formalize the checker's complete cost ledger, then benchmark
++branching tree shapes and independently vary bag size, separator size and
++feasible table density.
+diff --git a/research/pnp-resolution-replay/SatIndexedJoin.lean b/research/pnp-resolution-replay/SatIndexedJoin.lean
+new file mode 100644
+index 0000000..6b62c7d
+--- /dev/null
++++ b/research/pnp-resolution-replay/SatIndexedJoin.lean
+@@ -0,0 +1,210 @@
++import SatDecompositionChecker
++
++namespace SatLogWidth
++
++inductive BitTrie where
++  | empty
++  | node (terminal : Bool) (zero one : BitTrie)
++
++namespace BitTrie
++
++def contains : BitTrie → List Bool → Bool
++  | .empty, _ => false
++  | .node terminal _ _, [] => terminal
++  | .node _ zero _, false :: rest => contains zero rest
++  | .node _ _ one, true :: rest => contains one rest
++
++def insert (trie : BitTrie) : List Bool → BitTrie
++  | [] =>
++    match trie with
++    | .empty => .node true .empty .empty
++    | .node _ zero one => .node true zero one
++  | false :: rest =>
++    match trie with
++    | .empty => .node false (insert .empty rest) .empty
++    | .node terminal zero one => .node terminal (insert zero rest) one
++  | true :: rest =>
++    match trie with
++    | .empty => .node false .empty (insert .empty rest)
++    | .node terminal zero one => .node terminal zero (insert one rest)
++
++theorem contains_insert (t : BitTrie) (key query : List Bool) :
++    (t.insert key).contains query = ((key == query) || t.contains query) := by
++  induction key generalizing t query with
++  | nil =>
++    cases t <;> cases query with
++    | nil => rfl
++    | cons bit rest => cases bit <;> rfl
++  | cons bit key ih =>
++    cases bit <;> cases t <;> cases query with
++    | nil => rfl
++    | cons b rest =>
++      cases b <;> simp [insert, contains, ih]
++
++def build : List (List Bool) → BitTrie
++  | [] => .empty
++  | key :: rest => (build rest).insert key
++
++theorem contains_build (keys : List (List Bool)) (q : List Bool) :
++    (build keys).contains q = true ↔ q ∈ keys := by
++  induction keys with
++  | nil => simp [build, contains]
++  | cons key rest ih => simp only [build, contains_insert, Bool.or_eq_true, beq_iff_eq, ih, List.mem_cons]; exact or_congr (eq_comm) Iff.rfl
++
++end BitTrie
++
++def childIndex (parent child : List Nat) (rs : List Assignment) : BitTrie :=
++  let shared := child.filter (fun v => parent.contains v)
++  BitTrie.build (rs.map (fun a => shared.map a))
++
++/-- The intersection is computed once per edge and reused for parent queries. -/
++def indexedTable : Tree → List Assignment
++  | .empty => rows []
++  | .node b f l r =>
++    let sharedL := (bag l).filter (fun v => b.contains v)
++    let sharedR := (bag r).filter (fun v => b.contains v)
++    let left := BitTrie.build ((indexedTable l).map (fun a => sharedL.map a))
++    let right := BitTrie.build ((indexedTable r).map (fun a => sharedR.map a))
++    (rows b).filter fun a =>
++      readback f a && left.contains (sharedL.map a) && right.contains (sharedR.map a)
++
++theorem indexed_match (parent child : List Nat) (rs : List Assignment) (a : Assignment) :
++    (childIndex parent child rs).contains (overlapKey parent child a) =
++      rs.any (compatible parent child a) := by
++  apply Bool.eq_iff_iff.mpr
++  rw [List.any_eq_true]
++  change (BitTrie.build (rs.map (overlapKey parent child))).contains _ = true ↔ _
++  simp only [BitTrie.contains_build, List.mem_map]
++  constructor
++  · rintro ⟨row, hr, he⟩
++    exact ⟨row, hr, (overlapKey_spec _ _ _ _).mp he.symm⟩
++  · rintro ⟨row, hr, he⟩
++    exact ⟨row, hr, ((overlapKey_spec _ _ _ _).mpr he).symm⟩
++
++theorem indexedTable_eq (t : Tree) : indexedTable t = table t := by
++  induction t with
++  | empty => rfl
++  | node b f l r il ir =>
++    simp only [indexedTable, table, il, ir]
++    congr 1
++    funext a
++    rw [← indexed_match b (bag l), ← indexed_match b (bag r)]
++    rfl
++
++def checkedIndexedSAT (f : CNF) (t : Tree) (cap : Nat) : Option Bool :=
++  if checkDecomposition f t cap then some (!(indexedTable t).isEmpty) else none
++
++theorem checkedIndexedSAT_eq (f : CNF) (t : Tree) (cap : Nat) :
++    checkedIndexedSAT f t cap = checkedSAT f t cap := by
++  simp [checkedIndexedSAT, indexedTable_eq, checkedSAT, decideSAT]
++
++
++namespace BitTrie
++
++/-- Number of recursive tests in a lookup, including its terminal test. -/
++def lookupSteps : BitTrie → List Bool → Nat
++  | .empty, _ => 1
++  | .node _ _ _, [] => 1
++  | .node _ zero _, false :: rest => 1 + lookupSteps zero rest
++  | .node _ _ one, true :: rest => 1 + lookupSteps one rest
++
++theorem lookupSteps_le (t : BitTrie) (key : List Bool) :
++    t.lookupSteps key ≤ key.length + 1 := by
++  induction key generalizing t with
++  | nil => cases t <;> simp [lookupSteps]
++  | cons bit rest ih =>
++    cases t with
++    | empty => simp [lookupSteps]
++    | node terminal zero one =>
++      cases bit <;> simp only [lookupSteps, List.length_cons]
++      · have h := ih zero
++        omega
++      · have h := ih one
++        omega
++
++/-- Insert follows one recursive call for each bit and one terminal call. -/
++def insertSteps : List Bool → Nat
++  | [] => 1
++  | _ :: rest => 1 + insertSteps rest
++
++theorem insertSteps_eq (key : List Bool) : insertSteps key = key.length + 1 := by
++  induction key with
++  | nil => rfl
++  | cons bit rest ih => simp only [insertSteps, ih, List.length_cons]; omega
++
++end BitTrie
++
++theorem overlapKey_length_le (parent child : List Nat) (a : Assignment) :
++    (overlapKey parent child a).length ≤ child.length := by
++  simp only [overlapKey, List.length_map]
++  exact List.length_filter_le _ _
++
++/-- One slot for node overhead, one per candidate row, one per child row
++    inserted, and up to two deterministic lookups per parent row. -/
++def indexedSlots : Tree → Nat
++  | .empty => 1
++  | .node b _ l r =>
++    let candidates := (rows b).length
++    indexedSlots l + indexedSlots r + (1 + 3*candidates +
++      (indexedTable l).length + (indexedTable r).length)
++
++private theorem bag_le_width (t : Tree) : (bag t).length ≤ width t := by
++  cases t with
++  | empty => decide
++  | node b f l r => exact Nat.le_max_left _ _
++
++theorem indexedSlots_le (t : Tree) (w : Nat) (hw : width t ≤ w) :
++    indexedSlots t ≤ nodes t * (6 * 2^w) := by
++  have positive : 1 ≤ 2^w := Nat.pow_pos (by decide)
++  induction t with
++  | empty => simp only [indexedSlots, nodes, Nat.one_mul]; omega
++  | node b f l r il ir =>
++    simp only [width, Nat.max_le] at hw
++    have hB : (rows b).length ≤ 2^w := by
++      rw [rows_length]
++      exact Nat.pow_le_pow_right (by decide) hw.1
++    have hL : (indexedTable l).length ≤ 2^w := by
++      rw [indexedTable_eq]
++      exact Nat.le_trans (table_length_le l) (Nat.pow_le_pow_right (by decide)
++        (Nat.le_trans (bag_le_width l) hw.2.1))
++    have hR : (indexedTable r).length ≤ 2^w := by
++      rw [indexedTable_eq]
++      exact Nat.le_trans (table_length_le r) (Nat.pow_le_pow_right (by decide)
++        (Nat.le_trans (bag_le_width r) hw.2.2))
++    have localBound : 1 + 3*(rows b).length + (indexedTable l).length +
++        (indexedTable r).length ≤ 6 * 2^w := by omega
++    simp only [indexedSlots, nodes, Nat.add_mul, Nat.one_mul]
++    exact Nat.add_le_add (Nat.add_le_add (il hw.2.1) (ir hw.2.2)) localBound
++
++/-- As in the scan model, a slot is charged c*(n+1)^3 bit operations.
++    Trie insertion and lookup take at most one step per bit plus one. -/
++def chargedIndexedWork (t : Tree) (n c : Nat) : Nat :=
++  indexedSlots t * (c * (n+1)^3)
++
++theorem indexed_log_width_work (t : Tree) (n k c : Nat)
++    (hn : nodes t ≤ n+1) (hw : width t ≤ k * (n+1).log2) :
++    chargedIndexedWork t n c ≤ 6*c*(n+1)^(k+4) := by
++  have hb : 2 ^ width t ≤ (n+1)^k := by
++    calc
++      2 ^ width t ≤ 2 ^ (k * (n+1).log2) := Nat.pow_le_pow_right (by decide) hw
++      _ = (2 ^ (n+1).log2)^k := by rw [Nat.mul_comm k, Nat.pow_mul]
++      _ ≤ (n+1)^k := Nat.pow_le_pow_left (Nat.log2_self_le (by omega)) _
++  unfold chargedIndexedWork
++  calc
++    _ ≤ (nodes t * (6 * 2^width t)) * (c * (n+1)^3) :=
++      Nat.mul_le_mul_right _ (indexedSlots_le t (width t) (Nat.le_refl _))
++    _ ≤ ((n+1) * (6 * (n+1)^k)) * (c * (n+1)^3) :=
++      Nat.mul_le_mul_right _ (Nat.mul_le_mul hn (Nat.mul_le_mul_left _ hb))
++    _ = _ := by
++      rw [show k+4 = k+3+1 by omega, Nat.pow_add, Nat.pow_add, Nat.pow_one]
++      ac_rfl
++
++example : checkedIndexedSAT (formula (exampleTree true)) (exampleTree true) 1 = some true := by decide
++example : checkedIndexedSAT (formula (exampleTree false)) (exampleTree false) 1 = some false := by decide
++example : checkedIndexedSAT [] (exampleTree true) 1 = none := by decide
++
++#print axioms indexedTable_eq
++#print axioms checkedIndexedSAT_eq
++#print axioms indexed_log_width_work
++
++end SatLogWidth
+diff --git a/research/pnp-resolution-replay/benchmark-indexed.sh b/research/pnp-resolution-replay/benchmark-indexed.sh
+new file mode 100755
+index 0000000..9b8117f
+--- /dev/null
++++ b/research/pnp-resolution-replay/benchmark-indexed.sh
+@@ -0,0 +1,15 @@
++#!/bin/sh
++set -eu
++lean=${1:-lean}
++leanc=${2:-leanc}
++here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
++build=$(mktemp -d "${TMPDIR:-/tmp}/indexed-join.XXXXXX")
++trap 'rm -rf "$build"' EXIT
++cd "$here"
++export LEAN_PATH="$build"
++for module in SatLogWidth SatDecompositionChecker SatIndexedJoin BenchmarkIndexedJoin
++do
++    "$lean" --trust=0 -o "$build/$module.olean" -c "$build/$module.c" "$module.lean" >&2
++done
++"$leanc" -O2 -o "$build/benchmark"     "$build/SatLogWidth.c" "$build/SatDecompositionChecker.c"     "$build/SatIndexedJoin.c" "$build/BenchmarkIndexedJoin.c"
++"$build/benchmark"
+diff --git a/research/pnp-resolution-replay/check.sh b/research/pnp-resolution-replay/check.sh
+index 86ea5f4..3449e3a 100644
+--- a/research/pnp-resolution-replay/check.sh
++++ b/research/pnp-resolution-replay/check.sh
+@@ -5,7 +5,7 @@ here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+ cd "$here"
+ build=$(mktemp -d "${TMPDIR:-/tmp}/pnp-replay.XXXXXX")
+ trap 'rm -rf "$build"' EXIT
+-for module in SatResolutionCache SatResolutionDag SatResolutionSlice SatResolutionParameters SatResolutionPigeonhole SatResolutionCritical SatResolutionRestriction SatResolutionStrong SatResolutionRup SatResolutionRupAdditions SatResolutionDrat SatResolutionCook SatNeuralCache SatRenamingCache SatAdaptiveCache SatCacheFrontier SatTseitinCache SatLogWidth SatDecompositionChecker
++for module in SatResolutionCache SatResolutionDag SatResolutionSlice SatResolutionParameters SatResolutionPigeonhole SatResolutionCritical SatResolutionRestriction SatResolutionStrong SatResolutionRup SatResolutionRupAdditions SatResolutionDrat SatResolutionCook SatNeuralCache SatRenamingCache SatAdaptiveCache SatCacheFrontier SatTseitinCache SatLogWidth SatDecompositionChecker SatIndexedJoin
+ do
+     LEAN_PATH="$build" "$lean" --trust=0 -o "$build/$module.olean" "$here/$module.lean"
+ done
+diff --git a/research/pnp-resolution-replay/indexed-join-benchmark.csv b/research/pnp-resolution-replay/indexed-join-benchmark.csv
+new file mode 100644
+index 0000000..7c79916
+--- /dev/null
++++ b/research/pnp-resolution-replay/indexed-join-benchmark.csv
+@@ -0,0 +1,11 @@
++separator,bag,nodes,sat,checker_ns,scan_with_checker_ns,trie_with_checker_ns
++4,5,25,true,9000,176708,93667
++4,5,25,false,8708,153416,85416
++6,7,25,true,10792,2091667,525791
++6,7,25,false,11875,2005542,478125
++8,9,25,true,13708,31932542,2956083
++8,9,25,false,13959,29485750,2806167
++10,11,25,true,16917,496208375,15214792
++10,11,25,false,16542,461170584,14730542
++11,12,25,true,18625,2013584542,35120041
++11,12,25,false,19500,1822927792,32982208
+diff --git a/research/pnp-resolution-replay/left-to-solve-h1-h3.txt b/research/pnp-resolution-replay/left-to-solve-h1-h3.txt
+new file mode 100644
+index 0000000..750dcd0
+--- /dev/null
++++ b/research/pnp-resolution-replay/left-to-solve-h1-h3.txt
+@@ -0,0 +1,11 @@
++PLAN: LemmaPilot's conditional route toward P = NP via exact adaptive 3-SAT. Fix one uniform solver, a finite encoding, and a complete operation ledger, including startup and finalization. The following hypotheses concern every encoded 3-CNF of length n.
++
++H1 (correctness): The solver terminates on every input and returns SAT exactly when the formula has a satisfying assignment. Neural scores may choose the branching order. Only exact witness and pruning checks determine the answer.
++
++H2 (phase count): There are fixed constants C and p such that the solver executes at most C(n+1)^p charged phases on every input. Count all generated work, including failed merges, cache hits, and certificate checks, in the ledger.
++
++H3 (cost per phase): There are fixed constants D and q such that each phase uses at most D(n+1)^q ordinary operations in a uniform deterministic machine model. Charge finite-precision inference, decomposition, canonicalization, index operations and the work of simulating any parallel scheduling used by the implementation.
++
++Together these hypotheses would give polynomial-time 3-SAT and, by NP-completeness, P = NP. For a supplied valid logarithmic-width decomposition, Lean verifies a deterministic trie join against the scan solver and a polynomial solver bound in a charged work model. This restricted result leaves the all-input hypotheses open.
++
++Checked code and benchmarks: https://github.com/ilakkmanoharan/LemmaPilot/tree/codex/pnp-deterministic-index/research/pnp-resolution-replay

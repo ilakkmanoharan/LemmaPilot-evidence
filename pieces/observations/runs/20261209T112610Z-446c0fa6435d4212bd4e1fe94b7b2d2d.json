@@ -1,0 +1,36 @@
+{
+  "id": "20261209T112610Z-446c0fa6435d4212bd4e1fe94b7b2d2d",
+  "observed_at": "2026-12-09T11:26:10.447585+00:00",
+  "selected": [
+    "case_chain"
+  ],
+  "shape": {
+    "nodes": {
+      "measure": "residue_measurement",
+      "split": "residue_cases"
+    },
+    "links": {
+      "split.bound": "measure.bound"
+    },
+    "exports": {
+      "cases": "split.cases"
+    },
+    "open_inputs": {},
+    "outputs": {
+      "cases": "\u2200 n : Nat, ResidueCases n"
+    },
+    "branch_points": [],
+    "join_points": []
+  },
+  "checker": [
+    "lean"
+  ],
+  "source": "namespace LemmaPilotPieces\n\ndef SmallResidue (n : Nat) : Prop := n % 4 < 4\n\ndef ResidueCases (n : Nat) : Prop :=\n  n % 4 = 0 \u2228 n % 4 = 1 \u2228 n % 4 = 2 \u2228 n % 4 = 3\n\ndef SquareResidue (n : Nat) : Prop := (n * n) % 4 = 0 \u2228 (n * n) % 4 = 1\n\ndef ParityCases (n : Nat) : Prop := n % 2 = 0 \u2228 n % 2 = 1\n\nend LemmaPilotPieces\n\nopen LemmaPilotPieces\n\nnamespace LemmaPilotFit\nset_option linter.defProp false\n\ndef node_0 : \u2200 n : Nat, SmallResidue n := by\n  exact ((fun n => Nat.mod_lt n (by decide) : \u2200 n : Nat, SmallResidue n))\ndef node_1 : \u2200 n : Nat, ResidueCases n := by\n  exact (fun (bound : \u2200 n : Nat, SmallResidue n) => ((by\n    intro n\n    have h : n % 4 < 4 := bound n\n    unfold ResidueCases\n    omega : \u2200 n : Nat, ResidueCases n))) (node_0)\ndef export_cases : \u2200 n : Nat, ResidueCases n := node_1\nend LemmaPilotFit\n#print axioms LemmaPilotFit.node_0\n#print axioms LemmaPilotFit.node_1\n#print axioms LemmaPilotFit.export_cases\n",
+  "source_sha256": "0305627d294497db263eb4bd1b973b89be811b091dfd27217cc5820acb42dc0b",
+  "status": "verified",
+  "axioms": [
+    "Quot.sound",
+    "propext"
+  ],
+  "diagnostics": "'LemmaPilotFit.node_0' does not depend on any axioms\n'LemmaPilotFit.node_1' depends on axioms: [propext, Quot.sound]\n'LemmaPilotFit.export_cases' depends on axioms: [propext, Quot.sound]\n"
+}

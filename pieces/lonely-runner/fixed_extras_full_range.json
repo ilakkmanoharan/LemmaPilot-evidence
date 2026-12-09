@@ -1,0 +1,22 @@
+{
+  "kind": "group",
+  "description": "Composition of fixed_extra_providers and fixed_extras_all_starts.",
+  "composed_from": [
+    "fixed_extra_providers",
+    "fixed_extras_all_starts"
+  ],
+  "nodes": {
+    "left_anchor": "anchor_fourteen",
+    "left_measure": "fixed_free_window",
+    "right_piece": "fixed_extras_all_starts"
+  },
+  "links": {
+    "right_piece.anchor": "left_anchor.anchor",
+    "right_piece.free": "left_measure.free"
+  },
+  "exports": {
+    "left_anchor": "left_anchor.anchor",
+    "left_free": "left_measure.free",
+    "right_circle": "right_piece.circle"
+  }
+}

@@ -1,0 +1,1598 @@
+commit 3f9e8930d95016bf4fcaaf852fe60615cae5cea0
+Author:     ilakkmanoharan <28582192+ilakkmanoharan@users.noreply.github.com>
+AuthorDate: Sat Dec 5 04:14:33 2026 -0600
+Commit:     ilakkmanoharan <28582192+ilakkmanoharan@users.noreply.github.com>
+CommitDate: Sat Dec 5 04:14:33 2026 -0600
+
+    Check pigeonhole lower-bound transfer for resolution replay
+
+diff --git a/research/pnp-resolution-replay/README.md b/research/pnp-resolution-replay/README.md
+new file mode 100644
+index 0000000..d5df92c
+--- /dev/null
++++ b/research/pnp-resolution-replay/README.md
+@@ -0,0 +1,38 @@
++# Resolution replay and the pigeonhole principle
++
++Research for the Left to Solve problem `ComplexityTheory.P_ne_NP`.
++
++The replay model turns a refutation built from ordinary steps and cached local
++resolution proofs into ordinary DAG resolution. Its line budget is
++`A + (M + 1) * 2^s`, with `A` ordinary candidate clauses, `M` renamed clause
++bodies, and a common guard footprint of `s` literal occurrences.
++
++The Lean files define the unary pigeonhole CNF for `n+1` pigeons and `n` holes,
++check the row-major variable encoding, count input clause and literal
++occurrences, and prove unsatisfiability. The theorem
++`SatResolutionPigeonhole.transfer` converts any all-line lower bound `L` for
++pure resolution into the replay lower bound `L - inputClauseCount`.
++`SatResolutionPigeonhole.superpolynomialReplay` then proves the
++superpolynomial transfer, including the adjustment for input axiom lines.
++
++The premise `SuperpolynomialResolution` is the external resolution lower bound.
++Haken's theorem supplies this premise mathematically for the unary pigeonhole
++family. The Lean development checks the transfer with the premise explicit.
++It does not formalize Haken's combinatorial proof or settle P versus NP. The
++bound applies to replays compiled into this resolution system.
++
++Source: Armin Haken, *The intractability of resolution*, Theoretical Computer
++Science 39 (1985), 297–308. [DOI](https://doi.org/10.1016/0304-3975%2885%2990144-6).
++
++## Reproduce
++
++Run `sh check.sh` with Lean 4.33.1 on PATH, or pass the absolute path to Lean as
++the first argument. The check compiles all modules with trust level zero using
++only Lean's bundled Std library. The printed axiom dependencies are
++`propext`, `Classical.choice` where needed, and `Quot.sound`.
++
++- `SatResolutionCache.lean` transports and lifts individual cache proofs.
++- `SatResolutionDag.lean` assembles and shares their proof lines.
++- `SatResolutionSlice.lean` trims guards, bounds the output, and removes weakening.
++- `SatResolutionParameters.lean` gives exact line counts for a smaller unit-propagation family.
++- `SatResolutionPigeonhole.lean` formalizes the unary encoding and the lower-bound transfer.
+diff --git a/research/pnp-resolution-replay/SatResolutionCache.lean b/research/pnp-resolution-replay/SatResolutionCache.lean
+new file mode 100644
+index 0000000..a91fe69
+--- /dev/null
++++ b/research/pnp-resolution-replay/SatResolutionCache.lean
+@@ -0,0 +1,199 @@
++import Std
++
++namespace SatResolutionCache
++
++abbrev Literal := Nat × Bool
++abbrev Clause := List Literal
++abbrev CNF := List Clause
++
++def renameClause (r : Nat → Nat) (c : Clause) : Clause :=
++  c.map fun l => (r l.1, l.2)
++
++/-- Tree resolution with weakening fused into the input rule. The index counts
++    inference nodes. A clause is interpreted as a disjunction of its members. -/
++inductive Derives (f : CNF) : Nat → Clause → Prop
++  | input {d c : Clause} :
++      d ∈ f → d ⊆ c → Derives f 1 c
++  | weaken {n : Nat} {d c : Clause} :
++      Derives f n d → d ⊆ c → Derives f (n + 1) c
++  | resolve {m n v : Nat} {a b : Clause} :
++      Derives f m ((v, true) :: a) →
++      Derives f n ((v, false) :: b) →
++      Derives f (m + n + 1) (a ++ b)
++
++private theorem rename_subset (r : Nat → Nat) {a b : Clause} (h : a ⊆ b) :
++    renameClause r a ⊆ renameClause r b := by
++  intro l hl
++  obtain ⟨preimage, member, rfl⟩ := List.mem_map.mp hl
++  exact List.mem_map.mpr ⟨preimage, h member, rfl⟩
++
++/-- Each renamed input clause can be justified by a subsuming current clause.
++    Non-injective renaming preserves the rule, including tautological lines. -/
++theorem transport {cached current : CNF} {n : Nat} {c : Clause}
++    (r : Nat → Nat)
++    (covers : ∀ d ∈ cached, ∃ e ∈ current, e ⊆ renameClause r d)
++    (proof : Derives cached n c) :
++    Derives current n (renameClause r c) := by
++  induction proof with
++  | input member sub =>
++      obtain ⟨e, he, covered⟩ := covers _ member
++      exact .input he (fun _ hl => rename_subset r sub (covered hl))
++  | weaken _ sub ih => exact .weaken ih (rename_subset r sub)
++  | resolve _ _ left right =>
++      simpa only [renameClause, List.map_append] using Derives.resolve left right
++
++theorem transport_refutation {cached current : CNF} {n : Nat}
++    (r : Nat → Nat)
++    (covers : ∀ d ∈ cached, ∃ e ∈ current, e ⊆ renameClause r d)
++    (refutation : Derives cached n []) :
++    Derives current n [] :=
++  transport r covers refutation
++
++/-- If each residual input clause follows from an original input clause after
++    restoring literals in the guard, a residual proof lifts under that guard. -/
++theorem liftGuard {residual original : CNF} (guard : Clause)
++    (covers : ∀ d ∈ residual, ∃ e ∈ original, e ⊆ d ++ guard)
++    {n : Nat} {c : Clause} (proof : Derives residual n c) :
++    ∃ k ≤ 2 * n, Derives original k (c ++ guard) := by
++  induction proof with
++  | input member sub =>
++      obtain ⟨e, he, covered⟩ := covers _ member
++      refine ⟨1, by omega, .input he ?_⟩
++      intro l hl
++      rcases List.mem_append.mp (covered hl) with hd | hg
++      · exact List.mem_append.mpr (.inl (sub hd))
++      · exact List.mem_append.mpr (.inr hg)
++  | @weaken n d c _ sub ih =>
++      obtain ⟨k, hk, p⟩ := ih
++      refine ⟨k + 1, by omega, .weaken p ?_⟩
++      intro l hl
++      rcases List.mem_append.mp hl with hd | hg
++      · exact List.mem_append.mpr (.inl (sub hd))
++      · exact List.mem_append.mpr (.inr hg)
++  | @resolve m n v a b _ _ left right =>
++      obtain ⟨j, hj, p⟩ := left
++      obtain ⟨k, hk, q⟩ := right
++      refine ⟨j + k + 1 + 1, by omega, .weaken (.resolve p q) ?_⟩
++      intro l hl
++      change l ∈ (a ++ guard) ++ (b ++ guard) at hl
++      rcases List.mem_append.mp hl with h | h
++      · rcases List.mem_append.mp h with ha | hg
++        · exact List.mem_append.mpr (.inl (List.mem_append.mpr (.inl ha)))
++        · exact List.mem_append.mpr (.inr hg)
++      · rcases List.mem_append.mp h with hb | hg
++        · exact List.mem_append.mpr (.inl (List.mem_append.mpr (.inr hb)))
++        · exact List.mem_append.mpr (.inr hg)
++
++theorem liftRefutation {residual original : CNF} (guard : Clause)
++    (covers : ∀ d ∈ residual, ∃ e ∈ original, e ⊆ d ++ guard)
++    {n : Nat} (proof : Derives residual n []) :
++    ∃ k ≤ 2 * n, Derives original k guard := by
++  simpa using liftGuard guard covers proof
++
++def restrict (assigned value : Nat → Bool) (f : CNF) : CNF :=
++  (f.filter fun c => !c.any (fun l => assigned l.1 && (value l.1 == l.2))).map
++    fun c => c.filter (fun l => !assigned l.1)
++
++theorem restrict_covered (f : CNF) (assigned value : Nat → Bool)
++    (guard : Clause)
++    (containsFalse : ∀ l : Literal, assigned l.1 = true →
++      value l.1 ≠ l.2 → l ∈ guard)
++    {d : Clause} (hd : d ∈ restrict assigned value f) :
++    ∃ e ∈ f, e ⊆ d ++ guard := by
++  obtain ⟨e, survivor, rfl⟩ := List.mem_map.mp hd
++  obtain ⟨he, live⟩ := List.mem_filter.mp survivor
++  refine ⟨e, he, ?_⟩
++  intro l hl
++  cases h : assigned l.1
++  · exact List.mem_append.mpr (.inl (List.mem_filter.mpr ⟨hl, by simp [h]⟩))
++  · apply List.mem_append.mpr
++    right
++    apply containsFalse l h
++    intro eq
++    have hit : e.any (fun t => assigned t.1 && (value t.1 == t.2)) = true :=
++      List.any_eq_true.mpr ⟨l, hl, by simp [h, eq]⟩
++    simp [hit] at live
++
++/-- A false-literal guard for the assignment discharges a residual refutation. -/
++theorem liftRestrictedRefutation (f : CNF) (assigned value : Nat → Bool)
++    (guard : Clause)
++    (containsFalse : ∀ l : Literal, assigned l.1 = true →
++      value l.1 ≠ l.2 → l ∈ guard)
++    {n : Nat} (proof : Derives (restrict assigned value f) n []) :
++    ∃ k ≤ 2 * n, Derives f k guard :=
++  liftRefutation guard (fun _ => restrict_covered f assigned value guard containsFalse) proof
++
++/-- A renamed cache hit supplies a guarded clause in the original proof. -/
++theorem learnFromCache (f cached : CNF) (assigned value : Nat → Bool)
++    (guard : Clause) (r : Nat → Nat)
++    (containsFalse : ∀ l : Literal, assigned l.1 = true →
++      value l.1 ≠ l.2 → l ∈ guard)
++    (covers : ∀ d ∈ cached,
++      ∃ e ∈ restrict assigned value f, e ⊆ renameClause r d)
++    {n : Nat} (refutation : Derives cached n []) :
++    ∃ k ≤ 2 * n, Derives f k guard :=
++  liftRestrictedRefutation f assigned value guard containsFalse
++    (transport_refutation r covers refutation)
++
++/-- Two refuted restrictions on complementary assignments can be joined. -/
++theorem splitRefutation (f : CNF) (v : Nat) {m n : Nat}
++    (positive : Derives (restrict (· == v) (fun _ => true) f) m [])
++    (negative : Derives (restrict (· == v) (fun _ => false) f) n []) :
++    ∃ k ≤ 2 * (m + n) + 1, Derives f k [] := by
++  obtain ⟨j, hj, p⟩ := liftRestrictedRefutation f (· == v)
++    (fun _ => false) [(v, true)] (by
++      intro ⟨x, b⟩ hx hb
++      simp at hx
++      cases b <;> simp_all) negative
++  obtain ⟨k, hk, q⟩ := liftRestrictedRefutation f (· == v)
++    (fun _ => true) [(v, false)] (by
++      intro ⟨x, b⟩ hx hb
++      simp at hx
++      cases b <;> simp_all) positive
++  exact ⟨j + k + 1, by omega, .resolve p q⟩
++
++/-- Expand a proof whose inputs already have proofs of cost at most budget.
++    Distinct uses are charged separately, as required for tree resolution. -/
++theorem expandInputs {base intermediate : CNF} (budget : Nat)
++    (inputs : ∀ d ∈ intermediate, ∃ k ≤ budget, Derives base k d)
++    {n : Nat} {c : Clause} (proof : Derives intermediate n c) :
++    ∃ k ≤ (budget + 1) * n, Derives base k c := by
++  induction proof with
++  | input member sub =>
++      obtain ⟨k, hk, p⟩ := inputs _ member
++      exact ⟨k + 1, by simpa using Nat.succ_le_succ hk, .weaken p sub⟩
++  | @weaken n d c _ sub ih =>
++      obtain ⟨k, hk, p⟩ := ih
++      refine ⟨k + 1, ?_, .weaken p sub⟩
++      rw [Nat.mul_succ]
++      omega
++  | @resolve m n v a b _ _ left right =>
++      obtain ⟨j, hj, p⟩ := left
++      obtain ⟨k, hk, q⟩ := right
++      refine ⟨j + k + 1, ?_, .resolve p q⟩
++      rw [Nat.mul_succ, Nat.mul_add]
++      omega
++
++/-- Charge a local cache proof together with the cost of expanding any earlier
++    learned clauses used as inputs to the current search state. -/
++theorem expandCache {base current cached : CNF} (budget : Nat)
++    (inputs : ∀ d ∈ current, ∃ k ≤ budget, Derives base k d)
++    (assigned value : Nat → Bool) (guard : Clause) (r : Nat → Nat)
++    (containsFalse : ∀ l : Literal, assigned l.1 = true →
++      value l.1 ≠ l.2 → l ∈ guard)
++    (covers : ∀ d ∈ cached,
++      ∃ e ∈ restrict assigned value current, e ⊆ renameClause r d)
++    {n : Nat} (refutation : Derives cached n []) :
++    ∃ k ≤ (budget + 1) * (2 * n), Derives base k guard := by
++  obtain ⟨j, hj, p⟩ :=
++    learnFromCache current cached assigned value guard r containsFalse covers refutation
++  obtain ⟨k, hk, q⟩ := expandInputs budget inputs p
++  exact ⟨k, Nat.le_trans hk (Nat.mul_le_mul_left _ hj), q⟩
++
++#print axioms transport_refutation
++#print axioms liftRefutation
++#print axioms splitRefutation
++#print axioms learnFromCache
++#print axioms expandCache
++
++end SatResolutionCache
+diff --git a/research/pnp-resolution-replay/SatResolutionDag.lean b/research/pnp-resolution-replay/SatResolutionDag.lean
+new file mode 100644
+index 0000000..1a245b4
+--- /dev/null
++++ b/research/pnp-resolution-replay/SatResolutionDag.lean
+@@ -0,0 +1,423 @@
++import SatResolutionCache
++
++namespace SatResolutionDag
++
++open SatResolutionCache (Literal Clause CNF renameClause restrict)
++
++/-- A step uses two optional weakenings before resolution and one afterwards.
++    Thus every step can be written with at most four ordinary inference lines. -/
++inductive Step (available : CNF) : Clause → Prop
++  | weaken {d c : Clause} : d ∈ available → d ⊆ c → Step available c
++  | resolve {d e a b c : Clause} {v : Nat} :
++      d ∈ available → e ∈ available →
++      d ⊆ (v, true) :: a → e ⊆ (v, false) :: b →
++      a ++ b ⊆ c → Step available c
++
++/-- A DAG proof in reverse line order. Earlier conclusions remain available. -/
++inductive Trace (base : CNF) : CNF → Prop
++  | nil : Trace base []
++  | add {lines : CNF} {c : Clause} :
++      Trace base lines → Step (lines ++ base) c → Trace base (c :: lines)
++
++theorem Step.mono {a b : CNF} {c : Clause} (step : Step a c) (h : a ⊆ b) :
++    Step b c := by
++  cases step with
++  | weaken hd sub => exact .weaken (h hd) sub
++  | resolve hd he sd se out => exact .resolve (h hd) (h he) sd se out
++
++theorem Trace.append {base earlier later : CNF} (first : Trace base earlier)
++    (second : Trace (earlier ++ base) later) :
++    Trace base (later ++ earlier) := by
++  induction second with
++  | nil => exact first
++  | add _ step ih =>
++      exact .add ih (by simpa [List.append_assoc] using step)
++
++def translated (r : Nat → Nat) (guard c : Clause) : Clause := renameClause r c ++ guard
++
++private theorem translated_subset (r : Nat → Nat) (guard : Clause)
++    {a b : Clause} (sub : a ⊆ b) : translated r guard a ⊆ translated r guard b := by
++  intro l hl
++  rcases List.mem_append.mp hl with hm | hg
++  · obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hm
++    exact List.mem_append.mpr (.inl (List.mem_map.mpr ⟨x, sub hx, rfl⟩))
++  · exact List.mem_append.mpr (.inr hg)
++
++private theorem resolve_subset (r : Nat → Nat) (guard : Clause)
++    {a b c : Clause} (out : a ++ b ⊆ c) :
++    translated r guard a ++ translated r guard b ⊆ translated r guard c := by
++  have left : a ⊆ c := fun _ h => out (List.mem_append.mpr (.inl h))
++  have right : b ⊆ c := fun _ h => out (List.mem_append.mpr (.inr h))
++  intro l hl
++  rcases List.mem_append.mp hl with h | h
++  · exact translated_subset r guard left h
++  · exact translated_subset r guard right h
++
++private theorem translateStep {source available : CNF} {c : Clause}
++    (r : Nat → Nat) (guard : Clause)
++    (covers : ∀ d ∈ source, ∃ e ∈ available, e ⊆ translated r guard d)
++    (step : Step source c) : Step available (translated r guard c) := by
++  cases step with
++  | weaken hd sub =>
++      obtain ⟨e, he, covered⟩ := covers _ hd
++      exact .weaken he (fun _ h => translated_subset r guard sub (covered h))
++  | resolve hd he sd se out =>
++      obtain ⟨d', hd', cd⟩ := covers _ hd
++      obtain ⟨e', he', ce⟩ := covers _ he
++      exact .resolve hd' he' (fun _ h => translated_subset r guard sd (cd h))
++        (fun _ h => translated_subset r guard se (ce h)) (resolve_subset r guard out)
++
++/-- Translate each line once. Every source premise is covered by an available
++    clause, and every derived line can refer to its earlier translated premise. -/
++theorem translateTrace {cached available lines : CNF}
++    (r : Nat → Nat) (guard : Clause)
++    (covers : ∀ d ∈ cached, ∃ e ∈ available, e ⊆ translated r guard d)
++    (proof : Trace cached lines) : Trace available (lines.map (translated r guard)) := by
++  induction proof with
++  | nil => exact .nil
++  | @add lines c _ step ih =>
++      apply Trace.add ih
++      apply translateStep r guard _ step
++      intro d hd
++      rcases List.mem_append.mp hd with hline | hbase
++      · exact ⟨translated r guard d,
++          List.mem_append.mpr (.inl (List.mem_map.mpr ⟨d, hline, rfl⟩)), fun _ h => h⟩
++      · obtain ⟨e, he, sub⟩ := covers d hbase
++        exact ⟨e, List.mem_append.mpr (.inr he), sub⟩
++
++/-- Even a refutation whose empty clause is an input exposes the guard in one
++    additional step, so subsequent hits can refer to it as an ordinary line. -/
++theorem cacheBlock {cached available lines : CNF}
++    (r : Nat → Nat) (guard : Clause)
++    (covers : ∀ d ∈ cached, ∃ e ∈ available, e ⊆ translated r guard d)
++    (proof : Trace cached lines) (empty : [] ∈ lines ++ cached) :
++    Trace available (guard :: lines.map (translated r guard)) := by
++  apply Trace.add (translateTrace r guard covers proof)
++  rcases List.mem_append.mp empty with hin | hin
++  · apply Step.weaken _ (fun _ h => h)
++    exact List.mem_append.mpr (.inl (List.mem_map.mpr ⟨[], hin, rfl⟩))
++  · obtain ⟨e, he, sub⟩ := covers [] hin
++    exact .weaken (List.mem_append.mpr (.inr he)) sub
++
++private theorem restrictionCovers {available cached : CNF}
++    (assigned value : Nat → Bool) (r : Nat → Nat) (guard : Clause)
++    (containsFalse : ∀ l : Literal, assigned l.1 = true →
++      value l.1 ≠ l.2 → l ∈ guard)
++    (covers : ∀ d ∈ cached,
++      ∃ e ∈ restrict assigned value available, e ⊆ renameClause r d) :
++    ∀ d ∈ cached, ∃ e ∈ available, e ⊆ translated r guard d := by
++  intro d hd
++  obtain ⟨e, he, sub⟩ := covers d hd
++  obtain ⟨f, hf, restored⟩ :=
++    SatResolutionCache.restrict_covered available assigned value guard containsFalse he
++  refine ⟨f, hf, ?_⟩
++  intro l hl
++  rcases List.mem_append.mp (restored hl) with h | h
++  · exact List.mem_append.mpr (.inl (sub h))
++  · exact List.mem_append.mpr (.inr h)
++
++/-- The visible trace can use earlier learned guards as inputs to later hits.
++    Each hit carries a local DAG refutation of its cached CNF. The cost counts
++    each ordinary step once and each cache hit by its local DAG length plus one. -/
++inductive CacheRun (base : CNF) : Nat → CNF → Prop
++  | nil : CacheRun base 0 []
++  | ordinary {cost : Nat} {visible : CNF} {c : Clause} :
++      CacheRun base cost visible → Step (visible ++ base) c →
++      CacheRun base (cost + 1) (c :: visible)
++  | hit {cost : Nat} {visible cached lines : CNF} {guard : Clause}
++      (assigned value : Nat → Bool) (r : Nat → Nat) :
++      CacheRun base cost visible →
++      (∀ l : Literal, assigned l.1 = true → value l.1 ≠ l.2 → l ∈ guard) →
++      (∀ d ∈ cached, ∃ e ∈ restrict assigned value (visible ++ base),
++        e ⊆ renameClause r d) →
++      Trace cached lines → [] ∈ lines ++ cached →
++      CacheRun base (cost + (lines.length + 1)) (guard :: visible)
++
++/-- A global additive bound. No earlier proof is copied merely because a
++    later cache certificate cites a guard that proof derived. -/
++theorem compile {base visible : CNF} {cost : Nat} (run : CacheRun base cost visible) :
++    ∃ lines, Trace base lines ∧ lines.length = cost ∧
++      visible ++ base ⊆ lines ++ base := by
++  induction run with
++  | nil => exact ⟨[], .nil, rfl, fun _ h => h⟩
++  | ordinary _ step ih =>
++      obtain ⟨lines, proof, len, contains⟩ := ih
++      refine ⟨_ :: lines, .add proof (step.mono contains), by simp [len], ?_⟩
++      intro c hc
++      rcases List.mem_cons.mp hc with rfl | hc
++      · exact List.mem_cons_self
++      · exact List.mem_cons_of_mem _ (contains hc)
++  | hit assigned value r _ guardComplete matchProof certificate empty ih =>
++      obtain ⟨earlier, proof, len, contains⟩ := ih
++      have covered := restrictionCovers assigned value r _ guardComplete matchProof
++      have block := cacheBlock r _ (fun d hd => by
++        obtain ⟨e, he, sub⟩ := covered d hd
++        exact ⟨e, contains he, sub⟩) certificate empty
++      refine ⟨_, proof.append block, by simp [len]; omega, ?_⟩
++      intro c hc
++      rcases List.mem_cons.mp hc with rfl | hc
++      · exact List.mem_cons_self
++      · apply List.mem_cons_of_mem
++        change c ∈ (_ ++ earlier) ++ base
++        rw [List.append_assoc]
++        exact List.mem_append.mpr (.inr (contains hc))
++
++theorem compileRefutation {base visible : CNF} {cost : Nat}
++    (run : CacheRun base cost visible) (empty : [] ∈ visible ++ base) :
++    ∃ lines, Trace base lines ∧ lines.length = cost ∧ [] ∈ lines ++ base := by
++  obtain ⟨lines, proof, len, contains⟩ := compile run
++  exact ⟨lines, proof, len, contains empty⟩
++
++/-- Keep only the first introduction of a clause in chronological order.
++    Later references can use that introduction with the same premises. -/
++theorem Trace.removeDuplicates {base lines : CNF} (proof : Trace base lines) :
++    ∃ unique, Trace base unique ∧ unique.Nodup ∧ unique ⊆ lines ∧
++      lines ++ base ⊆ unique ++ base := by
++  induction proof with
++  | nil => exact ⟨[], .nil, .nil, fun _ h => h, fun _ h => h⟩
++  | @add lines c _ step ih =>
++      obtain ⟨unique, trace, nodup, sub, covers⟩ := ih
++      by_cases seen : c ∈ unique ++ base
++      · refine ⟨unique, trace, nodup, ?_, ?_⟩
++        · intro d hd
++          exact List.mem_cons_of_mem _ (sub hd)
++        · intro d hd
++          rcases List.mem_cons.mp hd with rfl | hd
++          · exact seen
++          · exact covers hd
++      · refine ⟨c :: unique, .add trace (step.mono covers),
++          List.nodup_cons.mpr ⟨fun h => seen (List.mem_append.mpr (.inl h)), nodup⟩,
++          ?_, ?_⟩
++        · intro d hd
++          rcases List.mem_cons.mp hd with rfl | hd
++          · exact List.mem_cons_self
++          · exact List.mem_cons_of_mem _ (sub hd)
++        · intro d hd
++          rcases List.mem_cons.mp hd with rfl | hd
++          · exact List.mem_cons_self
++          · exact List.mem_cons_of_mem _ (covers hd)
++
++/-- A list covering all candidate conclusions bounds the number of shared
++    lines, even when the raw translation repeats a conclusion many times. -/
++theorem Trace.boundBySupport {base lines support : CNF}
++    (proof : Trace base lines) (supported : lines ⊆ support) :
++    ∃ shared, Trace base shared ∧ shared.length ≤ support.length ∧
++      lines ++ base ⊆ shared ++ base := by
++  obtain ⟨shared, trace, nodup, sub, covers⟩ := proof.removeDuplicates
++  exact ⟨shared, trace, nodup.length_le_of_subset (fun _ h => supported (sub h)), covers⟩
++
++/-- An earlier stronger clause can replace a later weaker one. The invariant
++    keeps a subsuming representative for every original premise. -/
++theorem Trace.removeSubsumed {base lines : CNF} (proof : Trace base lines) :
++    ∃ shared, Trace base shared ∧ shared.Sublist lines ∧
++      ∀ d ∈ lines ++ base, ∃ e ∈ shared ++ base, e ⊆ d := by
++  induction proof with
++  | nil => exact ⟨[], .nil, .slnil, fun d hd => ⟨d, hd, fun _ h => h⟩⟩
++  | @add lines c _ step ih =>
++      obtain ⟨shared, trace, sublist, covers⟩ := ih
++      by_cases seen : ∃ e ∈ shared ++ base, e ⊆ c
++      · refine ⟨shared, trace, sublist.cons c, ?_⟩
++        intro d hd
++        rcases List.mem_cons.mp hd with rfl | hd
++        · exact seen
++        · exact covers d hd
++      · have step' : Step (shared ++ base) c := by
++          cases step with
++          | weaken hd sub =>
++              obtain ⟨e, he, stronger⟩ := covers _ hd
++              exact .weaken he (fun _ h => sub (stronger h))
++          | resolve hd he sd se out =>
++              obtain ⟨d', hd', strongD⟩ := covers _ hd
++              obtain ⟨e', he', strongE⟩ := covers _ he
++              exact .resolve hd' he' (fun _ h => sd (strongD h))
++                (fun _ h => se (strongE h)) out
++        refine ⟨c :: shared, .add trace step', sublist.cons_cons c, ?_⟩
++        intro d hd
++        rcases List.mem_cons.mp hd with rfl | hd
++        · exact ⟨_, List.mem_cons_self, fun _ h => h⟩
++        · obtain ⟨e, he, sub⟩ := covers d hd
++          exact ⟨e, List.mem_cons_of_mem _ he, sub⟩
++
++theorem Trace.removeSubsumedRefutation {base lines : CNF} (proof : Trace base lines)
++    (empty : [] ∈ lines ++ base) :
++    ∃ shared, Trace base shared ∧ shared.Sublist lines ∧ [] ∈ shared ++ base := by
++  obtain ⟨shared, trace, sublist, covers⟩ := proof.removeSubsumed
++  obtain ⟨e, he, sub⟩ := covers [] empty
++  have eq : e = [] := by
++    cases e with
++    | nil => rfl
++    | cons h t => exact False.elim (by simpa using sub (List.mem_cons_self (a := h) (l := t)))
++  exact ⟨shared, trace, sublist, eq ▸ he⟩
++
++inductive PlainStep (available : CNF) : Clause → Prop
++  | weaken {c d : Clause} : d ∈ available → d ⊆ c → PlainStep available c
++  | resolve {a b : Clause} {v : Nat} :
++      (v, true) :: a ∈ available → (v, false) :: b ∈ available →
++      PlainStep available (a ++ b)
++
++inductive PlainTrace (base : CNF) : CNF → Prop
++  | nil : PlainTrace base []
++  | add {lines : CNF} {c : Clause} :
++      PlainTrace base lines → PlainStep (lines ++ base) c → PlainTrace base (c :: lines)
++
++theorem Trace.toPlain {base lines : CNF} (proof : Trace base lines) :
++    ∃ plain, PlainTrace base plain ∧ plain.length ≤ 4 * lines.length ∧
++      lines ++ base ⊆ plain ++ base := by
++  induction proof with
++  | nil => exact ⟨[], .nil, by simp, fun _ h => h⟩
++  | @add lines c _ step ih =>
++      obtain ⟨plain, trace, len, covers⟩ := ih
++      have retain : ∀ {tail : CNF}, plain ++ base ⊆ tail ++ (plain ++ base) :=
++        fun h => List.mem_append.mpr (.inr h)
++      cases step with
++      | weaken hd sub =>
++          refine ⟨c :: plain, .add trace (.weaken (covers hd) sub), ?_, ?_⟩
++          · simp only [List.length_cons]
++            omega
++          · intro d hd
++            rcases List.mem_cons.mp hd with rfl | hd
++            · exact List.mem_cons_self
++            · exact List.mem_cons_of_mem _ (covers hd)
++      | @resolve d e a b c v hd he sd se out =>
++          have first := PlainTrace.add trace (PlainStep.weaken (covers hd) sd)
++          have second := PlainTrace.add first
++            (PlainStep.weaken (List.mem_cons_of_mem ((v, true) :: a) (covers he)) se)
++          have third := PlainTrace.add second (PlainStep.resolve
++            (List.mem_cons_of_mem ((v, false) :: b) List.mem_cons_self)
++            List.mem_cons_self)
++          have fourth := PlainTrace.add third (PlainStep.weaken List.mem_cons_self out)
++          refine ⟨_, fourth, ?_, ?_⟩
++          · simp only [List.length_cons]
++            omega
++          · intro x hx
++            rcases List.mem_cons.mp hx with rfl | hx
++            · exact List.mem_cons_self
++            · exact List.mem_cons_of_mem _ (retain (tail := [a ++ b, (v, false) :: b,
++                (v, true) :: a]) (covers hx))
++
++theorem compilePlainRefutation {base visible : CNF} {cost : Nat}
++    (run : CacheRun base cost visible) (empty : [] ∈ visible ++ base) :
++    ∃ plain, PlainTrace base plain ∧ plain.length ≤ 4 * cost ∧ [] ∈ plain ++ base := by
++  obtain ⟨lines, proof, len, hasEmpty⟩ := compileRefutation run empty
++  obtain ⟨plain, trace, bound, covers⟩ := proof.toPlain
++  exact ⟨plain, trace, len ▸ bound, covers hasEmpty⟩
++
++namespace GuardFamily
++
++def guard {n : Nat} (bits : Fin n → Bool) : Clause :=
++  List.ofFn fun i : Fin n => (i.val, !bits i)
++
++theorem subset_iff {n : Nat} (a b : Fin n → Bool) :
++    guard a ⊆ guard b ↔ a = b := by
++  constructor
++  · intro sub
++    funext i
++    have ha : (i.val, !a i) ∈ guard a := List.mem_ofFn.mpr ⟨i, rfl⟩
++    obtain ⟨j, hj⟩ := List.mem_ofFn.mp (sub ha)
++    have eq : j = i := Fin.ext (congrArg Prod.fst hj)
++    subst j
++    have hb := congrArg Prod.snd hj
++    cases aa : a i <;> cases bb : b i <;> simp_all
++  · rintro rfl
++    exact fun _ h => h
++
++def assignments : (n : Nat) → List (Fin n → Bool)
++  | 0 => [Fin.elim0]
++  | n + 1 =>
++      (assignments n).map (fun f => Fin.cases false f) ++
++        (assignments n).map (fun f => Fin.cases true f)
++
++theorem assignments_length (n : Nat) : (assignments n).length = 2 ^ n := by
++  induction n with
++  | zero => rfl
++  | succ n ih => simp [assignments, ih, Nat.pow_succ, Nat.mul_two]
++
++theorem assignments_nodup (n : Nat) : (assignments n).Nodup := by
++  induction n with
++  | zero => simp [assignments]
++  | succ n ih =>
++      have extendNodup (b : Bool) :
++          ((assignments n).map (fun f (i : Fin (n + 1)) => (Fin.cases b f i : Bool))).Nodup := by
++        rw [List.nodup_iff_pairwise_ne, List.pairwise_map]
++        apply (List.nodup_iff_pairwise_ne.mp ih).imp
++        intro a c ne eq
++        apply ne
++        funext i
++        simpa using congrFun eq i.succ
++      rw [assignments, List.nodup_append]
++      refine ⟨extendNodup false, extendNodup true, ?_⟩
++      intro a ha b hb eq
++      obtain ⟨x, _, rfl⟩ := List.mem_map.mp ha
++      obtain ⟨y, _, rfl⟩ := List.mem_map.mp hb
++      have zero := congrFun eq 0
++      simp at zero
++
++def conflict (n : Nat) : CNF := [[(n, true)], [(n, false)]]
++
++theorem oneLine (n : Nat) : Trace (conflict n) [[]] := by
++  refine .add .nil (.resolve (a := []) (b := []) (v := n)
++    ?_ ?_ (fun _ h => h) (fun _ h => h) (fun _ h => h))
++  · simp [conflict]
++  · simp [conflict]
++
++def isAssigned (n x : Nat) : Bool := decide (x < n)
++def assignment {n : Nat} (bits : Fin n → Bool) (x : Nat) : Bool :=
++  if h : x < n then bits ⟨x, h⟩ else false
++
++theorem containsFalse {n : Nat} (bits : Fin n → Bool) (l : Literal)
++    (assigned : isAssigned n l.1 = true) (wrong : assignment bits l.1 ≠ l.2) :
++    l ∈ guard bits := by
++  rcases l with ⟨x, b⟩
++  have hx : x < n := of_decide_eq_true assigned
++  refine List.mem_ofFn.mpr ⟨⟨x, hx⟩, ?_⟩
++  simp only [assignment, dif_pos hx] at wrong
++  cases h : bits ⟨x, hx⟩ <;> cases b <;> simp_all
++
++private theorem coversConflict {n : Nat} (bits : Fin n → Bool) (visible : CNF)
++    (d : Clause) (hd : d ∈ conflict n) :
++    ∃ e ∈ restrict (isAssigned n) (assignment bits) (visible ++ conflict n),
++      e ⊆ renameClause id d := by
++  have input (b : Bool) (member : [(n, b)] ∈ conflict n) :
++      [(n, b)] ∈ restrict (isAssigned n) (assignment bits) (visible ++ conflict n) := by
++    refine List.mem_map.mpr ⟨[(n,b)], List.mem_filter.mpr ⟨?_, ?_⟩, ?_⟩
++    · exact List.mem_append.mpr (.inr member)
++    · simp [isAssigned]
++    · simp [isAssigned]
++  rcases (show d = [(n, true)] ∨ d = [(n, false)] from by
++    simpa [conflict] using hd) with rfl | rfl
++  · exact ⟨_, input true (by simp [conflict]), by simp [renameClause]⟩
++  · exact ⟨_, input false (by simp [conflict]), by simp [renameClause]⟩
++
++theorem replay {n : Nat} (inputs : List (Fin n → Bool)) :
++    CacheRun (conflict n) (2 * inputs.length) (inputs.map guard) := by
++  induction inputs with
++  | nil => exact .nil
++  | cons bits rest ih =>
++      have hit := CacheRun.hit (isAssigned n) (assignment bits) id ih
++        (containsFalse bits) (coversConflict bits _) (oneLine n) (by simp)
++      simpa [Nat.mul_succ] using hit
++
++/-- One fixed one-line cached certificate can generate exponentially many
++    distinct, pairwise non-subsuming guards. The original CNF itself already
++    has a one-line refutation, so this is a bound on trace outputs only. -/
++theorem exponentialGuards (n : Nat) :
++    ∃ guards : CNF, guards.length = 2 ^ n ∧
++      guards.Pairwise (fun a b => ¬ a ⊆ b) ∧
++      CacheRun (conflict n) (2 * 2 ^ n) guards := by
++  refine ⟨(assignments n).map guard, by simp [assignments_length], ?_, ?_⟩
++  · rw [List.pairwise_map]
++    apply (List.nodup_iff_pairwise_ne.mp (assignments_nodup n)).imp
++    intro a b ne sub
++    exact ne ((subset_iff a b).mp sub)
++  · simpa [assignments_length] using replay (assignments n)
++
++end GuardFamily
++
++#print axioms GuardFamily.exponentialGuards
++#print axioms compilePlainRefutation
++#print axioms Trace.boundBySupport
++#print axioms Trace.removeSubsumedRefutation
++
++#print axioms compileRefutation
++
++end SatResolutionDag
+diff --git a/research/pnp-resolution-replay/SatResolutionParameters.lean b/research/pnp-resolution-replay/SatResolutionParameters.lean
+new file mode 100644
+index 0000000..66d9071
+--- /dev/null
++++ b/research/pnp-resolution-replay/SatResolutionParameters.lean
+@@ -0,0 +1,312 @@
++import SatResolutionSlice
++
++namespace SatResolutionParameters
++
++open SatResolutionCache (Literal Clause CNF renameClause restrict)
++open SatResolutionSlice (PureTrace resolvent relevantGuard BoundedReplay)
++
++/-- Unit propagation must set each variable true, while the long clause
++    requires at least one variable to be false. -/
++def negative (n : Nat) : Clause := (List.range n).map (·, false)
++def units (n : Nat) : CNF := (List.range n).map fun i => [(i, true)]
++def formula (n : Nat) : CNF := negative n :: units n
++
++private theorem negative_nodup (n : Nat) : (negative n).Nodup := by
++  rw [negative, List.nodup_iff_pairwise_ne, List.pairwise_map]
++  apply (List.nodup_iff_pairwise_ne.mp List.nodup_range).imp
++  intro a b ne eq
++  exact ne (congrArg Prod.fst eq)
++
++private theorem negative_only {n : Nat} {l : Literal} (h : l ∈ negative n) :
++    l.2 = false := by
++  obtain ⟨_, _, rfl⟩ := List.mem_map.mp h
++  rfl
++
++/-- Removing a selected pivot from a duplicate-free clause deletes at most
++    one literal. -/
++private theorem filter_ne_length {p : Clause} (unique : p.Nodup) (l : Literal) :
++    p.length ≤ (p.filter (· != l)).length + 1 := by
++  have cover : p ⊆ l :: p.filter (· != l) := by
++    intro x mem
++    by_cases eq : x = l
++    · subst x
++      exact List.mem_cons_self
++    · exact List.mem_cons_of_mem _ (List.mem_filter.mpr ⟨mem, by simp [eq]⟩)
++  have bound := unique.length_le_of_subset cover
++  simpa [Nat.add_comm] using bound
++
++private def Shape (n k : Nat) (c : Clause) : Prop :=
++  (∃ v, c = [(v, true)]) ∨
++    (c.Nodup ∧ c ⊆ negative n ∧ n ≤ c.length + k)
++
++private theorem Shape.next {n k : Nat} {c : Clause} (old : Shape n k c) :
++    Shape n (k + 1) c := by
++  rcases old with h | ⟨unique, sub, size⟩
++  · exact .inl h
++  · exact .inr ⟨unique, sub, by omega⟩
++
++private theorem baseShape {n : Nat} {c : Clause} (mem : c ∈ formula n) : Shape n 0 c := by
++  rcases List.mem_cons.mp mem with rfl | unit
++  · exact .inr ⟨negative_nodup _, fun _ h => h, by simp [negative]⟩
++  · obtain ⟨v, _, rfl⟩ := List.mem_map.mp unit
++    exact .inl ⟨v, rfl⟩
++
++private theorem resolventShape {n k v : Nat} {p q : Clause}
++    (left : Shape n k p) (right : Shape n k q)
++    (pos : (v, true) ∈ p) (neg : (v, false) ∈ q) :
++    Shape n (k + 1) (resolvent v p q) := by
++  have single : p = [(v, true)] := by
++    rcases left with ⟨x, rfl⟩ | ⟨_, sub, _⟩
++    · simp only [List.mem_singleton, Prod.mk.injEq, and_true] at pos
++      subst x
++      rfl
++    · have impossible := negative_only (sub pos)
++      contradiction
++  obtain ⟨unique, sub, size⟩ : q.Nodup ∧ q ⊆ negative n ∧ n ≤ q.length + k := by
++    rcases right with ⟨x, rfl⟩ | h
++    · simp at neg
++    · exact h
++  have eq : resolvent v p q = q.filter (· != (v, false)) := by simp [resolvent, single]
++  rw [eq]
++  have filtered := List.filter_sublist (l := q) (p := (· != (v, false)))
++  have shrink : q.length ≤ (q.filter (· != (v, false))).length + 1 :=
++    filter_ne_length unique (v, false)
++  refine .inr ⟨filtered.nodup unique, fun _ hl => sub (filtered.subset hl), ?_⟩
++  exact Nat.le_trans size (by omega)
++
++private theorem traceShape {n : Nat} {lines : CNF} (proof : PureTrace (formula n) lines) :
++    ∀ c ∈ lines ++ formula n, Shape n lines.length c := by
++  induction proof with
++  | nil => exact fun _ h => baseShape h
++  | resolve _ hp hq positive negative ih =>
++      intro c hc
++      rcases List.mem_cons.mp hc with rfl | earlier
++      · exact resolventShape (ih _ hp) (ih _ hq) positive negative
++      · exact (ih c earlier).next
++
++/-- Every pure refutation uses at least one line per variable. -/
++theorem pureLowerBound {n : Nat} {lines : CNF} (proof : PureTrace (formula n) lines)
++    (empty : [] ∈ lines ++ formula n) : n ≤ lines.length := by
++  rcases traceShape proof [] empty with ⟨_, eq⟩ | ⟨_, _, len⟩
++  · contradiction
++  · simpa using len
++
++theorem replayTradeoff {n : Nat} {ordinary parts lines : CNF} {footprint : Clause}
++    (run : BoundedReplay (formula n) ordinary parts footprint lines)
++    (empty : [] ∈ lines ++ formula n) :
++    n ≤ ordinary.length + (parts.length + 1) * 2 ^ footprint.length :=
++  SatResolutionSlice.lowerBoundTransfers run empty (fun _ => pureLowerBound)
++
++/-- In particular, no one triple of absolute bounds covers every member of
++    the family, whichever steps the replay chooses to keep. -/
++theorem excludesFixedBudgets (a m s : Nat) {ordinary parts lines : CNF} {footprint : Clause}
++    (run : BoundedReplay (formula (a + (m + 1) * 2 ^ s + 1))
++      ordinary parts footprint lines)
++    (empty : [] ∈ lines ++ formula (a + (m + 1) * 2 ^ s + 1))
++    (hA : ordinary.length ≤ a) (hM : parts.length ≤ m) (hS : footprint.length ≤ s) :
++    False := by
++  have bound := replayTradeoff run empty
++  have power : 2 ^ footprint.length ≤ 2 ^ s := Nat.pow_le_pow_right (by decide) hS
++  have product : (parts.length + 1) * 2 ^ footprint.length ≤ (m + 1) * 2 ^ s :=
++    Nat.mul_le_mul (Nat.succ_le_succ hM) power
++  omega
++
++/-- Restricting every variable to true leaves precisely one empty clause.
++    Its matching input is the long negative clause. -/
++theorem allTrueResidual (n : Nat) :
++    restrict (fun _ => true) (fun _ => true) (formula n) = [[]] := by
++  have noTrue : (negative n).any (fun l => true && (true == l.2)) = false := by
++    cases eq : (negative n).any (fun l => true && (true == l.2))
++    · rfl
++    · obtain ⟨l, hl, accepted⟩ := List.any_eq_true.mp eq
++      simp [negative_only hl] at accepted
++  have noUnits : (units n).filter
++      (fun c => !c.any (fun l => true && (true == l.2))) = [] := by
++    apply List.eq_nil_iff_forall_not_mem.mpr
++    intro c hc
++    obtain ⟨mem, live⟩ := List.mem_filter.mp hc
++    obtain ⟨_, _, rfl⟩ := List.mem_map.mp mem
++    simp at live
++  rw [restrict, formula, List.filter_cons, noTrue, noUnits]
++  simp
++
++theorem fixedHitFootprint {n : Nat} {witnesses : CNF} {footprint : Clause}
++    (inFormula : witnesses ⊆ formula n)
++    (hasMatch : ∃ e ∈ witnesses, e.any (fun l => true && (true == l.2)) = false)
++    (inFootprint : (relevantGuard (fun _ => true) witnesses).Sublist footprint) :
++    n ≤ footprint.length := by
++  obtain ⟨e, he, live⟩ := hasMatch
++  have eq : e = negative n := by
++    rcases List.mem_cons.mp (inFormula he) with rfl | unit
++    · rfl
++    · obtain ⟨_, _, rfl⟩ := List.mem_map.mp unit
++      simp at live
++  have covered : negative n ⊆ relevantGuard (fun _ => true) witnesses := by
++    intro l hl
++    exact List.mem_filter.mpr ⟨List.mem_flatten.mpr ⟨e, he, eq.symm ▸ hl⟩, rfl⟩
++  have len := (negative_nodup n).length_le_of_subset (fun _ h => inFootprint.subset (covered h))
++  simpa [negative] using len
++
++private theorem negative_succ (n : Nat) :
++    negative (n + 1) = negative n ++ [(n, false)] := by
++  simp [negative, List.range_succ]
++
++/-- With a different proof, the same family can keep both cache parameters
++    empty and spend exactly n ordinary steps. -/
++theorem ordinaryPrefix (n k : Nat) (hk : k ≤ n) :
++    ∃ lines, BoundedReplay (formula n) ((List.range n).map negative) [] [] lines ∧
++      lines.length = k ∧ negative (n - k) ∈ lines ++ formula n := by
++  induction k with
++  | zero => exact ⟨[], .nil, rfl, by simp [formula]⟩
++  | succ k ih =>
++      obtain ⟨lines, replay, len, recent⟩ := ih (by omega)
++      let pivot := n - (k + 1)
++      have oldWidth : n - k = pivot + 1 := by dsimp [pivot]; omega
++      have inRange : pivot < n := by dsimp [pivot]; omega
++      have pos : [(pivot, true)] ∈ lines ++ formula n := by
++        apply List.mem_append.mpr
++        right
++        exact List.mem_cons_of_mem _ (List.mem_map.mpr ⟨pivot, List.mem_range.mpr inRange, rfl⟩)
++      have neg : negative (pivot + 1) ∈ lines ++ formula n := oldWidth ▸ recent
++      have cover : negative (pivot + 1) ⊆ (pivot, false) :: negative pivot := by
++        rw [negative_succ]
++        intro l hl
++        rcases List.mem_append.mp hl with preceding | last
++        · exact List.mem_cons_of_mem _ preceding
++        · have eq : l = (pivot, false) := List.mem_singleton.mp last
++          subst l
++          exact List.mem_cons_self
++      have step : SatResolutionDag.Step (lines ++ formula n) (negative pivot) :=
++        .resolve (a := []) (b := negative pivot) pos neg (fun _ h => h) cover (fun _ h => h)
++      have counted : negative pivot ∈ (List.range n).map negative :=
++        List.mem_map.mpr ⟨pivot, List.mem_range.mpr inRange, rfl⟩
++      exact ⟨negative pivot :: lines, .ordinaryStep replay step counted,
++        by simp [len], List.mem_cons_self⟩
++
++theorem ordinaryRefutation (n : Nat) :
++    ∃ lines, BoundedReplay (formula n) ((List.range n).map negative) [] [] lines ∧
++      lines.length = n ∧ [] ∈ lines ++ formula n := by
++  obtain ⟨lines, run, len, last⟩ := ordinaryPrefix n n (Nat.le_refl n)
++  exact ⟨lines, run, len, by simpa [negative] using last⟩
++
++theorem pureExact (n : Nat) :
++    ∃ lines, PureTrace (formula n) lines ∧ [] ∈ lines ++ formula n ∧ lines.length = n := by
++  obtain ⟨lines, run, len, empty⟩ := ordinaryRefutation n
++  obtain ⟨proof, _⟩ := run.traceAndSupport
++  obtain ⟨pure, checked, noLarger, hasEmpty⟩ :=
++    SatResolutionSlice.removeWeakeningRefutation proof empty
++  exact ⟨pure, checked, hasEmpty,
++    Nat.le_antisymm (len ▸ noLarger) (pureLowerBound checked hasEmpty)⟩
++
++private def assignedBelow (pivot x : Nat) : Bool := decide (x < pivot)
++
++private theorem prefixAssigned {pivot : Nat} {l : Literal} (mem : l ∈ negative pivot) :
++    assignedBelow pivot l.1 = true := by
++  obtain ⟨v, hv, rfl⟩ := List.mem_map.mp mem
++  exact decide_eq_true (List.mem_range.mp hv)
++
++private theorem trimmedStepGuard (pivot : Nat) :
++    relevantGuard (assignedBelow pivot) [negative (pivot + 1), [(pivot, true)]] =
++      negative pivot := by
++  have takeAll : (negative pivot).filter (fun l => assignedBelow pivot l.1) = negative pivot :=
++    List.filter_eq_self.mpr fun _ h => prefixAssigned h
++  simp only [relevantGuard, List.flatten_cons, List.flatten_nil, List.append_nil,
++    negative_succ, List.filter_append]
++  rw [takeAll]
++  simp [assignedBelow]
++
++private theorem keepNextNegative (pivot : Nat) :
++    (negative (pivot + 1)).filter (fun l => !assignedBelow pivot l.1) = [(pivot, false)] := by
++  have takeNone : (negative pivot).filter (fun l => !assignedBelow pivot l.1) = [] := by
++    apply List.filter_eq_nil_iff.mpr
++    intro l mem
++    simp [prefixAssigned mem]
++  rw [negative_succ, List.filter_append, takeNone]
++  simp [assignedBelow]
++
++/-- Reuse one one-line contradiction on a different pivot at each hit.
++    Its only renamed proof body is the empty clause. -/
++theorem cachePrefix (n k : Nat) (hk : k ≤ n) :
++    ∃ lines, BoundedReplay (formula n) [] [[]] (negative (n - 1)) lines ∧
++      lines.length = 2 * k ∧ negative (n - k) ∈ lines ++ formula n := by
++  induction k with
++  | zero => exact ⟨[], .nil, rfl, by simp [formula]⟩
++  | succ k ih =>
++      obtain ⟨lines, replay, len, recent⟩ := ih (by omega)
++      let pivot := n - (k + 1)
++      have inRange : pivot < n := by dsimp [pivot]; omega
++      have oldWidth : n - k = pivot + 1 := by dsimp [pivot]; omega
++      have negativeMem : negative (pivot + 1) ∈ lines ++ formula n := oldWidth ▸ recent
++      have positiveMem : [(pivot, true)] ∈ lines ++ formula n := by
++        apply List.mem_append.mpr
++        right
++        exact List.mem_cons_of_mem _ (List.mem_map.mpr ⟨pivot, List.mem_range.mpr inRange, rfl⟩)
++      let witness : CNF := [negative (pivot + 1), [(pivot, true)]]
++      have available : witness ⊆ lines ++ formula n := by
++        intro d hd
++        rcases (show d = negative (pivot + 1) ∨ d = [(pivot, true)] from by
++          simpa [witness] using hd) with rfl | rfl
++        · exact negativeMem
++        · exact positiveMem
++      have matchPremises : ∀ d ∈ SatResolutionDag.GuardFamily.conflict 0, ∃ e ∈ witness,
++          e.filter (fun l => !assignedBelow pivot l.1) ⊆ renameClause (fun _ => pivot) d := by
++        intro d hd
++        rcases (show d = [(0, true)] ∨ d = [(0, false)] from by
++          simpa [SatResolutionDag.GuardFamily.conflict] using hd) with rfl | rfl
++        · exact ⟨[(pivot, true)], by simp [witness], by simp [assignedBelow, renameClause]⟩
++        · exact ⟨negative (pivot + 1), by simp [witness],
++            by simp [keepNextNegative, renameClause]⟩
++      have guardEq : relevantGuard (assignedBelow pivot) witness = negative pivot :=
++        trimmedStepGuard pivot
++      have sub : (relevantGuard (assignedBelow pivot) witness).Sublist (negative (n - 1)) := by
++        rw [guardEq]
++        exact (List.range_sublist.mpr (show pivot ≤ n - 1 by omega)).map (·, false)
++      have hit := BoundedReplay.hit (assignedBelow pivot) (fun _ => pivot) replay
++        available matchPremises (SatResolutionDag.GuardFamily.oneLine 0) (by simp) sub
++        (by intro c hc; simpa [renameClause] using hc)
++      refine ⟨_, hit, ?_, List.mem_cons_of_mem _ ?_⟩
++      · simp [len, Nat.mul_succ]
++      · simp [SatResolutionDag.translated, renameClause, guardEq, pivot]
++
++theorem cacheRefutation (n : Nat) :
++    ∃ lines, BoundedReplay (formula n) [] [[]] (negative (n - 1)) lines ∧
++      lines.length = 2 * n ∧ [] ∈ lines ++ formula n := by
++  obtain ⟨lines, run, len, last⟩ := cachePrefix n n (Nat.le_refl n)
++  exact ⟨lines, run, len, by simpa [negative] using last⟩
++
++private theorem rename_id (c : Clause) : renameClause id c = c := by
++  induction c with
++  | nil => rfl
++  | cons l ls ih =>
++      rcases l with ⟨v, b⟩
++      simpa only [renameClause, List.map_cons, id_eq, List.cons.injEq, true_and] using ih
++
++/-- A single hit with no assigned variables can instead put the cost into
++    the number of cached proof bodies. -/
++theorem singleHitRefutation (n : Nat) :
++    ∃ parts lines, BoundedReplay (formula n) [] parts [] lines ∧
++      parts.length = n ∧ [] ∈ lines ++ formula n := by
++  obtain ⟨parts, ordinary, len, empty⟩ := ordinaryRefutation n
++  obtain ⟨proof, _⟩ := ordinary.traceAndSupport
++  let assigned : Nat → Bool := fun _ => false
++  have guard : relevantGuard assigned (formula n) = [] := by
++    simp [relevantGuard, assigned]
++  have covers : ∀ d ∈ formula n, ∃ e ∈ formula n,
++      e.filter (fun l => !assigned l.1) ⊆ renameClause id d := by
++    intro d hd
++    exact ⟨d, hd, by rw [rename_id]; exact List.filter_sublist.subset⟩
++  have block := BoundedReplay.hit (base := formula n) (ordinary := [])
++    (parts := parts) (footprint := []) (earlier := []) assigned id .nil
++    (fun _ h => h) covers proof empty (by simp [guard])
++    (by intro d hd; simpa [rename_id] using hd)
++  exact ⟨parts, _, block, len, by simp [guard]⟩
++
++#print axioms replayTradeoff
++#print axioms excludesFixedBudgets
++#print axioms allTrueResidual
++#print axioms fixedHitFootprint
++#print axioms pureExact
++#print axioms cacheRefutation
++#print axioms singleHitRefutation
++
++end SatResolutionParameters
+diff --git a/research/pnp-resolution-replay/SatResolutionPigeonhole.lean b/research/pnp-resolution-replay/SatResolutionPigeonhole.lean
+new file mode 100644
+index 0000000..7a60ade
+--- /dev/null
++++ b/research/pnp-resolution-replay/SatResolutionPigeonhole.lean
+@@ -0,0 +1,203 @@
++import SatResolutionSlice
++
++namespace SatResolutionPigeonhole
++
++open SatResolutionCache (Literal Clause CNF)
++open SatResolutionSlice (PureTrace BoundedReplay)
++
++/-- Row-major variable indices for n+1 pigeons and n holes. -/
++def var (n p h : Nat) : Nat := p * n + h
++
++def pigeons (n : Nat) : List Nat := List.range (n + 1)
++def holes (n : Nat) : List Nat := List.range n
++
++def positiveClauses (n : Nat) : CNF :=
++  (pigeons n).map fun p => (holes n).map fun h => (var n p h, true)
++
++/-- List each pair in increasing pigeon order. -/
++def pairs : List Nat → List (Nat × Nat)
++  | [] => []
++  | p :: ps => (ps.map (p, ·)) ++ pairs ps
++
++def collisionClauses (n : Nat) : CNF :=
++  (pairs (pigeons n)).flatMap fun (p, q) =>
++    (holes n).map fun h => [(var n p h, false), (var n q h, false)]
++
++def formula (n : Nat) : CNF := positiveClauses n ++ collisionClauses n
++
++def size (f : CNF) : Nat := f.length + f.flatten.length
++
++private theorem flatMap_length {α β : Type} (xs : List α) (f : α → List β)
++    (k : Nat) (constant : ∀ x ∈ xs, (f x).length = k) :
++    (xs.flatMap f).length = xs.length * k := by
++  induction xs with
++  | nil => simp
++  | cons x xs ih =>
++      simp only [List.flatMap_cons, List.length_append, List.length_cons, Nat.add_mul]
++      rw [constant x List.mem_cons_self, ih (fun y hy => constant y (List.mem_cons_of_mem _ hy))]
++      omega
++
++private theorem flattened_length {xs : CNF} {k : Nat}
++    (constant : ∀ x ∈ xs, x.length = k) : xs.flatten.length = xs.length * k := by
++  induction xs with
++  | nil => simp
++  | cons x xs ih =>
++      simp only [List.flatten_cons, List.length_append, List.length_cons, Nat.add_mul]
++      rw [constant x List.mem_cons_self, ih (fun y hy => constant y (List.mem_cons_of_mem _ hy))]
++      omega
++
++theorem inputSize (n : Nat) :
++    size (formula n) = (n + 1) * (n + 1) + 3 * ((pairs (pigeons n)).length * n) := by
++  have posCount : (positiveClauses n).length = n + 1 := by simp [positiveClauses, pigeons]
++  have negCount : (collisionClauses n).length = (pairs (pigeons n)).length * n := by
++    apply flatMap_length
++    intro x _
++    simp [holes]
++  have posSize : (positiveClauses n).flatten.length = (positiveClauses n).length * n := by
++    apply flattened_length
++    intro x hx
++    obtain ⟨_, _, rfl⟩ := List.mem_map.mp hx
++    simp [holes]
++  have negSize : (collisionClauses n).flatten.length = (collisionClauses n).length * 2 := by
++    apply flattened_length
++    intro x hx
++    obtain ⟨_, _, inner⟩ := List.mem_flatMap.mp hx
++    obtain ⟨_, _, rfl⟩ := List.mem_map.mp inner
++    rfl
++  simp only [size, formula, List.length_append, List.flatten_append, posSize, negSize,
++    posCount, negCount, Nat.mul_add, Nat.mul_one, Nat.mul_comm 3]
++  omega
++
++theorem var_injective_on_holes {n p q h k : Nat}
++    (hh : h < n) (hk : k < n) (eq : var n p h = var n q k) : p = q ∧ h = k := by
++  have nz : 0 < n := by omega
++  have left : var n p h / n = p := by
++    rw [var, Nat.mul_comm p n, Nat.mul_add_div nz, Nat.div_eq_of_lt hh, Nat.add_zero]
++  have right : var n q k / n = q := by
++    rw [var, Nat.mul_comm q n, Nat.mul_add_div nz, Nat.div_eq_of_lt hk, Nat.add_zero]
++  have row : p = q := left.symm.trans (eq ▸ right)
++  subst q
++  exact ⟨rfl, by unfold var at eq; omega⟩
++
++private theorem pair_mem {ps : List Nat} {p q : Nat}
++    (hp : p ∈ ps) (hq : q ∈ ps) (different : p ≠ q) :
++    (p, q) ∈ pairs ps ∨ (q, p) ∈ pairs ps := by
++  induction ps with
++  | nil => simp at hp
++  | cons x xs ih =>
++      have hpSplit := List.mem_cons.mp hp
++      have hqSplit := List.mem_cons.mp hq
++      rcases hpSplit with rfl | tailP
++      · rcases hqSplit with rfl | hq
++        · exact False.elim (different rfl)
++        · exact .inl (List.mem_append.mpr (.inl (List.mem_map.mpr ⟨q, hq, rfl⟩)))
++      · rcases hqSplit with rfl | hq
++        · exact .inr (List.mem_append.mpr (.inl (List.mem_map.mpr ⟨p, tailP, rfl⟩)))
++        · exact (ih tailP hq).imp
++            (fun h => List.mem_append.mpr (.inr h)) (fun h => List.mem_append.mpr (.inr h))
++
++def Satisfies (f : CNF) (assign : Nat → Bool) : Prop :=
++  ∀ c ∈ f, ∃ l : Literal, l ∈ c ∧ assign l.1 = l.2
++
++theorem unsatisfiable (n : Nat) (assign : Nat → Bool) : ¬ Satisfies (formula n) assign := by
++  classical
++  intro sat
++  have choiceFor (p : Nat) (hp : p ∈ pigeons n) : ∃ h ∈ holes n, assign (var n p h) = true := by
++    have clause : (holes n).map (fun h => (var n p h, true)) ∈ positiveClauses n :=
++      List.mem_map.mpr ⟨p, hp, rfl⟩
++    obtain ⟨l, hl, yes⟩ := sat _ (List.mem_append.mpr (.inl clause))
++    obtain ⟨h, hh, rfl⟩ := List.mem_map.mp hl
++    exact ⟨h, hh, yes⟩
++  let place (p : Nat) : Nat := if hp : p ∈ pigeons n then (choiceFor p hp).choose else 0
++  have occupancy (p : Nat) (hp : p ∈ pigeons n) :
++      place p ∈ holes n ∧ assign (var n p (place p)) = true := by
++    simpa [place, hp] using (choiceFor p hp).choose_spec
++  have conflict (p q h : Nat) (pair : (p, q) ∈ pairs (pigeons n))
++      (hh : h ∈ holes n) (yesP : assign (var n p h) = true)
++      (yesQ : assign (var n q h) = true) : False := by
++    have clause : [(var n p h, false), (var n q h, false)] ∈ collisionClauses n :=
++      List.mem_flatMap.mpr ⟨(p, q), pair, List.mem_map.mpr ⟨h, hh, rfl⟩⟩
++    obtain ⟨l, hl, yes⟩ := sat _ (List.mem_append.mpr (.inr clause))
++    rcases (show l = (var n p h, false) ∨ l = (var n q h, false) from by
++      simpa using hl) with rfl | rfl
++    · simp [yesP] at yes
++    · simp [yesQ] at yes
++  have different {p q : Nat} (hp : p ∈ pigeons n) (hq : q ∈ pigeons n)
++      (ne : p ≠ q) : place p ≠ place q := by
++    intro eq
++    obtain ⟨hh, yesP⟩ := occupancy p hp
++    have yesQ := (occupancy q hq).2
++    rw [← eq] at yesQ
++    rcases pair_mem hp hq ne with pair | pair
++    · exact conflict p q (place p) pair hh yesP yesQ
++    · exact conflict q p (place p) pair hh yesQ yesP
++  have nodup : ((pigeons n).map place).Nodup := by
++    rw [List.nodup_iff_pairwise_ne, List.pairwise_map]
++    apply List.Pairwise.imp_of_mem (R := (· ≠ ·)) (l := pigeons n)
++    · exact fun hp hq ne => different hp hq ne
++    · exact List.nodup_iff_pairwise_ne.mp List.nodup_range
++  have into : (pigeons n).map place ⊆ holes n := by
++    intro h hh
++    obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hh
++    exact (occupancy p hp).1
++  have impossible := nodup.length_le_of_subset into
++  simp [pigeons, holes] at impossible
++  omega
++
++/-- Line budget with input clauses counted, for comparison with sources
++    that charge both axioms and inference lines. -/
++def Budget (ordinary parts : CNF) (footprint : Clause) : Nat :=
++  ordinary.length + (parts.length + 1) * 2 ^ footprint.length
++
++def ResolutionLowerBound (n lower : Nat) : Prop :=
++  ∀ lines, PureTrace (formula n) lines → [] ∈ lines ++ formula n →
++    lower ≤ (formula n).length + lines.length
++
++theorem transfer {n lower : Nat} {ordinary parts lines : CNF} {footprint : Clause}
++    (source : ResolutionLowerBound n lower)
++    (run : BoundedReplay (formula n) ordinary parts footprint lines)
++    (empty : [] ∈ lines ++ formula n) :
++    lower - (formula n).length ≤ Budget ordinary parts footprint := by
++  obtain ⟨pure, proof, conclusion, upper⟩ := SatResolutionSlice.boundedReplayPure run empty
++  have minimum := source pure proof conclusion
++  unfold Budget
++  omega
++
++/-- The only external premise is the superpolynomial resolution lower bound
++    for this encoding. Its statement includes the input clauses in the count. -/
++def SuperpolynomialResolution : Prop :=
++  ∀ c d : Nat, ∃ n : Nat, ∃ lower : Nat,
++    c * (size (formula n) + 1) ^ d < lower ∧ ResolutionLowerBound n lower
++
++/-- Absorb the extra axiom count into one higher polynomial before applying
++    the source lower bound. The resulting replay lower bound charges only
++    ordinary conclusions and translated lines. -/
++theorem superpolynomialReplay (source : SuperpolynomialResolution) (c d : Nat) :
++    ∃ n : Nat, ∀ {ordinary parts lines : CNF} {footprint : Clause},
++      BoundedReplay (formula n) ordinary parts footprint lines →
++      [] ∈ lines ++ formula n →
++      c * (size (formula n) + 1) ^ d < Budget ordinary parts footprint := by
++  obtain ⟨n, lower, strict, boundary⟩ := source (c + 1) (d + 1)
++  refine ⟨n, ?_⟩
++  intro ordinary parts lines footprint run empty
++  have bound := transfer boundary run empty
++  let u := size (formula n) + 1
++  have upos : 1 ≤ u := by dsimp [u]; omega
++  have upow : 1 ≤ u ^ d := Nat.one_le_pow d u upos
++  have first : c * u ^ d ≤ c * (u ^ d * u) :=
++    Nat.mul_le_mul_left c (by simpa using Nat.mul_le_mul_left (u ^ d) upos)
++  have second : (formula n).length ≤ u ^ d * u :=
++    Nat.le_trans (show (formula n).length ≤ u by dsimp [u, size]; omega) (by simpa using Nat.mul_le_mul_right u upow)
++  have absorb : c * u ^ d + (formula n).length ≤ (c + 1) * u ^ (d + 1) := by
++    rw [Nat.pow_succ, Nat.add_mul, Nat.one_mul]
++    exact Nat.add_le_add first second
++  change (c + 1) * u ^ (d + 1) < lower at strict
++  change c * u ^ d < Budget ordinary parts footprint
++  omega
++
++#print axioms inputSize
++#print axioms unsatisfiable
++#print axioms transfer
++#print axioms superpolynomialReplay
++
++end SatResolutionPigeonhole
+diff --git a/research/pnp-resolution-replay/SatResolutionSlice.lean b/research/pnp-resolution-replay/SatResolutionSlice.lean
+new file mode 100644
+index 0000000..42237e9
+--- /dev/null
++++ b/research/pnp-resolution-replay/SatResolutionSlice.lean
+@@ -0,0 +1,362 @@
++import SatResolutionDag
++
++namespace SatResolutionSlice
++
++open SatResolutionCache (Literal Clause CNF renameClause restrict)
++open SatResolutionDag (Trace Step translated)
++
++private theorem Step.dependencies {available : CNF} {c : Clause}
++    (step : Step available c) :
++    ∃ needed : CNF, needed.length ≤ 2 ∧ needed ⊆ available ∧
++      ∀ f : CNF, needed ⊆ f → Step f c := by
++  cases step with
++  | @weaken d c hd sub =>
++      refine ⟨[d], by simp, ?_, fun f has => .weaken (has (by simp)) sub⟩
++      intro x hx
++      have eq : x = d := by simpa using hx
++      simpa [eq] using hd
++  | @resolve d e a b c v hd he sd se out =>
++      refine ⟨[d, e], by simp, ?_,
++        fun f has => .resolve (has (by simp)) (has (by simp)) sd se out⟩
++      intro x hx
++      rcases (show x = d ∨ x = e from by simpa using hx) with rfl | rfl
++      · exact hd
++      · exact he
++
++/-- Walk the certificate backwards from the requested conclusions. Skip an
++    inference whenever its conclusion need not be supplied at that point. -/
++theorem slice {base lines targets : CNF} (proof : Trace base lines)
++    (available : targets ⊆ lines ++ base) :
++    ∃ inputs kept : CNF, inputs ⊆ base ∧ kept.Sublist lines ∧
++      Trace inputs kept ∧ targets ⊆ kept ++ inputs := by
++  induction proof generalizing targets with
++  | nil => exact ⟨targets, [], available, .slnil, .nil, fun _ h => h⟩
++  | @add lines c _ step ih =>
++      by_cases earlier : targets ⊆ lines ++ base
++      · obtain ⟨inputs, kept, used, sub, trace, contains⟩ := ih earlier
++        exact ⟨inputs, kept, used, sub.cons c, trace, contains⟩
++      · obtain ⟨needed, _, prior, rebuild⟩ := Step.dependencies step
++        let pending := targets.filter (· != c)
++        have previous : needed ++ pending ⊆ lines ++ base := by
++          intro d hd
++          rcases List.mem_append.mp hd with mem | mem
++          · exact prior mem
++          · obtain ⟨wanted, different⟩ := List.mem_filter.mp mem
++            rcases List.mem_cons.mp (available wanted) with rfl | old
++            · simp at different
++            · exact old
++        obtain ⟨inputs, kept, used, sub, trace, contains⟩ := ih previous
++        have neededKept : needed ⊆ kept ++ inputs :=
++          fun _ h => contains (List.mem_append.mpr (.inl h))
++        refine ⟨inputs, c :: kept, used, sub.cons_cons c,
++          .add trace (rebuild _ neededKept), ?_⟩
++        intro d hd
++        by_cases eq : d = c
++        · subst d
++          exact List.mem_cons_self
++        · exact List.mem_cons_of_mem _ (contains (List.mem_append.mpr
++            (.inr (List.mem_filter.mpr ⟨hd, by simp [eq]⟩))))
++
++theorem sliceRefutation {base lines : CNF} (proof : Trace base lines)
++    (empty : [] ∈ lines ++ base) :
++    ∃ inputs kept : CNF, inputs ⊆ base ∧ kept.Sublist lines ∧
++      Trace inputs kept ∧ [] ∈ kept ++ inputs := by
++  have available : ([[]] : CNF) ⊆ lines ++ base := by
++    intro d hd
++    have eq : d = [] := by simpa using hd
++    simpa [eq] using empty
++  obtain ⟨inputs, kept, used, sub, trace, contains⟩ := slice proof available
++  exact ⟨inputs, kept, used, sub, trace, contains (by simp)⟩
++
++/-- The guard retains exactly the assigned literal occurrences in the chosen
++    original clauses. The clauses must survive the restriction. -/
++def relevantGuard (assigned : Nat → Bool) (witnesses : CNF) : Clause :=
++  witnesses.flatten.filter fun l => assigned l.1
++
++private theorem filterCover {assigned : Nat → Bool} {witnesses : CNF}
++    {e d : Clause} (member : e ∈ witnesses)
++    (sub : e.filter (fun l => !assigned l.1) ⊆ d) :
++    e ⊆ d ++ relevantGuard assigned witnesses := by
++  intro l hl
++  cases eq : assigned l.1
++  · exact List.mem_append.mpr (.inl (sub (List.mem_filter.mpr ⟨hl, by simp [eq]⟩)))
++  · exact List.mem_append.mpr (.inr (List.mem_filter.mpr
++      ⟨List.mem_flatten.mpr ⟨e, member, hl⟩, eq⟩))
++
++theorem relevantGuard_false (assigned value : Nat → Bool) (witnesses : CNF)
++    (survives : ∀ e ∈ witnesses,
++      e.any (fun l => assigned l.1 && (value l.1 == l.2)) = false)
++    {l : Literal} (mem : l ∈ relevantGuard assigned witnesses) :
++    assigned l.1 = true ∧ value l.1 ≠ l.2 := by
++  obtain ⟨allMem, fixed⟩ := List.mem_filter.mp mem
++  obtain ⟨e, he, hl⟩ := List.mem_flatten.mp allMem
++  refine ⟨fixed, ?_⟩
++  intro eq
++  have hit : e.any (fun t => assigned t.1 && (value t.1 == t.2)) = true :=
++    List.any_eq_true.mpr ⟨l, hl, by simp [fixed, eq]⟩
++  have live := survives e he
++  rw [hit] at live
++  contradiction
++
++/-- Replaying a cached certificate only requires the assigned literals
++    removed from the chosen premise matches. The guard can be strictly
++    smaller than the clause negating the whole partial assignment. -/
++theorem replayRelevant {cached available witnesses lines : CNF}
++    (assigned : Nat → Bool) (r : Nat → Nat)
++    (inScope : witnesses ⊆ available)
++    (matchesClauses : ∀ d ∈ cached, ∃ e ∈ witnesses,
++      e.filter (fun l => !assigned l.1) ⊆ renameClause r d)
++    (proof : Trace cached lines) (empty : [] ∈ lines ++ cached) :
++    Trace available
++      (relevantGuard assigned witnesses :: lines.map (translated r (relevantGuard assigned witnesses))) := by
++  apply SatResolutionDag.cacheBlock r _ _ proof empty
++  intro d hd
++  obtain ⟨e, he, sub⟩ := matchesClauses d hd
++  exact ⟨e, inScope he, filterCover he sub⟩
++
++/-- Slice the cached derivation before selecting the original clauses whose
++    assigned literals will be restored. Witnesses for discarded inputs contribute
++    no guard literals and discarded inferences generate no translated lines. -/
++theorem replaySliced {cached available lines : CNF}
++    (assigned : Nat → Bool) (r : Nat → Nat) (witness : Clause → Clause)
++    (usable : ∀ d ∈ cached, witness d ∈ available ∧
++      (witness d).filter (fun l => !assigned l.1) ⊆ renameClause r d)
++    (proof : Trace cached lines) (empty : [] ∈ lines ++ cached) :
++    ∃ inputs kept : CNF, inputs ⊆ cached ∧ kept.Sublist lines ∧
++      Trace inputs kept ∧ [] ∈ kept ++ inputs ∧
++      let g := relevantGuard assigned (inputs.map witness)
++      Trace available (g :: kept.map (translated r g)) := by
++  obtain ⟨inputs, kept, sub, subseq, trace, hasEmpty⟩ := sliceRefutation proof empty
++  refine ⟨inputs, kept, sub, subseq, trace, hasEmpty, ?_⟩
++  apply replayRelevant assigned r _ _ trace hasEmpty
++  · intro e he
++    obtain ⟨d, hd, rfl⟩ := List.mem_map.mp he
++    exact (usable d (sub hd)).1
++  · intro d hd
++    exact ⟨witness d, List.mem_map.mpr ⟨d, hd, rfl⟩, (usable d (sub hd)).2⟩
++
++/-- A match using no assigned variables yields an unconditional refutation,
++    even when the search made many assignments before finding the hit. -/
++theorem unassignedWitnesses {cached available witnesses lines : CNF}
++    (assigned : Nat → Bool) (r : Nat → Nat)
++    (inScope : witnesses ⊆ available)
++    (matchesClauses : ∀ d ∈ cached, ∃ e ∈ witnesses,
++      e.filter (fun l => !assigned l.1) ⊆ renameClause r d)
++    (noFixed : ∀ l ∈ witnesses.flatten, assigned l.1 = false)
++    (proof : Trace cached lines) (empty : [] ∈ lines ++ cached) :
++    Trace available ([] :: lines.map (translated r [])) := by
++  have cleared : relevantGuard assigned witnesses = [] := by
++    apply List.eq_nil_iff_forall_not_mem.mpr
++    intro l hl
++    have ⟨mem, fixed⟩ := List.mem_filter.mp hl
++    simp [noFixed l mem] at fixed
++  simpa only [cleared] using replayRelevant assigned r inScope matchesClauses proof empty
++
++/-- Enumerate positional sublists. Repeated literals can produce duplicates. -/
++def sublists {α : Type} : List α → List (List α)
++  | [] => [[]]
++  | x :: xs => sublists xs ++ (sublists xs).map (x :: ·)
++
++theorem sublists_length {α : Type} (xs : List α) :
++    (sublists xs).length = 2 ^ xs.length := by
++  induction xs with
++  | nil => rfl
++  | cons x xs ih => simp [sublists, ih, Nat.pow_succ, Nat.mul_two]
++
++theorem sublist_mem {α : Type} {xs ys : List α} (h : xs.Sublist ys) :
++    xs ∈ sublists ys := by
++  induction h with
++  | slnil => simp [sublists]
++  | cons x _ ih => exact List.mem_append.mpr (.inl ih)
++  | cons_cons x _ ih => exact List.mem_append.mpr (.inr (List.mem_map.mpr ⟨_, ih, rfl⟩))
++
++/-- Every translated line lies in this pool if its unguarded, renamed part
++    lies in parts and its guard is a sublist of footprint. -/
++def linePool (parts : CNF) (footprint : Clause) : CNF :=
++  (sublists footprint).flatMap fun g => parts.map (· ++ g)
++
++theorem linePool_length (parts : CNF) (footprint : Clause) :
++    (linePool parts footprint).length = parts.length * 2 ^ footprint.length := by
++  have count (guards : CNF) :
++      (guards.flatMap fun g => parts.map (· ++ g)).length = parts.length * guards.length := by
++    induction guards with
++    | nil => simp
++    | cons g gs ih => simp [ih, Nat.mul_succ, Nat.add_comm]
++  exact (count _).trans (by rw [sublists_length])
++
++theorem linePool_mem {parts : CNF} {footprint g p : Clause}
++    (body : p ∈ parts) (guard : g.Sublist footprint) : p ++ g ∈ linePool parts footprint :=
++  List.mem_flatMap.mpr ⟨g, sublist_mem guard, List.mem_map.mpr ⟨p, body, rfl⟩⟩
++
++/-- Chronological replay with an input-independent budget for the ordinary
++    conclusions and a shared pool of renamed bodies and guard literals.
++    The available clauses can include conclusions from earlier cache blocks. -/
++inductive BoundedReplay (base ordinary parts : CNF) (footprint : Clause) : CNF → Prop
++  | nil : BoundedReplay base ordinary parts footprint []
++  | ordinaryStep {earlier : CNF} {c : Clause} :
++      BoundedReplay base ordinary parts footprint earlier →
++      Step (earlier ++ base) c → c ∈ ordinary →
++      BoundedReplay base ordinary parts footprint (c :: earlier)
++  | hit {earlier cached witnesses localLines : CNF} (assigned : Nat → Bool) (r : Nat → Nat) :
++      BoundedReplay base ordinary parts footprint earlier →
++      witnesses ⊆ earlier ++ base →
++      (∀ d ∈ cached, ∃ e ∈ witnesses,
++        e.filter (fun l => !assigned l.1) ⊆ renameClause r d) →
++      Trace cached localLines → [] ∈ localLines ++ cached →
++      (relevantGuard assigned witnesses).Sublist footprint →
++      (∀ c ∈ localLines, renameClause r c ∈ parts) →
++      BoundedReplay base ordinary parts footprint
++        ((relevantGuard assigned witnesses ::
++          localLines.map (translated r (relevantGuard assigned witnesses))) ++ earlier)
++
++theorem BoundedReplay.traceAndSupport {base ordinary parts lines : CNF} {footprint : Clause}
++    (run : BoundedReplay base ordinary parts footprint lines) :
++    Trace base lines ∧ lines ⊆ ordinary ++ linePool ([] :: parts) footprint := by
++  induction run with
++  | nil => exact ⟨.nil, by simp⟩
++  | ordinaryStep _ step member ih =>
++      refine ⟨.add ih.1 step, ?_⟩
++      intro c hc
++      rcases List.mem_cons.mp hc with rfl | hc
++      · exact List.mem_append.mpr (.inl member)
++      · exact ih.2 hc
++  | hit assigned r _ inScope matchesClauses proof empty guard bodies ih =>
++      refine ⟨ih.1.append (replayRelevant assigned r inScope matchesClauses proof empty), ?_⟩
++      intro c hc
++      rcases List.mem_append.mp hc with localMem | priorMem
++      · apply List.mem_append.mpr
++        right
++        rcases List.mem_cons.mp localMem with rfl | hc
++        · exact linePool_mem (p := []) List.mem_cons_self guard
++        · obtain ⟨d, hd, rfl⟩ := List.mem_map.mp hc
++          exact linePool_mem (List.mem_cons_of_mem [] (bodies d hd)) guard
++      · exact ih.2 priorMem
++
++/-- The shared proof budget depends on relevant footprint and renamed bodies,
++    even if a search repeats exponentially many full-assignment guards. -/
++theorem boundedReplay_refutation {base ordinary parts lines : CNF} {footprint : Clause}
++    (run : BoundedReplay base ordinary parts footprint lines) (empty : [] ∈ lines ++ base) :
++    ∃ shared, Trace base shared ∧ [] ∈ shared ++ base ∧
++      shared.length ≤ ordinary.length + (parts.length + 1) * 2 ^ footprint.length := by
++  obtain ⟨trace, supported⟩ := run.traceAndSupport
++  obtain ⟨shared, proof, bound, covers⟩ := trace.boundBySupport supported
++  exact ⟨shared, proof, covers empty, by simpa [linePool_length] using bound⟩
++
++/-- Clauses are read as sets of literals. The resolvent removes every
++    occurrence of the selected pivot from each parent. -/
++def resolvent (v : Nat) (p q : Clause) : Clause :=
++  p.filter (· != (v, true)) ++ q.filter (· != (v, false))
++
++inductive PureTrace (base : CNF) : CNF → Prop
++  | nil : PureTrace base []
++  | resolve {prior : CNF} {p q : Clause} {v : Nat} :
++      PureTrace base prior → p ∈ prior ++ base → q ∈ prior ++ base →
++      (v, true) ∈ p → (v, false) ∈ q →
++      PureTrace base (resolvent v p q :: prior)
++
++private theorem pivotAbsent {p a : Clause} {l : Literal}
++    (covered : p ⊆ l :: a) (absent : l ∉ p) : p ⊆ a := by
++  intro x hx
++  rcases List.mem_cons.mp (covered hx) with rfl | rest
++  · exact False.elim (absent hx)
++  · exact rest
++
++private theorem stripPivot {p a : Clause} {l : Literal} (covered : p ⊆ l :: a) :
++    p.filter (· != l) ⊆ a := by
++  intro x hx
++  obtain ⟨hp, different⟩ := List.mem_filter.mp hx
++  rcases List.mem_cons.mp (covered hp) with rfl | rest
++  · simp at different
++  · exact rest
++
++/-- Weakening and subsuming premises add no power for refutation size.
++    Each retained line is a subclause of the original conclusion. -/
++theorem removeWeakening {base lines : CNF} (proof : Trace base lines) :
++    ∃ pure, PureTrace base pure ∧ pure.length ≤ lines.length ∧
++      ∀ d ∈ lines ++ base, ∃ e ∈ pure ++ base, e ⊆ d := by
++  induction proof with
++  | nil => exact ⟨[], .nil, by simp, fun d hd => ⟨d, hd, fun _ h => h⟩⟩
++  | @add lines c _ step ih =>
++      obtain ⟨pure, trace, len, represents⟩ := ih
++      have keep (e : Clause) (mem : e ∈ pure ++ base) (sub : e ⊆ c) :
++          ∃ later, PureTrace base later ∧ later.length ≤ (c :: lines).length ∧
++            ∀ d ∈ (c :: lines) ++ base, ∃ f ∈ later ++ base, f ⊆ d := by
++        refine ⟨pure, trace, by simp only [List.length_cons]; omega, ?_⟩
++        intro d hd
++        rcases List.mem_cons.mp hd with rfl | hd
++        · exact ⟨e, mem, sub⟩
++        · exact represents d hd
++      cases step with
++      | weaken hd sub =>
++          obtain ⟨p, hp, covered⟩ := represents _ hd
++          exact keep p hp (fun _ h => sub (covered h))
++      | @resolve d e a b c v hd he da eb out =>
++          obtain ⟨p, hp, pSub⟩ := represents _ hd
++          obtain ⟨q, hq, qSub⟩ := represents _ he
++          have left : p ⊆ (v, true) :: a := fun _ h => da (pSub h)
++          have right : q ⊆ (v, false) :: b := fun _ h => eb (qSub h)
++          by_cases hPos : (v, true) ∈ p
++          · by_cases hNeg : (v, false) ∈ q
++            · refine ⟨resolvent v p q :: pure, .resolve trace hp hq hPos hNeg,
++                by simpa only [List.length_cons] using Nat.succ_le_succ len, ?_⟩
++              intro t ht
++              rcases List.mem_cons.mp ht with rfl | ht
++              · refine ⟨_, List.mem_cons_self, ?_⟩
++                intro l hl
++                rcases List.mem_append.mp hl with hl | hl
++                · exact out (List.mem_append.mpr (.inl (stripPivot left hl)))
++                · exact out (List.mem_append.mpr (.inr (stripPivot right hl)))
++              · obtain ⟨u, hu, sub⟩ := represents t ht
++                exact ⟨u, List.mem_cons_of_mem _ hu, sub⟩
++            · exact keep q hq (fun _ h => out (List.mem_append.mpr (.inr (pivotAbsent right hNeg h))))
++          · exact keep p hp (fun _ h => out (List.mem_append.mpr (.inl (pivotAbsent left hPos h))))
++
++theorem removeWeakeningRefutation {base lines : CNF} (proof : Trace base lines)
++    (empty : [] ∈ lines ++ base) :
++    ∃ pure, PureTrace base pure ∧ pure.length ≤ lines.length ∧ [] ∈ pure ++ base := by
++  obtain ⟨pure, trace, len, covers⟩ := removeWeakening proof
++  obtain ⟨e, he, sub⟩ := covers [] empty
++  have eq : e = [] := List.eq_nil_iff_forall_not_mem.mpr fun _ h => by simpa using sub h
++  exact ⟨pure, trace, len, by simpa [eq] using he⟩
++
++theorem boundedReplayPure {base ordinary parts lines : CNF} {footprint : Clause}
++    (run : BoundedReplay base ordinary parts footprint lines) (empty : [] ∈ lines ++ base) :
++    ∃ pure, PureTrace base pure ∧ [] ∈ pure ++ base ∧
++      pure.length ≤ ordinary.length + (parts.length + 1) * 2 ^ footprint.length := by
++  obtain ⟨kept, proof, hasEmpty, bound⟩ := boundedReplay_refutation run empty
++  obtain ⟨pure, trace, len, emptyPure⟩ := removeWeakeningRefutation proof hasEmpty
++  exact ⟨pure, trace, emptyPure, Nat.le_trans len bound⟩
++
++/-- Any lower bound for pure resolution applies directly to this replay
++    budget. An external lower bound can be supplied for a particular family. -/
++theorem lowerBoundTransfers {base ordinary parts lines : CNF} {footprint : Clause}
++    (run : BoundedReplay base ordinary parts footprint lines) (empty : [] ∈ lines ++ base)
++    {lower : Nat}
++    (minimal : ∀ pure, PureTrace base pure → [] ∈ pure ++ base → lower ≤ pure.length) :
++    lower ≤ ordinary.length + (parts.length + 1) * 2 ^ footprint.length := by
++  obtain ⟨pure, proof, emptyPure, budget⟩ := boundedReplayPure run empty
++  exact Nat.le_trans (minimal pure proof emptyPure) budget
++
++/-- All replay guards in the earlier padding family can use the same empty
++    relevant guard, and one pure resolution line proves the contradiction. -/
++theorem paddedHitsCollapse (n : Nat) :
++    relevantGuard (SatResolutionDag.GuardFamily.isAssigned n)
++      (SatResolutionDag.GuardFamily.conflict n) = [] ∧
++    PureTrace (SatResolutionDag.GuardFamily.conflict n) [[]] := by
++  constructor
++  · simp [relevantGuard, SatResolutionDag.GuardFamily.conflict,
++      SatResolutionDag.GuardFamily.isAssigned]
++  · have single : PureTrace (SatResolutionDag.GuardFamily.conflict n)
++        [resolvent n [(n, true)] [(n, false)]] := by
++      apply PureTrace.resolve (v := n) (p := [(n, true)]) (q := [(n, false)]) .nil <;>
++        simp [SatResolutionDag.GuardFamily.conflict]
++    simpa [resolvent] using single
++
++#print axioms replaySliced
++#print axioms sliceRefutation
++#print axioms unassignedWitnesses
++#print axioms boundedReplayPure
++#print axioms lowerBoundTransfers
++#print axioms paddedHitsCollapse
++
++end SatResolutionSlice
+diff --git a/research/pnp-resolution-replay/check.sh b/research/pnp-resolution-replay/check.sh
+new file mode 100644
+index 0000000..b162010
+--- /dev/null
++++ b/research/pnp-resolution-replay/check.sh
+@@ -0,0 +1,11 @@
++#!/bin/sh
++set -eu
++lean=${1:-lean}
++here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
++cd "$here"
++build=$(mktemp -d "${TMPDIR:-/tmp}/pnp-replay.XXXXXX")
++trap 'rm -rf "$build"' EXIT
++for module in SatResolutionCache SatResolutionDag SatResolutionSlice SatResolutionParameters SatResolutionPigeonhole
++do
++    LEAN_PATH="$build" "$lean" --trust=0 -o "$build/$module.olean" "$here/$module.lean"
++done

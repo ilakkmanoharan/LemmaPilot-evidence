@@ -1,0 +1,51 @@
+{
+  "id": "20261209T112609Z-00facc4275cd488ba1c62e5a14103c67",
+  "observed_at": "2026-12-09T11:26:09.835438+00:00",
+  "selected": [
+    "square_parity_fork",
+    "square_and_parity"
+  ],
+  "shape": {
+    "nodes": {
+      "left_measure": "residue_measurement",
+      "left_split": "residue_cases",
+      "left_square": "square_residue",
+      "left_parity": "parity_concept",
+      "right_piece": "square_and_parity"
+    },
+    "links": {
+      "left_split.bound": "left_measure.bound",
+      "left_square.cases": "left_split.cases",
+      "left_parity.cases": "left_split.cases",
+      "right_piece.parity": "left_parity.parity"
+    },
+    "exports": {
+      "left_square": "left_square.square",
+      "left_parity": "left_parity.parity",
+      "right_joint": "right_piece.joint"
+    },
+    "open_inputs": {
+      "right_piece.square": "\u2200 n : Nat, SquareResidue n"
+    },
+    "outputs": {
+      "left_square": "\u2200 n : Nat, SquareResidue n",
+      "left_parity": "\u2200 n : Nat, ParityCases n",
+      "right_joint": "\u2200 n : Nat, SquareResidue n \u2227 ParityCases n"
+    },
+    "branch_points": [
+      "left_split"
+    ],
+    "join_points": []
+  },
+  "checker": [
+    "lean"
+  ],
+  "source": "namespace LemmaPilotPieces\n\ndef SmallResidue (n : Nat) : Prop := n % 4 < 4\n\ndef ResidueCases (n : Nat) : Prop :=\n  n % 4 = 0 \u2228 n % 4 = 1 \u2228 n % 4 = 2 \u2228 n % 4 = 3\n\ndef SquareResidue (n : Nat) : Prop := (n * n) % 4 = 0 \u2228 (n * n) % 4 = 1\n\ndef ParityCases (n : Nat) : Prop := n % 2 = 0 \u2228 n % 2 = 1\n\nend LemmaPilotPieces\n\nopen LemmaPilotPieces\n\nnamespace LemmaPilotFit\nset_option linter.defProp false\n\ndef node_0 (input_0 : \u2200 n : Nat, SquareResidue n) : \u2200 n : Nat, SmallResidue n := by\n  exact ((fun n => Nat.mod_lt n (by decide) : \u2200 n : Nat, SmallResidue n))\ndef node_1 (input_0 : \u2200 n : Nat, SquareResidue n) : \u2200 n : Nat, ResidueCases n := by\n  exact (fun (bound : \u2200 n : Nat, SmallResidue n) => ((by\n    intro n\n    have h : n % 4 < 4 := bound n\n    unfold ResidueCases\n    omega : \u2200 n : Nat, ResidueCases n))) (node_0 input_0)\ndef node_2 (input_0 : \u2200 n : Nat, SquareResidue n) : \u2200 n : Nat, SquareResidue n := by\n  exact (fun (cases : \u2200 n : Nat, ResidueCases n) => ((by\n    intro n\n    unfold SquareResidue\n    rw [Nat.mul_mod n n 4]\n    rcases cases n with h | h | h | h <;> rw [h] <;> decide : \u2200 n : Nat, SquareResidue n))) (node_1 input_0)\ndef node_3 (input_0 : \u2200 n : Nat, SquareResidue n) : \u2200 n : Nat, ParityCases n := by\n  exact (fun (cases : \u2200 n : Nat, ResidueCases n) => ((by\n    intro n\n    have h : ResidueCases n := cases n\n    unfold ResidueCases at h\n    unfold ParityCases\n    omega : \u2200 n : Nat, ParityCases n))) (node_1 input_0)\ndef node_4 (input_0 : \u2200 n : Nat, SquareResidue n) : \u2200 n : Nat, SquareResidue n \u2227 ParityCases n := by\n  exact (fun (square : \u2200 n : Nat, SquareResidue n) (parity : \u2200 n : Nat, ParityCases n) => ((fun n => \u27e8square n, parity n\u27e9 : \u2200 n : Nat, SquareResidue n \u2227 ParityCases n))) (input_0) (node_3 input_0)\ndef export_left_square (input_0 : \u2200 n : Nat, SquareResidue n) : \u2200 n : Nat, SquareResidue n := node_2 input_0\ndef export_left_parity (input_0 : \u2200 n : Nat, SquareResidue n) : \u2200 n : Nat, ParityCases n := node_3 input_0\ndef export_right_joint (input_0 : \u2200 n : Nat, SquareResidue n) : \u2200 n : Nat, SquareResidue n \u2227 ParityCases n := node_4 input_0\nend LemmaPilotFit\n#print axioms LemmaPilotFit.node_0\n#print axioms LemmaPilotFit.node_1\n#print axioms LemmaPilotFit.node_2\n#print axioms LemmaPilotFit.node_3\n#print axioms LemmaPilotFit.node_4\n#print axioms LemmaPilotFit.export_left_square\n#print axioms LemmaPilotFit.export_left_parity\n#print axioms LemmaPilotFit.export_right_joint\n",
+  "source_sha256": "b00c9c575de580422f31a923f0c27ad0163c5028aaed53f0136fa69b5071e28e",
+  "status": "verified",
+  "axioms": [
+    "Quot.sound",
+    "propext"
+  ],
+  "diagnostics": "Fit.lean:19:12: warning: Variable name `input_0` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _input_0\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n'LemmaPilotFit.node_0' does not depend on any axioms\n'LemmaPilotFit.node_1' depends on axioms: [propext, Quot.sound]\n'LemmaPilotFit.node_2' depends on axioms: [propext, Quot.sound]\n'LemmaPilotFit.node_3' depends on axioms: [propext, Quot.sound]\n'LemmaPilotFit.node_4' depends on axioms: [propext, Quot.sound]\n'LemmaPilotFit.export_left_square' depends on axioms: [propext, Quot.sound]\n'LemmaPilotFit.export_left_parity' depends on axioms: [propext, Quot.sound]\n'LemmaPilotFit.export_right_joint' depends on axioms: [propext, Quot.sound]\n"
+}

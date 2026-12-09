@@ -1,0 +1,31 @@
+{
+  "kind": "group",
+  "description": "Composition of fourth_speed_case_providers and any_fourth_with_three_bounded.",
+  "composed_from": [
+    "fourth_speed_case_providers",
+    "any_fourth_with_three_bounded"
+  ],
+  "nodes": {
+    "left_anchor": "anchor_fourteen",
+    "left_fast": "fast_fourth_strip",
+    "left_moderate": "moderate_fourth_band",
+    "left_small": "small_fourth_band",
+    "left_exceptional": "exceptional_fourth_certificate",
+    "right_piece": "any_fourth_with_three_bounded"
+  },
+  "links": {
+    "right_piece.anchor": "left_anchor.anchor",
+    "right_piece.fast": "left_fast.fast",
+    "right_piece.moderate": "left_moderate.moderate",
+    "right_piece.small": "left_small.small",
+    "right_piece.exceptional": "left_exceptional.exceptional"
+  },
+  "exports": {
+    "left_anchor": "left_anchor.anchor",
+    "left_fast": "left_fast.fast",
+    "left_moderate": "left_moderate.moderate",
+    "left_small": "left_small.small",
+    "left_exceptional": "left_exceptional.exceptional",
+    "right_witness": "right_piece.witness"
+  }
+}

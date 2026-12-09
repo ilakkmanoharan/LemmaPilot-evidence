@@ -1,0 +1,9 @@
+{
+  "kind": "measurement",
+  "description": "An exact endpoint certificate beyond the three-bounded-extra theorem. The endpoint is 77/380 on the speed-20 grid.",
+  "inputs": {},
+  "outputs": {"certificate": "OutsideBoundedThreeProbe"},
+  "terms": {
+    "certificate": "by\n  refine ⟨20, by decide, 77, by decide, by decide, ?_⟩\n  decide"
+  }
+}

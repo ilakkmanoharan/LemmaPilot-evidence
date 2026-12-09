@@ -1,0 +1,14 @@
+{
+  "kind": "lemma",
+  "description": "Adapts the existing large-speed theorem to a nonempty list and returns a unit-circle witness after adding a faster speed.",
+  "sources": [
+    "large_speed_extension.lean#extend"
+  ],
+  "inputs": {},
+  "outputs": {
+    "slack": "ListSlackTransfer"
+  },
+  "terms": {
+    "slack": "by\n  intro vs d M c hne hM hV hbound hc hsep seed\n  obtain ⟨t, ht, hclear⟩ := seed\n  let ι := {v : ℕ // v ∈ vs}\n  letI : Nonempty ι := by\n    cases vs with\n    | nil => exact (hne rfl).elim\n    | cons v tail => exact ⟨⟨v, by simp⟩⟩\n  let speed (i : ι) : ℝ := (i.val : ℝ)\n  obtain ⟨L, R, hL, hLR, hall⟩ := LonelyRunner.LargeSpeedSlack.extend speed M d c (1/19) t\n    hM hV (fun i => ⟨Nat.cast_nonneg _, hbound _ i.property⟩)\n    (by norm_num) (by norm_num) hc ht (fun i => hclear _ i.property) (by linarith)\n  obtain ⟨hold, hnew⟩ := hall L ⟨le_rfl, hLR.le⟩\n  refine ⟨L, hL, ?_⟩\n  intro v hv\n  rw [dist_zero_right, UnitAddCircle.norm_eq]\n  rcases List.mem_append.1 hv with hv | hv\n  · exact (hold ⟨v,hv⟩ (round (L*(v : ℝ)))).le\n  · have he : v = d := by simpa using hv\n    subst v\n    exact (hnew (round (L*(d : ℝ)))).le"
+  }
+}

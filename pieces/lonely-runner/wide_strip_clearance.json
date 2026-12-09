@@ -1,0 +1,14 @@
+{
+  "kind": "measurement",
+  "description": "Checks that every integer speed in 1–16 or 20–32 clears the same time strip.",
+  "sources": [
+    "grid_sampling.lean#clears_band"
+  ],
+  "inputs": {},
+  "outputs": {
+    "strip": "WideStripClearance"
+  },
+  "terms": {
+    "strip": "strip_clearance_wide"
+  }
+}

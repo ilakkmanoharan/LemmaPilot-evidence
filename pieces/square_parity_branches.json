@@ -1,0 +1,13 @@
+{
+  "kind": "group",
+  "description": "Two independent consumers with open case inputs. Attach both to a shared case split to build a fork.",
+  "nodes": {
+    "square": "square_residue",
+    "parity": "parity_concept"
+  },
+  "links": {},
+  "exports": {
+    "square": "square.square",
+    "parity": "parity.parity"
+  }
+}

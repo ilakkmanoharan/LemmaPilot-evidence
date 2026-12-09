@@ -1,0 +1,11 @@
+{
+  "kind": "lemma",
+  "description": "Reuses the within-lap fourth-speed rounding lemma with the narrower strip and cutoff 400.",
+  "inputs": {},
+  "outputs": {
+    "moderate": "ShiftedModerate"
+  },
+  "terms": {
+    "moderate": "by\n  intro m d hm hd hs\n  have hmP : 0 < m := by linarith\n  have hdP : 0 < d := by linarith\n  have hmI : 1/m ≤ 1/1018 := (div_le_iff₀ hmP).2 (by linarith)\n  have hdI : 1/d ≤ 1/400 := (div_le_iff₀ hdP).2 (by linarith)\n  exact LonelyRunner.GridSampling.moderate_fourth_band_with_left hm (by linarith)\n    (by norm_num) (by linarith) hs"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "kind": "group",
+  "description": "Reuses the anchored fourth-speed geometry and supplies widened strip and exceptional endpoint certificates.",
+  "nodes": {
+    "anchor": "anchor_fourteen",
+    "fast": "fast_fourth_strip",
+    "moderate": "moderate_fourth_band",
+    "small": "small_fourth_band",
+    "geometry": "common_strip_fourth_geometry",
+    "strip": "wide_strip_clearance",
+    "exception": "wide_strip_fourth18"
+  },
+  "links": {
+    "geometry.anchor": "anchor.anchor",
+    "geometry.fast": "fast.fast",
+    "geometry.moderate": "moderate.moderate",
+    "geometry.small": "small.small"
+  },
+  "exports": {
+    "transfer": "geometry.transfer",
+    "strip": "strip.strip",
+    "exception": "exception.exception"
+  }
+}

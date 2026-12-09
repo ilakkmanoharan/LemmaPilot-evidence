@@ -1,0 +1,16 @@
+{
+  "kind": "proof",
+  "description": "Lifts a family of modular residue certificates to true unit-circle distances.",
+  "sources": [
+    "consecutive_grid_certificate.lean#sound"
+  ],
+  "inputs": {
+    "residues": "ResidueFamily"
+  },
+  "outputs": {
+    "witnesses": "WitnessFamily"
+  },
+  "terms": {
+    "witnesses": "fun k => LonelyRunner.ConsecutiveGridCertificate.sound (residues k)"
+  }
+}

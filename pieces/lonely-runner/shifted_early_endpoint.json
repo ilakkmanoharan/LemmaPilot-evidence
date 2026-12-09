@@ -1,0 +1,11 @@
+{
+  "kind": "measurement",
+  "description": "Checks the endpoint 1/323 for block start 1018 and extras 19, 38, 57, 17.",
+  "inputs": {},
+  "outputs": {
+    "certificate": "ShiftedEarlyCertificate"
+  },
+  "terms": {
+    "certificate": "by\n  refine ⟨17, by decide, 1, by decide, by decide, ?_⟩\n  decide"
+  }
+}

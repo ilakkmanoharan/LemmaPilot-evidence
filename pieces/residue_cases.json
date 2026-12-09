@@ -1,0 +1,13 @@
+{
+  "kind": "lemma",
+  "description": "Turns a strict residue bound into an exhaustive four-case split.",
+  "inputs": {
+    "bound": "\u2200 n : Nat, SmallResidue n"
+  },
+  "outputs": {
+    "cases": "\u2200 n : Nat, ResidueCases n"
+  },
+  "terms": {
+    "cases": "by\n  intro n\n  have h : n % 4 < 4 := bound n\n  unfold ResidueCases\n  omega"
+  }
+}

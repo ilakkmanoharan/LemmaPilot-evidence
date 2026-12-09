@@ -1,0 +1,14 @@
+{
+  "kind": "measurement",
+  "description": "Uses a kernel-checked endpoint row for all widened strip speeds and fourth speed 18 at each of 350 exceptional starts.",
+  "sources": [
+    "wider_extras_certificates.lean#fourth18_certificate"
+  ],
+  "inputs": {},
+  "outputs": {
+    "exception": "WideStripException"
+  },
+  "terms": {
+    "exception": "by\n  intro m a b c hm hhi hsmall\n  obtain ⟨n,q,hcert⟩ := LonelyRunner.WiderExtras.fourth18_certificate m a b c hm hhi hsmall\n  exact LonelyRunner.ConsecutiveGridCertificate.sound hcert"
+  }
+}

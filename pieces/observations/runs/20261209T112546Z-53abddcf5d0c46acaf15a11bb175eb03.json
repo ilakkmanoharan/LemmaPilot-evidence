@@ -1,0 +1,42 @@
+{
+  "id": "20261209T112546Z-53abddcf5d0c46acaf15a11bb175eb03",
+  "observed_at": "2026-12-09T11:25:46.171470+00:00",
+  "selected": [
+    "square_parity_diamond"
+  ],
+  "shape": {
+    "nodes": {
+      "measure": "residue_measurement",
+      "split": "residue_cases",
+      "square": "square_residue",
+      "parity": "parity_concept",
+      "join": "square_and_parity"
+    },
+    "links": {
+      "split.bound": "measure.bound",
+      "square.cases": "split.cases",
+      "parity.cases": "split.cases",
+      "join.square": "square.square",
+      "join.parity": "parity.parity"
+    },
+    "exports": {
+      "joint": "join.joint"
+    },
+    "open_inputs": {},
+    "outputs": {
+      "joint": "\u2200 n : Nat, SquareResidue n \u2227 ParityCases n"
+    }
+  },
+  "checker": [
+    "lean"
+  ],
+  "source": "namespace LemmaPilotPieces\n\ndef SmallResidue (n : Nat) : Prop := n % 4 < 4\n\ndef ResidueCases (n : Nat) : Prop :=\n  n % 4 = 0 \u2228 n % 4 = 1 \u2228 n % 4 = 2 \u2228 n % 4 = 3\n\ndef SquareResidue (n : Nat) : Prop := (n * n) % 4 = 0 \u2228 (n * n) % 4 = 1\n\ndef ParityCases (n : Nat) : Prop := n % 2 = 0 \u2228 n % 2 = 1\n\nend LemmaPilotPieces\n\nopen LemmaPilotPieces\n\nnamespace LemmaPilotFit\n\ndef node_0 : \u2200 n : Nat, SmallResidue n := by\n  exact (fun n => Nat.mod_lt n (by decide))\ndef node_1 : \u2200 n : Nat, ResidueCases n := by\n  exact (fun (bound : \u2200 n : Nat, SmallResidue n) => (by\n    intro n\n    have h : n % 4 < 4 := bound n\n    unfold ResidueCases\n    omega)) (node_0)\ndef node_2 : \u2200 n : Nat, SquareResidue n := by\n  exact (fun (cases : \u2200 n : Nat, ResidueCases n) => (by\n    intro n\n    unfold SquareResidue\n    rw [Nat.mul_mod n n 4]\n    rcases cases n with h | h | h | h <;> rw [h] <;> decide)) (node_1)\ndef node_3 : \u2200 n : Nat, ParityCases n := by\n  exact (fun (cases : \u2200 n : Nat, ResidueCases n) => (by\n    intro n\n    have h : ResidueCases n := cases n\n    unfold ResidueCases at h\n    unfold ParityCases\n    omega)) (node_1)\ndef node_4 : \u2200 n : Nat, SquareResidue n \u2227 ParityCases n := by\n  exact (fun (square : \u2200 n : Nat, SquareResidue n) (parity : \u2200 n : Nat, ParityCases n) => (fun n => \u27e8square n, parity n\u27e9)) (node_2) (node_3)\ndef export_joint : \u2200 n : Nat, SquareResidue n \u2227 ParityCases n := node_4\nend LemmaPilotFit\n#print axioms LemmaPilotFit.node_0\n#print axioms LemmaPilotFit.node_1\n#print axioms LemmaPilotFit.node_2\n#print axioms LemmaPilotFit.node_3\n#print axioms LemmaPilotFit.node_4\n#print axioms LemmaPilotFit.export_joint\n",
+  "source_sha256": "0394f0eb68ed7b03888e928d0d2fd2be5e3d7bbd97245bd5a084303ac8915e18",
+  "status": "rejected",
+  "axioms": [
+    "Quot.sound",
+    "propext",
+    "sorryAx"
+  ],
+  "diagnostics": "Fit.lean:18:0: warning: Definition `node_0` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`\nFit.lean:20:0: warning: Definition `node_1` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`\nFit.lean:26:0: warning: Definition `node_2` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`\nFit.lean:32:0: warning: Definition `node_3` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`\nFit.lean:40:100: error: Invalid `\u27e8...\u27e9` notation: The expected type of this term could not be determined\nFit.lean:40:2: error: Type mismatch\n  (fun square parity n => ?m.4) node_2 node_3\nhas type\n  (n : ?m.7 node_2 node_3) \u2192 ?m.8 node_2 node_3 n\nbut is expected to have type\n  \u2200 (n : Nat), SquareResidue n \u2227 ParityCases n\nFit.lean:41:0: warning: Definition `export_joint` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`\n'LemmaPilotFit.node_0' does not depend on any axioms\n'LemmaPilotFit.node_1' depends on axioms: [propext, Quot.sound]\n'LemmaPilotFit.node_2' depends on axioms: [propext, Quot.sound]\n'LemmaPilotFit.node_3' depends on axioms: [propext, Quot.sound]\n'LemmaPilotFit.node_4' depends on axioms: [sorryAx]\n'LemmaPilotFit.export_joint' depends on axioms: [sorryAx]\n"
+}

@@ -1,0 +1,27 @@
+{
+  "kind": "group",
+  "description": "Composition of window_and_measurement and window_consumers.",
+  "composed_from": [
+    "window_and_measurement",
+    "window_consumers"
+  ],
+  "nodes": {
+    "left_extend": "large_speed_extension",
+    "left_ceil": "closed_interval_sampling",
+    "right_point": "window_to_point",
+    "right_circle": "point_to_circle",
+    "right_grid": "window_to_fine_grids"
+  },
+  "links": {
+    "right_circle.point": "right_point.point",
+    "right_point.window": "left_extend.window",
+    "right_grid.window": "left_extend.window",
+    "right_grid.sample": "left_ceil.sample"
+  },
+  "exports": {
+    "left_window": "left_extend.window",
+    "left_sample": "left_ceil.sample",
+    "right_circle": "right_circle.circle",
+    "right_grids": "right_grid.grids"
+  }
+}

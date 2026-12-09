@@ -1,0 +1,18 @@
+{
+  "kind": "proof",
+  "description": "Joins an interval-producing theorem and a grid sampler to give strict witnesses on all sufficiently fine grids.",
+  "sources": [
+    "grid_sampling.lean",
+    "large_speed_extension.lean"
+  ],
+  "inputs": {
+    "window": "IntervalTransfer",
+    "sample": "IntervalSampling"
+  },
+  "outputs": {
+    "grids": "FineGridTransfer"
+  },
+  "terms": {
+    "grids": "by\n  intro m v M V c δ hM hV hv hδ hhalf hc hsep seed\n  obtain ⟨L, R, hL, hLR, hall⟩ := window m v M V c δ hM hV hv hδ hhalf hc hsep seed\n  have hspan : 0 < R-L := sub_pos.mpr hLR\n  refine ⟨1/(R-L), div_pos one_pos hspan, ?_⟩\n  intro q hq\n  have hqpos : 0 < q := (div_pos one_pos hspan).trans_le hq\n  have hwidth : 1/q ≤ R-L := (div_le_iff₀ hqpos).2 (by\n    have h := (div_le_iff₀ hspan).1 hq\n    simpa [mul_comm] using h)\n  obtain ⟨a, ha, hmem⟩ := sample L R q hL hqpos hwidth\n  exact ⟨a, ha, hall _ hmem⟩"
+  }
+}

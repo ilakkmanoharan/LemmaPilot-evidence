@@ -1,0 +1,14 @@
+{
+  "kind": "lemma",
+  "description": "Existing nearest-grid rounding certificate for the prescribed pair-sum denominator, given the explicit rounding margin.",
+  "sources": [
+    "grid_rounding.lean#LonelyRunner.GridRounding.extend_at_pair_sum"
+  ],
+  "inputs": {},
+  "outputs": {
+    "pair": "PairSumTransfer"
+  },
+  "terms": {
+    "pair": "LonelyRunner.GridRounding.extend_at_pair_sum"
+  }
+}

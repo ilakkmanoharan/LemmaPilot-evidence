@@ -1,0 +1,14 @@
+{
+  "kind": "measurement",
+  "description": "The extra speeds 1, 2, 3, and 19 clear 1/19 throughout [1/18, 1/17].",
+  "sources": [
+    "grid_sampling.lean#clears_band"
+  ],
+  "inputs": {},
+  "outputs": {
+    "free": "FixedFreeWindow"
+  },
+  "terms": {
+    "free": "by\n  intro t ht v hv\n  obtain ⟨hl, hr⟩ := ht\n  simp only [List.mem_cons, List.not_mem_nil, or_false] at hv\n  rw [dist_zero_right, UnitAddCircle.norm_eq]\n  rcases hv with rfl | rfl | rfl | rfl\n  · refine LonelyRunner.GridSampling.clears_band (k := 0) (x := t * ((1:ℕ):ℝ)) ?_ ?_ (round _) <;>\n      norm_num at * <;> linarith\n  · refine LonelyRunner.GridSampling.clears_band (k := 0) (x := t * ((2:ℕ):ℝ)) ?_ ?_ (round _) <;>\n      norm_num at * <;> linarith\n  · refine LonelyRunner.GridSampling.clears_band (k := 0) (x := t * ((3:ℕ):ℝ)) ?_ ?_ (round _) <;>\n      norm_num at * <;> linarith\n  · refine LonelyRunner.GridSampling.clears_band (k := 1) (x := t * ((19:ℕ):ℝ)) ?_ ?_ (round _) <;>\n      norm_num at * <;> linarith"
+  }
+}

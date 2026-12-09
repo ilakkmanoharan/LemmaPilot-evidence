@@ -1,0 +1,35 @@
+{
+  "kind": "group",
+  "description": "Composition of full_strip_providers and full_strip_unrestricted_fourth.",
+  "composed_from": [
+    "full_strip_providers",
+    "full_strip_unrestricted_fourth"
+  ],
+  "nodes": {
+    "left_anchor": "anchor_fourteen",
+    "left_fast": "fast_fourth_strip",
+    "left_moderate": "moderate_fourth_band",
+    "left_small": "small_fourth_band",
+    "left_geometry": "common_strip_fourth_geometry",
+    "left_strip": "full_strip_measurement",
+    "left_exception": "full_strip_fourth18",
+    "left_classification": "full_strip_classification",
+    "right_piece": "full_strip_unrestricted_fourth"
+  },
+  "links": {
+    "left_geometry.anchor": "left_anchor.anchor",
+    "left_geometry.fast": "left_fast.fast",
+    "left_geometry.moderate": "left_moderate.moderate",
+    "left_geometry.small": "left_small.small",
+    "left_strip.classification": "left_classification.classification",
+    "right_piece.transfer": "left_geometry.transfer",
+    "right_piece.strip": "left_strip.strip",
+    "right_piece.exception": "left_exception.exception"
+  },
+  "exports": {
+    "left_transfer": "left_geometry.transfer",
+    "left_strip": "left_strip.strip",
+    "left_exception": "left_exception.exception",
+    "right_witness": "right_piece.witness"
+  }
+}

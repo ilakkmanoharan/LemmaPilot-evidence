@@ -1,0 +1,447 @@
+commit fbb7fbe093347747cf5dca1aba5daf493ce57d4e
+Author:     ilakkmanoharan <28582192+ilakkmanoharan@users.noreply.github.com>
+AuthorDate: Sat Dec 5 11:45:43 2026 -0600
+Commit:     ilakkmanoharan <28582192+ilakkmanoharan@users.noreply.github.com>
+CommitDate: Sat Dec 5 11:45:43 2026 -0600
+
+    Check high-girth Tseitin cache collisions
+
+diff --git a/research/pnp-resolution-replay/README.md b/research/pnp-resolution-replay/README.md
+index 5bf16ba..c55eb6b 100644
+--- a/research/pnp-resolution-replay/README.md
++++ b/research/pnp-resolution-replay/README.md
+@@ -314,3 +314,14 @@ decompositions.
+ This is a Lean formalization of the restricted decomposition approach.
+ For prior algorithms based on primal, dual, and incidence decompositions,
+ see [Samer and Szeider, Algorithms for Propositional Model Counting](https://www.ac.tuwien.ac.at/files/pub/SamerSzeider10.pdf).
++
++`SatTseitinGirth.lean` proves that two assignments to the same fixed
++edges give identical labelled residual charges exactly when their
++disagreement has even degree at each vertex. It checks that a fixed
++k-edge set below the minimum nonempty even-support size has exactly
++2^k labelled charge vectors, and that closed walks have zero boundary.
++In the fixed 32-vertex cubic fixture, the two constant histories on a
++six-cycle produce identical CNFs after unit propagation. The independent
++script `girth_fixture.py` (NetworkX 3.2+ and NumPy) checks girth six,
++root asymmetry and connectedness of the surviving residual.
++These results leave the adaptive renaming-cache lower bound open.
+diff --git a/research/pnp-resolution-replay/SatTseitinGirth.lean b/research/pnp-resolution-replay/SatTseitinGirth.lean
+new file mode 100644
+index 0000000..4bfa48e
+--- /dev/null
++++ b/research/pnp-resolution-replay/SatTseitinGirth.lean
+@@ -0,0 +1,214 @@
++import SatTseitinCache
++
++namespace SatTseitinGirth
++
++open SatTseitinCache
++
++/-- Edges on which the two assignments differ, in the original order. -/
++def disagreement {V : Type} : List (Edge V) → List Bool → List Bool → List (Edge V)
++  | e :: es, x :: xs, y :: ys =>
++    if x == y then disagreement es xs ys else e :: disagreement es xs ys
++  | _, _, _ => []
++
++theorem disagreement_sublist {V : Type} (es : List (Edge V)) (xs ys : List Bool) :
++    (disagreement es xs ys).Sublist es := by
++  induction es generalizing xs ys with
++  | nil => exact .slnil
++  | cons e es ih =>
++    cases xs with
++    | nil => exact List.nil_sublist _
++    | cons x xs =>
++      cases ys with
++      | nil => exact List.nil_sublist _
++      | cons y ys =>
++        by_cases h : x = y
++        · simpa [disagreement, h] using (ih xs ys).cons e
++        · simpa [disagreement, h] using (ih xs ys).cons_cons e
++
++theorem disagreement_empty {V : Type} {es : List (Edge V)} {xs ys : List Bool}
++    (hx : xs.length = es.length) (hy : ys.length = es.length)
++    (empty : disagreement es xs ys = []) : xs = ys := by
++  induction es generalizing xs ys with
++  | nil => simp_all
++  | cons e es ih =>
++    cases xs with
++    | nil => simp at hx
++    | cons x xs =>
++      cases ys with
++      | nil => simp at hy
++      | cons y ys =>
++        by_cases h : x = y
++        · subst y
++          exact congrArg (x :: ·) (ih (by simpa using hx) (by simpa using hy)
++            (by simpa [disagreement] using empty))
++        · simp [disagreement, h] at empty
++
++/-- The boundary of the disagreement is the XOR of the two boundaries. -/
++theorem disagreement_parity {V : Type} [DecidableEq V] (es : List (Edge V))
++    {xs ys : List Bool} (hx : xs.length = es.length) (hy : ys.length = es.length)
++    (v : V) :
++    parity (allBits (disagreement es xs ys) true) v =
++      xor (parity (es.zip xs) v) (parity (es.zip ys) v) := by
++  induction es generalizing xs ys with
++  | nil => rfl
++  | cons e es ih =>
++    cases xs with
++    | nil => simp at hx
++    | cons x xs =>
++      cases ys with
++      | nil => simp at hy
++      | cons y ys =>
++        have tail := ih (by simpa using hx) (by simpa using hy)
++        have keep (a b c : Bool) : xor (xor a b) (xor a c) = xor b c := by
++          cases a <;> cases b <;> cases c <;> rfl
++        have flipLeft (a b c : Bool) : xor a (xor b c) = xor (xor a b) c := by
++          cases a <;> cases b <;> cases c <;> rfl
++        have flipRight (a b c : Bool) : xor a (xor b c) = xor b (xor a c) := by
++          cases a <;> cases b <;> cases c <;> rfl
++        have consParity (e : Edge V) (bit : Bool) (fixed : List (Edge V × Bool)) :
++            parity ((e, bit) :: fixed) v = xor (bit && hit e v) (parity fixed v) := rfl
++        simp only [allBits] at tail
++        cases x <;> cases y
++        · simpa [disagreement, allBits, consParity] using tail
++        · simpa [disagreement, allBits, consParity, tail] using
++            flipRight (hit e v) (parity (es.zip xs) v) (parity (es.zip ys) v)
++        · simpa [disagreement, allBits, consParity, tail] using
++            flipLeft (hit e v) (parity (es.zip xs) v) (parity (es.zip ys) v)
++        · simpa [disagreement, allBits, consParity, tail] using
++            (keep (hit e v) (parity (es.zip xs) v) (parity (es.zip ys) v)).symm
++
++def EvenSupport {V : Type} [DecidableEq V] (es : List (Edge V)) : Prop :=
++  ∀ v, parity (allBits es true) v = false
++
++theorem charge_collision_iff {V : Type} [DecidableEq V] {es : List (Edge V)}
++    (charge : V → Bool) {xs ys : List Bool} (hx : xs.length = es.length)
++    (hy : ys.length = es.length) :
++    chargeAfter charge (es.zip xs) = chargeAfter charge (es.zip ys) ↔
++      EvenSupport (disagreement es xs ys) := by
++  unfold EvenSupport
++  rw [funext_iff]
++  simp only [chargeAfter, disagreement_parity es hx hy]
++  constructor <;> intro h v <;> have eq := h v <;>
++    cases hc : charge v <;> cases h₁ : parity (es.zip xs) v <;>
++    cases h₂ : parity (es.zip ys) v <;> simp_all
++
++/-- The cycle-space distance is at least g when every nonempty
++zero-boundary edge sublist has length at least g. -/
++def EvenSupportDistanceAtLeast {V : Type} [DecidableEq V] (graph : List (Edge V))
++    (g : Nat) : Prop :=
++  ∀ support, support.Sublist graph → support ≠ [] → EvenSupport support →
++    g ≤ support.length
++
++theorem collision_requires_distance {V : Type} [DecidableEq V]
++    {graph es : List (Edge V)} {g : Nat} (distance : EvenSupportDistanceAtLeast graph g)
++    (inside : es.Sublist graph) (charge : V → Bool)
++    {xs ys : List Bool} (hx : xs.length = es.length) (hy : ys.length = es.length)
++    (different : xs ≠ ys)
++    (same : chargeAfter charge (es.zip xs) = chargeAfter charge (es.zip ys)) :
++    g ≤ (disagreement es xs ys).length :=
++  distance _ ((disagreement_sublist es xs ys).trans inside)
++    (fun empty => different (disagreement_empty hx hy empty))
++    ((charge_collision_iff charge hx hy).mp same)
++
++theorem below_distance_injective {V : Type} [DecidableEq V]
++    {graph es : List (Edge V)} {g : Nat} (distance : EvenSupportDistanceAtLeast graph g)
++    (inside : es.Sublist graph) (short : es.length < g) (charge : V → Bool)
++    {xs ys : List Bool} (hx : xs.length = es.length) (hy : ys.length = es.length)
++    (same : chargeAfter charge (es.zip xs) = chargeAfter charge (es.zip ys)) :
++    xs = ys := by
++  by_cases h : xs = ys
++  · exact h
++  · have lower := collision_requires_distance distance inside charge hx hy h same
++    have upper := (disagreement_sublist es xs ys).length_le
++    omega
++
++theorem below_distance_count {V : Type} [DecidableEq V]
++    {graph es : List (Edge V)} {g : Nat} (distance : EvenSupportDistanceAtLeast graph g)
++    (inside : es.Sublist graph) (short : es.length < g) (charge : V → Bool) :
++    (labelledCharges es charge).Nodup ∧
++      (labelledCharges es charge).length = 2 ^ es.length := by
++  refine ⟨?_, by simp [labelledCharges, SatResolutionDag.GuardFamily.assignments_length]⟩
++  rw [labelledCharges, List.nodup_iff_pairwise_ne, List.pairwise_map]
++  apply (List.nodup_iff_pairwise_ne.mp
++    (SatResolutionDag.GuardFamily.assignments_nodup _)).imp
++  intro x y different same
++  have words := below_distance_injective distance inside short charge
++    (by simp) (by simp) same
++  apply different
++  funext i
++  have atIndex := congrArg (fun l : List Bool => l[i.val]?) words
++  simpa using atIndex
++
++/-- The list of consecutive edges along a vertex walk. -/
++def walkEdges {V : Type} (start : V) : List V → List (Edge V)
++  | [] => []
++  | next :: rest => (start, next) :: walkEdges next rest
++
++def walkEnd {V : Type} (start : V) : List V → V
++  | [] => start
++  | next :: rest => walkEnd next rest
++
++theorem walk_boundary {V : Type} [DecidableEq V] (start : V) (rest : List V) (v : V) :
++    parity (allBits (walkEdges start rest) true) v = hit (start, walkEnd start rest) v := by
++  induction rest generalizing start with
++  | nil =>
++    change false = xor (decide (start = v)) (decide (start = v))
++    cases decide (start = v) <;> rfl
++  | cons next rest ih =>
++    change xor (hit (start,next) v) (parity (allBits (walkEdges next rest) true) v) =
++      hit (start, walkEnd next rest) v
++    rw [ih]
++    have cancel (a b c : Bool) : xor (xor a b) (xor b c) = xor a c := by
++      cases a <;> cases b <;> cases c <;> rfl
++    exact cancel _ _ _
++
++theorem closed_walk_even {V : Type} [DecidableEq V] (start : V) (rest : List V)
++    (closed : walkEnd start rest = start) : EvenSupport (walkEdges start rest) := by
++  intro v
++  rw [walk_boundary, closed]
++  simp [hit]
++
++/-- A fixed cubic 32-vertex fixture used in the paired CNF trace. -/
++def fixtureEdges : List (Edge Nat) :=
++  [(0,8), (0,23), (0,29), (1,15), (1,24), (1,29), (2,7), (2,21),
++    (2,30), (3,4), (3,8), (3,16), (4,6), (4,19), (5,6), (5,9),
++    (5,31), (6,25), (7,11), (7,22), (8,18), (9,27), (9,28), (10,14),
++    (10,22), (10,24), (11,12), (11,23), (12,15), (12,28), (13,16), (13,21),
++    (13,28), (14,17), (14,26), (15,31), (16,31), (17,23), (17,30), (18,20),
++    (18,25), (19,20), (19,30), (20,27), (21,24), (22,27), (25,26), (26,29)]
++
++def fixtureCycle : List (Edge Nat) :=
++  [(3,4), (4,6), (5,6), (5,31), (16,31), (3,16)]
++
++def fixtureSpokes : List (Edge Nat) :=
++  [(4,19), (6,25), (5,9), (15,31), (3,8), (13,16)]
++
++def fixtureEncode (edges : List (Edge Nat)) : FruchtCNF :=
++  (List.range 32).flatMap fun v => parityCNF (edges.filter fun e => hit e v) (v == 0)
++
++def fixtureHistory (bit : Bool) : Option FruchtCNF := do
++  let f := cnfAssign (fixtureEncode fixtureEdges) ((3,4), bit)
++  let f ← forcedAssign (cnfAssign f ((4,6), bit)) ((4,19), false)
++  let f ← forcedAssign (cnfAssign f ((5,6), bit)) ((6,25), false)
++  let f ← forcedAssign (cnfAssign f ((5,31), bit)) ((5,9), false)
++  let f ← forcedAssign (cnfAssign f ((16,31), bit)) ((15,31), false)
++  let f ← forcedAssign (cnfAssign f ((3,16), bit)) ((3,8), false)
++  forcedAssign f ((13,16), false)
++
++def fixtureResidual : FruchtCNF :=
++  fixtureEncode (fixtureEdges.filter fun e => !(fixtureCycle ++ fixtureSpokes).contains e)
++
++theorem fixtureCNFCollision (bit : Bool) :
++    fixtureHistory bit = some fixtureResidual := by
++  cases bit <;> decide
++
++theorem fixtureResidualStable :
++    fixtureResidual.all (fun c => decide (2 ≤ c.length)) = true := by
++  decide
++
++#print axioms charge_collision_iff
++#print axioms below_distance_count
++#print axioms closed_walk_even
++#print axioms fixtureCNFCollision
++
++end SatTseitinGirth
+diff --git a/research/pnp-resolution-replay/check.sh b/research/pnp-resolution-replay/check.sh
+index 028a9c6..bc6b50e 100644
+--- a/research/pnp-resolution-replay/check.sh
++++ b/research/pnp-resolution-replay/check.sh
+@@ -5,7 +5,7 @@ here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+ cd "$here"
+ build=$(mktemp -d "${TMPDIR:-/tmp}/pnp-replay.XXXXXX")
+ trap 'rm -rf "$build"' EXIT
+-for module in SatResolutionCache SatResolutionDag SatResolutionSlice SatResolutionParameters SatResolutionPigeonhole SatResolutionCritical SatResolutionRestriction SatResolutionStrong SatResolutionRup SatResolutionRupAdditions SatResolutionDrat SatResolutionCook SatNeuralCache SatRenamingCache SatAdaptiveCache SatCacheFrontier SatTseitinCache SatLogWidth
++for module in SatResolutionCache SatResolutionDag SatResolutionSlice SatResolutionParameters SatResolutionPigeonhole SatResolutionCritical SatResolutionRestriction SatResolutionStrong SatResolutionRup SatResolutionRupAdditions SatResolutionDrat SatResolutionCook SatNeuralCache SatRenamingCache SatAdaptiveCache SatCacheFrontier SatTseitinCache SatLogWidth SatTseitinGirth
+ do
+     LEAN_PATH="$build" "$lean" --trust=0 -o "$build/$module.olean" "$here/$module.lean"
+ done
+diff --git a/research/pnp-resolution-replay/girth_fixture.py b/research/pnp-resolution-replay/girth_fixture.py
+new file mode 100644
+index 0000000..ff50061
+--- /dev/null
++++ b/research/pnp-resolution-replay/girth_fixture.py
+@@ -0,0 +1,49 @@
++"""Check the fixed cubic fixture independently with NetworkX and NumPy."""
++import itertools
++
++import networkx as nx
++import numpy as np
++
++EDGES = (
++    (0, 8), (0, 23), (0, 29), (1, 15), (1, 24), (1, 29), (2, 7), (2, 21),
++    (2, 30), (3, 4), (3, 8), (3, 16), (4, 6), (4, 19), (5, 6), (5, 9),
++    (5, 31), (6, 25), (7, 11), (7, 22), (8, 18), (9, 27), (9, 28), (10, 14),
++    (10, 22), (10, 24), (11, 12), (11, 23), (12, 15), (12, 28), (13, 16),
++    (13, 21), (13, 28), (14, 17), (14, 26), (15, 31), (16, 31), (17, 23),
++    (17, 30), (18, 20), (18, 25), (19, 20), (19, 30), (20, 27), (21, 24),
++    (22, 27), (25, 26), (26, 29),
++)
++CYCLE = ((3, 4), (4, 6), (5, 6), (5, 31), (16, 31), (3, 16))
++
++
++def signatures(edges):
++    vectors = set()
++    for bits in itertools.product((False, True), repeat=len(edges)):
++        odd = {0}
++        for edge, bit in zip(edges, bits):
++            if bit:
++                odd.symmetric_difference_update(edge)
++        vectors.add(tuple(sorted(odd)))
++    return len(vectors)
++
++
++def main():
++    graph = nx.Graph(EDGES)
++    assert len(graph) == 32 and set(dict(graph.degree()).values()) == {3}
++    assert nx.is_connected(graph) and nx.girth(graph) == 6
++    automorphisms = sum(1 for _ in nx.algorithms.isomorphism.GraphMatcher(graph, graph).isomorphisms_iter())
++    assert automorphisms == 1
++    prefix_count, cycle_count = signatures(CYCLE[:-1]), signatures(CYCLE)
++    assert prefix_count == cycle_count == 32
++    remaining = set(EDGES) - set(CYCLE) - {
++        (4, 19), (6, 25), (5, 9), (15, 31), (3, 8), (13, 16)
++    }
++    assert nx.is_connected(nx.Graph(remaining)) and len(remaining) == 36
++    second = np.linalg.eigvalsh(nx.to_numpy_array(graph))[-2]
++    print(f"32 vertices; 48 edges; girth 6; automorphisms {automorphisms}; second eigenvalue {second:.6f}")
++    print(f"5-edge prefix: {prefix_count}/32 signatures; 6-edge cycle: {cycle_count}/64 signatures")
++    print("Lean trace's residual: one connected component on 26 non-isolated vertices, 36 edges")
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/research/pnp-resolution-replay/high-girth-tseitin/high-girth-tseitin-cache.pdf b/research/pnp-resolution-replay/high-girth-tseitin/high-girth-tseitin-cache.pdf
+new file mode 100644
+index 0000000..61f43c5
+Binary files /dev/null and b/research/pnp-resolution-replay/high-girth-tseitin/high-girth-tseitin-cache.pdf differ
+diff --git a/research/pnp-resolution-replay/high-girth-tseitin/high-girth-tseitin-explainer.mp4 b/research/pnp-resolution-replay/high-girth-tseitin/high-girth-tseitin-explainer.mp4
+new file mode 100644
+index 0000000..160d77c
+Binary files /dev/null and b/research/pnp-resolution-replay/high-girth-tseitin/high-girth-tseitin-explainer.mp4 differ
+diff --git a/research/pnp-resolution-replay/high-girth-tseitin/high-girth-tseitin-explainer.vtt b/research/pnp-resolution-replay/high-girth-tseitin/high-girth-tseitin-explainer.vtt
+new file mode 100644
+index 0000000..412b59b
+--- /dev/null
++++ b/research/pnp-resolution-replay/high-girth-tseitin/high-girth-tseitin-explainer.vtt
+@@ -0,0 +1,40 @@
++WEBVTT
++
++00:00:00.000 --> 00:00:03.717
++A Tseitin formula places a parity equation at every vertex.
++
++00:00:04.117 --> 00:00:09.412
++During SAT search, branches can reuse an answer when they leave the same residual formula.
++
++00:00:09.812 --> 00:00:13.988
++Set an edge to true, and the required parity flips at both endpoints.
++
++00:00:14.388 --> 00:00:18.344
++To compare two branches, mark only the edges on which their assignments differ.
++
++00:00:18.744 --> 00:00:20.968
++Inside a path, two changes cancel.
++
++00:00:21.368 --> 00:00:23.381
++At either end, one change remains.
++
++00:00:23.781 --> 00:00:29.414
++Lean verifies that two labelled charge vectors coincide exactly when all disagreement degrees are even.
++
++00:00:29.814 --> 00:00:35.884
++In a cubic asymmetric test graph, the first five cycle edges give thirty-two different charge vectors.
++
++00:00:36.284 --> 00:00:40.034
++All six edges give thirty-two vectors across sixty-four assignments.
++
++00:00:40.434 --> 00:00:44.593
++Two of those histories reach the same connected C N F after unit propagation.
++
++00:00:44.993 --> 00:00:48.238
++High girth protects labelled charges on small fixed cuts.
++
++00:00:48.638 --> 00:00:55.634
++A general lower bound also needs many surviving states and distinct keys after component splitting and renaming.
++
++00:00:56.034 --> 00:00:58.148
++The all-policy bound remains open.
+diff --git a/research/pnp-resolution-replay/high-girth-tseitin/manuscript.md b/research/pnp-resolution-replay/high-girth-tseitin/manuscript.md
+new file mode 100644
+index 0000000..2c451fc
+--- /dev/null
++++ b/research/pnp-resolution-replay/high-girth-tseitin/manuscript.md
+@@ -0,0 +1,52 @@
++# High Girth and Cache Collisions in Tseitin Search
++
++**Ilakkuvaselvi Manoharan** · [ORCID 0009-0008-8073-5416](https://orcid.org/0009-0008-8073-5416)
++
++Research note · December 5, 2026
++
++## Abstract
++
++We study residual caching in exact SAT search on Tseitin formulas, with unit propagation, component decomposition, and sign-preserving renaming. Two assignments to the same fixed edge set leave identical labelled charges exactly when their disagreement has even degree at every vertex. Lean checks this equivalence and proves that all assignments on a fixed set of k edges yield 2^k labelled charge vectors when k is below the minimum nonzero cycle-space weight. A 32-vertex asymmetric cubic fixture of girth six has two distinct CNF search histories that reach an identical connected residual after unit propagation. Lean checks both traces. An exponential key lower bound against every adaptive splitter remains open.
++
++## 1. Tseitin states and the cache model
++
++Let G = (V, E) be a finite simple graph. Associate a Boolean variable with every edge and a charge c(v) with every vertex v. At v, require the XOR of the incident variables to equal c(v). The truth-table CNF of each equation excludes every parity-violating assignment at that vertex. An odd total charge makes the conjunction unsatisfiable since every edge occurs twice in the XOR of all equations.
++
++Fix the edges in a subset F of E to a bit vector a. The remaining graph is G − F, and the charge is c XOR ∂_F a, where ∂_F is the binary vertex-edge incidence map. A true fixed edge flips the charges at both endpoints. A solver can split the residual CNF into components and may identify components by sign-preserving renaming and reordering clauses and literals. We analyze labelled charges and check two concrete CNF traces.
++
++## 2. Exact collision criterion
++
++**Theorem 1.** On a common fixed edge set F, two assignments leave the same labelled charges exactly when the edges on which they differ have even degree at every vertex.
++
++**Proof.** Subtract the two updated charge vectors over the binary field. The original charge cancels, leaving ∂_F(a XOR b). At each vertex this is the parity of the incident disagreement edges. Equality holds exactly when all these parities vanish.
++
++The disagreement lies in the binary cycle space. Every nonempty even simple graph contains a cycle: the last vertex of a longest simple path has positive even degree and a second neighbor earlier on the path. Conversely, every cycle has even degree at every vertex. Thus the minimum nonzero cycle-space weight is the girth g. A forest has no nonempty even support.
++
++**Corollary 2.** Fix k < g edges. All 2^k assignments give different labelled charges. On a shortest cycle at k = g, its all-zero and all-one assignments give identical charges. Even for larger fixed sets, a pair of assignments with fewer than g disagreements cannot collide.
++
++Lean verifies the collision equivalence on edge lists, the minimum disagreement under the even-support distance hypothesis, the exact count below that distance, and the zero boundary of closed walks. The graph argument above identifies the checked distance hypothesis with ordinary girth for simple graphs.
++
++## 3. Fixed cuts, expansion, and adaptive search
++
++For a prescribed F there is an exact count beyond the girth threshold. Let κ(F) count the components of (V, F), including isolated vertices. The incidence-map image has 2^(|V| − κ(F)) elements. Every image vector has even parity on each component. Conversely, choose a spanning forest and set each leaf edge to match the target degree parity at its leaf. Remove that leaf and adjust its parent. The final root condition holds by even parity of the component target. This realizes every even target and proves the count. Lean checks leaf-pivot injectivity for a supplied forest order. The full rank count here is a mathematical derivation.
++
++At maximum degree d, at least 2|F|/d vertices are incident to F, and a nontrivial component contributes at least half its vertices to the rank. Thus the rank is at least |F|/d, giving exponentially many labelled possibilities at a prescribed linear-size cut. The Moore bound gives g = O(log |V|) for fixed-degree regular graphs of degree at least three, so the collision-free guarantee up to girth yields only a polynomial-size count [2].
++
++Expansion controls a separate quantity. If every vertex set U of at most half the vertices has at least h|U| boundary edges, deleting k < h|V|/2 edges leaves a unique component with more than half the vertices. Otherwise summing the component boundaries gives h|V| ≤ 2k. Its complement has at most k/h vertices because all its boundary edges were deleted. This argument counts propagation deletions too. A large component alone gives no count of live branches or renaming-distinct keys. Previous Tseitin lower bounds for regular resolution and OBDDs concern different proof models [1].
++
++## 4. An asymmetric cubic fixture
++
++The companion script checks a fixed connected graph on 32 vertices and 48 edges. Its girth is six, its only automorphism is the identity, and its second-largest adjacency eigenvalue is approximately 2.453119. The spectral measurement is numerical and applies to this finite graph.
++
++Put the odd charge at vertex 0. Take the cycle (3, 4, 6, 5, 31, 16, 3). Fixing its first five edges gives 32 distinct labelled charge vectors. Fixing all six gives 32 vectors among 64 assignments. The histories setting all six edges to zero or all six to one force the same six spokes false and reach exactly the same labelled CNF. Lean checks each CNF assignment and verifies that every forced assignment is backed by its unit clause. The final CNF has no units or empty clauses. The companion script checks that the corresponding graph has one nonempty component with 36 edges on 26 vertices.
++
++## 5. What remains for an all-policy lower bound
++
++A lower bound must count states actually submitted to the cache after propagation and decomposition. A prescribed cut may be avoided by adaptive splitting. Even when a large component survives, its possible charge vectors may collapse under renaming or disappear when a different component settles the branch. Root asymmetry controls automorphisms of the input graph. The relevant symmetries for the cache concern the surviving residual graphs, and cycle-space equality can merge histories even with fixed names. The present results leave the exponential all-policy cache bound and P versus NP open.
++
++## Reproduction and references
++
++- [Lean sources and kernel checker](https://github.com/ilakkmanoharan/LemmaPilot/pull/2). Use Lean 4.33.1 with the repository checker. Relevant declarations include charge_collision_iff, below_distance_count, closed_walk_even, and fixtureCNFCollision.
++- [LemmaPilot P = NP research page](https://ilakk-manoharan.vercel.app/projects/lemmapilot/p-versus-np).
++- [1] Dmitry Itsykson, Artur Riazanov, and Petr Smirnov. [Tight Bounds for Tseitin Formulas](https://doi.org/10.4230/LIPIcs.SAT.2022.6). SAT 2022.
++- [2] Pedro Paredes. [Spectrum Preserving Short Cycle Removal on Regular Graphs](https://doi.org/10.4230/LIPIcs.STACS.2021.55). STACS 2021.
+diff --git a/research/pnp-resolution-replay/high-girth-tseitin/write-up.md b/research/pnp-resolution-replay/high-girth-tseitin/write-up.md
+new file mode 100644
+index 0000000..9403395
+--- /dev/null
++++ b/research/pnp-resolution-replay/high-girth-tseitin/write-up.md
+@@ -0,0 +1,14 @@
++# What high girth buys a Tseitin cache
++
++A Tseitin formula places a parity constraint at every vertex. Setting an edge to true flips the required parity at its two endpoints. Two assignments to the same fixed edges leave exactly the same labelled charges when their differing edges touch each vertex an even number of times. Lean checks both directions.
++
++Fix any k edges, with k smaller than the length of the shortest cycle. There are exactly 2^k distinct labelled charge vectors. A full cycle shows why the threshold matters: flipping its edges toggles each cycle vertex twice.
++
++We tried this on a 32-vertex asymmetric cubic graph with girth six. Its five-edge cycle prefix gave 32 different labelled charge vectors. On the full six-edge cycle, 64 assignments gave 32 vectors. Lean checked that the all-zero and all-one histories, with six forced spoke assignments, reached the same connected CNF. The equality holds with the original variable names and clause order.
++
++Every adaptive splitter would have to reach enough surviving components, and those components would have to retain distinct keys under renaming, for this approach to prove an all-policy lower bound. The fixed-edge result supplies an exact local count. The general cache bound and P = NP remain open.
++
++[Read the paper on SciLayer](https://sci-layer.vercel.app/articles/high-girth-tseitin-cache)
++· [Download the paper](high-girth-tseitin-cache.pdf)
++· [Watch the explainer](high-girth-tseitin-explainer.mp4)
++· [English captions](high-girth-tseitin-explainer.vtt)

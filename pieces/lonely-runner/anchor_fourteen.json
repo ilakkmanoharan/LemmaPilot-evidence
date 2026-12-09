@@ -1,0 +1,14 @@
+{
+  "kind": "lemma",
+  "description": "Anchors the first consecutive speed at a lap boundary offset and retains clearance as speed increases by at most 13.",
+  "sources": [
+    "grid_sampling.lean#anchor_fourteen"
+  ],
+  "inputs": {},
+  "outputs": {
+    "anchor": "AnchorFourteen"
+  },
+  "terms": {
+    "anchor": "fun L R m δ => LonelyRunner.GridSampling.anchor_fourteen"
+  }
+}

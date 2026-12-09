@@ -1,0 +1,19 @@
+{
+  "kind": "proof",
+  "description": "Applies the shared fourth-speed geometry to three speeds from the maximal strip set and any positive fourth speed.",
+  "sources": [
+    "grid_sampling.lean",
+    "wider_extras_certificates.lean"
+  ],
+  "inputs": {
+    "transfer": "FourthCaseGeometry",
+    "strip": "FullStripClearance",
+    "exception": "FullStripException"
+  },
+  "outputs": {
+    "witness": "FullStripAnyFourth"
+  },
+  "terms": {
+    "witness": "transfer LonelyRunner.WiderExtras.FullStripSpeed strip exception"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "group",
+  "description": "The modulus measurement feeds the residue case splitter.",
+  "nodes": {
+    "measure": "residue_measurement",
+    "split": "residue_cases"
+  },
+  "links": {
+    "split.bound": "measure.bound"
+  },
+  "exports": {
+    "cases": "split.cases"
+  }
+}

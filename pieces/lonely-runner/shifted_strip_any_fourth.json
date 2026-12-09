@@ -1,0 +1,17 @@
+{
+  "kind": "proof",
+  "description": "Joins the shifted strip with fast, moderate, and finite cases for an unrestricted positive fourth speed.",
+  "inputs": {
+    "anchor": "AnchorFourteen",
+    "strip": "ShiftedStripClearance",
+    "fast": "ShiftedFast",
+    "moderate": "ShiftedModerate",
+    "small": "ShiftedSmall"
+  },
+  "outputs": {
+    "witness": "ShiftedAnyFourth"
+  },
+  "terms": {
+    "witness": "by\n  intro m a b c d hm hsmall hd\n  have hmR : (3069 : ℝ) ≤ m := by exact_mod_cast hm\n  have hmP : (0 : ℝ) < m := by linarith\n  have hdP : (0 : ℝ) < d := by exact_mod_cast hd\n  have hmI : 1/(m : ℝ) ≤ 1/3069 := (div_le_iff₀ hmP).2 (by linarith)\n  have assemble (t : ℝ) (ht : t ∈ Set.Icc ((20:ℝ)/361) (9/152))\n      (hb : ∀ j : ℕ, j < 14 → ∀ z : ℤ, (1:ℝ)/19 ≤ |t*(m+(j : ℝ))-z|)\n      (hf : ∀ z : ℤ, (1:ℝ)/19 ≤ |t*(d : ℝ)-z|) :\n      LonelyRunner.ConsecutiveGridCertificate.CircleWitness\n        (LonelyRunner.ConsecutiveGridCertificate.block m a b c d) := by\n    refine ⟨t, (by norm_num : (0:ℝ) ≤ 20/361).trans ht.1, ?_⟩\n    intro v hv\n    rw [dist_zero_right, UnitAddCircle.norm_eq]\n    change v ∈ List.range' m 14 ++ [a,b,c,d] at hv\n    rcases List.mem_append.1 hv with hv | hv\n    · obtain ⟨j, hj, rfl⟩ := List.mem_range'.1 hv\n      push_cast\n      simpa using hb j hj (round (t*(m+j)))\n    · have hv' : v ∈ [a,b,c] ++ [d] := hv\n      rcases List.mem_append.1 hv' with h | h\n      · exact strip v (hsmall v h) t ht _\n      · have he : v = d := by simpa using h\n        subst v\n        exact hf _\n  by_cases hFast : 16*((m : ℝ)+13) ≤ 19*(d : ℝ)\n  · obtain ⟨t,ht,hb,hf⟩ := fast m d (by linarith) hFast\n    exact assemble t ht hb hf\n  have getBand : ∃ L R : ℝ, ∃ k : ℕ, (20:ℝ)/361 ≤ L ∧ R ≤ 9/152 ∧\n      1/(m : ℝ) ≤ R-L ∧ ((k : ℝ)+1/19)/(d : ℝ) ≤ L ∧ R ≤ ((k : ℝ)+18/19)/(d : ℝ) := by\n    by_cases hMod : 400 ≤ d\n    · have hmodR : (400 : ℝ) ≤ d := by exact_mod_cast hMod\n      exact moderate m d (by linarith) hmodR (le_of_lt (not_le.mp hFast))\n    · obtain ⟨L,R,k,hL,hR,hw,hl,hr⟩ := small d hd (not_le.mp hMod)\n      exact ⟨L,R,k,hL,hR,hmI.trans hw,hl,hr⟩\n  obtain ⟨L,R,k,hL,hR,hw,hl,hr⟩ := getBand\n  obtain ⟨t, ht, hb⟩ := anchor L R m (1/19) hmP (by norm_num)\n    (((div_le_iff₀ hmP).2 (by linarith [hmR])).trans hL) (by linarith) hw\n  refine assemble t ⟨hL.trans ht.1, ht.2.trans hR⟩ hb ?_\n  intro z\n  apply LonelyRunner.GridSampling.clears_band (k := (k : ℤ))\n  · push_cast\n    exact (div_le_iff₀ hdP).1 (hl.trans ht.1)\n  · have h := (le_div_iff₀ hdP).1 (ht.2.trans hr)\n    push_cast\n    linarith"
+  }
+}

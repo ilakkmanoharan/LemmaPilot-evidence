@@ -1,0 +1,8 @@
+{
+  "kind": "proof",
+  "description": "One-sided modular shifts for a single divisible speed that is maximal. Requires the maximum and singleton hypotheses separately.",
+  "sources": ["collapsed_prime_shell.lean#singleton_maximal"],
+  "inputs": {},
+  "outputs": {"witness": "SingletonMaximalPrimeShell"},
+  "terms": {"witness": "fun p m z i hm hc hP hD hM hS => LonelyRunner.CollapsedPrimeShell.singleton_maximal hm hc z i hP hD hM hS"}
+}

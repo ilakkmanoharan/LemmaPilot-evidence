@@ -1,0 +1,19 @@
+{
+  "kind": "group",
+  "description": "The anchor and four complementary fourth-speed cases, with certificate arithmetic isolated from the geometry.",
+  "nodes": {
+    "anchor": "anchor_fourteen",
+    "fast": "fast_fourth_strip",
+    "moderate": "moderate_fourth_band",
+    "small": "small_fourth_band",
+    "exceptional": "exceptional_fourth_certificate"
+  },
+  "links": {},
+  "exports": {
+    "anchor": "anchor.anchor",
+    "fast": "fast.fast",
+    "moderate": "moderate.moderate",
+    "small": "small.small",
+    "exceptional": "exceptional.exceptional"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "group",
+  "description": "Independent window and sampling providers, exposing both interfaces.",
+  "nodes": {
+    "extend": "large_speed_extension",
+    "ceil": "closed_interval_sampling"
+  },
+  "links": {},
+  "exports": {
+    "window": "extend.window",
+    "sample": "ceil.sample"
+  }
+}

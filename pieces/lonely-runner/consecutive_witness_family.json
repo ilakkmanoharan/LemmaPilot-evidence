@@ -1,0 +1,19 @@
+{
+  "kind": "group",
+  "description": "Composition of consecutive_residue_family and consecutive_residues_to_circle.",
+  "composed_from": [
+    "consecutive_residue_family",
+    "consecutive_residues_to_circle"
+  ],
+  "nodes": {
+    "left_piece": "consecutive_residue_family",
+    "right_piece": "consecutive_residues_to_circle"
+  },
+  "links": {
+    "right_piece.residues": "left_piece.residues"
+  },
+  "exports": {
+    "left_residues": "left_piece.residues",
+    "right_witnesses": "right_piece.witnesses"
+  }
+}

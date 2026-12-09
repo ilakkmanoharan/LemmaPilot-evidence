@@ -1,0 +1,11 @@
+{
+  "kind": "measurement",
+  "description": "Kernel-checks the 399 small fourth-speed bands against width 1/3069.",
+  "inputs": {},
+  "outputs": {
+    "small": "ShiftedSmall"
+  },
+  "terms": {
+    "small": "LonelyRunner.ShiftedStrip.small_band"
+  }
+}

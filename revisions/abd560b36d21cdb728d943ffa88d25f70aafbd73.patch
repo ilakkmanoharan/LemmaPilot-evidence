@@ -1,0 +1,378 @@
+commit abd560b36d21cdb728d943ffa88d25f70aafbd73
+Author:     ilakkuvaselvi manoharan <ilakkmanoharan2026@ilakkuvaselvis-MacBook-Air.local>
+AuthorDate: Sat Dec 5 14:26:47 2026 -0600
+Commit:     ilakkuvaselvi manoharan <ilakkmanoharan2026@ilakkuvaselvis-MacBook-Air.local>
+CommitDate: Sat Dec 5 14:26:47 2026 -0600
+
+    Bound SAT checker bit cost and benchmark branching decompositions
+
+diff --git a/research/pnp-resolution-replay/BenchmarkBranchingChecker.lean b/research/pnp-resolution-replay/BenchmarkBranchingChecker.lean
+new file mode 100644
+index 0000000..a29b3a5
+--- /dev/null
++++ b/research/pnp-resolution-replay/BenchmarkBranchingChecker.lean
+@@ -0,0 +1,40 @@
++import SatIndexedJoin
++
++open SatLogWidth
++
++def branchingTree (shared privateCount : Nat) (unsat : Bool) : Tree :=
++  let common := (List.range shared).map (· + 1)
++  let rec build : Nat → Nat → Tree
++    | 0, _ => .empty
++    | depth + 1, i =>
++      let locals := (List.range privateCount).map (fun v => shared + i * privateCount + v + 1)
++      let placed : CNF := locals.zipIdx.map fun (v, j) =>
++        [((j + i) % shared + 1, true), (v, true)]
++      let units : CNF :=
++        if i == 1 then [[(1, true)]]
++        else if i == 2 && unsat then [[(1, false)]] else []
++      .node (common ++ locals) (placed ++ units) (build depth (2*i)) (build depth (2*i+1))
++  build 3 1
++
++def medianBranchNs (call : Unit → Bool) : IO Nat := do
++  let mut times := []
++  for _ in [0:3] do
++    let start ← IO.monoNanosNow
++    unless call () do
++      throw (IO.userError "unexpected SAT or checker result")
++    let stop ← IO.monoNanosNow
++    times := (stop - start) :: times
++  return (times.mergeSort)[1]!
++
++def main : IO Unit := do
++  IO.println "separator,bag,nodes,sat,checker_ns,scan_with_checker_ns,trie_with_checker_ns"
++  for (s,p) in [(4,1),(6,1),(8,1),(8,3),(10,1),(10,2),(12,1)] do
++    for unsat in [false,true] do
++      let t := branchingTree s p unsat
++      let f := formula t
++      let cap := s+p
++      let answer := !unsat
++      let checker ← medianBranchNs (fun () => checkDecomposition f t cap)
++      let scans ← medianBranchNs (fun () => checkedSAT f t cap == some answer)
++      let trie ← medianBranchNs (fun () => checkedIndexedSAT f t cap == some answer)
++      IO.println s!"{s},{width t},{nodes t},{answer},{checker},{scans},{trie}"
+diff --git a/research/pnp-resolution-replay/README.md b/research/pnp-resolution-replay/README.md
+index 22a98e7..a1f3db4 100644
+--- a/research/pnp-resolution-replay/README.md
++++ b/research/pnp-resolution-replay/README.md
+@@ -416,3 +416,49 @@ do not establish a general speed ordering or an unrestricted SAT bound.
+ **Plan.** Formalize the checker's complete cost ledger, then benchmark
+ branching tree shapes and independently vary bag size, separator size and
+ feasible table density.
++
++### Checker bit-cost bound and branching decompositions
++
++**Result.** [SatCheckerCost.lean](SatCheckerCost.lean) reserves token
++operations for coverage, parent-child overlap, sibling overlap, support
++reconstruction, clause permutation, width and formula reconstruction.
++It checks that a membership scan visits at most one cell per entry plus
++its terminal test. For the permutation check, it proves an upper bound
++on both scans per placed clause while the remaining input cannot grow.
++Each clause comparison has at most the placed clause length plus its
++terminal step. The tree ledger has at most quadratic local cost at each
++node. Lean proves at most `48*(n+1)^3` token operations in the resulting
++ledger when both structural sizes are at most n. For an explicit encoding
++of at most n bits, each token operation is charged at most `c*(n+1)` bit
++operations, giving `48*c*(n+1)^4`. The reserve includes some scans that
++short-circuit on invalid certificates.
++
++The native Lean benchmark uses full binary trees with seven nonempty bags
++and eight empty children. Every branch carries a common separator. Private
++variables enlarge the bags independently. All 14 SAT and UNSAT cases
++matched the expected answer in both solvers, with separators of 4–12 and
++bags of 5–13 variables. Both solver timings include certificate validation.
++The checker column is validation alone. Each figure is the median of
++three runs on one machine.
++
++| Separator | Bag | Case | Checker (ms) | Scan with checker (ms) | Trie with checker (ms) |
++| ---: | ---: | --- | ---: | ---: | ---: |
++| 10 | 12 | SAT | 0.004 | 388.260 | 13.072 |
++| 10 | 12 | UNSAT | 0.004 | 255.248 | 11.628 |
++| 12 | 13 | SAT | 0.004 | 3176.828 | 37.684 |
++| 12 | 13 | UNSAT | 0.004 | 2006.030 | 30.991 |
++
++Reproduce using `./benchmark-branching.sh /path/to/lean /path/to/leanc`.
++See [raw data](branching-checker-benchmark.csv) and the
++[Lean generator](BenchmarkBranchingChecker.lean).
++
++**Boundary.** The formal result bounds the explicitly defined bit-cost
++ledger over a supplied encoding. It does not verify a parser, Lean's native
++compiler, or hardware latency. The branching benchmark uses a single
++common separator and synthetic clauses. The checker and solver results
++remain conditional on being supplied a sufficiently narrow valid
++decomposition for the polynomial SAT claim.
++
++**Plan.** Measure cases with different edge separators and more variable
++table density, then verify encoding and decoding and connect the checker
++and index ledgers to one machine-level cost specification.
+diff --git a/research/pnp-resolution-replay/SatCheckerCost.lean b/research/pnp-resolution-replay/SatCheckerCost.lean
+new file mode 100644
+index 0000000..3d976ca
+--- /dev/null
++++ b/research/pnp-resolution-replay/SatCheckerCost.lean
+@@ -0,0 +1,209 @@
++import SatDecompositionChecker
++
++namespace SatLogWidth
++
++/-- Count clause headers as well as literals, including empty clauses. -/
++def cnfCells : CNF → Nat
++  | [] => 0
++  | c :: rest => 1 + c.length + cnfCells rest
++
++/-- Structural input cells, counting the empty children explicitly. -/
++def treeCells : Tree → Nat
++  | .empty => 1
++  | .node b f l r => treeCells l + treeCells r + (1 + b.length + cnfCells f)
++
++theorem clauseCount_le_cells (f : CNF) : f.length ≤ cnfCells f := by
++  induction f with
++  | nil => decide
++  | cons c rest ih => simp only [cnfCells, List.length_cons]; omega
++
++theorem literalCount_le_cells (f : CNF) (c : List (Nat × Bool)) (hc : c ∈ f) :
++    c.length ≤ cnfCells f := by
++  induction f with
++  | nil => simp at hc
++  | cons h rest ih =>
++    rcases List.mem_cons.mp hc with rfl | hc
++    · simp only [cnfCells]; omega
++    · have bound := ih hc
++      simp only [cnfCells]
++      omega
++
++theorem support_le_cells (t : Tree) : (support t).length ≤ treeCells t := by
++  induction t with
++  | empty => decide
++  | node b f l r il ir =>
++    simp only [support, List.length_append, treeCells]
++    omega
++
++theorem cnfCells_append (a b : CNF) : cnfCells (a ++ b) = cnfCells a + cnfCells b := by
++  induction a with
++  | nil => simp [cnfCells]
++  | cons c rest ih => simp [cnfCells, ih, Nat.add_assoc]
++
++theorem placedCells_le (t : Tree) : cnfCells (formula t) ≤ treeCells t := by
++  induction t with
++  | empty => decide
++  | node b f l r il ir =>
++    simp only [formula, cnfCells_append, treeCells]
++    omega
++
++/-- Tests performed by a short-circuit membership scan. -/
++def memberVisits (v : Nat) : List Nat → Nat
++  | [] => 1
++  | x :: xs => if v == x then 1 else 1 + memberVisits v xs
++
++theorem memberVisits_le (v : Nat) (xs : List Nat) :
++    memberVisits v xs ≤ xs.length + 1 := by
++  induction xs with
++  | nil => simp [memberVisits]
++  | cons x xs ih =>
++    simp only [memberVisits, List.length_cons]
++    split <;> omega
++
++def overlapSlots (xs ys allowed : List Nat) : Nat :=
++  (xs.length + 1) * (ys.length + allowed.length + 3)
++
++theorem overlapSlots_le (xs ys allowed : List Nat) (k : Nat)
++    (hx : xs.length + 1 ≤ k) (hy : ys.length + 1 ≤ k)
++    (ha : allowed.length + 1 ≤ k) (_hk : 1 ≤ k) :
++    overlapSlots xs ys allowed ≤ 3*k^2 := by
++  unfold overlapSlots
++  calc
++    _ ≤ k * (3*k) := Nat.mul_le_mul hx (by omega)
++    _ = _ := by rw [Nat.pow_two]; ac_rfl
++
++/-- Reserve nested membership scans, coverage, and support reconstruction.
++    Each support traversal can copy a list at every visited node, so we
++    charge a square rather than assuming shared or precomputed supports. -/
++def nodeSlots (b : List Nat) (f : CNF) (l r : Tree) : Nat :=
++  let k := treeCells (.node b f l r) + 1
++  (cnfCells f + 1) * (b.length + 1) +
++    overlapSlots (support l) b (bag l) +
++    overlapSlots (support r) b (bag r) +
++    overlapSlots (support l) (support r) b + 8*k^2
++
++private theorem bagCells (t : Tree) : (bag t).length ≤ treeCells t := by
++  cases t with
++  | empty => decide
++  | node b f l r => simp only [bag, treeCells]; omega
++
++theorem nodeSlots_le (b : List Nat) (f : CNF) (l r : Tree) :
++    nodeSlots b f l r ≤ 32 * (treeCells (.node b f l r) + 1)^2 := by
++  let k := treeCells (.node b f l r) + 1
++  have hsize : k = treeCells l + treeCells r + (1 + b.length + cnfCells f) + 1 := rfl
++  have hl := support_le_cells l
++  have hr := support_le_cells r
++  have bl := bagCells l
++  have br := bagCells r
++  have hk : 1 ≤ k := by omega
++  have lBound := overlapSlots_le (support l) b (bag l) k (by omega) (by omega) (by omega) hk
++  have rBound := overlapSlots_le (support r) b (bag r) k (by omega) (by omega) (by omega) hk
++  have sBound := overlapSlots_le (support l) (support r) b k (by omega) (by omega) (by omega) hk
++  have cBound : (cnfCells f + 1) * (b.length + 1) ≤ k^2 := by
++    rw [Nat.pow_two]
++    exact Nat.mul_le_mul (by omega) (by omega)
++  unfold nodeSlots
++  change _ + _ + _ + _ + 8*k^2 ≤ 32*k^2
++  omega
++
++def treeCheckSlots : Tree → Nat
++  | .empty => 1
++  | .node b f l r => treeCheckSlots l + treeCheckSlots r + nodeSlots b f l r
++
++theorem treeCheckSlots_le (t : Tree) (n : Nat) (h : treeCells t ≤ n) :
++    treeCheckSlots t ≤ treeCells t * (32 * (n+1)^2) := by
++  induction t with
++  | empty =>
++    simp only [treeCheckSlots, treeCells, Nat.one_mul]
++    have hp : 1 ≤ (n+1)^2 := Nat.pow_pos (by omega)
++    omega
++  | node b f l r il ir =>
++    have hL : treeCells l ≤ n := by simp only [treeCells] at h; omega
++    have hR : treeCells r ≤ n := by simp only [treeCells] at h; omega
++    have localBound : nodeSlots b f l r ≤
++          (1 + b.length + cnfCells f) * (32 * (n+1)^2) := by
++      calc
++        _ ≤ 32 * (treeCells (.node b f l r) + 1)^2 := nodeSlots_le b f l r
++        _ ≤ 32 * (n+1)^2 :=
++          Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (Nat.add_le_add_right h 1) _)
++        _ ≤ _ := by
++          conv => lhs; rw [← Nat.one_mul (32 * (n+1)^2)]
++          exact Nat.mul_le_mul_right _ (by omega)
++    simp only [treeCheckSlots, treeCells, Nat.add_mul]
++    have bound := Nat.add_le_add (Nat.add_le_add (il hL) (ir hR)) localBound
++    simpa only [treeCells, Nat.add_mul, Nat.add_assoc] using bound
++
++/-- Reserve both linear scans at every recursive permutation step, even
++    if the actual contains check fails before erase runs. -/
++def permutationVisits : CNF → CNF → Nat
++  | [], _ => 1
++  | c :: rest, remaining =>
++    2 * remaining.length + 3 + permutationVisits rest (remaining.erase c)
++
++theorem permutationVisits_le (placed input : CNF) :
++    permutationVisits placed input ≤ (placed.length+1) * (2*input.length+3) := by
++  induction placed generalizing input with
++  | nil => simp [permutationVisits]
++  | cons c rest ih =>
++    have he : (input.erase c).length ≤ input.length := List.length_erase_le
++    have next := Nat.le_trans (ih (input.erase c))
++      (Nat.mul_le_mul_left (rest.length+1)
++        (show 2*(input.erase c).length+3 ≤ 2*input.length+3 by omega))
++    simp only [permutationVisits, List.length_cons, Nat.add_mul, Nat.one_mul]
++    simp only [Nat.add_mul, Nat.one_mul] at next
++    omega
++
++/-- List.isPerm uses one contains and one erase scan per placed clause.
++    Pay for both scans and their clause comparisons, even on rejection. -/
++def permutationSlots (f : CNF) (t : Tree) : Nat :=
++  8 * ((cnfCells f + 1) * (treeCells t + 1) * (treeCells t + 1))
++
++theorem permutationCharge_le (f : CNF) (t : Tree) :
++    permutationVisits (formula t) f * (treeCells t + 1) ≤ permutationSlots f t := by
++  have hf := clauseCount_le_cells f
++  have ht := Nat.le_trans (clauseCount_le_cells (formula t)) (placedCells_le t)
++  calc
++    _ ≤ ((formula t).length+1) * (2*f.length+3) * (treeCells t+1) :=
++      Nat.mul_le_mul_right _ (permutationVisits_le (formula t) f)
++    _ ≤ (treeCells t+1) * (8*(cnfCells f+1)) * (treeCells t+1) :=
++      Nat.mul_le_mul_right _ (Nat.mul_le_mul (by omega) (by omega))
++    _ = _ := by unfold permutationSlots; ac_rfl
++
++def checkerSlots (f : CNF) (t : Tree) : Nat :=
++  treeCheckSlots t + permutationSlots f t + 8 * (treeCells t + 1)^2
++
++theorem checkerSlots_le (f : CNF) (t : Tree) (n : Nat)
++    (hf : cnfCells f ≤ n) (ht : treeCells t ≤ n) :
++    checkerSlots f t ≤ 48 * (n+1)^3 := by
++  have h₁ := treeCheckSlots_le t n ht
++  have h₂ : permutationSlots f t ≤ 8 * ((n+1)*(n+1)*(n+1)) :=
++    Nat.mul_le_mul_left _ (Nat.mul_le_mul (Nat.mul_le_mul (by omega) (by omega)) (by omega))
++  have h₃ : 8 * (treeCells t+1)^2 ≤ 8 * (n+1)^2 :=
++    Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by omega) _)
++  have h₄ : 8 * (n+1)^2 ≤ 8*(n+1)^3 := by
++    exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega) (by decide))
++  have h₅ : treeCells t * (32 * (n+1)^2) ≤ 32 * (n+1)^3 := by
++    calc
++      _ ≤ (n+1) * (32 * (n+1)^2) := Nat.mul_le_mul_right _ (by omega)
++      _ = _ := by rw [show 3 = 2+1 by decide, Nat.pow_add, Nat.pow_one]; ac_rfl
++  have h₆ : 8 * ((n+1)*(n+1)*(n+1)) = 8*(n+1)^3 := by rw [Nat.pow_succ, Nat.pow_succ, Nat.pow_one]
++  unfold checkerSlots
++  omega
++
++/-- Charge at most c*(n+1) bit operations per token operation for an
++    explicit bit encoding of length n. This pays for identifier and
++    width-cap comparisons and for bounded-size list bookkeeping. -/
++def checkerBitWork (f : CNF) (t : Tree) (n c : Nat) : Nat :=
++  checkerSlots f t * (c * (n+1))
++
++theorem checker_bit_bound (f : CNF) (t : Tree) (n c : Nat)
++    (hf : cnfCells f ≤ n) (ht : treeCells t ≤ n) :
++    checkerBitWork f t n c ≤ 48*c*(n+1)^4 := by
++  unfold checkerBitWork
++  calc
++    _ ≤ (48*(n+1)^3) * (c*(n+1)) := Nat.mul_le_mul_right _ (checkerSlots_le f t n hf ht)
++    _ = _ := by rw [show 4 = 3+1 by decide, Nat.pow_add, Nat.pow_one]; ac_rfl
++
++#print axioms checker_bit_bound
++
++end SatLogWidth
+diff --git a/research/pnp-resolution-replay/benchmark-branching.sh b/research/pnp-resolution-replay/benchmark-branching.sh
+new file mode 100755
+index 0000000..5425f01
+--- /dev/null
++++ b/research/pnp-resolution-replay/benchmark-branching.sh
+@@ -0,0 +1,15 @@
++#!/bin/sh
++set -eu
++lean=${1:-lean}
++leanc=${2:-leanc}
++here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
++build=$(mktemp -d "${TMPDIR:-/tmp}/branching-checker.XXXXXX")
++trap 'rm -rf "$build"' EXIT
++cd "$here"
++export LEAN_PATH="$build"
++for module in SatLogWidth SatDecompositionChecker SatIndexedJoin BenchmarkBranchingChecker
++do
++    "$lean" --trust=0 -o "$build/$module.olean" -c "$build/$module.c" "$module.lean" >&2
++done
++"$leanc" -O2 -o "$build/benchmark"     "$build/SatLogWidth.c" "$build/SatDecompositionChecker.c"     "$build/SatIndexedJoin.c" "$build/BenchmarkBranchingChecker.c"
++"$build/benchmark"
+diff --git a/research/pnp-resolution-replay/branching-checker-benchmark.csv b/research/pnp-resolution-replay/branching-checker-benchmark.csv
+new file mode 100644
+index 0000000..bfc043d
+--- /dev/null
++++ b/research/pnp-resolution-replay/branching-checker-benchmark.csv
+@@ -0,0 +1,15 @@
++separator,bag,nodes,sat,checker_ns,scan_with_checker_ns,trie_with_checker_ns
++4,5,15,true,3750,150250,93208
++4,5,15,false,2750,105042,83125
++6,7,15,true,3625,1653916,521250
++6,7,15,false,3459,1034125,550583
++8,9,15,true,5500,16493667,1558708
++8,9,15,false,2750,8314625,1222959
++8,11,15,true,3708,46196333,4806709
++8,11,15,false,3625,29870083,4425000
++10,11,15,true,3125,198142166,7466334
++10,11,15,false,3125,127038625,6454375
++10,12,15,true,3666,388260042,13072084
++10,12,15,false,3792,255248042,11628459
++12,13,15,true,3666,3176827542,37684167
++12,13,15,false,3791,2006029667,30990750
+diff --git a/research/pnp-resolution-replay/check.sh b/research/pnp-resolution-replay/check.sh
+index 3449e3a..1dc45ab 100644
+--- a/research/pnp-resolution-replay/check.sh
++++ b/research/pnp-resolution-replay/check.sh
+@@ -5,7 +5,7 @@ here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+ cd "$here"
+ build=$(mktemp -d "${TMPDIR:-/tmp}/pnp-replay.XXXXXX")
+ trap 'rm -rf "$build"' EXIT
+-for module in SatResolutionCache SatResolutionDag SatResolutionSlice SatResolutionParameters SatResolutionPigeonhole SatResolutionCritical SatResolutionRestriction SatResolutionStrong SatResolutionRup SatResolutionRupAdditions SatResolutionDrat SatResolutionCook SatNeuralCache SatRenamingCache SatAdaptiveCache SatCacheFrontier SatTseitinCache SatLogWidth SatDecompositionChecker SatIndexedJoin
++for module in SatResolutionCache SatResolutionDag SatResolutionSlice SatResolutionParameters SatResolutionPigeonhole SatResolutionCritical SatResolutionRestriction SatResolutionStrong SatResolutionRup SatResolutionRupAdditions SatResolutionDrat SatResolutionCook SatNeuralCache SatRenamingCache SatAdaptiveCache SatCacheFrontier SatTseitinCache SatLogWidth SatDecompositionChecker SatIndexedJoin SatCheckerCost
+ do
+     LEAN_PATH="$build" "$lean" --trust=0 -o "$build/$module.olean" "$here/$module.lean"
+ done

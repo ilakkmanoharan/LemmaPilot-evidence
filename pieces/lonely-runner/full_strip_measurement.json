@@ -1,0 +1,16 @@
+{
+  "kind": "measurement",
+  "description": "Uses the classification to clear each of the 65 integer speeds throughout the strip.",
+  "sources": [
+    "wider_extras_certificates.lean#FullStripSpeed"
+  ],
+  "inputs": {
+    "classification": "FullStripClassification"
+  },
+  "outputs": {
+    "strip": "FullStripClearance"
+  },
+  "terms": {
+    "strip": "fun v hv => (classification v).1 hv"
+  }
+}

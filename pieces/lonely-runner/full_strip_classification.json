@@ -1,0 +1,15 @@
+{
+  "kind": "lemma",
+  "description": "Characterizes every positive integer speed clearing the whole strip, including its upper cutoff and lap condition.",
+  "sources": [
+    "wider_extras_certificates.lean#FullStripSpeed",
+    "grid_sampling.lean#clears_band"
+  ],
+  "inputs": {},
+  "outputs": {
+    "classification": "FullStripClassification"
+  },
+  "terms": {
+    "classification": "full_strip_iff"
+  }
+}

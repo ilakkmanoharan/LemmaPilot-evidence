@@ -1,0 +1,17 @@
+{
+  "kind": "proof",
+  "description": "Joins the successful witness family with the failure of every denominator at most 19 in its base case.",
+  "sources": [
+    "consecutive_grid_certificate.lean"
+  ],
+  "inputs": {
+    "witnesses": "WitnessFamily",
+    "obstruction": "NoShortGrid"
+  },
+  "outputs": {
+    "comparison": "WitnessFamily ∧ NoShortGrid"
+  },
+  "terms": {
+    "comparison": "⟨witnesses, obstruction⟩"
+  }
+}

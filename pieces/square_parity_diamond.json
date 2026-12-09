@@ -1,0 +1,25 @@
+{
+  "kind": "group",
+  "description": "Joins square residues and parity into one theorem. The fork is reused as its input.",
+  "composed_from": [
+    "square_parity_fork",
+    "square_and_parity"
+  ],
+  "nodes": {
+    "measure": "residue_measurement",
+    "split": "residue_cases",
+    "square": "square_residue",
+    "parity": "parity_concept",
+    "join": "square_and_parity"
+  },
+  "links": {
+    "split.bound": "measure.bound",
+    "square.cases": "split.cases",
+    "parity.cases": "split.cases",
+    "join.square": "square.square",
+    "join.parity": "parity.parity"
+  },
+  "exports": {
+    "joint": "join.joint"
+  }
+}

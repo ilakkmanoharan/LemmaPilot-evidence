@@ -1,0 +1,25 @@
+{
+  "kind": "group",
+  "description": "Composition of anchored_window_providers and varying_extras_largest_fourth.",
+  "composed_from": [
+    "anchored_window_providers",
+    "varying_extras_largest_fourth"
+  ],
+  "nodes": {
+    "left_anchor": "anchor_block_window",
+    "left_one": "one_phase_window",
+    "left_small": "bounded_extra_window",
+    "right_piece": "varying_extras_largest_fourth"
+  },
+  "links": {
+    "right_piece.anchor": "left_anchor.window",
+    "right_piece.one": "left_one.one",
+    "right_piece.small": "left_small.window"
+  },
+  "exports": {
+    "left_anchor": "left_anchor.window",
+    "left_one": "left_one.one",
+    "left_small": "left_small.window",
+    "right_witness": "right_piece.witness"
+  }
+}

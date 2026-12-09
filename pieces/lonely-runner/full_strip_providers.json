@@ -1,0 +1,26 @@
+{
+  "kind": "group",
+  "description": "Reuses the fourth-speed geometry and connects the complete strip classification to its new measurement.",
+  "nodes": {
+    "anchor": "anchor_fourteen",
+    "fast": "fast_fourth_strip",
+    "moderate": "moderate_fourth_band",
+    "small": "small_fourth_band",
+    "geometry": "common_strip_fourth_geometry",
+    "strip": "full_strip_measurement",
+    "exception": "full_strip_fourth18",
+    "classification": "full_strip_classification"
+  },
+  "links": {
+    "geometry.anchor": "anchor.anchor",
+    "geometry.fast": "fast.fast",
+    "geometry.moderate": "moderate.moderate",
+    "geometry.small": "small.small",
+    "strip.classification": "classification.classification"
+  },
+  "exports": {
+    "transfer": "geometry.transfer",
+    "strip": "strip.strip",
+    "exception": "exception.exception"
+  }
+}

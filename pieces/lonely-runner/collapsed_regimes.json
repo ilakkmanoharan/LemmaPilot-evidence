@@ -1,0 +1,8 @@
+{
+  "kind": "lemma",
+  "description": "Exhausts the exact collapsed leaf's numerical hypotheses into (10,8), (12,8), and (12,9).",
+  "sources": ["collapsed_prime_shell.lean#regimes"],
+  "inputs": {},
+  "outputs": {"regimes": "CollapsedRegimes"},
+  "terms": {"regimes": "LonelyRunner.CollapsedPrimeShell.regimes"}
+}

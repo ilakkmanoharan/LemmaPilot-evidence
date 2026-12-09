@@ -1,0 +1,14 @@
+{
+  "kind": "lemma",
+  "description": "Finds a full fourth-speed lap subwindow of width at least 1/m when d is at least 200 and below the fast cutoff.",
+  "sources": [
+    "grid_sampling.lean#moderate_fourth_band"
+  ],
+  "inputs": {},
+  "outputs": {
+    "moderate": "ModerateFourthBand"
+  },
+  "terms": {
+    "moderate": "fun m d => LonelyRunner.GridSampling.moderate_fourth_band"
+  }
+}

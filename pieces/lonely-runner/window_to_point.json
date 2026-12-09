@@ -1,0 +1,16 @@
+{
+  "kind": "proof",
+  "description": "Uses the left endpoint as a strict witness.",
+  "sources": [
+    "large_speed_extension.lean"
+  ],
+  "inputs": {
+    "window": "IntervalTransfer"
+  },
+  "outputs": {
+    "point": "PointTransfer"
+  },
+  "terms": {
+    "point": "by\n  intro m v M V c δ hM hV hv hδ hhalf hc hsep seed\n  obtain ⟨L, R, hL, hLR, hall⟩ := window m v M V c δ hM hV hv hδ hhalf hc hsep seed\n  exact ⟨L, hL, hall L ⟨le_rfl, hLR.le⟩⟩"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "kind": "group",
+  "description": "Joins the anchor with its adapter and exposes the bounded free-window and large-speed transfer interfaces.",
+  "nodes": {
+    "anchor": "anchor_fourteen",
+    "seed": "anchored_retained_seed",
+    "slack": "list_large_speed_slack",
+    "small": "bounded_extra_window"
+  },
+  "links": {
+    "seed.anchor": "anchor.anchor"
+  },
+  "exports": {
+    "seed": "seed.seed",
+    "slack": "slack.slack",
+    "window": "small.window"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "proof",
+  "description": "Joins a free-speed interval with a fourteen-speed anchor to produce a retained-list seed at the same threshold.",
+  "sources": [
+    "grid_sampling.lean#anchor_fourteen"
+  ],
+  "inputs": {
+    "anchor": "AnchorFourteen"
+  },
+  "outputs": {
+    "seed": "AnchoredSeed"
+  },
+  "terms": {
+    "seed": "by\n  intro m extra L R c hm hc hL hR hwidth hfree\n  have hmR : (0 : ℝ) < m := by exact_mod_cast hm\n  obtain ⟨t, ht, hblock⟩ := anchor L R m c hmR hc hL hR hwidth\n  refine ⟨t, ((div_nonneg hc hmR.le).trans hL).trans ht.1, ?_⟩\n  intro v hv z\n  rcases List.mem_append.1 hv with hv | hv\n  · obtain ⟨j, hj, rfl⟩ := List.mem_range'.1 hv\n    push_cast\n    simpa using hblock j hj z\n  · exact hfree t ht v hv z"
+  }
+}

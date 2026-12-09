@@ -1,0 +1,14 @@
+{
+  "kind": "measurement",
+  "description": "All integer speeds from 1 to 16 clear 1/18 on the common window [1/18,1/17].",
+  "sources": [
+    "grid_sampling.lean#clears_band"
+  ],
+  "inputs": {},
+  "outputs": {
+    "window": "BoundedThreeWindow"
+  },
+  "terms": {
+    "window": "by\n  intro extra hbound t ht v hv z\n  obtain ⟨hlo,hhi⟩ := hbound v hv\n  have hloR : (1 : ℝ) ≤ v := by exact_mod_cast hlo\n  have hhiR : (v : ℝ) ≤ 16 := by exact_mod_cast hhi\n  have h1 : (1 : ℝ)/18 * 1 ≤ t*(v : ℝ) :=\n    mul_le_mul ht.1 hloR (by norm_num) (by linarith [ht.1])\n  have h2 : t*(v : ℝ) ≤ (1 : ℝ)/17 * 16 :=\n    mul_le_mul ht.2 hhiR (Nat.cast_nonneg _) (by norm_num)\n  apply LonelyRunner.GridSampling.clears_band (k := 0) _ _ z <;> norm_num at * <;> linarith"
+  }
+}

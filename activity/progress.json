@@ -1,0 +1,24 @@
+{
+  "LonelyRunnerConjecture.lonely_runner_conjecture": {
+    "title": "Lonely runner conjecture",
+    "problem_url": "https://lefttosolve.com/p/LonelyRunnerConjecture.lonely_runner_conjecture",
+    "profile_url": "https://lefttosolve.com/a/ilakkmanoharan",
+    "desk_note_id": 1295433,
+    "research_url": "https://github.com/ilakkmanoharan/LemmaPilot-evidence/tree/main/activity/lonely-runner",
+    "summary": "Lean-checked interval rule selects slower endpoint speeds when fastest grids fail. An exact two-unbounded-speed survey certifies four partner ranks for 1,048,575 slower cores. An explicit tuple refutes the rank shortcut outside that domain. The full conjecture remains open.",
+    "history": [
+      {
+        "stage": "pair-grid-lemmas-checked",
+        "at": "2026-12-04T19:05:27+00:00"
+      },
+      {
+        "stage": "independent-verification",
+        "at": "2026-12-04T19:08:31+00:00"
+      },
+      {
+        "stage": "slower-pair-selection-verified",
+        "at": "2026-12-04T19:23:44+00:00"
+      }
+    ]
+  }
+}

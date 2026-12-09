@@ -1,0 +1,14 @@
+{
+  "kind": "measurement",
+  "description": "Checks a finite rational band certificate for each positive d below 200 except 18.",
+  "sources": [
+    "bounded_extras_certificates.lean#small_fourth_window"
+  ],
+  "inputs": {},
+  "outputs": {
+    "small": "SmallFourthBand"
+  },
+  "terms": {
+    "small": "LonelyRunner.BoundedExtras.small_fourth_window"
+  }
+}

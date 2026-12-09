@@ -1,0 +1,13 @@
+{
+  "kind": "group",
+  "description": "Independent proof pieces for anchoring the block and clearing the four fixed free speeds.",
+  "nodes": {
+    "anchor": "anchor_fourteen",
+    "measure": "fixed_free_window"
+  },
+  "links": {},
+  "exports": {
+    "anchor": "anchor.anchor",
+    "free": "measure.free"
+  }
+}

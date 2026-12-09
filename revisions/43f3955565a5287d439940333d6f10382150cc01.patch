@@ -1,0 +1,596 @@
+commit 43f3955565a5287d439940333d6f10382150cc01
+Author:     ilakkuvaselvi manoharan <ilakkmanoharan2026@ilakkuvaselvis-MacBook-Air.local>
+AuthorDate: Sat Dec 5 15:47:40 2026 -0600
+Commit:     ilakkuvaselvi manoharan <ilakkmanoharan2026@ilakkuvaselvis-MacBook-Air.local>
+CommitDate: Sat Dec 5 15:47:40 2026 -0600
+
+    Verify SAT bit-machine primitives and benchmark UNSAT packets
+
+diff --git a/research/pnp-resolution-replay/BenchmarkBitMachine.lean b/research/pnp-resolution-replay/BenchmarkBitMachine.lean
+new file mode 100644
+index 0000000..1dfa6c8
+--- /dev/null
++++ b/research/pnp-resolution-replay/BenchmarkBitMachine.lean
+@@ -0,0 +1,67 @@
++import SatBitMachine
++
++open SatLogWidth SatLogWidth.Encoded SatLogWidth.BitMachine
++
++/-- Every child inherits a subset of its parent bag and receives fresh
++    private IDs. Different edges retain different subsets and sizes. -/
++def variedTree (bagSize : Nat) (separators : List Nat) (sparse unsat : Bool) : Tree :=
++  let rec build : Nat → Nat → List Nat → Tree
++    | 0, _, _ => .empty
++    | depth+1, i, inherited =>
++      let fresh := (List.range (bagSize - inherited.length)).map (fun j => 32*i+j+1)
++      let bag := inherited ++ fresh
++      let clauses : CNF :=
++        if sparse then (bag.zipIdx.filter (fun (_, j) => j % 2 == 0)).map (fun (v, _) => [(v, true)])
++        else [bag.map (fun v => (v, true))]
++      let conflict : CNF :=
++        if unsat && i == 1 then [[(bag.head!, true)]]
++        else if unsat && i == 2 then [[(inherited.head!, false)]] else []
++      let childInherit := fun j =>
++        let width := separators[j % separators.length]!
++        if j % 2 == 0 then bag.take width else (bag.drop (bag.length-width))
++      .node bag (clauses ++ conflict) (build depth (2*i) (childInherit (2*i)))
++        (build depth (2*i+1) (childInherit (2*i+1)))
++  build 3 1 []
++
++def tableStats : Tree → Nat × List Nat
++  | .empty => (0, [])
++  | .node b _ l r =>
++    let (lc, ls) := tableStats l
++    let (rc, rs) := tableStats r
++    let sizes := [l,r].filterMap (fun t => match t with
++      | .empty => none
++      | .node cb _ _ _ => some (cb.filter (fun v => b.contains v)).length)
++    (lc+rc+2^b.length, sizes ++ ls ++ rs)
++
++/-- Measure retained rows using the actual local CNFs, excluding empty leaves. -/
++def retainedRows : Tree → Nat
++  | .empty => 0
++  | .node b f l r => retainedRows l + retainedRows r + (indexedTable (.node b f l r)).length
++
++def scanPacket (bits : Bits) (k : Nat) : Option Bool := do
++  let p ← decode bits
++  checkedSAT p.cnf p.cert (limitedCap bits p k)
++
++def medianPacketNs (call : Unit → Bool) : IO Nat := do
++  let mut times := []
++  for _ in [0:3] do
++    let start ← IO.monoNanosNow
++    unless call () do throw (IO.userError "encoded benchmark returned an unexpected decision")
++    let stop ← IO.monoNanosNow
++    times := (stop-start) :: times
++  return (times.mergeSort)[1]!
++
++def main : IO Unit := do
++  IO.println "bag,separator_min,separator_max,sparse,sat,bits,candidates,retained,scan_ns,trie_ns,staged_ns"
++  for (w, widths) in [(8,[2,4,6]),(10,[3,6,8]),(12,[2,6,10]),(12,[8,9,11])] do
++    for sparse in [false,true] do
++      for unsat in [false,true] do
++        let t := variedTree w widths sparse unsat
++        let payload := encode ⟨w, formula t, t⟩
++        let (candidates, separators) := tableStats t
++        let retained := retainedRows t
++        let answer := some (!unsat)
++        let scanTime ← medianPacketNs (fun () => scanPacket payload 3 == answer)
++        let trieTime ← medianPacketNs (fun () => run payload 3 == answer)
++        let stagedTime ← medianPacketNs (fun () => stagedRun payload 3 == answer)
++        IO.println s!"{w},{separators.foldl min w},{separators.foldl max 0},{sparse},{!unsat},{payload.length},{candidates},{retained},{scanTime},{trieTime},{stagedTime}"
+diff --git a/research/pnp-resolution-replay/README.md b/research/pnp-resolution-replay/README.md
+index ca78638..deee527 100644
+--- a/research/pnp-resolution-replay/README.md
++++ b/research/pnp-resolution-replay/README.md
+@@ -525,3 +525,54 @@ and memory operations rather than verifying an executable bit machine.
+ prove a simulation for the three stages, and extend the benchmark to
+ UNSAT instances with controlled density and independent variation of
+ separator size and branching depth.
++
++### Bit-machine simulations and UNSAT benchmarks
++
++**Result.** [SatBitMachine.lean](SatBitMachine.lean) defines an executable
++read/write/stop transition machine with a read-only input stream and a
++reverse output tape. Lean verifies three simulations:
++- The tagged numeral reader emits the correct binary digits and stops at
++  the correct input suffix, within `2*inputBits+2` transitions.
++- Exact bit comparison, including EOF, takes at most
++  `expectedBits+2` transitions. The staged decoder uses it for canonical
++  packet checks, and the checker uses it for identifier membership and
++  exact clause comparison in permutation checking.
++- Lookup in a supplied read-only trie agrees with the trie
++  specification within `keyBits+2` transitions.
++
++The staged decoder, checker and table functions use these machine
++operations and Lean proves that `stagedRun` returns exactly the same
++`Option Bool` as the existing encoded solver on every input. A sequence
++of m dispatched calls of width at most n reserves at most `m*(2*n+2)`
++transitions. This theorem counts primitive dispatches given a call list.
++
++The native benchmark compares scan, trie, and staged execution on
++16 cases, eight SAT and eight UNSAT, with varying separator sizes and
++table densities. The UNSAT instances place opposite units in adjacent
++bags sharing that variable. The times include decoding, validation and
++solving, and each value is the median of three native runs.
++
++| Bag | Edge separators | Density | Decision | Scan (ms) | Trie (ms) | Staged (ms) |
++| ---: | --- | --- | --- | ---: | ---: | ---: |
++| 12 | 8–11 | dense | SAT | 587.214 | 19.373 | 28.628 |
++| 12 | 8–11 | dense | UNSAT | 281.594 | 14.637 | 20.963 |
++| 12 | 8–11 | sparse | SAT | 2.710 | 2.351 | 3.427 |
++| 12 | 8–11 | sparse | UNSAT | 2.467 | 2.315 | 3.380 |
++
++See [raw results](bit-machine-benchmark.csv) and the
++[generator](BenchmarkBitMachine.lean). Reproduce with
++`./benchmark-bit-machine.sh /path/to/lean /path/to/leanc`.
++
++**Boundary.** Parsing control, numeral interpretation, certificate
++traversals, table enumeration, trie insertion, and memory allocation
++and addressing still use host Lean operations. Trie lookup assumes its
++read-only node references are already available. The equality theorem
++connects the staged solver's answers to the encoded solver, while the
++transition theorems bound the individual machine primitives. An
++end-to-end machine execution within the preceding bit-cost ledger has
++not yet been proved.
++
++**Plan.** Put the remaining parser stack, tree traversals and trie
++allocation in an explicit memory model. Extract the whole execution
++trace and charge its address and allocation operations against the
++combined bound.
+diff --git a/research/pnp-resolution-replay/SatBitMachine.lean b/research/pnp-resolution-replay/SatBitMachine.lean
+new file mode 100644
+index 0000000..f171f80
+--- /dev/null
++++ b/research/pnp-resolution-replay/SatBitMachine.lean
+@@ -0,0 +1,390 @@
++import SatEncodedCost
++
++namespace SatLogWidth.BitMachine
++
++open Encoded
++
++/-- Finite read/write instructions. Each transition reads at most one input
++    bit or pushes one output bit on the output tape. EOF is separately tested. -/
++inductive Instruction (pc : Type) where
++  | read (zero one eof : pc)
++  | write (bit : Bool) (next : pc)
++  | stop (accept : Bool)
++
++structure Halted where
++  accept : Bool
++  unread : Bits
++  outputRev : Bits
++  deriving DecidableEq, Repr
++
++def execute (code : pc → Instruction pc) :
++    Nat → pc → Bits → Bits → Option Halted
++  | 0, _, _, _ => none
++  | fuel+1, atPC, input, outputRev =>
++    match code atPC with
++    | .stop ok => some ⟨ok, input, outputRev⟩
++    | .write bit next => execute code fuel next input (bit :: outputRev)
++    | .read zero one eof =>
++      match input with
++      | [] => execute code fuel eof [] outputRev
++      | false :: rest => execute code fuel zero rest outputRev
++      | true :: rest => execute code fuel one rest outputRev
++
++inductive NatPC where
++  | tag | digit | emitZero | emitOne | accept | reject
++
++def natCode : NatPC → Instruction NatPC
++  | .tag => .read .accept .digit .reject
++  | .digit => .read .emitZero .emitOne .reject
++  | .emitZero => .write false .tag
++  | .emitOne => .write true .tag
++  | .accept => .stop true
++  | .reject => .stop false
++
++/-- Interpret an output tape whose most significant bit is at its head. -/
++def fromRev (digits : Bits) : Nat :=
++  digits.foldl (fun n bit => (if bit then 1 else 0) + 2*n) 0
++
++def natResult (answer : Option Halted) : Option (Nat × Bits) := do
++  let h ← answer
++  if h.accept then some (fromRev h.outputRev, h.unread) else none
++
++private theorem fromRev_append (a b : Bits) :
++    fromRev (a ++ b) = b.foldl (fun n bit => (if bit then 1 else 0) + 2*n) (fromRev a) := by
++  simp [fromRev, List.foldl_append]
++
++def parseDigits : Parser Bits
++  | false :: rest => some ([], rest)
++  | true :: bit :: rest => do
++    let (digits, tail) ← parseDigits rest
++    pure (digits ++ [bit], tail)
++  | _ => none
++
++theorem parseDigits_value (input : Bits) :
++    (parseDigits input).map (fun (digits, tail) => (fromRev digits, tail)) =
++      getNat input := by
++  match input with
++  | [] | [true] => rfl
++  | false :: rest => rfl
++  | true :: bit :: rest =>
++    have ih := parseDigits_value rest
++    cases h : parseDigits rest with
++    | none =>
++      simp only [h, Option.map_none] at ih
++      simp [parseDigits, getNat, h, ← ih]
++    | some pair =>
++      obtain ⟨digits, tail⟩ := pair
++      simp only [h, Option.map_some] at ih
++      simp [parseDigits, getNat, h, ← ih, fromRev_append]
++termination_by input.length
++
++private def tapeResult (answer : Option Halted) : Option (Bits × Bits) := do
++  let r ← answer
++  if r.accept then some (r.outputRev, r.unread) else none
++
++/-- At most two transitions per input bit, plus two, suffice even at EOF. -/
++theorem numeral_tape_sim (input acc : Bits) (fuel : Nat)
++    (h : 2*input.length+2 ≤ fuel) :
++    tapeResult (execute natCode fuel .tag input acc) =
++      (parseDigits input).map (fun (ds, tail) => (ds ++ acc, tail)) := by
++  match input with
++  | [] =>
++    obtain ⟨m, rfl⟩ : ∃ m, fuel = m+2 := ⟨fuel-2, by simp at h; omega⟩
++    rfl
++  | false :: rest =>
++    obtain ⟨m, rfl⟩ : ∃ m, fuel = m+2 := ⟨fuel-2, by simp at h; omega⟩
++    rfl
++  | [true] =>
++    obtain ⟨m, rfl⟩ : ∃ m, fuel = m+3 := ⟨fuel-3, by simp at h; omega⟩
++    rfl
++  | true :: b :: rest =>
++    obtain ⟨m, rfl⟩ : ∃ m, fuel = m+3 := ⟨fuel-3, by simp at h; omega⟩
++    have hm : 2*rest.length+2 ≤ m := by simp at h; omega
++    have ih := numeral_tape_sim rest (b :: acc) m hm
++    have step : execute natCode (m+3) .tag (true :: b :: rest) acc =
++        execute natCode m .tag rest (b :: acc) := by cases b <;> rfl
++    rw [step, ih]
++    cases he : parseDigits rest <;> simp [parseDigits, he, List.append_assoc]
++termination_by input.length
++
++theorem numeral_sim (input : Bits) (fuel : Nat) (h : 2*input.length+2 ≤ fuel) :
++    natResult (execute natCode fuel .tag input []) = getNat input := by
++  have relation (r : Option Halted) : natResult r =
++      (tapeResult r).map (fun (digits, tail) => (fromRev digits, tail)) := by
++    cases r with
++    | none => rfl
++    | some v => cases v.accept <;> simp [natResult, tapeResult, *]
++  rw [relation, numeral_tape_sim input [] fuel h]
++  simpa only [List.append_nil, Option.map_map, Function.comp_def] using parseDigits_value input
++
++inductive MatchPC where
++  | compare (expected : Bits)
++  | yes | no
++
++def matchCode : MatchPC → Instruction MatchPC
++  | .compare [] => .read .no .no .yes
++  | .compare (false :: rest) => .read (.compare rest) .no .no
++  | .compare (true :: rest) => .read .no (.compare rest) .no
++  | .yes => .stop true
++  | .no => .stop false
++
++def decision (r : Option Halted) : Option Bool := r.map Halted.accept
++
++/-- Exact bit comparison, usable for token equality in the checker. -/
++theorem match_sim (expected input : Bits) (fuel : Nat) (h : expected.length+2 ≤ fuel) :
++    decision (execute matchCode fuel (.compare expected) input []) = some (expected == input) := by
++  induction expected generalizing input fuel with
++  | nil =>
++    obtain ⟨m, rfl⟩ : ∃ m, fuel = m+2 := ⟨fuel-2, by simp at h; omega⟩
++    cases input with
++    | nil => rfl
++    | cons bit rest => cases bit <;> rfl
++  | cons bit rest ih =>
++    obtain ⟨m, rfl⟩ : ∃ m, fuel = m+1 := ⟨fuel-1, by simp at h; omega⟩
++    have hm : rest.length+2 ≤ m := by simp at h; omega
++    cases m with
++    | zero => omega
++    | succ m =>
++      cases input with
++      | nil => cases bit <;> rfl
++      | cons b tail =>
++        cases bit <;> cases b
++        · exact ih tail (m+1) hm
++        · rfl
++        · rfl
++        · exact ih tail (m+1) hm
++
++inductive TriePC where
++  | at (trie : BitTrie)
++  | answer (value : Bool)
++
++def trieCode : TriePC → Instruction TriePC
++  | .at .empty => .stop false
++  | .at (.node terminal zero one) => .read (.at zero) (.at one) (.answer terminal)
++  | .answer value => .stop value
++
++/-- The machine executes a lookup over a supplied read-only trie. -/
++theorem trie_lookup_sim (trie : BitTrie) (key : Bits) (fuel : Nat)
++    (h : key.length+2 ≤ fuel) :
++    decision (execute trieCode fuel (.at trie) key []) = some (trie.contains key) := by
++  induction key generalizing trie fuel with
++  | nil =>
++    obtain ⟨m, rfl⟩ : ∃ m, fuel = m+2 := ⟨fuel-2, by simp at h; omega⟩
++    cases trie <;> rfl
++  | cons bit rest ih =>
++    obtain ⟨m, rfl⟩ : ∃ m, fuel = m+1 := ⟨fuel-1, by simp at h; omega⟩
++    have hm : rest.length+2 ≤ m := by simp at h; omega
++    cases trie with
++    | empty => rfl
++    | node terminal zero one =>
++      cases bit
++      · exact ih zero m hm
++      · exact ih one m hm
++
++#print axioms numeral_sim
++#print axioms match_sim
++#print axioms trie_lookup_sim
++
++
++/-- Host orchestration with a finite-control machine for numeral scanning. -/
++def machineNat (bits : Bits) : Option (Nat × Bits) :=
++  natResult (execute natCode (2*bits.length+2) .tag bits [])
++
++theorem machineNat_eq : machineNat = getNat := by
++  funext bits
++  exact numeral_sim bits _ (Nat.le_refl _)
++
++private def readLiteral (readNat : Parser Nat) : Parser (Nat × Bool)
++  | [] => none
++  | sign :: rest => do
++    let (v, tail) ← readNat rest
++    pure ((v, sign), tail)
++
++private def readCNF (readNat : Parser Nat) (budget : Nat) : Parser CNF :=
++  getList (getList (readLiteral readNat) budget) budget
++
++private def readTree (readNat : Parser Nat) (budget : Nat) : Nat → Parser Tree
++  | _, false :: rest => some (.empty, rest)
++  | fuel+1, true :: rest => do
++    let (bag, afterBag) ← getList readNat budget rest
++    let (localCNF, afterCNF) ← readCNF readNat budget afterBag
++    let (l, afterLeft) ← readTree readNat budget fuel afterCNF
++    let (r, tail) ← readTree readNat budget fuel afterLeft
++    pure (.node bag localCNF l r, tail)
++  | _, _ => none
++
++private theorem readTree_eq (budget fuel : Nat) (bits : Bits) :
++    readTree getNat budget fuel bits = getTree budget fuel bits := by
++  induction fuel generalizing bits with
++  | zero => cases bits with
++    | nil => rfl
++    | cons b bs => cases b <;> rfl
++  | succ fuel ih =>
++    cases bits with
++    | nil => rfl
++    | cons b bs =>
++      cases b
++      · rfl
++      · simp only [readTree, getTree, ih]
++        rfl
++
++def eqBits (expected input : Bits) : Bool :=
++  (decision (execute matchCode (expected.length+2) (.compare expected) input [])).getD false
++
++theorem eqBits_eq (expected input : Bits) : eqBits expected input = (expected == input) := by
++  unfold eqBits
++  rw [match_sim _ _ _ (Nat.le_refl _)]
++  rfl
++
++def machineDecode (bits : Bits) : Option Packet := do
++  let (cap, afterCap) ← machineNat bits
++  let (f, afterCNF) ← readCNF machineNat bits.length afterCap
++  let (t, tail) ← readTree machineNat bits.length bits.length afterCNF
++  let p : Packet := ⟨cap, f, t⟩
++  if tail.isEmpty && eqBits (encode p) bits then some p else none
++
++theorem machineDecode_eq (bits : Bits) : machineDecode bits = decode bits := by
++  simp only [machineDecode, machineNat_eq, readTree_eq, eqBits_eq, decode]
++  rfl
++
++private theorem putNat_injective {a b : Nat} (h : putNat a = putNat b) : a = b := by
++  have x := getNat_put a []
++  have y := getNat_put b []
++  rw [h, y] at x
++  exact congrArg Prod.fst (Option.some.inj x).symm
++
++def member (xs : List Nat) (n : Nat) : Bool :=
++  xs.any (fun v => eqBits (putNat v) (putNat n))
++
++theorem member_eq (xs : List Nat) (n : Nat) : member xs n = xs.contains n := by
++  have h (v : Nat) : eqBits (putNat v) (putNat n) = (v == n) := by
++    rw [eqBits_eq]
++    apply Bool.eq_iff_iff.mpr
++    simp only [beq_iff_eq]
++    exact ⟨putNat_injective, congrArg putNat⟩
++  induction xs with
++  | nil => rfl
++  | cons v vs ih =>
++    change ((eqBits (putNat v) (putNat n)) || member vs n) = _
++    rw [h, ih]
++    apply Bool.eq_iff_iff.mpr
++    simp only [Bool.or_eq_true, beq_iff_eq, List.contains_iff_mem, List.mem_cons]
++    exact or_congr eq_comm Iff.rfl
++
++private def checkTreeUsing (contains : List Nat → Nat → Bool) : Tree → Bool
++  | .empty => true
++  | .node b f l r =>
++    let overlap := fun xs ys allowed => xs.all (fun v => !contains ys v || contains allowed v)
++    f.all (fun c => c.all (fun lit => contains b lit.1)) &&
++      checkTreeUsing contains l && checkTreeUsing contains r &&
++      overlap (support l) b (bag l) && overlap (support r) b (bag r) &&
++      overlap (support l) (support r) b
++
++private theorem checkTreeUsing_eq (t : Tree) : checkTreeUsing member t = checkTree t := by
++  induction t with
++  | empty => rfl
++  | node b f l r il ir =>
++    simp only [checkTreeUsing, checkTree, checkCovered, checkOverlap, member_eq, il, ir]
++
++private theorem clauseBits_injective {a b : List (Nat × Bool)}
++    (h : putList putLit a = putList putLit b) : a = b := by
++  let fuel := max a.length b.length
++  have ha := getList_put putLit getLit a (fun l _ => getLit_put l) fuel
++    (Nat.le_max_left _ _) []
++  have hb := getList_put putLit getLit b (fun l _ => getLit_put l) fuel
++    (Nat.le_max_right _ _) []
++  rw [h, hb] at ha
++  exact congrArg Prod.fst (Option.some.inj ha).symm
++
++@[instance_reducible] private def clauseBEq : BEq (List (Nat × Bool)) :=
++  ⟨fun a b => eqBits (putList putLit a) (putList putLit b)⟩
++
++private theorem clauseBEq_eq : clauseBEq = (inferInstance : BEq (List (Nat × Bool))) := by
++  have h : @BEq.beq _ clauseBEq = @BEq.beq (List (Nat × Bool)) inferInstance := by
++    funext a b
++    apply Bool.eq_iff_iff.mpr
++    change eqBits (putList putLit a) (putList putLit b) = true ↔ (a == b) = true
++    rw [eqBits_eq]
++    simp only [beq_iff_eq]
++    exact ⟨clauseBits_injective, congrArg (putList putLit)⟩
++  exact congrArg BEq.mk h
++
++def machineCheck (f : CNF) (t : Tree) (cap : Nat) : Bool :=
++  checkTreeUsing member t && (@List.isPerm _ clauseBEq (formula t) f) && decide (width t ≤ cap)
++
++theorem machineCheck_eq (f : CNF) (t : Tree) (cap : Nat) :
++    machineCheck f t cap = checkDecomposition f t cap := by
++  unfold machineCheck checkDecomposition
++  rw [checkTreeUsing_eq, clauseBEq_eq]
++
++def machineLookup (trie : BitTrie) (key : Bits) : Bool :=
++  (decision (execute trieCode (key.length+2) (.at trie) key [])).getD false
++
++theorem machineLookup_eq (trie : BitTrie) (key : Bits) :
++    machineLookup trie key = trie.contains key := by
++  unfold machineLookup
++  rw [trie_lookup_sim _ _ _ (Nat.le_refl _)]
++  rfl
++
++def machineTable : Tree → List Assignment
++  | .empty => rows []
++  | .node b f l r =>
++    let sharedL := (bag l).filter (fun v => b.contains v)
++    let sharedR := (bag r).filter (fun v => b.contains v)
++    let left := BitTrie.build ((machineTable l).map (fun a => sharedL.map a))
++    let right := BitTrie.build ((machineTable r).map (fun a => sharedR.map a))
++    (rows b).filter fun a =>
++      readback f a && machineLookup left (sharedL.map a) && machineLookup right (sharedR.map a)
++
++theorem machineTable_eq (t : Tree) : machineTable t = indexedTable t := by
++  induction t with
++  | empty => rfl
++  | node b f l r il ir => simp only [machineTable, indexedTable, machineLookup_eq, il, ir]
++
++def stagedRun (bits : Bits) (k : Nat) : Option Bool := do
++  let p ← machineDecode bits
++  if machineCheck p.cnf p.cert (limitedCap bits p k) then
++    some (!(machineTable p.cert).isEmpty)
++  else none
++
++theorem stagedRun_eq (bits : Bits) (k : Nat) : stagedRun bits k = Encoded.run bits k := by
++  simp only [stagedRun, Encoded.run, machineDecode_eq, machineCheck_eq,
++    machineTable_eq, checkedIndexedSAT]
++
++#print axioms stagedRun_eq
++
++
++/-- Input-independent transition reserves for a straight-line sequence of
++    dispatched bit-machine calls. Traces of the remaining host control are
++    deliberately not implicit in these budgets. -/
++inductive CallBudget where
++  | numeral (inputBits : Nat)
++  | compare (expectedBits : Nat)
++  | lookup (keyBits : Nat)
++
++def CallBudget.width : CallBudget → Nat
++  | .numeral n | .compare n | .lookup n => n
++
++def CallBudget.fuel : CallBudget → Nat
++  | .numeral n => 2*n+2
++  | .compare n | .lookup n => n+2
++
++def dispatchFuel (calls : List CallBudget) : Nat := (calls.map CallBudget.fuel).sum
++
++theorem dispatchFuel_le (calls : List CallBudget) (n : Nat)
++    (h : ∀ call ∈ calls, call.width ≤ n) :
++    dispatchFuel calls ≤ calls.length * (2*n+2) := by
++  induction calls with
++  | nil => simp [dispatchFuel]
++  | cons call rest ih =>
++    have first : call.fuel ≤ 2*n+2 := by
++      have bound := h call (by simp)
++      cases call <;> simp only [CallBudget.fuel, CallBudget.width] at * <;> omega
++    have tail := ih (fun other ho => h other (by simp [ho]))
++    simp only [dispatchFuel, List.map_cons, List.sum_cons, List.length_cons,
++      Nat.add_mul, Nat.one_mul] at tail ⊢
++    omega
++
++#print axioms dispatchFuel_le
++
++end SatLogWidth.BitMachine
+diff --git a/research/pnp-resolution-replay/benchmark-bit-machine.sh b/research/pnp-resolution-replay/benchmark-bit-machine.sh
+new file mode 100755
+index 0000000..17df1be
+--- /dev/null
++++ b/research/pnp-resolution-replay/benchmark-bit-machine.sh
+@@ -0,0 +1,18 @@
++#!/bin/sh
++set -eu
++lean=${1:-lean}
++leanc=${2:-leanc}
++here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
++build=$(mktemp -d "${TMPDIR:-/tmp}/bit-machine-sat.XXXXXX")
++trap 'rm -rf "$build"' EXIT
++cd "$here"
++export LEAN_PATH="$build"
++for module in SatLogWidth SatDecompositionChecker SatIndexedJoin SatCheckerCost SatEncodedCost SatBitMachine BenchmarkBitMachine
++do
++    "$lean" --trust=0 -o "$build/$module.olean" -c "$build/$module.c" "$module.lean" >&2
++done
++"$leanc" -O2 -o "$build/benchmark" \
++    "$build/SatLogWidth.c" "$build/SatDecompositionChecker.c" \
++    "$build/SatIndexedJoin.c" "$build/SatCheckerCost.c" \
++    "$build/SatEncodedCost.c" "$build/SatBitMachine.c" "$build/BenchmarkBitMachine.c"
++"$build/benchmark"
+diff --git a/research/pnp-resolution-replay/bit-machine-benchmark.csv b/research/pnp-resolution-replay/bit-machine-benchmark.csv
+new file mode 100644
+index 0000000..304cb90
+--- /dev/null
++++ b/research/pnp-resolution-replay/bit-machine-benchmark.csv
+@@ -0,0 +1,17 @@
++bag,separator_min,separator_max,sparse,sat,bits,candidates,retained,scan_ns,trie_ns,staged_ns
++8,2,6,false,true,2807,1792,1785,1901792,721041,1940208
++8,2,6,false,false,2875,1792,1402,1096833,517584,1621209
++8,2,6,true,true,1959,1792,112,221291,207625,830084
++8,2,6,true,false,2027,1792,80,194167,200375,820708
++10,3,8,false,true,3453,7168,7161,19473250,2937417,5613083
++10,3,8,false,false,3521,7168,5626,11500250,2218416,4297667
++10,3,8,true,true,2407,7168,200,748708,630125,1508334
++10,3,8,true,false,2475,7168,160,579292,591500,1418958
++12,2,10,false,true,4171,28672,28665,238131792,13159709,20943458
++12,2,10,false,false,4239,28672,22522,135467292,9743166,15232250
++12,2,10,true,true,2915,28672,448,2613167,2387833,3587375
++12,2,10,true,false,2983,28672,320,2192416,2267625,3496208
++12,8,11,false,true,3955,28672,28665,587213625,19373042,28628417
++12,8,11,false,false,4023,28672,22522,281594000,14636875,20962958
++12,8,11,true,true,2759,28672,260,2710333,2350708,3426750
++12,8,11,true,false,2827,28672,258,2467125,2314709,3380042
+diff --git a/research/pnp-resolution-replay/check.sh b/research/pnp-resolution-replay/check.sh
+index f8d6034..4473050 100644
+--- a/research/pnp-resolution-replay/check.sh
++++ b/research/pnp-resolution-replay/check.sh
+@@ -5,7 +5,7 @@ here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+ cd "$here"
+ build=$(mktemp -d "${TMPDIR:-/tmp}/pnp-replay.XXXXXX")
+ trap 'rm -rf "$build"' EXIT
+-for module in SatResolutionCache SatResolutionDag SatResolutionSlice SatResolutionParameters SatResolutionPigeonhole SatResolutionCritical SatResolutionRestriction SatResolutionStrong SatResolutionRup SatResolutionRupAdditions SatResolutionDrat SatResolutionCook SatNeuralCache SatRenamingCache SatAdaptiveCache SatCacheFrontier SatTseitinCache SatLogWidth SatDecompositionChecker SatIndexedJoin SatCheckerCost SatEncodedCost
++for module in SatResolutionCache SatResolutionDag SatResolutionSlice SatResolutionParameters SatResolutionPigeonhole SatResolutionCritical SatResolutionRestriction SatResolutionStrong SatResolutionRup SatResolutionRupAdditions SatResolutionDrat SatResolutionCook SatNeuralCache SatRenamingCache SatAdaptiveCache SatCacheFrontier SatTseitinCache SatLogWidth SatDecompositionChecker SatIndexedJoin SatCheckerCost SatEncodedCost SatBitMachine
+ do
+     LEAN_PATH="$build" "$lean" --trust=0 -o "$build/$module.olean" "$here/$module.lean"
+ done

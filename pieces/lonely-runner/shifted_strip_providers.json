@@ -1,0 +1,19 @@
+{
+  "kind": "group",
+  "description": "Connects the checked block anchor with four shifted-strip interfaces.",
+  "nodes": {
+    "anchor": "anchor_fourteen",
+    "strip": "shifted_strip_clearance",
+    "fast": "shifted_fast",
+    "moderate": "shifted_moderate",
+    "small": "shifted_small_certificate"
+  },
+  "links": {},
+  "exports": {
+    "anchor": "anchor.anchor",
+    "strip": "strip.strip",
+    "fast": "fast.fast",
+    "moderate": "moderate.moderate",
+    "small": "small.small"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "lemma",
+  "description": "Reuses the fast fourth-speed window with shifted lower endpoint.",
+  "inputs": {},
+  "outputs": {
+    "fast": "ShiftedFast"
+  },
+  "terms": {
+    "fast": "by\n  intro m d hm hd\n  exact LonelyRunner.GridSampling.fast_fourth_in_strip_with_left hm (by norm_num) le_rfl hd"
+  }
+}

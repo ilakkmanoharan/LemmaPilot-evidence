@@ -1,0 +1,14 @@
+{
+  "kind": "lemma",
+  "description": "Exactly characterizes denominator-at-most-19 fits using divisibility by 15 through 19.",
+  "sources": [
+    "consecutive_grid_certificate.lean#short_grid_iff"
+  ],
+  "inputs": {},
+  "outputs": {
+    "criterion": "ShortGridCriterion"
+  },
+  "terms": {
+    "criterion": "LonelyRunner.ConsecutiveGridCertificate.short_grid_iff"
+  }
+}

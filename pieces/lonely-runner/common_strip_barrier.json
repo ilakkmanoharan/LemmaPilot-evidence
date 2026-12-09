@@ -1,0 +1,8 @@
+{
+  "kind": "lemma",
+  "description": "No point of the bounded-extras common strip simultaneously clears speeds 17, 18, and 19, so the same strip cannot certify all exact inputs.",
+  "sources": ["grid_sampling.lean#common_strip_barrier"],
+  "inputs": {},
+  "outputs": {"obstruction": "CommonStripBarrier"},
+  "terms": {"obstruction": "fun _ => LonelyRunner.GridSampling.common_strip_barrier"}
+}

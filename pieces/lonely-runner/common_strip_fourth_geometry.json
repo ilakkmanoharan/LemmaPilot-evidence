@@ -1,0 +1,20 @@
+{
+  "kind": "proof",
+  "description": "Separates the fourth-speed geometry from the chosen family of three strip-compatible speeds.",
+  "sources": [
+    "grid_sampling.lean",
+    "bounded_extras_certificates.lean"
+  ],
+  "inputs": {
+    "anchor": "AnchorFourteen",
+    "fast": "FastStrip",
+    "moderate": "ModerateFourthBand",
+    "small": "SmallFourthBand"
+  },
+  "outputs": {
+    "transfer": "FourthCaseGeometry"
+  },
+  "terms": {
+    "transfer": "strip_transfer anchor fast moderate small"
+  }
+}

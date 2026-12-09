@@ -1,0 +1,14 @@
+{
+  "kind": "lemma",
+  "description": "Finds clearance for a single extra phase within any closed interval at least twice the bad radius wide.",
+  "sources": [
+    "grid_sampling.lean#clear_one_on_interval"
+  ],
+  "inputs": {},
+  "outputs": {
+    "one": "OnePhaseWindow"
+  },
+  "terms": {
+    "one": "fun x y δ => LonelyRunner.GridSampling.clear_one_on_interval"
+  }
+}

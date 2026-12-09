@@ -1,0 +1,13 @@
+{
+  "kind": "concept",
+  "description": "Expresses parity as membership in the two residue classes and translates the four-case view into it.",
+  "inputs": {
+    "cases": "\u2200 n : Nat, ResidueCases n"
+  },
+  "outputs": {
+    "parity": "\u2200 n : Nat, ParityCases n"
+  },
+  "terms": {
+    "parity": "by\n  intro n\n  have h : ResidueCases n := cases n\n  unfold ResidueCases at h\n  unfold ParityCases\n  omega"
+  }
+}

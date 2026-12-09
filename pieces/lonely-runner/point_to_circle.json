@@ -1,0 +1,13 @@
+{
+  "kind": "concept",
+  "description": "Translates distance from every integer to distance on the ambient unit circle.",
+  "inputs": {
+    "point": "PointTransfer"
+  },
+  "outputs": {
+    "circle": "CircleTransfer"
+  },
+  "terms": {
+    "circle": "by\n  intro m v M V c δ hM hV hv hδ hhalf hc hsep seed\n  obtain ⟨t, ht, hslow, hfast⟩ := point m v M V c δ hM hV hv hδ hhalf hc hsep seed\n  refine ⟨t, ht, ?_, ?_⟩\n  · intro i\n    rw [dist_zero_right, UnitAddCircle.norm_eq]\n    exact hslow i (round (t*v i))\n  · rw [dist_zero_right, UnitAddCircle.norm_eq]\n    exact hfast (round (t*V))"
+  }
+}

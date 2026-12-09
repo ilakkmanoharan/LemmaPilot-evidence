@@ -1,0 +1,14 @@
+{
+  "kind": "lemma",
+  "description": "Reuses the large-speed slack theorem to build a strict time interval from a retained seed.",
+  "sources": [
+    "large_speed_extension.lean#LonelyRunner.LargeSpeedSlack.extend"
+  ],
+  "inputs": {},
+  "outputs": {
+    "window": "IntervalTransfer"
+  },
+  "terms": {
+    "window": "by\n  intro m v M V c δ hM hV hv hδ hhalf hc hsep seed\n  obtain ⟨t, ht, hclear⟩ := seed\n  exact LonelyRunner.LargeSpeedSlack.extend v M V c δ t hM hV hv hδ hhalf hc ht hclear hsep"
+  }
+}

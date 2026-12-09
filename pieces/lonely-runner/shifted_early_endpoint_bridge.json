@@ -1,0 +1,14 @@
+{
+  "kind": "proof",
+  "description": "Wires the early shifted-family endpoint to the checked exact-leaf endpoint criterion.",
+  "inputs": {
+    "criterion": "BlockEndpointCriterion",
+    "certificate": "ShiftedEarlyCertificate"
+  },
+  "outputs": {
+    "witness": "ShiftedEarlyWitness"
+  },
+  "terms": {
+    "witness": "(criterion 1018 19 38 57 17 (by decide) (by decide) (by decide) (by decide) (by decide)).2 certificate"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "group",
+  "description": "The point branch is wired to the circle interpretation. The separate grid branch still takes a window and a sampling theorem.",
+  "nodes": {
+    "point": "window_to_point",
+    "circle": "point_to_circle",
+    "grid": "window_to_fine_grids"
+  },
+  "links": {
+    "circle.point": "point.point"
+  },
+  "exports": {
+    "circle": "circle.circle",
+    "grids": "grid.grids"
+  }
+}

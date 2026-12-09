@@ -1,0 +1,19 @@
+{
+  "kind": "proof",
+  "description": "Extends the three-extra-speed family to the union of 1–16 and 20–32, with an arbitrary positive fourth extra.",
+  "sources": [
+    "grid_sampling.lean",
+    "wider_extras_certificates.lean"
+  ],
+  "inputs": {
+    "transfer": "FourthCaseGeometry",
+    "strip": "WideStripClearance",
+    "exception": "WideStripException"
+  },
+  "outputs": {
+    "witness": "WideStripAnyFourth"
+  },
+  "terms": {
+    "witness": "transfer LonelyRunner.WiderExtras.StripSpeed strip exception"
+  }
+}

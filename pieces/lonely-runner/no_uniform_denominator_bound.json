@@ -1,0 +1,14 @@
+{
+  "kind": "lemma",
+  "description": "No fixed denominator cap works for all configurations in the large-start leaf.",
+  "sources": [
+    "consecutive_grid_certificate.lean#no_uniform_denominator_bound"
+  ],
+  "inputs": {},
+  "outputs": {
+    "criterion": "NoUniformGridBound"
+  },
+  "terms": {
+    "criterion": "LonelyRunner.ConsecutiveGridCertificate.no_uniform_denominator_bound"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "kind": "group",
+  "description": "Composition of shifted_early_partial and shifted_early_endpoint.",
+  "composed_from": [
+    "shifted_early_partial",
+    "shifted_early_endpoint"
+  ],
+  "nodes": {
+    "left_left_left_piece": "endpoint_grid_equivalence",
+    "left_left_right_piece": "endpoint_grid_for_exact_inputs",
+    "left_right_piece": "shifted_early_endpoint_bridge",
+    "right_piece": "shifted_early_endpoint"
+  },
+  "links": {
+    "left_left_right_piece.criterion": "left_left_left_piece.criterion",
+    "left_right_piece.criterion": "left_left_right_piece.exact_inputs",
+    "left_right_piece.certificate": "right_piece.certificate"
+  },
+  "exports": {
+    "left_left_left_criterion": "left_left_left_piece.criterion",
+    "left_left_right_exact_inputs": "left_left_right_piece.exact_inputs",
+    "left_right_witness": "left_right_piece.witness",
+    "right_certificate": "right_piece.certificate"
+  }
+}

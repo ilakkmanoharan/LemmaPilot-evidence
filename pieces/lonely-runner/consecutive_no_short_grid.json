@@ -1,0 +1,14 @@
+{
+  "kind": "lemma",
+  "description": "For the base configuration, each denominator at most 19 divides a retained speed, obstructing every numerator.",
+  "sources": [
+    "consecutive_grid_certificate.lean#consecutive_1018_no_short_grid"
+  ],
+  "inputs": {},
+  "outputs": {
+    "obstruction": "NoShortGrid"
+  },
+  "terms": {
+    "obstruction": "LonelyRunner.ConsecutiveGridCertificate.consecutive_1018_no_short_grid"
+  }
+}

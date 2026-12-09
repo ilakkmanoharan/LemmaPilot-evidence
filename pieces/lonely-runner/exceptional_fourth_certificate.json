@@ -1,0 +1,14 @@
+{
+  "kind": "measurement",
+  "description": "Four exact grids cover each start 1018 through 1367 with fourth speed 18.",
+  "sources": [
+    "bounded_extras_certificates.lean#fourth18_subset_certificate"
+  ],
+  "inputs": {},
+  "outputs": {
+    "exceptional": "ExceptionalFourthCertificate"
+  },
+  "terms": {
+    "exceptional": "LonelyRunner.BoundedExtras.fourth18_subset_certificate"
+  }
+}

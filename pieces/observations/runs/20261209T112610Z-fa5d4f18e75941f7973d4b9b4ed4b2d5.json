@@ -1,0 +1,41 @@
+{
+  "id": "20261209T112610Z-fa5d4f18e75941f7973d4b9b4ed4b2d5",
+  "observed_at": "2026-12-09T11:26:10.857349+00:00",
+  "selected": [
+    "square_residue",
+    "case_chain"
+  ],
+  "shape": {
+    "nodes": {
+      "left_piece": "square_residue",
+      "right_measure": "residue_measurement",
+      "right_split": "residue_cases"
+    },
+    "links": {
+      "right_split.bound": "right_measure.bound",
+      "left_piece.cases": "right_split.cases"
+    },
+    "exports": {
+      "left_square": "left_piece.square",
+      "right_cases": "right_split.cases"
+    },
+    "open_inputs": {},
+    "outputs": {
+      "left_square": "\u2200 n : Nat, SquareResidue n",
+      "right_cases": "\u2200 n : Nat, ResidueCases n"
+    },
+    "branch_points": [],
+    "join_points": []
+  },
+  "checker": [
+    "lean"
+  ],
+  "source": "namespace LemmaPilotPieces\n\ndef SmallResidue (n : Nat) : Prop := n % 4 < 4\n\ndef ResidueCases (n : Nat) : Prop :=\n  n % 4 = 0 \u2228 n % 4 = 1 \u2228 n % 4 = 2 \u2228 n % 4 = 3\n\ndef SquareResidue (n : Nat) : Prop := (n * n) % 4 = 0 \u2228 (n * n) % 4 = 1\n\ndef ParityCases (n : Nat) : Prop := n % 2 = 0 \u2228 n % 2 = 1\n\nend LemmaPilotPieces\n\nopen LemmaPilotPieces\n\nnamespace LemmaPilotFit\nset_option linter.defProp false\n\ndef node_0 : \u2200 n : Nat, SmallResidue n := by\n  exact ((fun n => Nat.mod_lt n (by decide) : \u2200 n : Nat, SmallResidue n))\ndef node_1 : \u2200 n : Nat, ResidueCases n := by\n  exact (fun (bound : \u2200 n : Nat, SmallResidue n) => ((by\n    intro n\n    have h : n % 4 < 4 := bound n\n    unfold ResidueCases\n    omega : \u2200 n : Nat, ResidueCases n))) (node_0)\ndef node_2 : \u2200 n : Nat, SquareResidue n := by\n  exact (fun (cases : \u2200 n : Nat, ResidueCases n) => ((by\n    intro n\n    unfold SquareResidue\n    rw [Nat.mul_mod n n 4]\n    rcases cases n with h | h | h | h <;> rw [h] <;> decide : \u2200 n : Nat, SquareResidue n))) (node_1)\ndef export_left_square : \u2200 n : Nat, SquareResidue n := node_2\ndef export_right_cases : \u2200 n : Nat, ResidueCases n := node_1\nend LemmaPilotFit\n#print axioms LemmaPilotFit.node_0\n#print axioms LemmaPilotFit.node_1\n#print axioms LemmaPilotFit.node_2\n#print axioms LemmaPilotFit.export_left_square\n#print axioms LemmaPilotFit.export_right_cases\n",
+  "source_sha256": "58880bbd5005e77fdc8c8b86cf5e2e2973fd10a13bd71db2aa42af137471e548",
+  "status": "verified",
+  "axioms": [
+    "Quot.sound",
+    "propext"
+  ],
+  "diagnostics": "'LemmaPilotFit.node_0' does not depend on any axioms\n'LemmaPilotFit.node_1' depends on axioms: [propext, Quot.sound]\n'LemmaPilotFit.node_2' depends on axioms: [propext, Quot.sound]\n'LemmaPilotFit.export_left_square' depends on axioms: [propext, Quot.sound]\n'LemmaPilotFit.export_right_cases' depends on axioms: [propext, Quot.sound]\n"
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "lemma",
+  "description": "Uses the anchored block window and the one-phase sampler when the fourth speed is large relative to the block.",
+  "sources": [
+    "grid_sampling.lean#fast_fourth_in_strip"
+  ],
+  "inputs": {},
+  "outputs": {
+    "fast": "FastStrip"
+  },
+  "terms": {
+    "fast": "fun m d => LonelyRunner.GridSampling.fast_fourth_in_strip"
+  }
+}

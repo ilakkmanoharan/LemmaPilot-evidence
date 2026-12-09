@@ -1,0 +1,19 @@
+{
+  "kind": "group",
+  "description": "Reuses one case split to derive both square residues and ordinary parity.",
+  "nodes": {
+    "measure": "residue_measurement",
+    "split": "residue_cases",
+    "square": "square_residue",
+    "parity": "parity_concept"
+  },
+  "links": {
+    "split.bound": "measure.bound",
+    "square.cases": "split.cases",
+    "parity.cases": "split.cases"
+  },
+  "exports": {
+    "square": "square.square",
+    "parity": "parity.parity"
+  }
+}

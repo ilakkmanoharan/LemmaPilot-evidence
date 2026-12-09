@@ -1,0 +1,537 @@
+commit 3be40f2c1d305bfb2bcba4aafa4c62113733f760
+Author:     ilakkuvaselvi manoharan <ilakkmanoharan2026@ilakkuvaselvis-MacBook-Air.local>
+AuthorDate: Sat Dec 5 15:07:31 2026 -0600
+Commit:     ilakkuvaselvi manoharan <ilakkmanoharan2026@ilakkuvaselvis-MacBook-Air.local>
+CommitDate: Sat Dec 5 15:07:31 2026 -0600
+
+    Verify SAT packet encoding and compose checker and trie bit costs
+
+diff --git a/research/pnp-resolution-replay/BenchmarkEncoded.lean b/research/pnp-resolution-replay/BenchmarkEncoded.lean
+new file mode 100644
+index 0000000..5bb604b
+--- /dev/null
++++ b/research/pnp-resolution-replay/BenchmarkEncoded.lean
+@@ -0,0 +1,62 @@
++import SatEncodedCost
++
++open SatLogWidth SatLogWidth.Encoded
++
++/-- Every child inherits a subset of its parent bag and receives fresh
++    private IDs. Different edges retain different subsets and sizes. -/
++def variedTree (bagSize : Nat) (separators : List Nat) (sparse : Bool) : Tree :=
++  let rec build : Nat → Nat → List Nat → Tree
++    | 0, _, _ => .empty
++    | depth+1, i, inherited =>
++      let fresh := (List.range (bagSize - inherited.length)).map (fun j => 32*i+j+1)
++      let bag := inherited ++ fresh
++      let clauses : CNF :=
++        if sparse then (bag.zipIdx.filter (fun (_, j) => j % 2 == 0)).map (fun (v, _) => [(v, true)])
++        else [bag.map (fun v => (v, true))]
++      let childInherit := fun j =>
++        let width := separators[j % separators.length]!
++        if j % 2 == 0 then bag.take width else (bag.drop (bag.length-width))
++      .node bag clauses (build depth (2*i) (childInherit (2*i)))
++        (build depth (2*i+1) (childInherit (2*i+1)))
++  build 3 1 []
++
++def tableStats : Tree → Nat × List Nat
++  | .empty => (0, [])
++  | .node b _ l r =>
++    let (lc, ls) := tableStats l
++    let (rc, rs) := tableStats r
++    let sizes := [l,r].filterMap (fun t => match t with
++      | .empty => none
++      | .node cb _ _ _ => some (cb.filter (fun v => b.contains v)).length)
++    (lc+rc+2^b.length, sizes ++ ls ++ rs)
++
++/-- Measure retained rows using the actual local CNFs, excluding empty leaves. -/
++def retainedRows : Tree → Nat
++  | .empty => 0
++  | .node b f l r => retainedRows l + retainedRows r + (indexedTable (.node b f l r)).length
++
++def scanPacket (bits : Bits) (k : Nat) : Option Bool := do
++  let p ← decode bits
++  checkedSAT p.cnf p.cert (limitedCap bits p k)
++
++def medianPacketNs (call : Unit → Bool) : IO Nat := do
++  let mut times := []
++  for _ in [0:3] do
++    let start ← IO.monoNanosNow
++    unless call () do throw (IO.userError "encoded benchmark did not return SAT")
++    let stop ← IO.monoNanosNow
++    times := (stop-start) :: times
++  return (times.mergeSort)[1]!
++
++def main : IO Unit := do
++  IO.println "bag,separator_min,separator_max,sparse,bits,candidates,retained,decode_ns,scan_total_ns,trie_total_ns"
++  for (w, widths) in [(8,[2,4,6]),(10,[3,6,8]),(12,[2,6,10]),(12,[8,9,11])] do
++    for sparse in [false,true] do
++      let t := variedTree w widths sparse
++      let payload := encode ⟨w, formula t, t⟩
++      let (candidates, separators) := tableStats t
++      let retained := retainedRows t
++      let decodeTime ← medianPacketNs (fun () => (decode payload).isSome)
++      let scanTime ← medianPacketNs (fun () => scanPacket payload 3 == some true)
++      let trieTime ← medianPacketNs (fun () => run payload 3 == some true)
++      IO.println s!"{w},{separators.foldl min w},{separators.foldl max 0},{sparse},{payload.length},{candidates},{retained},{decodeTime},{scanTime},{trieTime}"
+diff --git a/research/pnp-resolution-replay/README.md b/research/pnp-resolution-replay/README.md
+index a1f3db4..ca78638 100644
+--- a/research/pnp-resolution-replay/README.md
++++ b/research/pnp-resolution-replay/README.md
+@@ -462,3 +462,66 @@ decomposition for the polynomial SAT claim.
+ **Plan.** Measure cases with different edge separators and more variable
+ table density, then verify encoding and decoding and connect the checker
+ and index ledgers to one machine-level cost specification.
++
++### Canonical bit packets and the combined bit-cost bound
++
++**Result.** [SatEncodedCost.lean](SatEncodedCost.lean) implements a canonical
++encoding of a CNF, its binary-tree certificate, and a claimed bag-size cap.
++Numerals use tagged little-endian bits; separate tags frame lists and tree
++nodes. Lean proves that encoding followed by decoding recovers the original
++packet and that every successful decode re-encodes to exactly the input
++bits. Trailing data and truncated numerals are covered by rejection
++examples. Lean also proves that every returned SAT decision is correct
++for the decoded input CNF, using the already-verified certificate checker
++and trie-table equivalence.
++
++Let n be the actual length of the input bit list and fix k. The executable
++caps the accepted bag size at the smaller of the supplied cap and
++`k * floor(log2(n+1))`. The encoded length dominates the charged structural
++sizes and the number of certificate nodes. Lean proves the combined
++bound `55*c*(n+1)^(k+4)` in the explicit bit-cost ledger, with a fixed scale
++c. The component envelopes are `c*(n+1)^3` for decoding and canonical
++re-encoding, `48*c*(n+1)^4` for checking, and
++`6*c*(n+1)^(k+4)` for the trie solver. A malformed packet accrues only the
++codec charge. A decoded packet with an invalid certificate accrues codec
++and checking charges. The codec envelope models bounded-length integer
++arithmetic, sequential input consumption and repeated list copies. The Lean
++theorem verifies the composition of these charges. It does not count
++instructions emitted by the native compiler or verify a Turing-machine
++implementation of the stages.
++
++**Benchmark.** [BenchmarkEncoded.lean](BenchmarkEncoded.lean) constructs
++balanced branching trees whose edges inherit alternate prefixes and
++suffixes of the parent bag, with fresh identifiers for other variables.
++At each shape, a positive wide clause creates dense tables, while
++alternating positive units create sparse tables. The two variants have
++different CNFs and packet lengths. Within a case, scan and trie receive
++identical bit packets. All eight SAT cases matched the generated witness
++condition (the all-true assignment satisfies every clause) and both solver
++results. The totals include decoding, certificate validation and solving.
++Each reported time is the native Lean median of three runs on one machine.
++Retained rows are summed across seven nonempty bags and counted separately
++from timing.
++
++| Bag | Edge separators | Table density | Retained / candidate rows | Decode (ms) | Scan total (ms) | Trie total (ms) |
++| ---: | --- | --- | --- | ---: | ---: | ---: |
++| 8 | 2–6 | dense | 1,785 / 1,792 | 0.059 | 1.464 | 0.553 |
++| 8 | 2–6 | sparse | 112 / 1,792 | 0.040 | 0.202 | 0.196 |
++| 12 | 2–10 | dense | 28,665 / 28,672 | 0.086 | 227.313 | 12.718 |
++| 12 | 2–10 | sparse | 448 / 28,672 | 0.065 | 2.578 | 2.301 |
++| 12 | 8–11 | dense | 28,665 / 28,672 | 0.081 | 549.203 | 18.887 |
++| 12 | 8–11 | sparse | 260 / 28,672 | 0.059 | 2.752 | 2.402 |
++
++See [raw results](encoded-benchmark.csv). Reproduce with
++`./benchmark-encoded.sh /path/to/lean /path/to/leanc`.
++
++**Boundary.** The bound depends on a supplied narrow valid decomposition
++for a SAT decision. The benchmark uses SAT instances with structured
++positive clauses, and the timing comparisons are specific to this corpus.
++The bit-cost ledger abstracts the implementation of arithmetic, addressing
++and memory operations rather than verifying an executable bit machine.
++
++**Plan.** Refine the ledger to an explicit instrumented bit-machine model,
++prove a simulation for the three stages, and extend the benchmark to
++UNSAT instances with controlled density and independent variation of
++separator size and branching depth.
+diff --git a/research/pnp-resolution-replay/SatEncodedCost.lean b/research/pnp-resolution-replay/SatEncodedCost.lean
+new file mode 100644
+index 0000000..a02b820
+--- /dev/null
++++ b/research/pnp-resolution-replay/SatEncodedCost.lean
+@@ -0,0 +1,332 @@
++import SatCheckerCost
++import SatIndexedJoin
++
++namespace SatLogWidth.Encoded
++
++abbrev Bits := List Bool
++abbrev Parser (α : Type) := Bits → Option (α × Bits)
++
++/-- Little-endian binary payload. A true tag introduces one digit,
++    and a false tag ends the numeral. -/
++def putNat (n : Nat) : Bits :=
++  if h : n = 0 then [false] else true :: (n % 2 == 1) :: putNat (n / 2)
++termination_by n
++decreasing_by exact Nat.div_lt_self (by omega) (by decide)
++
++def getNat : Parser Nat
++  | false :: rest => some (0, rest)
++  | true :: bit :: rest => do
++    let (n, tail) ← getNat rest
++    pure ((if bit then 1 else 0) + 2*n, tail)
++  | _ => none
++
++theorem getNat_put (n : Nat) (rest : Bits) :
++    getNat (putNat n ++ rest) = some (n, rest) := by
++  rw [putNat]
++  split
++  · subst n
++    rfl
++  · rename_i h
++    have smaller : n / 2 < n := Nat.div_lt_self (by omega) (by decide)
++    simp only [List.cons_append, getNat]
++    rw [getNat_put (n / 2) rest]
++    have hn : (if n % 2 == 1 then 1 else 0) + 2 * (n / 2) = n := by
++      have hadd := Nat.mod_add_div n 2
++      by_cases hm : n % 2 = 1
++      · simp [hm] at hadd ⊢
++        exact hadd
++      · have hz : n % 2 = 0 := by omega
++        simpa [hz] using hadd
++    simpa using hn
++termination_by n
++decreasing_by exact smaller
++
++def putList (put : α → Bits) : List α → Bits
++  | [] => [false]
++  | x :: xs => true :: (put x ++ putList put xs)
++
++def getList (get : Parser α) : Nat → Parser (List α)
++  | _, false :: rest => some ([], rest)
++  | fuel+1, true :: rest => do
++    let (x, tail) ← get rest
++    let (xs, last) ← getList get fuel tail
++    pure (x :: xs, last)
++  | _, _ => none
++
++theorem getList_put (put : α → Bits) (get : Parser α)
++    (xs : List α) (inv : ∀ x ∈ xs, ∀ rest, get (put x ++ rest) = some (x, rest))
++    (fuel : Nat) (hf : xs.length ≤ fuel) (rest : Bits) :
++    getList get fuel (putList put xs ++ rest) = some (xs, rest) := by
++  induction xs generalizing fuel rest with
++  | nil => cases fuel <;> rfl
++  | cons x xs ih =>
++    cases fuel with
++    | zero => simp at hf
++    | succ fuel =>
++      have h : xs.length ≤ fuel := by simpa using hf
++      have head := inv x (by simp) (putList put xs ++ rest)
++      simp only [putList, List.cons_append, List.append_assoc, getList, head]
++      change (do
++        let (ys, last) ← getList get fuel (putList put xs ++ rest)
++        pure (x :: ys, last)) = _
++      rw [ih (fun y hy => inv y (by simp [hy])) fuel h rest]
++      rfl
++
++def putLit (l : Nat × Bool) : Bits := l.2 :: putNat l.1
++
++def getLit : Parser (Nat × Bool)
++  | [] => none
++  | sign :: rest => do
++    let (v, tail) ← getNat rest
++    pure ((v, sign), tail)
++
++theorem getLit_put (l : Nat × Bool) (rest : Bits) :
++    getLit (putLit l ++ rest) = some (l, rest) := by
++  cases l
++  simp [putLit, getLit, getNat_put]
++
++def putCNF : CNF → Bits := putList (putList putLit)
++
++def getCNF (fuel : Nat) : Parser CNF := getList (getList getLit fuel) fuel
++
++private theorem getCNF_put (f : CNF) (fuel : Nat) (h : cnfCells f ≤ fuel) (rest : Bits) :
++    getCNF fuel (putCNF f ++ rest) = some (f, rest) := by
++  apply getList_put
++  · intro c hc tail
++    exact getList_put putLit getLit c (fun l _ => getLit_put l) fuel
++      (Nat.le_trans (literalCount_le_cells f c hc) h) tail
++  · exact Nat.le_trans (clauseCount_le_cells f) h
++
++def putTree : Tree → Bits
++  | .empty => [false]
++  | .node b f l r => true ::
++      (putList putNat b ++ putCNF f ++ putTree l ++ putTree r)
++
++def getTree (budget : Nat) : Nat → Parser Tree
++  | _, false :: rest => some (.empty, rest)
++  | fuel+1, true :: rest => do
++    let (b, afterBag) ← getList getNat budget rest
++    let (f, afterCNF) ← getCNF budget afterBag
++    let (l, afterLeft) ← getTree budget fuel afterCNF
++    let (r, afterRight) ← getTree budget fuel afterLeft
++    pure (.node b f l r, afterRight)
++  | _, _ => none
++
++theorem getTree_put (t : Tree) (budget fuel : Nat)
++    (hb : treeCells t ≤ budget) (hf : treeCells t ≤ fuel) (rest : Bits) :
++    getTree budget fuel (putTree t ++ rest) = some (t, rest) := by
++  induction t generalizing fuel rest with
++  | empty => cases fuel <;> rfl
++  | node b f l r il ir =>
++    cases fuel with
++    | zero => simp [treeCells] at hf
++    | succ fuel =>
++      have bagBound : b.length ≤ budget := by simp only [treeCells] at hb; omega
++      have cnfBound : cnfCells f ≤ budget := by simp only [treeCells] at hb; omega
++      have hl : treeCells l ≤ budget := by simp only [treeCells] at hb; omega
++      have hr : treeCells r ≤ budget := by simp only [treeCells] at hb; omega
++      have fl : treeCells l ≤ fuel := by simp only [treeCells] at hf; omega
++      have fr : treeCells r ≤ fuel := by simp only [treeCells] at hf; omega
++      simp only [putTree, List.cons_append, List.append_assoc, getTree]
++      rw [getList_put putNat getNat b (fun v _ => getNat_put v) budget bagBound]
++      simp only [Bind.bind, Option.bind]
++      simp only [getCNF_put f budget cnfBound, il fuel hl fl, ir fuel hr fr]
++      rfl
++
++
++private theorem putList_length_ge (put : α → Bits) (weight : α → Nat)
++    (h : ∀ x, weight x ≤ (put x).length) (xs : List α) :
++    (xs.map (fun x => 1 + weight x)).sum ≤ (putList put xs).length := by
++  induction xs with
++  | nil => simp [putList]
++  | cons x xs ih =>
++    have hx := h x
++    simp only [putList, List.length_cons, List.length_append, List.map_cons, List.sum_cons]
++    omega
++
++private theorem putList_count_le (put : α → Bits) (xs : List α) :
++    xs.length ≤ (putList put xs).length := by
++  induction xs with
++  | nil => simp [putList]
++  | cons x xs ih => simp only [putList, List.length_cons, List.length_append]; omega
++
++private theorem cnfCells_eq (f : CNF) :
++    cnfCells f = (f.map (fun c => 1 + c.length)).sum := by
++  induction f with
++  | nil => rfl
++  | cons c f ih => simp [cnfCells, ih]
++
++theorem cnfBits_ge (f : CNF) : cnfCells f ≤ (putCNF f).length := by
++  rw [cnfCells_eq]
++  apply putList_length_ge
++  intro xs
++  exact putList_count_le putLit xs
++
++theorem treeBits_ge (t : Tree) : treeCells t ≤ (putTree t).length := by
++  induction t with
++  | empty => decide
++  | node b f l r il ir =>
++    have hbag : b.length ≤ (putList putNat b).length := by
++      exact putList_count_le putNat b
++    have hcnf := cnfBits_ge f
++    simp only [treeCells, putTree, List.length_cons, List.length_append]
++    omega
++
++private theorem nodes_le_cells (t : Tree) : nodes t ≤ treeCells t := by
++  induction t with
++  | empty => decide
++  | node b f l r il ir =>
++    simp only [nodes, treeCells]
++    omega
++
++structure Packet where
++  cap : Nat
++  cnf : CNF
++  cert : Tree
++
++def encode (p : Packet) : Bits := putNat p.cap ++ putCNF p.cnf ++ putTree p.cert
++
++def decode (bits : Bits) : Option Packet := do
++  let (cap, afterCap) ← getNat bits
++  let (f, afterCNF) ← getCNF bits.length afterCap
++  let (t, tail) ← getTree bits.length bits.length afterCNF
++  let p : Packet := ⟨cap, f, t⟩
++  if tail.isEmpty && (encode p == bits) then some p else none
++
++theorem decode_encode (p : Packet) : decode (encode p) = some p := by
++  have hf : cnfCells p.cnf ≤ (encode p).length := by
++    have := cnfBits_ge p.cnf
++    simp only [encode, List.length_append]
++    omega
++  have ht : treeCells p.cert ≤ (encode p).length := by
++    have := treeBits_ge p.cert
++    simp only [encode, List.length_append]
++    omega
++  unfold decode
++  have hcap : getNat (encode p) = some (p.cap, putCNF p.cnf ++ putTree p.cert) := by
++    simpa only [encode, List.append_assoc] using
++      getNat_put p.cap (putCNF p.cnf ++ putTree p.cert)
++  rw [hcap]
++  simp only [Bind.bind, Option.bind]
++  rw [getCNF_put _ _ hf]
++  have htree := getTree_put p.cert (encode p).length (encode p).length ht ht []
++  simp only [List.append_nil] at htree
++  simp only [htree]
++  cases p
++  simp [encode]
++
++theorem decode_canonical (bits : Bits) (p : Packet) :
++    decode bits = some p → encode p = bits := by
++  cases ha : getNat bits with
++  | none => simp [decode, ha, Bind.bind, Option.bind]
++  | some value =>
++    obtain ⟨cap, afterCap⟩ := value
++    cases hb : getCNF bits.length afterCap with
++    | none => simp [decode, ha, hb, Bind.bind, Option.bind]
++    | some value =>
++      obtain ⟨f, afterCNF⟩ := value
++      cases hc : getTree bits.length bits.length afterCNF with
++      | none => simp [decode, ha, hb, hc, Bind.bind, Option.bind]
++      | some value =>
++        obtain ⟨t, tail⟩ := value
++        simp only [decode, ha, hb, hc, Bind.bind, Option.bind]
++        split
++        · rename_i h
++          intro eq
++          cases Option.some.inj eq
++          exact (show tail.isEmpty = true ∧ encode ⟨cap, f, t⟩ = bits from
++            by simpa only [Bool.and_eq_true, beq_iff_eq] using h).2
++        · simp
++
++def limitedCap (bits : Bits) (p : Packet) (k : Nat) : Nat :=
++  min p.cap (k * (bits.length+1).log2)
++
++def run (bits : Bits) (k : Nat) : Option Bool := do
++  let p ← decode bits
++  checkedIndexedSAT p.cnf p.cert (limitedCap bits p k)
++
++theorem run_encode (p : Packet) (k : Nat) :
++    run (encode p) k = checkedSAT p.cnf p.cert (limitedCap (encode p) p k) := by
++  unfold run
++  rw [decode_encode]
++  exact checkedIndexedSAT_eq _ _ _
++
++theorem run_sound (bits : Bits) (p : Packet) (k : Nat) (answer : Bool)
++    (hd : decode bits = some p) (hr : run bits k = some answer) :
++    answer = true ↔ ∃ m, holds p.cnf m := by
++  unfold run at hr
++  rw [hd] at hr
++  change checkedIndexedSAT p.cnf p.cert (limitedCap bits p k) = some answer at hr
++  rw [checkedIndexedSAT_eq] at hr
++  exact (checkedSAT_spec _ _ _ _ hr).2.2
++
++/-- Uniform bit-cost ledger after decoding. A rejected certificate is
++    charged for validation but does not execute any trie joins.
++    The codec reserve allows repeated linear copies and linear arithmetic
++    costs over the explicit bit input. This is a bit-cost abstraction of
++    the Lean executable stages, not an instruction count for compiled code. -/
++def packetBitWork (bits : Bits) (k c : Nat) : Nat :=
++  let n := bits.length
++  c*(n+1)^3 + match decode bits with
++  | none => 0
++  | some p =>
++    checkerBitWork p.cnf p.cert n c +
++      if checkDecomposition p.cnf p.cert (limitedCap bits p k) then
++        chargedIndexedWork p.cert n c
++      else 0
++
++theorem packet_bit_bound (bits : Bits) (k c : Nat) :
++    packetBitWork bits k c ≤ 55*c*(bits.length+1)^(k+4) := by
++  let n := bits.length
++  let target := (n+1)^(k+4)
++  have p3 : (n+1)^3 ≤ target := Nat.pow_le_pow_right (by omega) (by omega)
++  have p4 : (n+1)^4 ≤ target := Nat.pow_le_pow_right (by omega) (by omega)
++  have decodeBound := Nat.mul_le_mul_left c p3
++  have small : c*target ≤ 55*c*target := by
++    simpa [Nat.mul_assoc] using Nat.mul_le_mul_right (c*target) (show 1 ≤ 55 by decide)
++  unfold packetBitWork
++  change c*(n+1)^3 + _ ≤ 55*c*target
++  cases hd : decode bits with
++  | none =>
++    simp only [Nat.add_zero]
++    exact Nat.le_trans decodeBound small
++  | some p =>
++    have enc := decode_canonical bits p hd
++    have hf : cnfCells p.cnf ≤ n := by
++      have h := cnfBits_ge p.cnf
++      have he := congrArg List.length enc
++      simp only [encode, List.length_append] at he
++      omega
++    have ht : treeCells p.cert ≤ n := by
++      have h := treeBits_ge p.cert
++      have he := congrArg List.length enc
++      simp only [encode, List.length_append] at he
++      omega
++    have ch := Nat.le_trans (checker_bit_bound p.cnf p.cert n c hf ht)
++      (Nat.mul_le_mul_left (48*c) p4)
++    have tr :
++        (if checkDecomposition p.cnf p.cert (limitedCap bits p k) then
++            chargedIndexedWork p.cert n c else 0) ≤ 6*c*target := by
++      split
++      next ok =>
++        have w := ((checkDecomposition_spec _ _ _).mp ok).2.2
++        have limit : width p.cert ≤ k * (n+1).log2 :=
++          Nat.le_trans w (Nat.min_le_right _ _)
++        exact indexed_log_width_work _ n k c
++          (by have h := nodes_le_cells p.cert; omega) limit
++      next _ => exact Nat.zero_le _
++    have bound := Nat.add_le_add decodeBound (Nat.add_le_add ch tr)
++    have combine : c*target + (48*c*target + 6*c*target) = 55*c*target := by
++      rw [← Nat.add_mul, ← Nat.add_mul, ← Nat.add_mul]
++      exact congrArg (fun x : Nat => x * target) (by omega)
++    exact Nat.le_trans bound (Nat.le_of_eq combine)
++
++example : (decode [false, false, false, true]).isNone = true := by decide
++example : (decode [true, true]).isNone = true := by decide
++
++#print axioms decode_encode
++#print axioms decode_canonical
++#print axioms run_sound
++#print axioms packet_bit_bound
++
++end SatLogWidth.Encoded
+diff --git a/research/pnp-resolution-replay/benchmark-encoded.sh b/research/pnp-resolution-replay/benchmark-encoded.sh
+new file mode 100755
+index 0000000..b97f22f
+--- /dev/null
++++ b/research/pnp-resolution-replay/benchmark-encoded.sh
+@@ -0,0 +1,18 @@
++#!/bin/sh
++set -eu
++lean=${1:-lean}
++leanc=${2:-leanc}
++here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
++build=$(mktemp -d "${TMPDIR:-/tmp}/encoded-sat.XXXXXX")
++trap 'rm -rf "$build"' EXIT
++cd "$here"
++export LEAN_PATH="$build"
++for module in SatLogWidth SatDecompositionChecker SatIndexedJoin SatCheckerCost SatEncodedCost BenchmarkEncoded
++do
++    "$lean" --trust=0 -o "$build/$module.olean" -c "$build/$module.c" "$module.lean" >&2
++done
++"$leanc" -O2 -o "$build/benchmark" \
++    "$build/SatLogWidth.c" "$build/SatDecompositionChecker.c" \
++    "$build/SatIndexedJoin.c" "$build/SatCheckerCost.c" \
++    "$build/SatEncodedCost.c" "$build/BenchmarkEncoded.c"
++"$build/benchmark"
+diff --git a/research/pnp-resolution-replay/check.sh b/research/pnp-resolution-replay/check.sh
+index 1dc45ab..f8d6034 100644
+--- a/research/pnp-resolution-replay/check.sh
++++ b/research/pnp-resolution-replay/check.sh
+@@ -5,7 +5,7 @@ here=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+ cd "$here"
+ build=$(mktemp -d "${TMPDIR:-/tmp}/pnp-replay.XXXXXX")
+ trap 'rm -rf "$build"' EXIT
+-for module in SatResolutionCache SatResolutionDag SatResolutionSlice SatResolutionParameters SatResolutionPigeonhole SatResolutionCritical SatResolutionRestriction SatResolutionStrong SatResolutionRup SatResolutionRupAdditions SatResolutionDrat SatResolutionCook SatNeuralCache SatRenamingCache SatAdaptiveCache SatCacheFrontier SatTseitinCache SatLogWidth SatDecompositionChecker SatIndexedJoin SatCheckerCost
++for module in SatResolutionCache SatResolutionDag SatResolutionSlice SatResolutionParameters SatResolutionPigeonhole SatResolutionCritical SatResolutionRestriction SatResolutionStrong SatResolutionRup SatResolutionRupAdditions SatResolutionDrat SatResolutionCook SatNeuralCache SatRenamingCache SatAdaptiveCache SatCacheFrontier SatTseitinCache SatLogWidth SatDecompositionChecker SatIndexedJoin SatCheckerCost SatEncodedCost
+ do
+     LEAN_PATH="$build" "$lean" --trust=0 -o "$build/$module.olean" "$here/$module.lean"
+ done
+diff --git a/research/pnp-resolution-replay/encoded-benchmark.csv b/research/pnp-resolution-replay/encoded-benchmark.csv
+new file mode 100644
+index 0000000..43b5e6a
+--- /dev/null
++++ b/research/pnp-resolution-replay/encoded-benchmark.csv
+@@ -0,0 +1,9 @@
++bag,separator_min,separator_max,sparse,bits,candidates,retained,decode_ns,scan_total_ns,trie_total_ns
++8,2,6,false,2807,1792,1785,59250,1464000,553375
++8,2,6,true,1959,1792,112,39875,201708,195625
++10,3,8,false,3453,7168,7161,72334,18463083,2832583
++10,3,8,true,2407,7168,200,51042,747166,635708
++12,2,10,false,4171,28672,28665,85916,227312750,12717917
++12,2,10,true,2915,28672,448,64708,2577667,2300667
++12,8,11,false,3955,28672,28665,80917,549202916,18886541
++12,8,11,true,2759,28672,260,58750,2752416,2401917
