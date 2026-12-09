@@ -1,0 +1,11 @@
+{
+  "kind": "lemma",
+  "description": "The two SAT checks equal the signed-unary NAE verifier on every bitstring pair.",
+  "inputs": {},
+  "outputs": {
+    "equivalence": "twoChecks = naeVerifier"
+  },
+  "terms": {
+    "equivalence": "verifier_semantics"
+  }
+}

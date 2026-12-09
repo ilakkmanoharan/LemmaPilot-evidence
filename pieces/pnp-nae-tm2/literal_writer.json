@@ -1,0 +1,11 @@
+{
+  "kind": "lemma",
+  "description": "A capped unary literal writer is polynomial time.",
+  "inputs": {},
+  "outputs": {
+    "timed": "IsPolyTime encodeLiteral"
+  },
+  "terms": {
+    "timed": "encode_literal_time"
+  }
+}

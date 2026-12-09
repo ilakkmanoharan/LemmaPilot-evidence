@@ -1,0 +1,13 @@
+{
+  "kind": "lemma",
+  "description": "Compose two checked SAT verifiers with complement and conjunction.",
+  "inputs": {
+    "complement": "IsPolyTime (List.map Bool.not)"
+  },
+  "outputs": {
+    "timed": "IsPolyTime twoChecks"
+  },
+  "terms": {
+    "timed": "two_checks_time complement"
+  }
+}

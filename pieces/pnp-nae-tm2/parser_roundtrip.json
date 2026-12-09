@@ -1,0 +1,11 @@
+{
+  "kind": "lemma",
+  "description": "Decode every serialized clause when the cap covers the indices.",
+  "inputs": {},
+  "outputs": {
+    "roundtrip": "∀ (fuel : Bits) (cs : List Clause) (rounds : Nat), cs.length ≤ rounds → (∀ c ∈ cs, clauseFits fuel c) → satFormula rounds (encodeFormula (fuel,cs)) = some cs"
+  },
+  "terms": {
+    "roundtrip": "parse_encoded_formula"
+  }
+}

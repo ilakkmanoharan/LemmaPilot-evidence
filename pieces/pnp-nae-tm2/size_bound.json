@@ -1,0 +1,11 @@
+{
+  "kind": "lemma",
+  "description": "Bound the serialized bit count by the number of clauses and unary cap.",
+  "inputs": {},
+  "outputs": {
+    "size": "∀ p : Bits × List Clause, (encodeFormula p).length ≤ 3 * p.2.length * (p.1.length + 2)"
+  },
+  "terms": {
+    "size": "encoder_length"
+  }
+}

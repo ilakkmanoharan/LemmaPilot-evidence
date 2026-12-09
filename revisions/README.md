@@ -39,3 +39,5 @@ Original commit IDs identify the source. Each record contains the change to the 
 - [`f3c10e736917`](f3c10e736917195fc7a3a61d460e879c830247ab.patch)
 - [`fbb7fbe09334`](fbb7fbe093347747cf5dca1aba5daf493ce57d4e.patch)
 - [`fce3dfea8116`](fce3dfea8116fbe4d4af18544f088135fe2c7667.patch)
+- [`b2ea4a874f8e`](b2ea4a874f8e73d50db96cc1b8faef2623084aaa.patch)
+- [`ff73a8d7947a`](ff73a8d7947a1b1ad6b837ba1adcc490687386fd.patch)

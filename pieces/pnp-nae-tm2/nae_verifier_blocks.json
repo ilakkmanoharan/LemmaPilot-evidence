@@ -1,0 +1,18 @@
+{
+  "kind": "group",
+  "description": "Join the timed scanner and its semantic agreement.",
+  "nodes": {
+    "flip": "witness_complement",
+    "both": "sat_twice",
+    "agree": "nae_agreement",
+    "join": "nae_tm2"
+  },
+  "links": {
+    "both.complement": "flip.timed",
+    "join.timed": "both.timed",
+    "join.agreement": "agree.equivalence"
+  },
+  "exports": {
+    "verifier": "join.verifier"
+  }
+}

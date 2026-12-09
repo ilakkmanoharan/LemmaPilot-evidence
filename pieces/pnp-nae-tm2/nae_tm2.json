@@ -1,0 +1,14 @@
+{
+  "kind": "lemma",
+  "description": "Transport the TM2 bound to the exact NAE verifier.",
+  "inputs": {
+    "timed": "IsPolyTime twoChecks",
+    "agreement": "twoChecks = naeVerifier"
+  },
+  "outputs": {
+    "verifier": "IsPolyTime naeVerifier"
+  },
+  "terms": {
+    "verifier": "agreement ▸ timed"
+  }
+}

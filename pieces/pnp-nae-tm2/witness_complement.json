@@ -1,0 +1,11 @@
+{
+  "kind": "lemma",
+  "description": "Complement the witness in polynomial time.",
+  "inputs": {},
+  "outputs": {
+    "timed": "IsPolyTime (List.map Bool.not)"
+  },
+  "terms": {
+    "timed": "complement_time"
+  }
+}

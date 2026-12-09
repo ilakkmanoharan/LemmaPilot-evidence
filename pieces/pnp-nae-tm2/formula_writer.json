@@ -1,0 +1,13 @@
+{
+  "kind": "lemma",
+  "description": "Map the capped literal writer over clauses and flatten.",
+  "inputs": {
+    "literal": "IsPolyTime encodeLiteral"
+  },
+  "outputs": {
+    "timed": "IsPolyTime encodeFormula"
+  },
+  "terms": {
+    "timed": "formula_encoder_time literal"
+  }
+}
