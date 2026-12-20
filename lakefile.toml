@@ -1,4 +1,4 @@
-name = "PalomarFourBlockRigidity"
+name = "PalomarOddDensity"
 version = "0.1.0"
 defaultTargets = ["Challenge", "Solution"]
 

@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "PalomarFourBlockRigidity",
+  "name": "PalomarOddDensity",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }

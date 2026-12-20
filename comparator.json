@@ -2,17 +2,18 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Papers.manoharan_collatz_four_block_progression_rigidity.allowed_iff_parityWord",
-    "Papers.manoharan_collatz_four_block_progression_rigidity.surviving_progression_normalized_gap",
-    "Papers.manoharan_collatz_four_block_progression_rigidity.surviving_progression_gap",
-    "Papers.manoharan_collatz_four_block_progression_rigidity.no_infinite_surviving_progression"
+    "Papers.manoharan_collatz_tail_density.shortcut_prefix",
+    "Papers.manoharan_collatz_tail_density.densitySlack_pays",
+    "Papers.manoharan_collatz_tail_density.residue27_residual",
+    "Papers.manoharan_collatz_tail_density.small_seed_hits_one",
+    "Papers.manoharan_collatz_tail_density.densitySlack_iff_hits_one"
   ],
   "definition_names": [
-    "Papers.manoharan_collatz_four_block_progression_rigidity.shortcut",
-    "Papers.manoharan_collatz_four_block_progression_rigidity.allowed",
-    "Papers.manoharan_collatz_four_block_progression_rigidity.block",
-    "Papers.manoharan_collatz_four_block_progression_rigidity.survives",
-    "Papers.manoharan_collatz_four_block_progression_rigidity.parityWord"
+    "Papers.manoharan_collatz_tail_density.ordinary",
+    "Papers.manoharan_collatz_tail_density.shortcut",
+    "Papers.manoharan_collatz_tail_density.oddCount",
+    "Papers.manoharan_collatz_tail_density.evenCount",
+    "Papers.manoharan_collatz_tail_density.DensitySlack"
   ],
   "permitted_axioms": [
     "propext",

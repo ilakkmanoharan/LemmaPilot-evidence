@@ -5,241 +5,295 @@ Authors: Ilakkuvaselvi Manoharan
 -/
 module
 
-/- Source paper attribution (adapted work):
-Ilakkuvaselvi Manoharan, Arithmetic Progression Rigidity for Four Expanding
-Collatz Blocks, version 1 (CC BY 4.0).
-https://sci-layer.vercel.app/articles/collatz-four-block-progression-rigidity
-OpenAI Codex assisted with development, the original Lean proof, and this port.
--/
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.Ring.Parity
+import Lean.Elab.Tactic.Omega
 
-public import Mathlib.Data.Nat.GCD.Basic
-public import Mathlib.Logic.Function.Iterate
+/-! # An odd-density criterion for Collatz convergence
 
-/-!
-# Arithmetic progressions in aligned expanding Collatz blocks
-
-Ilakkuvaselvi Manoharan, Independent Researcher, Naperville, Illinois, USA
-ORCID: 0009-0008-8073-5416
+Source: Ilakkuvaselvi Manoharan, An Odd-Density Criterion for Collatz
+Convergence, v1, December 10, 2026 (CC BY 4.0).
+https://sci-layer.vercel.app/articles/collatz-tail-density-equivalence
+OpenAI Codex assisted the original formalization and this port.
 -/
 
 public section
 
-namespace Papers.manoharan_collatz_four_block_progression_rigidity
+namespace Papers.manoharan_collatz_tail_density
 
-/-- One shortcut Collatz step with the halving included on odd inputs. -/
-def shortcut (n : ℕ) : ℕ := if n % 2 = 0 then n / 2 else (3 * n + 1) / 2
+open Function
 
-/-- The four allowed first-five-step residue classes from the paper. -/
-def allowed (n : ℕ) : Prop :=
-  n % 32 = 7 ∨ n % 32 = 9 ∨ n % 32 = 15 ∨ n % 32 = 27
+/-- Ordinary Collatz step. -/
+def ordinary (x : ℕ) : ℕ := if Even x then x / 2 else 3 * x + 1
 
-/-- Five consecutive shortcut Collatz steps. -/
-def block (n : ℕ) : ℕ := shortcut^[5] n
+/-- Shortcut Collatz step, halving the odd branch. -/
+def shortcut (x : ℕ) : ℕ := if x % 2 = 0 then x / 2 else (3 * x + 1) / 2
 
-/-- Whether each of the stated number of aligned blocks is allowed. -/
-def survives : ℕ → ℕ → Prop
-  | 0, _ => True
-  | k + 1, n => allowed n ∧ survives k (block n)
+/-- Count odd inputs along a shortcut orbit prefix. -/
+def oddCount : ℕ → ℕ → ℕ
+  | 0, _ => 0
+  | t + 1, x => (if x % 2 = 0 then 0 else 1) + oddCount t (shortcut x)
 
-private def multiplier : ℕ → ℕ → ℕ
-  | 0, _ => 1
-  | k + 1, n => multiplier k (shortcut n) * (if n % 2 = 0 then 1 else 3)
+/-- Count even inputs along an ordinary orbit prefix. -/
+def evenCount (m x : ℕ) : ℕ :=
+  ((Finset.range m).filter (fun i => ordinary^[i] x % 2 = 0)).card
 
-private theorem shortcut_lift (n q : ℕ) :
-    shortcut (n + 2 * q) = shortcut n + (if n % 2 = 0 then 1 else 3) * q := by
+/-- A fixed positive rational slack below 17/27 at arbitrarily large times.
+The denominator b scales the slack in the parity score to 1/b. -/
+def DensitySlack (x : ℕ) : Prop :=
+  ∃ b : ℕ, 0 < b ∧ ∀ N : ℕ, ∃ t : ℕ, N ≤ t ∧
+    b * (27 * oddCount t x) + t ≤ b * (17 * t)
+
+theorem count_add (x a b : ℕ) :
+    evenCount (a + b) x = evenCount a x + evenCount b (ordinary^[a] x) := by
+  simp only [evenCount, Finset.card_filter]
+  rw [Finset.sum_range_add]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [Nat.add_comm a, Function.iterate_add_apply]
+
+theorem count_one (x : ℕ) :
+    evenCount 1 x = (if x % 2 = 0 then 1 else 0) := by
+  rw [evenCount, Finset.card_filter, Finset.sum_range_one, Function.iterate_zero_apply]
+
+theorem even_step (x : ℕ) (h : x % 2 = 0) : ordinary x = x / 2 :=
+  ite_eq_left (Nat.even_iff.mpr h)
+
+theorem odd_step (x : ℕ) (h : x % 2 ≠ 0) : ordinary x = 3 * x + 1 :=
+  ite_eq_right (fun he => h (Nat.even_iff.mp he))
+
+theorem shortcut_prefix (t x : ℕ) :
+    ordinary^[t + oddCount t x] x = shortcut^[t] x ∧
+      evenCount (t + oddCount t x) x = t := by
+  induction t generalizing x with
+  | zero => simp [oddCount, evenCount]
+  | succ t ih =>
+    by_cases hx : x % 2 = 0
+    · have hs : ordinary x = shortcut x := by simp [shortcut, hx, even_step x hx]
+      obtain ⟨hsuffix, hc⟩ := ih (shortcut x)
+      have hm : t + 1 + oddCount (t + 1) x = 1 + (t + oddCount t (shortcut x)) := by
+        simp only [oddCount, hx, ite_true, Nat.zero_add]
+        omega
+      rw [hm]
+      constructor
+      · rw [Nat.add_comm 1, Function.iterate_add_apply, Function.iterate_one, hs, hsuffix,
+          Function.iterate_succ_apply]
+      · rw [count_add, count_one, Function.iterate_one, hs, hc, ite_eq_left hx]
+        omega
+    · have he : (3 * x + 1) % 2 = 0 := by omega
+      have hs : ordinary^[2] x = shortcut x := by
+        rw [show 2 = 1 + 1 by decide, Function.iterate_add_apply, Function.iterate_one,
+          odd_step x hx, even_step _ he]
+        simp [shortcut, hx]
+      have hc2 : evenCount 2 x = 1 := by
+        rw [show 2 = 1 + 1 by decide, count_add, count_one, count_one, Function.iterate_one,
+          odd_step x hx, ite_eq_right hx, ite_eq_left he]
+      obtain ⟨hsuffix, hc⟩ := ih (shortcut x)
+      have hm : t + 1 + oddCount (t + 1) x = 2 + (t + oddCount t (shortcut x)) := by
+        simp only [oddCount, hx, ite_false]
+        omega
+      rw [hm]
+      constructor
+      · rw [Nat.add_comm 2, Function.iterate_add_apply, hs, hsuffix, Function.iterate_succ_apply]
+      · rw [count_add, hc2, hs, hc]
+        omega
+
+theorem densitySlack_pays (x D : ℕ) (h : DensitySlack x) :
+    ∃ m, 27 * m + D ≤ 44 * evenCount m x := by
+  obtain ⟨b, hb, h⟩ := h
+  obtain ⟨t, ht, hs⟩ := h (b * D)
+  have scaled : b * (27 * oddCount t x + D) ≤ b * (17 * t) := by
+    rw [Nat.mul_add]
+    omega
+  have unscaled : 27 * oddCount t x + D ≤ 17 * t :=
+    Nat.le_of_mul_le_mul_left scaled hb
+  refine ⟨t + oddCount t x, ?_⟩
+  rw [(shortcut_prefix t x).2]
+  omega
+
+theorem residue27_residual (v k e : ℕ) (h : DensitySlack v) :
+    ∃ m, 27 * m + 39 + 10 * k ≤ 44 * evenCount m v + 17 * e := by
+  obtain ⟨m, hm⟩ := densitySlack_pays v (39 + 10 * k - 17 * e) h
+  exact ⟨m, by omega⟩
+
+/-- The product bound is valid while the prefix avoids the finite cutoff. -/
+theorem product_above_cutoff (t x : ℕ)
+    (h : ∀ i < t, 256 ≤ shortcut^[i] x) :
+    (2 ^ t * 256 ^ oddCount t x) * shortcut^[t] x ≤ 769 ^ oddCount t x * x := by
+  induction t generalizing x with
+  | zero => simp [oddCount]
+  | succ t ih =>
+    let y := shortcut x
+    have hx : 256 ≤ x := by simpa using h 0 (by omega)
+    have htail : ∀ i < t, 256 ≤ shortcut^[i] y := by
+      intro i hi
+      simpa only [Function.iterate_succ_apply, y] using h (i + 1) (by omega)
+    have hp := ih y htail
+    let o := oddCount t y
+    let z := shortcut^[t] y
+    change (2 ^ t * 256 ^ o) * z ≤ 769 ^ o * y at hp
+    rw [Function.iterate_succ_apply]
+    change (2 ^ (t + 1) * 256 ^ oddCount (t + 1) x) * z ≤
+      769 ^ oddCount (t + 1) x * x
+    by_cases he : x % 2 = 0
+    · have hcount : oddCount (t + 1) x = o := by simp [oddCount, he, o, y]
+      have hy : 2 * y ≤ x := by dsimp [y, shortcut]; rw [ite_eq_left he]; omega
+      rw [hcount, Nat.pow_succ]
+      calc
+        (2 ^ t * 2 * 256 ^ o) * z = 2 * ((2 ^ t * 256 ^ o) * z) := by ac_rfl
+        _ ≤ 2 * (769 ^ o * y) := Nat.mul_le_mul_left _ hp
+        _ = 769 ^ o * (2 * y) := by ac_rfl
+        _ ≤ 769 ^ o * x := Nat.mul_le_mul_left _ hy
+    · have hcount : oddCount (t + 1) x = o + 1 := by
+        simp [oddCount, he, o, y, Nat.add_comm]
+      have hy : 512 * y ≤ 769 * x := by
+        dsimp [y, shortcut]
+        rw [ite_eq_right he]
+        omega
+      rw [hcount, Nat.pow_succ, Nat.pow_succ, Nat.pow_succ]
+      calc
+        (2 ^ t * 2 * (256 ^ o * 256)) * z =
+            (2 * 256) * ((2 ^ t * 256 ^ o) * z) := by ac_rfl
+        _ ≤ 512 * (769 ^ o * y) := Nat.mul_le_mul_left _ hp
+        _ = 769 ^ o * (512 * y) := by ac_rfl
+        _ ≤ 769 ^ o * (769 * x) := Nat.mul_le_mul_left _ hy
+        _ = 769 ^ o * 769 * x := by ac_rfl
+
+theorem densitySlack_hits_cutoff (x : ℕ) (hs : DensitySlack x) :
+    ∃ t, shortcut^[t] x < 256 := by
+  by_cases found : ∃ t, shortcut^[t] x < 256
+  · exact found
+  exfalso
+  have h (t : ℕ) : 256 ≤ shortcut^[t] x :=
+    Nat.le_of_not_gt (fun ht => found ⟨t, ht⟩)
+  obtain ⟨b, hb, hslack⟩ := hs
+  let D := x ^ 17
+  obtain ⟨t, ht, hscaled⟩ := hslack (b * D)
+  let o := oddCount t x
+  let y := shortcut^[t] x
+  have hm : b * (27 * o + D) ≤ b * (17 * t) := by
+    rw [Nat.mul_add]
+    change b * (27 * o) + t ≤ b * (17 * t) at hscaled
+    omega
+  have htime : 27 * o + D ≤ 17 * t := Nat.le_of_mul_le_mul_left hm hb
+  have hy : 1 ≤ y := by have := h t; dsimp [y]; omega
+  have hp : (2 ^ t * 256 ^ o) * y ≤ 769 ^ o * x :=
+    product_above_cutoff t x (fun i _ => h i)
+  have hpow := Nat.pow_le_pow_left hp 17
+  simp only [Nat.mul_pow, ← Nat.pow_mul] at hpow
+  have hconstant : 769 ^ 17 ≤ 2 ^ 27 * 256 ^ 17 := by decide
+  have hbound : 769 ^ (o * 17) ≤ 2 ^ (27 * o) * 256 ^ (o * 17) := by
+    have hh := Nat.pow_le_pow_left hconstant o
+    simpa only [Nat.mul_pow, ← Nat.pow_mul, Nat.mul_comm 17 o] using hh
+  have hscale : 2 ^ (27 * o + D) ≤ 2 ^ (t * 17) :=
+    Nat.pow_le_pow_right (by decide : 0 < (2 : ℕ)) (by omega)
+  have hlower : 2 ^ (27 * o + D) * 256 ^ (o * 17) ≤
+      (2 ^ (t * 17) * 256 ^ (o * 17)) * y ^ 17 := by
+    calc
+      _ ≤ 2 ^ (t * 17) * 256 ^ (o * 17) := Nat.mul_le_mul_right _ hscale
+      _ ≤ _ := by
+        have hyy : 1 ≤ y ^ 17 := Nat.pow_pos hy
+        simpa using Nat.mul_le_mul_left (2 ^ (t * 17) * 256 ^ (o * 17)) hyy
+  have combined : (2 ^ (27 * o) * 256 ^ (o * 17)) * 2 ^ D ≤
+      (2 ^ (27 * o) * 256 ^ (o * 17)) * D := by
+    rw [← show 2 ^ (27 * o + D) * 256 ^ (o * 17) =
+      (2 ^ (27 * o) * 256 ^ (o * 17)) * 2 ^ D by
+        simp only [Nat.pow_add, Nat.mul_assoc, Nat.mul_comm]]
+    exact hlower.trans (hpow.trans (Nat.mul_le_mul_right _ hbound))
+  have hf : 0 < 2 ^ (27 * o) * 256 ^ (o * 17) :=
+    Nat.mul_pos (Nat.pow_pos (by decide)) (Nat.pow_pos (by decide))
+  have hcontra : 2 ^ D ≤ D := Nat.le_of_mul_le_mul_left combined hf
+  exact (Nat.not_le_of_gt (Nat.lt_two_pow_self)) hcontra
+
+theorem shortcut_pos (x : ℕ) (hx : 0 < x) : 0 < shortcut x := by
   unfold shortcut
-  rw [show (n + 2 * q) % 2 = n % 2 by omega]
   split <;> omega
 
+theorem shortcut_iterate_pos (x t : ℕ) (hx : 0 < x) : 0 < shortcut^[t] x := by
+  induction t generalizing x with
+  | zero => simpa using hx
+  | succ t ih =>
+    rw [Function.iterate_succ_apply]
+    exact ih (shortcut x) (shortcut_pos x hx)
 
-/-- List the shortcut parities from the starting state in chronological order. -/
-def parityWord (n : ℕ) : ℕ → List Bool
-  | 0 => []
-  | k + 1 => decide (n % 2 = 1) :: parityWord (shortcut n) k
+set_option maxHeartbeats 2000000 in
+-- Kernel checking the finite orbit table evaluates up to 255 × 150 shortcut steps.
+set_option maxRecDepth 10000 in
+private theorem short_orbit_table :
+    (List.range 255).all (fun i => decide
+      (shortcut^[150] (i + 1) = 1 ∨ shortcut^[150] (i + 1) = 2)) = true := by
+  decide
 
-private theorem parityWord_lift (k n q : ℕ) :
-    parityWord (n + 2 ^ k * q) k = parityWord n k := by
-  induction k generalizing n q with
-  | zero => rfl
-  | succ k ih =>
-    rw [show 2 ^ (k + 1) * q = 2 * (2 ^ k * q) by rw [pow_succ]; ac_rfl]
-    simp only [parityWord]
-    rw [show (n + 2 * (2 ^ k * q)) % 2 = n % 2 by omega, shortcut_lift,
-      Nat.mul_left_comm (if n % 2 = 0 then 1 else 3), ih]
-
-/-- The allowed residues are exactly the starts with one of the four specified parity words. -/
-theorem allowed_iff_parityWord (n : ℕ) :
-    allowed n ↔ parityWord n 5 ∈
-      [[true, true, true, true, false], [true, true, true, false, true],
-       [true, true, false, true, true], [true, false, true, true, true]] := by
-  have hn : n = n % 32 + 2 ^ 5 * (n / 32) := by omega
-  have hword := parityWord_lift 5 (n % 32) (n / 32)
-  rw [← hn] at hword
-  have htable : ∀ r : Fin 32,
-      ((r : ℕ) = 7 ∨ (r : ℕ) = 9 ∨ (r : ℕ) = 15 ∨ (r : ℕ) = 27) ↔
-        parityWord (r : ℕ) 5 ∈
-          [[true, true, true, true, false], [true, true, true, false, true],
-           [true, true, false, true, true], [true, false, true, true, true]] := by
+theorem small_seed_hits_one (x : ℕ) (hx : 0 < x) (hsmall : x < 256) :
+    ∃ t, shortcut^[t] x = 1 := by
+  have hmem : x - 1 ∈ List.range 255 := List.mem_range.mpr (by omega)
+  have hcase := of_decide_eq_true (List.all_eq_true.mp short_orbit_table _ hmem)
+  rw [show x - 1 + 1 = x by omega] at hcase
+  rcases hcase with h1 | h2
+  · exact ⟨150, h1⟩
+  · refine ⟨151, ?_⟩
+    rw [show 151 = 1 + 150 by decide, Function.iterate_add_apply, h2]
     decide
-  rw [hword]
-  exact htable ⟨n % 32, Nat.mod_lt _ (by decide)⟩
 
-private theorem iterate_lift (k n q : ℕ) :
-    shortcut^[k] (n + 2 ^ k * q) = shortcut^[k] n + multiplier k n * q := by
-  induction k generalizing n q with
-  | zero => simp [multiplier]
-  | succ k ih =>
-    rw [show 2 ^ (k + 1) * q = 2 * (2 ^ k * q) by rw [pow_succ]; ac_rfl]
-    rw [Function.iterate_succ_apply, Function.iterate_succ_apply, shortcut_lift,
-      Nat.mul_left_comm (if n % 2 = 0 then 1 else 3), ih]
-    simp only [multiplier, Nat.mul_assoc]
+theorem densitySlack_hits_one (x : ℕ) (hx : 0 < x) (hs : DensitySlack x) :
+    ∃ t, shortcut^[t] x = 1 := by
+  obtain ⟨i, hi⟩ := densitySlack_hits_cutoff x hs
+  obtain ⟨j, hj⟩ := small_seed_hits_one (shortcut^[i] x) (shortcut_iterate_pos x i hx) hi
+  exact ⟨j + i, by rw [Function.iterate_add_apply, hj]⟩
 
-private theorem block_formula (n : ℕ) (h : allowed n) :
-    block n = 81 * (n / 32) + block (n % 32) := by
-  have hn : n = n % 32 + 2 ^ 5 * (n / 32) := by omega
-  have hm : multiplier 5 (n % 32) = 81 := by
-    rcases h with h | h | h | h <;> rw [h] <;> decide
-  conv_lhs => rw [hn]
-  rw [block, iterate_lift, hm, Nat.add_comm]
-  rfl
-
-private theorem block_values :
-    block 7 = 20 ∧ block 9 = 26 ∧ block 15 = 40 ∧ block 27 = 71 := by decide
-
-private theorem allowed_odd (n : ℕ) (h : allowed n) : n % 2 = 1 := by
-  unfold allowed at h
-  omega
-
-private theorem lifted_residues (n : ℕ) (h : allowed n) (hnext : (block n) % 2 = 1) :
-    n % 64 = 27 ∨ n % 64 = 39 ∨ n % 64 = 41 ∨ n % 64 = 47 := by
-  have hf := block_formula n h
-  rcases block_values with ⟨h7, h9, h15, h27⟩
-  rcases h with h | h | h | h <;> simp only [h, h7, h9, h15, h27] at hf <;> omega
-
-private theorem final_gap (a d : ℕ) (ha : allowed a) (hb : allowed (a + d))
-    (hc : allowed (a + 2 * d)) : 4 ∣ d := by
-  unfold allowed at *
-  omega
-
-
-/-- Surviving a second block forces all three starts in the progression
-to have the same residue modulo 64. -/
-theorem midpoint_residues_mod_64 (a d : ℕ) (ha : survives 2 a)
-    (hb : survives 2 (a + d)) (hc : survives 2 (a + 2 * d)) :
-    (a + d) % 64 = a % 64 ∧ (a + 2 * d) % 64 = a % 64 := by
-  have ha64 := lifted_residues a ha.1 (allowed_odd _ ha.2.1)
-  have hb64 := lifted_residues _ hb.1 (allowed_odd _ hb.2.1)
-  have hc64 := lifted_residues _ hc.1 (allowed_odd _ hc.2.1)
-  omega
-
-/-- After one block, the progression gap 32 times q becomes 81 times q. -/
-theorem midpoint_propagates (a d : ℕ) (ha : survives 2 a)
-    (hb : survives 2 (a + d)) (hc : survives 2 (a + 2 * d)) :
-    ∃ q : ℕ, d = 32 * q ∧
-      block (a + d) = block a + 81 * q ∧
-      block (a + 2 * d) = block a + 2 * (81 * q) := by
-  have ⟨hab64, hac64⟩ := midpoint_residues_mod_64 a d ha hb hc
-  have hd : d % 32 = 0 := by omega
-  have hab : (a + d) % 32 = a % 32 := by omega
-  have hac : (a + 2 * d) % 32 = a % 32 := by omega
-  have hfa := block_formula a ha.1
-  have hfb := block_formula (a + d) hb.1
-  have hfc := block_formula (a + 2 * d) hc.1
-  rw [hab] at hfb
-  rw [hac] at hfc
-  exact ⟨d / 32, by omega, by omega, by omega⟩
-
-
-/-- With b + 1 surviving blocks, the gap is 32 to the power b times a
-factor whose residue modulo 32 is 0, 12, or 20. -/
-theorem surviving_progression_normalized_gap (b a d : ℕ) (ha : survives (b + 1) a)
-    (hb : survives (b + 1) (a + d)) (hc : survives (b + 1) (a + 2 * d)) :
-    ∃ q : ℕ, d = 32 ^ b * q ∧ (q % 32 = 0 ∨ q % 32 = 12 ∨ q % 32 = 20) := by
-  induction b generalizing a d with
-  | zero =>
-    refine ⟨d, by simp, ?_⟩
-    have ha0 := ha.1
-    have hb0 := hb.1
-    have hc0 := hc.1
-    unfold allowed at ha0 hb0 hc0
+theorem oddCount_add (a b x : ℕ) :
+    oddCount (a + b) x = oddCount a x + oddCount b (shortcut^[a] x) := by
+  induction a generalizing x with
+  | zero => simp [oddCount]
+  | succ a ih =>
+    rw [Nat.succ_add, oddCount, oddCount, Function.iterate_succ_apply, ih]
     omega
-  | succ b ih =>
-    obtain ⟨q, hq, hmiddle, hright⟩ := midpoint_propagates a d
-      ⟨ha.1, ha.2.1, trivial⟩ ⟨hb.1, hb.2.1, trivial⟩ ⟨hc.1, hc.2.1, trivial⟩
-    obtain ⟨j, hj, hjResidue⟩ := ih (block a) (81 * q) ha.2
-      (hmiddle ▸ hb.2) (hright ▸ hc.2)
-    have hcop : Nat.Coprime (32 ^ b) 81 := (by decide : Nat.Coprime 32 81).pow_left b
-    have hdvd : 32 ^ b ∣ 81 * q := ⟨j, hj⟩
-    obtain ⟨r, hr⟩ := hcop.dvd_of_dvd_mul_left hdvd
-    have hmul : 32 ^ b * (81 * r) = 32 ^ b * j := by
-      calc
-        32 ^ b * (81 * r) = 81 * q := by rw [hr]; ac_rfl
-        _ = 32 ^ b * j := hj
-    have hfactor : 81 * r = j :=
-      Nat.eq_of_mul_eq_mul_left (Nat.pow_pos (by decide : 0 < 32)) hmul
-    refine ⟨r, ?_, ?_⟩
-    · rw [hq, hr, pow_succ]
-      ac_rfl
-    · rw [← hfactor] at hjResidue
-      omega
 
-/-- In the paper's normalization, the quotient of the gap by 32 to the power b
-has one of the three exact residue classes. -/
-theorem surviving_progression_gap_quotient (b a d : ℕ) (ha : survives (b + 1) a)
-    (hb : survives (b + 1) (a + d)) (hc : survives (b + 1) (a + 2 * d)) :
-    32 ^ b ∣ d ∧ (d / 32 ^ b % 32 = 0 ∨ d / 32 ^ b % 32 = 12 ∨ d / 32 ^ b % 32 = 20) := by
-  obtain ⟨q, hq, hclasses⟩ := surviving_progression_normalized_gap b a d ha hb hc
-  refine ⟨⟨q, hq⟩, ?_⟩
-  rw [hq, Nat.mul_div_cancel_left _ (Nat.pow_pos (by decide : 0 < 32))]
-  exact hclasses
+theorem oddCount_le (t x : ℕ) : oddCount t x ≤ t := by
+  induction t generalizing x with
+  | zero => simp [oddCount]
+  | succ t ih =>
+    have ht := ih (shortcut x)
+    rw [oddCount]
+    split <;> omega
 
-/-- The three starting points force divisibility of the gap by 4 times 32 to
-the power of the number of blocks before the final block. -/
-theorem surviving_progression_gap (b a d : ℕ) (ha : survives (b + 1) a)
-    (hb : survives (b + 1) (a + d)) (hc : survives (b + 1) (a + 2 * d)) :
-    4 * 32 ^ b ∣ d := by
-  induction b generalizing a d with
-  | zero => simpa using final_gap a d ha.1 hb.1 hc.1
-  | succ b ih =>
-    obtain ⟨q, hq, hmiddle, hright⟩ := midpoint_propagates a d
-      ⟨ha.1, ha.2.1, trivial⟩ ⟨hb.1, hb.2.1, trivial⟩ ⟨hc.1, hc.2.1, trivial⟩
-    have hgap : 4 * 32 ^ b ∣ 81 * q :=
-      ih (block a) (81 * q) ha.2 (hmiddle ▸ hb.2) (hright ▸ hc.2)
-    have hcop : Nat.Coprime (4 * 32 ^ b) 81 :=
-      (by decide : Nat.Coprime 4 81).mul_left
-        ((by decide : Nat.Coprime 32 81).pow_left b)
-    obtain ⟨z, hz⟩ := hcop.dvd_of_dvd_mul_left hgap
-    refine ⟨z, ?_⟩
-    rw [hq, hz, pow_succ]
-    ac_rfl
+theorem oddCount_one_cycle (s : ℕ) : oddCount (2 * s) 1 = s := by
+  induction s with
+  | zero => decide
+  | succ s ih =>
+    rw [show 2 * (s + 1) = 2 + 2 * s by omega, oddCount_add,
+      show shortcut^[2] 1 = 1 by decide, show oddCount 2 1 = 1 by decide, ih]
+    omega
 
-/-- Three equally spaced starts with a positive gap cannot survive every depth. -/
-theorem no_infinite_surviving_progression (a d : ℕ) (hd : 0 < d)
-    (ha : ∀ b, survives b a) (hb : ∀ b, survives b (a + d))
-    (hc : ∀ b, survives b (a + 2 * d)) : False := by
-  have hpow : ∀ b : ℕ, b + 1 ≤ 32 ^ b := by
-    intro b
-    induction b with
-    | zero => decide
-    | succ b ih => rw [pow_succ]; omega
-  have hdiv := surviving_progression_gap d a d (ha (d + 1)) (hb (d + 1)) (hc (d + 1))
-  have hle := Nat.le_of_dvd hd hdiv
-  have hbound := hpow d
+theorem hits_one_densitySlack (x i : ℕ) (hi : shortcut^[i] x = 1) :
+    DensitySlack x := by
+  refine ⟨1, by decide, fun N => ⟨i + 2 * (N + 11 * i), by omega, ?_⟩⟩
+  rw [oddCount_add, hi, oddCount_one_cycle]
+  have h := oddCount_le i x
   omega
 
+theorem densitySlack_iff_hits_one (x : ℕ) (hx : 0 < x) :
+    DensitySlack x ↔ ∃ t, shortcut^[t] x = 1 := by
+  exact ⟨densitySlack_hits_one x hx, fun ⟨i, hi⟩ => hits_one_densitySlack x i hi⟩
+
+theorem small_tail_densitySlack (v : ℕ) (hv : 0 < v) (hsmall : v < 256) :
+    DensitySlack v :=
+  (densitySlack_iff_hits_one v hv).mpr (small_seed_hits_one v hv hsmall)
+
+theorem small_tail_residual (v k e : ℕ) (hv : 0 < v) (hsmall : v < 256) :
+    ∃ m, 27 * m + 39 + 10 * k ≤ 44 * evenCount m v + 17 * e :=
+  residue27_residual v k e (small_tail_densitySlack v hv hsmall)
+
+-- q = 9 gives the eligible seed 36,891, with k = 0, e = 2 and positive debt 5.
+set_option maxRecDepth 10000 in
+theorem residue27_q9_densitySlack : DensitySlack 44321 :=
+  hits_one_densitySlack 44321 49 (by decide)
 
 
-/-- The paper's all-depth corollary in its equality form. -/
-theorem infinite_surviving_progression_gap_zero (a d : ℕ)
-    (ha : ∀ b, survives b a) (hb : ∀ b, survives b (a + d))
-    (hc : ∀ b, survives b (a + 2 * d)) : d = 0 := by
-  by_cases h : d = 0
-  · exact h
-  · exact (no_infinite_surviving_progression a d (by omega) ha hb hc).elim
+/-- The criterion is nonvacuous: the positive seed 1 satisfies it. -/
+theorem densitySlack_one : DensitySlack 1 :=
+  hits_one_densitySlack 1 0 rfl
 
-/-- At the base depth the two nonconstant gap classes are witnessed. -/
-example : (survives 1 15 ∧ survives 1 27 ∧ survives 1 39) ∧
-    (survives 1 7 ∧ survives 1 27 ∧ survives 1 47) := by
-  simp [survives, allowed]
-
-end Papers.manoharan_collatz_four_block_progression_rigidity
+end Papers.manoharan_collatz_tail_density

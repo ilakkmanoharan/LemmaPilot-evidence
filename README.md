@@ -1,18 +1,15 @@
-# Arithmetic progression rigidity for four expanding Collatz blocks
+# An Odd-Density Criterion for Collatz Convergence
 
 Ilakkuvaselvi Manoharan · ORCID 0009-0008-8073-5416
 
-This isolated branch is a standalone Palomar candidate. It does not replace or modify the default branch of LemmaPilot-evidence.
+This isolated branch is a standalone Palomar candidate. It does not change the default branch or the previously checked four-block package.
 
-- [Source preprint](https://sci-layer.vercel.app/articles/collatz-four-block-progression-rigidity) ([version DOI](https://doi.org/10.5281/zenodo.25139713))
-- [Existing Formal Papers PR #61](https://github.com/google-deepmind/formal-papers-2026/pull/61)
-- Challenge.lean states four results separately from the proof.
-- Solution.lean reproduces the already-public proved Lean module.
-- Comparator configuration compares all five statement definitions as well as four theorem signatures, and permits only standard Lean axioms.
-- The Challenge's deliberate `sorry` holes are not part of the Solution.
+- [Source preprint v1](https://sci-layer.vercel.app/articles/collatz-tail-density-equivalence)
+- [Pinned public Lean port](https://github.com/ilakkmanoharan/formal-papers-2026/blob/6660bed29885fac8fb03e5a9e1c2366d053a890c/other/manoharan-collatz-tail-density/Papers/manoharan_collatz_tail_density/TailDensity.lean)
+- Challenge.lean states five results independently and contains intentional theorem placeholders.
+- Solution.lean reproduces the public port with no proof placeholders.
+- Comparator compares the five statement definitions and the five theorem signatures, allowing only the standard Lean axioms.
 
-The progression-count formula, single-survivor question, and Collatz itself are not claimed proved. OpenAI Codex assisted the original development and the present package. The original Lean proof was checked in its Formal Papers environment; a separate Palomar verification of this new layout remains pending.
+The main theorem is an equivalence between reaching 1 and the exact integer rational-margin predicate below 17/27. It does not establish the predicate for every seed, and does not prove the general Collatz conjecture. The real liminf equivalence is a paper-level interpretation rather than an additional compared theorem. The residual inequality is conditional. OpenAI Codex assisted the original development and this port.
 
-Reproduce with `lake exe cache get`, `lake build`, `ruby scripts/validate-formalization.rb`, and `bash scripts/verify-comparator.sh` on Linux. The latter invokes the toolchain's bundled independent proof checkers.
-
-After the checks pass, submit the exact public commit at https://submit.palomar-registry.org/.
+Reproduce with `lake exe cache get`, `lake build`, `ruby scripts/validate-formalization.rb`, and `bash scripts/verify-comparator.sh` on Linux. The full official preflight and independent kernels must pass before requesting registration.

@@ -1,13 +1,12 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
 project:
-  name: "Arithmetic progression rigidity for four expanding Collatz blocks"
+  name: "An Odd-Density Criterion for Collatz Convergence"
   description: >-
-    For the four aligned length-five shortcut Collatz parity patterns with four odd
-    steps and one even step specified in the paper, three equally spaced starts
-    surviving b+1 blocks have gap divisible by 4*32^b, with a sharper restriction
-    on the normalized gap modulo 32. No nonconstant three-term arithmetic
-    progression can consist entirely of starts that survive every depth.
+    For every positive shortcut Collatz seed, reaching 1 is equivalent to
+    a fixed positive rational slack below 17/27 in arbitrarily long odd-input
+    prefixes. The formalization also supplies finite orbit and conditional
+    weighted parity-count certificates.
   authors: ["Ilakkuvaselvi Manoharan"]
   license: "Apache-2.0"
   responsible_maintainers: ["Ilakkuvaselvi Manoharan"]
@@ -15,24 +14,24 @@ classification:
   arxiv: ["math.NT", "math.DS"]
   msc2020: ["11B83", "37P99"]
 sources:
-  - title: "Arithmetic Progression Rigidity for Four Expanding Collatz Blocks"
+  - title: "An Odd-Density Criterion for Collatz Convergence"
     authors: ["Ilakkuvaselvi Manoharan"]
-    id: "https://doi.org/10.5281/zenodo.25139713"
+    id: "https://sci-layer.vercel.app/articles/collatz-tail-density-equivalence"
     type: "article"
-    location: "https://sci-layer.vercel.app/articles/collatz-four-block-progression-rigidity"
+    location: "https://sci-layer.vercel.app/articles/collatz-tail-density-equivalence"
     relationship: "formalizes"
     license: "CC-BY-4.0"
-    note: "Version 1, December 12, 2026."
+    note: "Version 1, December 10, 2026."
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-papers-2026/pull/61"
+  - id: "https://github.com/ilakkmanoharan/formal-papers-2026/blob/6660bed29885fac8fb03e5a9e1c2366d053a890c/other/manoharan-collatz-tail-density/Papers/manoharan_collatz_tail_density/TailDensity.lean"
     relationship: "adapts"
-    note: "Solution.lean reproduces the submitted standalone Lean proof from this PR; the Challenge and Comparator configuration are new."
+    note: "The new Palomar solution reproduces the separately staged Lean 4.36 port."
 status:
   scope: >-
-    The aligned parity-word characterization, normalized gap residue classes,
-    divisibility and exclusion of infinite surviving progressions are compared.
-    The progression-count formula is not claimed as formalized. An individual
-    infinite survivor and the full Collatz conjecture remain open.
+    Five theorem statements and five definitions are compared. The density
+    condition is the exact integer rational-margin predicate, not a
+    continuously quantified real liminf formalization. Universal satisfaction
+    of the predicate and the universal residue-27 assertion remain open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -41,41 +40,46 @@ automation:
     - method: "agent"
       models: []
       framework: "OpenAI Codex"
-      tool_setup: "AI-assisted mathematical exploration, Lean development and packaging."
+      tool_setup: "AI-assisted original proof development, porting and packaging."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
-        hardware: "GitHub Codespaces / hosted tools"
-      prompting_notes: "Formalize exact finite gap constraints and infinite progression exclusion; expose an independent statement surface."
+        hardware: "GitHub hosted runners"
+      prompting_notes: "Separate the existing proved results from an independent exact statement surface."
   spend_usd: "not tracked"
-  notes: "The mathematical source and prior Lean package credit the human author and disclose AI assistance. This Comparator package is separately staged for verification."
+  notes: "The source author has disclosed AI assistance. This new comparator layout is staged for verification."
 fidelity:
-  divergences: "Selects four proved claims of the paper and existing formalization; does not claim the remaining paper-level progression count."
+  divergences: "Restricts claims to the rational-margin formulation and the five named theorem statements from the Lean development. No universal convergence claim."
 review:
   status: "self-assessed"
   reviewers: ["none"]
-  notes: "Original proof has a Lean 4.36 kernel audit in the submitted Formal Papers package. The new Comparator layout requires its own build and independent comparison; no independent review is claimed."
+  notes: "The prior source paper reports Lean 4.33.1 verification; the new port and Comparator layout require independent verification."
 alignment:
-  namespace: "Papers.manoharan_collatz_four_block_progression_rigidity"
+  namespace: "Papers.manoharan_collatz_tail_density"
   statements:
-    - source: "Sections 1–3 of source paper, allowed_iff_parityWord"
-      lean: "Papers.manoharan_collatz_four_block_progression_rigidity.allowed_iff_parityWord"
+    - source: "Section 3 of source paper: Ordinary-step and shortcut-prefix correspondence, including exact even-input count."
+      lean: "Papers.manoharan_collatz_tail_density.shortcut_prefix"
       module: "Solution"
       status: "proved"
-      note: "Exact theorem signature from the public Formal Papers development."
-    - source: "Sections 1–3 of source paper, surviving_progression_normalized_gap"
-      lean: "Papers.manoharan_collatz_four_block_progression_rigidity.surviving_progression_normalized_gap"
+      note: "Exact formal statement reproduced from the public Lean port; new comparator verification pending."
+    - source: "Section 3 of source paper: The positive rational density slack supplies any fixed nonnegative parity debt."
+      lean: "Papers.manoharan_collatz_tail_density.densitySlack_pays"
       module: "Solution"
       status: "proved"
-      note: "Exact theorem signature from the public Formal Papers development."
-    - source: "Sections 1–3 of source paper, surviving_progression_gap"
-      lean: "Papers.manoharan_collatz_four_block_progression_rigidity.surviving_progression_gap"
+      note: "Exact formal statement reproduced from the public Lean port; new comparator verification pending."
+    - source: "Section 3 of source paper: The residual weighted parity-count inequality follows conditionally on density slack."
+      lean: "Papers.manoharan_collatz_tail_density.residue27_residual"
       module: "Solution"
       status: "proved"
-      note: "Exact theorem signature from the public Formal Papers development."
-    - source: "Sections 1–3 of source paper, no_infinite_surviving_progression"
-      lean: "Papers.manoharan_collatz_four_block_progression_rigidity.no_infinite_surviving_progression"
+      note: "Exact formal statement reproduced from the public Lean port; new comparator verification pending."
+    - source: "Section 2 of source paper: Every positive seed below 256 reaches 1, using a finite orbit certificate."
+      lean: "Papers.manoharan_collatz_tail_density.small_seed_hits_one"
       module: "Solution"
       status: "proved"
-      note: "Exact theorem signature from the public Formal Papers development."
-acknowledgements: "Lean, Mathlib, PaperLib, and the Palomar community; OpenAI Codex-assisted development."
+      note: "Exact formal statement reproduced from the public Lean port; new comparator verification pending."
+    - source: "Section 1 of source paper: For a positive seed, reaching 1 is equivalent to the specified rational-margin odd-density predicate."
+      lean: "Papers.manoharan_collatz_tail_density.densitySlack_iff_hits_one"
+      module: "Solution"
+      status: "proved"
+      note: "Exact formal statement reproduced from the public Lean port; new comparator verification pending."
+acknowledgements: "Lean, Mathlib, the Palomar community, and OpenAI Codex-assisted development."

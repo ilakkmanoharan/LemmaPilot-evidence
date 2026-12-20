@@ -5,72 +5,69 @@ Authors: Ilakkuvaselvi Manoharan
 -/
 module
 
-/- Source paper attribution (adapted work):
-Ilakkuvaselvi Manoharan, Arithmetic Progression Rigidity for Four Expanding
-Collatz Blocks, version 1 (CC BY 4.0).
-https://sci-layer.vercel.app/articles/collatz-four-block-progression-rigidity
-OpenAI Codex assisted with development, the original Lean proof, and this port.
--/
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.Ring.Parity
 
-public import Mathlib.Data.Nat.GCD.Basic
-public import Mathlib.Logic.Function.Iterate
+/-! # An odd-density criterion for Collatz convergence
 
-/-!
-# Arithmetic progressions in aligned expanding Collatz blocks
-
-Ilakkuvaselvi Manoharan, Independent Researcher, Naperville, Illinois, USA
-ORCID: 0009-0008-8073-5416
+Source: Ilakkuvaselvi Manoharan, An Odd-Density Criterion for Collatz
+Convergence, v1, December 10, 2026 (CC BY 4.0).
+https://sci-layer.vercel.app/articles/collatz-tail-density-equivalence
+OpenAI Codex assisted the original formalization and this port.
 -/
 
 public section
 
-namespace Papers.manoharan_collatz_four_block_progression_rigidity
+namespace Papers.manoharan_collatz_tail_density
 
-/-- One shortcut Collatz step with the halving included on odd inputs. -/
-def shortcut (n : ℕ) : ℕ := if n % 2 = 0 then n / 2 else (3 * n + 1) / 2
+open Function
 
-/-- The four allowed first-five-step residue classes from the paper. -/
-def allowed (n : ℕ) : Prop :=
-  n % 32 = 7 ∨ n % 32 = 9 ∨ n % 32 = 15 ∨ n % 32 = 27
+/-- Ordinary Collatz step. -/
+def ordinary (x : ℕ) : ℕ := if Even x then x / 2 else 3 * x + 1
 
-/-- Five consecutive shortcut Collatz steps. -/
-def block (n : ℕ) : ℕ := shortcut^[5] n
+/-- Shortcut Collatz step, halving the odd branch. -/
+def shortcut (x : ℕ) : ℕ := if x % 2 = 0 then x / 2 else (3 * x + 1) / 2
 
-/-- Whether each of the stated number of aligned blocks is allowed. -/
-def survives : ℕ → ℕ → Prop
-  | 0, _ => True
-  | k + 1, n => allowed n ∧ survives k (block n)
+/-- Count odd inputs along a shortcut orbit prefix. -/
+def oddCount : ℕ → ℕ → ℕ
+  | 0, _ => 0
+  | t + 1, x => (if x % 2 = 0 then 0 else 1) + oddCount t (shortcut x)
 
-/-- List the shortcut parities from the starting state in chronological order. -/
-def parityWord (n : ℕ) : ℕ → List Bool
-  | 0 => []
-  | k + 1 => decide (n % 2 = 1) :: parityWord (shortcut n) k
+/-- Count even inputs along an ordinary orbit prefix. -/
+def evenCount (m x : ℕ) : ℕ :=
+  ((Finset.range m).filter (fun i => ordinary^[i] x % 2 = 0)).card
 
-/-- The allowed residues are exactly the starts with one of the four specified parity words. -/
-theorem allowed_iff_parityWord (n : ℕ) :
-    allowed n ↔ parityWord n 5 ∈
-      [[true, true, true, true, false], [true, true, true, false, true],
-       [true, true, false, true, true], [true, false, true, true, true]] := by
+/-- A fixed positive rational slack below 17/27 at arbitrarily large times.
+The denominator b scales the slack in the parity score to 1/b. -/
+def DensitySlack (x : ℕ) : Prop :=
+  ∃ b : ℕ, 0 < b ∧ ∀ N : ℕ, ∃ t : ℕ, N ≤ t ∧
+    b * (27 * oddCount t x) + t ≤ b * (17 * t)
+
+/-- Ordinary-step and shortcut-prefix correspondence, including exact even-input count. -/
+theorem shortcut_prefix (t x : ℕ) :
+    ordinary^[t + oddCount t x] x = shortcut^[t] x ∧
+      evenCount (t + oddCount t x) x = t := by
   sorry
 
-/-- With b + 1 surviving blocks, the gap is 32 to the power b times a
-factor whose residue modulo 32 is 0, 12, or 20. -/
-theorem surviving_progression_normalized_gap (b a d : ℕ) (ha : survives (b + 1) a)
-    (hb : survives (b + 1) (a + d)) (hc : survives (b + 1) (a + 2 * d)) :
-    ∃ q : ℕ, d = 32 ^ b * q ∧ (q % 32 = 0 ∨ q % 32 = 12 ∨ q % 32 = 20) := by
+/-- The positive rational density slack supplies any fixed nonnegative parity debt. -/
+theorem densitySlack_pays (x D : ℕ) (h : DensitySlack x) :
+    ∃ m, 27 * m + D ≤ 44 * evenCount m x := by
   sorry
 
-/-- The three starting points force divisibility of the gap by 4 times 32 to
-the power of the number of blocks before the final block. -/
-theorem surviving_progression_gap (b a d : ℕ) (ha : survives (b + 1) a)
-    (hb : survives (b + 1) (a + d)) (hc : survives (b + 1) (a + 2 * d)) :
-    4 * 32 ^ b ∣ d := by
+/-- The residual weighted parity-count inequality follows conditionally on density slack. -/
+theorem residue27_residual (v k e : ℕ) (h : DensitySlack v) :
+    ∃ m, 27 * m + 39 + 10 * k ≤ 44 * evenCount m v + 17 * e := by
   sorry
 
-/-- Three equally spaced starts with a positive gap cannot survive every depth. -/
-theorem no_infinite_surviving_progression (a d : ℕ) (hd : 0 < d)
-    (ha : ∀ b, survives b a) (hb : ∀ b, survives b (a + d))
-    (hc : ∀ b, survives b (a + 2 * d)) : False := by
+/-- Every positive seed below 256 reaches 1, using a finite orbit certificate. -/
+theorem small_seed_hits_one (x : ℕ) (hx : 0 < x) (hsmall : x < 256) :
+    ∃ t, shortcut^[t] x = 1 := by
   sorry
 
-end Papers.manoharan_collatz_four_block_progression_rigidity
+/-- For a positive seed, reaching 1 is equivalent to the specified rational-margin odd-density predicate. -/
+theorem densitySlack_iff_hits_one (x : ℕ) (hx : 0 < x) :
+    DensitySlack x ↔ ∃ t, shortcut^[t] x = 1 := by
+  sorry
+
+end Papers.manoharan_collatz_tail_density
