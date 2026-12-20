@@ -2,18 +2,14 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Papers.manoharan_collatz_four_block_progression_rigidity.allowed_iff_parityWord",
-    "Papers.manoharan_collatz_four_block_progression_rigidity.surviving_progression_normalized_gap",
-    "Papers.manoharan_collatz_four_block_progression_rigidity.surviving_progression_gap",
-    "Papers.manoharan_collatz_four_block_progression_rigidity.no_infinite_surviving_progression"
+    "Papers.manoharan_hilbert_affine_rigidity.hilbert_seven_restricted_floor",
+    "Papers.manoharan_hilbert_affine_rigidity.hilbert_seven_affine_digit_relation",
+    "Papers.manoharan_hilbert_affine_rigidity.hilbert_seven_affine_rigidity",
+    "Papers.manoharan_hilbert_affine_rigidity.hilbert_seven_midpoint_step",
+    "Papers.manoharan_hilbert_affine_rigidity.hilbert_seven_four_seed_gap",
+    "Papers.manoharan_hilbert_affine_rigidity.hilbert_seven_original_seed_lower_bound"
   ],
-  "definition_names": [
-    "Papers.manoharan_collatz_four_block_progression_rigidity.shortcut",
-    "Papers.manoharan_collatz_four_block_progression_rigidity.allowed",
-    "Papers.manoharan_collatz_four_block_progression_rigidity.block",
-    "Papers.manoharan_collatz_four_block_progression_rigidity.survives",
-    "Papers.manoharan_collatz_four_block_progression_rigidity.parityWord"
-  ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Quot.sound",

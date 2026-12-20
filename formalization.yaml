@@ -1,13 +1,12 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
 project:
-  name: "Arithmetic progression rigidity for four expanding Collatz blocks"
+  name: "Supporting arithmetic for the Hilbert Collatz-type map"
   description: >-
-    For the four aligned length-five shortcut Collatz parity patterns with four odd
-    steps and one even step specified in the paper, three equally spaced starts
-    surviving b+1 blocks have gap divisible by 4*32^b, with a sharper restriction
-    on the normalized gap modulo 32. No nonconstant three-term arithmetic
-    progression can consist entirely of starts that survive every depth.
+    Six exact arithmetic results supporting the fixed-seven Hilbert normalized
+    recurrence with multiplier 78125/65536 and corrections 21, 22 or 23:
+    a restricted floor equivalence, affine digit relation and rigidity,
+    midpoint propagation, finite gap divisibility and a finite seed bound.
   authors: ["Ilakkuvaselvi Manoharan"]
   license: "Apache-2.0"
   responsible_maintainers: ["Ilakkuvaselvi Manoharan"]
@@ -15,24 +14,24 @@ classification:
   arxiv: ["math.NT", "math.DS"]
   msc2020: ["11B83", "37P99"]
 sources:
-  - title: "Arithmetic Progression Rigidity for Four Expanding Collatz Blocks"
+  - title: "Affine Rigidity and Survivor Exclusions for the Hilbert Collatz-Type Map"
     authors: ["Ilakkuvaselvi Manoharan"]
-    id: "https://doi.org/10.5281/zenodo.25139713"
+    id: "https://sci-layer.vercel.app/articles/hilbert-affine-rigidity"
     type: "article"
-    location: "https://sci-layer.vercel.app/articles/collatz-four-block-progression-rigidity"
+    location: "https://sci-layer.vercel.app/articles/hilbert-affine-rigidity"
     relationship: "formalizes"
     license: "CC-BY-4.0"
-    note: "Version 1, December 12, 2026."
+    note: "Version 1, December 10, 2026. Partial formalization of supporting arithmetic."
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-papers-2026/pull/61"
+  - id: "https://github.com/ilakkmanoharan/formal-papers-2026/blob/b33e89ea4171ef520d28eb32b3bd4dd1a773b608/other/manoharan-hilbert-affine-rigidity/Papers/manoharan_hilbert_affine_rigidity/HilbertArithmetic.lean"
     relationship: "adapts"
-    note: "Solution.lean reproduces the submitted standalone Lean proof from this PR; the Challenge and Comparator configuration are new."
+    note: "Solution reproduces the public Lean 4.36 port of the supporting arithmetic."
 status:
   scope: >-
-    The aligned parity-word characterization, normalized gap residue classes,
-    divisibility and exclusion of infinite surviving progressions are compared.
-    The progression-count formula is not claimed as formalized. An individual
-    infinite survivor and the full Collatz conjecture remain open.
+    Six finite or conditional arithmetic statements are compared. They do not
+    constitute a full formalization of the paper's infinite-orbit deductions
+    or its subset-sum arguments. Universal cycle entry and individual
+    infinite fixed-seven survival remain open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -41,41 +40,51 @@ automation:
     - method: "agent"
       models: []
       framework: "OpenAI Codex"
-      tool_setup: "AI-assisted mathematical exploration, Lean development and packaging."
+      tool_setup: "AI-assisted original development, Lean port and separate comparator packaging."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
-        hardware: "GitHub Codespaces / hosted tools"
-      prompting_notes: "Formalize exact finite gap constraints and infinite progression exclusion; expose an independent statement surface."
+        hardware: "GitHub hosted runners"
+      prompting_notes: "Compare exact theorem statements of the supporting arithmetic without asserting unverified deductions."
   spend_usd: "not tracked"
-  notes: "The mathematical source and prior Lean package credit the human author and disclose AI assistance. This Comparator package is separately staged for verification."
+  notes: "The original paper discloses AI assistance. The comparison package is staged for verification."
 fidelity:
-  divergences: "Selects four proved claims of the paper and existing formalization; does not claim the remaining paper-level progression count."
+  divergences: "Partial mechanization selecting six arithmetic results; no full infinite-orbit or general Hilbert cycle convergence claim."
 review:
   status: "self-assessed"
   reviewers: ["none"]
-  notes: "Original proof has a Lean 4.36 kernel audit in the submitted Formal Papers package. The new Comparator layout requires its own build and independent comparison; no independent review is claimed."
+  notes: "New port and comparator verification pending; no independent editorial review is claimed."
 alignment:
-  namespace: "Papers.manoharan_collatz_four_block_progression_rigidity"
+  namespace: "Papers.manoharan_hilbert_affine_rigidity"
   statements:
-    - source: "Sections 1–3 of source paper, allowed_iff_parityWord"
-      lean: "Papers.manoharan_collatz_four_block_progression_rigidity.allowed_iff_parityWord"
+    - source: "Source paper, Section 1: Exact restricted floor representation of the normalized recurrence."
+      lean: "Papers.manoharan_hilbert_affine_rigidity.hilbert_seven_restricted_floor"
       module: "Solution"
       status: "proved"
-      note: "Exact theorem signature from the public Formal Papers development."
-    - source: "Sections 1–3 of source paper, surviving_progression_normalized_gap"
-      lean: "Papers.manoharan_collatz_four_block_progression_rigidity.surviving_progression_normalized_gap"
+      note: "Exact signature in the pinned public Lean port; new comparison pending."
+    - source: "Source paper, Section 2: Affine state correspondence implies a relation between correction digits."
+      lean: "Papers.manoharan_hilbert_affine_rigidity.hilbert_seven_affine_digit_relation"
       module: "Solution"
       status: "proved"
-      note: "Exact theorem signature from the public Formal Papers development."
-    - source: "Sections 1–3 of source paper, surviving_progression_gap"
-      lean: "Papers.manoharan_collatz_four_block_progression_rigidity.surviving_progression_gap"
+      note: "Exact signature in the pinned public Lean port; new comparison pending."
+    - source: "Source paper, Section 2: Two distinct digit relations, positive rational slope and an integral affine state relation force the identity."
+      lean: "Papers.manoharan_hilbert_affine_rigidity.hilbert_seven_affine_rigidity"
       module: "Solution"
       status: "proved"
-      note: "Exact theorem signature from the public Formal Papers development."
-    - source: "Sections 1–3 of source paper, no_infinite_surviving_progression"
-      lean: "Papers.manoharan_collatz_four_block_progression_rigidity.no_infinite_surviving_progression"
+      note: "Exact signature in the pinned public Lean port; new comparison pending."
+    - source: "Source paper, Section 3: Midpoint relations propagate for a single transition with restricted digits."
+      lean: "Papers.manoharan_hilbert_affine_rigidity.hilbert_seven_midpoint_step"
       module: "Solution"
       status: "proved"
-      note: "Exact theorem signature from the public Formal Papers development."
-acknowledgements: "Lean, Mathlib, PaperLib, and the Palomar community; OpenAI Codex-assisted development."
+      note: "Exact signature in the pinned public Lean port; new comparison pending."
+    - source: "Source paper, Section 3: Four equally spaced seeds surviving T normalized transitions force the initial gap to be divisible by 65536 to the power T."
+      lean: "Papers.manoharan_hilbert_affine_rigidity.hilbert_seven_four_seed_gap"
+      module: "Solution"
+      status: "proved"
+      note: "Exact signature in the pinned public Lean port; new comparison pending."
+    - source: "Source paper, Section 4: The finite seven-transition certificate gives an explicit lower bound on the original seed."
+      lean: "Papers.manoharan_hilbert_affine_rigidity.hilbert_seven_original_seed_lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Exact signature in the pinned public Lean port; new comparison pending."
+acknowledgements: "Lean, Mathlib, the Palomar community, and OpenAI Codex-assisted development."

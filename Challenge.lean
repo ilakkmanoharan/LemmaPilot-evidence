@@ -5,72 +5,72 @@ Authors: Ilakkuvaselvi Manoharan
 -/
 module
 
-/- Source paper attribution (adapted work):
-Ilakkuvaselvi Manoharan, Arithmetic Progression Rigidity for Four Expanding
-Collatz Blocks, version 1 (CC BY 4.0).
-https://sci-layer.vercel.app/articles/collatz-four-block-progression-rigidity
-OpenAI Codex assisted with development, the original Lean proof, and this port.
--/
+public import Mathlib.Data.Nat.ModEq
+public import Mathlib.RingTheory.Coprime.Lemmas
 
-public import Mathlib.Data.Nat.GCD.Basic
-public import Mathlib.Logic.Function.Iterate
+/-! # Supporting arithmetic for the Hilbert Collatz-type map
 
-/-!
-# Arithmetic progressions in aligned expanding Collatz blocks
-
-Ilakkuvaselvi Manoharan, Independent Researcher, Naperville, Illinois, USA
-ORCID: 0009-0008-8073-5416
+Source: Ilakkuvaselvi Manoharan, Affine Rigidity and Survivor Exclusions
+for the Hilbert Collatz-Type Map (CC BY 4.0).
+https://sci-layer.vercel.app/articles/hilbert-affine-rigidity
+OpenAI Codex assisted the original formalization and this port.
 -/
 
 public section
 
-namespace Papers.manoharan_collatz_four_block_progression_rigidity
+namespace Papers.manoharan_hilbert_affine_rigidity
 
-/-- One shortcut Collatz step with the halving included on odd inputs. -/
-def shortcut (n : ℕ) : ℕ := if n % 2 = 0 then n / 2 else (3 * n + 1) / 2
-
-/-- The four allowed first-five-step residue classes from the paper. -/
-def allowed (n : ℕ) : Prop :=
-  n % 32 = 7 ∨ n % 32 = 9 ∨ n % 32 = 15 ∨ n % 32 = 27
-
-/-- Five consecutive shortcut Collatz steps. -/
-def block (n : ℕ) : ℕ := shortcut^[5] n
-
-/-- Whether each of the stated number of aligned blocks is allowed. -/
-def survives : ℕ → ℕ → Prop
-  | 0, _ => True
-  | k + 1, n => allowed n ∧ survives k (block n)
-
-/-- List the shortcut parities from the starting state in chronological order. -/
-def parityWord (n : ℕ) : ℕ → List Bool
-  | 0 => []
-  | k + 1 => decide (n % 2 = 1) :: parityWord (shortcut n) k
-
-/-- The allowed residues are exactly the starts with one of the four specified parity words. -/
-theorem allowed_iff_parityWord (n : ℕ) :
-    allowed n ↔ parityWord n 5 ∈
-      [[true, true, true, true, false], [true, true, true, false, true],
-       [true, true, false, true, true], [true, false, true, true, true]] := by
+/-- Exact restricted floor representation of the normalized recurrence. -/
+theorem hilbert_seven_restricted_floor (u w : ℕ) :
+    (u % 4 ≠ 0 ∧ 65536 * w = 78125 * u + (24 - u % 4)) ↔
+      w + 1 = (78125 * (u + 1)) / 65536 ∧
+        12566 ≤ (78125 * (u + 1)) % 65536 ∧
+        (78125 * (u + 1)) % 65536 ≤ 12568 := by
   sorry
 
-/-- With b + 1 surviving blocks, the gap is 32 to the power b times a
-factor whose residue modulo 32 is 0, 12, or 20. -/
-theorem surviving_progression_normalized_gap (b a d : ℕ) (ha : survives (b + 1) a)
-    (hb : survives (b + 1) (a + d)) (hc : survives (b + 1) (a + 2 * d)) :
-    ∃ q : ℕ, d = 32 ^ b * q ∧ (q % 32 = 0 ∨ q % 32 = 12 ∨ q % 32 = 20) := by
+/-- Affine state correspondence implies a relation between correction digits. -/
+theorem hilbert_seven_affine_digit_relation (a m b u v u' v' d e : ℤ)
+    (first : 65536 * u' = 78125 * u + d)
+    (second : 65536 * v' = 78125 * v + e)
+    (affine : m * v = a * u + b) (affine' : m * v' = a * u' + b) :
+    m * e = a * d - 12589 * b := by
   sorry
 
-/-- The three starting points force divisibility of the gap by 4 times 32 to
-the power of the number of blocks before the final block. -/
-theorem surviving_progression_gap (b a d : ℕ) (ha : survives (b + 1) a)
-    (hb : survives (b + 1) (a + d)) (hc : survives (b + 1) (a + 2 * d)) :
-    4 * 32 ^ b ∣ d := by
+/-- Two distinct digit relations, positive rational slope and an integral affine state relation force the identity. -/
+theorem hilbert_seven_affine_rigidity (a m b u v d e f g : ℤ)
+    (ha : 0 < a) (hm : 0 < m)
+    (state : m * v = a * u + b)
+    (first : m * e = a * d - 12589 * b)
+    (second : m * g = a * f - 12589 * b)
+    (hd : 21 ≤ d ∧ d ≤ 23) (he : 21 ≤ e ∧ e ≤ 23)
+    (hf : 21 ≤ f ∧ f ≤ 23) (hg : 21 ≤ g ∧ g ≤ 23) (distinct : d ≠ f) :
+    a = m ∧ b = 0 := by
   sorry
 
-/-- Three equally spaced starts with a positive gap cannot survive every depth. -/
-theorem no_infinite_surviving_progression (a d : ℕ) (hd : 0 < d)
-    (ha : ∀ b, survives b a) (hb : ∀ b, survives b (a + d))
-    (hc : ∀ b, survives b (a + 2 * d)) : False := by
+/-- Midpoint relations propagate for a single transition with restricted digits. -/
+theorem hilbert_seven_midpoint_step (a b c a' b' c' da db dc : ℤ)
+    (midpoint : a + c = 2 * b)
+    (ha : 65536 * a' = 78125 * a + da)
+    (hb : 65536 * b' = 78125 * b + db)
+    (hc : 65536 * c' = 78125 * c + dc)
+    (ra : 21 ≤ da ∧ da ≤ 23) (rb : 21 ≤ db ∧ db ≤ 23)
+    (rc : 21 ≤ dc ∧ dc ≤ 23) : a' + c' = 2 * b' := by
   sorry
 
-end Papers.manoharan_collatz_four_block_progression_rigidity
+/-- Four equally spaced seeds surviving T normalized transitions force the initial gap to be divisible by 65536 to the power T. -/
+theorem hilbert_seven_four_seed_gap (u d : Fin 4 → ℕ → ℤ) (T : ℕ)
+    (ap₁ : u 0 0 + u 2 0 = 2 * u 1 0) (ap₂ : u 1 0 + u 3 0 = 2 * u 2 0)
+    (step : ∀ a i, i < T → 65536 * u a (i+1) = 78125 * u a i + d a i)
+    (digits : ∀ a i, i < T → 21 ≤ d a i ∧ d a i ≤ 23) :
+    (65536 : ℤ)^T ∣ u 1 0 - u 0 0 := by
+  sorry
+
+/-- The finite seven-transition certificate gives an explicit lower bound on the original seed. -/
+theorem hilbert_seven_original_seed_lower_bound (n : ℕ) (u d : ℕ → ℕ)
+    (shift : n + 7 = 4 ^ 7 * u 0) (positive : 0 < u 0)
+    (step : ∀ i < 7, 65536 * u (i + 1) = 78125 * u i + d i)
+    (digits : ∀ i < 7, 21 ≤ d i ∧ d i ≤ 23) :
+    91026764661237658433659094595125241 ≤ n := by
+  sorry
+
+end Papers.manoharan_hilbert_affine_rigidity
