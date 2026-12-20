@@ -1,4 +1,0 @@
-Cap: 1000000000000000000000000
-Distinct repunit values: 1010432
-Alternating evaluations: 1010436
-Intersections: []

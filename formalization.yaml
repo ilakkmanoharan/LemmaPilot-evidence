@@ -1,0 +1,81 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Arithmetic progression rigidity for four expanding Collatz blocks"
+  description: >-
+    For the four aligned length-five shortcut Collatz parity patterns with four odd
+    steps and one even step specified in the paper, three equally spaced starts
+    surviving b+1 blocks have gap divisible by 4*32^b, with a sharper restriction
+    on the normalized gap modulo 32. No nonconstant three-term arithmetic
+    progression can consist entirely of starts that survive every depth.
+  authors: ["Ilakkuvaselvi Manoharan"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Ilakkuvaselvi Manoharan"]
+classification:
+  arxiv: ["math.NT", "math.DS"]
+  msc2020: ["11B83", "37P99"]
+sources:
+  - title: "Arithmetic Progression Rigidity for Four Expanding Collatz Blocks"
+    authors: ["Ilakkuvaselvi Manoharan"]
+    id: "https://doi.org/10.5281/zenodo.25139713"
+    type: "article"
+    location: "https://sci-layer.vercel.app/articles/collatz-four-block-progression-rigidity"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    note: "Version 1, December 12, 2026."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers-2026/pull/61"
+    relationship: "adapts"
+    note: "Solution.lean reproduces the submitted standalone Lean proof from this PR; the Challenge and Comparator configuration are new."
+status:
+  scope: >-
+    The aligned parity-word characterization, normalized gap residue classes,
+    divisibility and exclusion of infinite surviving progressions are compared.
+    The progression-count formula is not claimed as formalized. An individual
+    infinite survivor and the full Collatz conjecture remain open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "OpenAI Codex"
+      tool_setup: "AI-assisted mathematical exploration, Lean development and packaging."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "GitHub Codespaces / hosted tools"
+      prompting_notes: "Formalize exact finite gap constraints and infinite progression exclusion; expose an independent statement surface."
+  spend_usd: "not tracked"
+  notes: "The mathematical source and prior Lean package credit the human author and disclose AI assistance. This Comparator package is separately staged for verification."
+fidelity:
+  divergences: "Selects four proved claims of the paper and existing formalization; does not claim the remaining paper-level progression count."
+review:
+  status: "self-assessed"
+  reviewers: ["none"]
+  notes: "Original proof has a Lean 4.36 kernel audit in the submitted Formal Papers package. The new Comparator layout requires its own build and independent comparison; no independent review is claimed."
+alignment:
+  namespace: "Papers.manoharan_collatz_four_block_progression_rigidity"
+  statements:
+    - source: "Sections 1–3 of source paper, allowed_iff_parityWord"
+      lean: "Papers.manoharan_collatz_four_block_progression_rigidity.allowed_iff_parityWord"
+      module: "Solution"
+      status: "proved"
+      note: "Exact theorem signature from the public Formal Papers development."
+    - source: "Sections 1–3 of source paper, surviving_progression_normalized_gap"
+      lean: "Papers.manoharan_collatz_four_block_progression_rigidity.surviving_progression_normalized_gap"
+      module: "Solution"
+      status: "proved"
+      note: "Exact theorem signature from the public Formal Papers development."
+    - source: "Sections 1–3 of source paper, surviving_progression_gap"
+      lean: "Papers.manoharan_collatz_four_block_progression_rigidity.surviving_progression_gap"
+      module: "Solution"
+      status: "proved"
+      note: "Exact theorem signature from the public Formal Papers development."
+    - source: "Sections 1–3 of source paper, no_infinite_surviving_progression"
+      lean: "Papers.manoharan_collatz_four_block_progression_rigidity.no_infinite_surviving_progression"
+      module: "Solution"
+      status: "proved"
+      note: "Exact theorem signature from the public Formal Papers development."
+acknowledgements: "Lean, Mathlib, PaperLib, and the Palomar community; OpenAI Codex-assisted development."

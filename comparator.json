@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Papers.manoharan_collatz_four_block_progression_rigidity.allowed_iff_parityWord",
+    "Papers.manoharan_collatz_four_block_progression_rigidity.surviving_progression_normalized_gap",
+    "Papers.manoharan_collatz_four_block_progression_rigidity.surviving_progression_gap",
+    "Papers.manoharan_collatz_four_block_progression_rigidity.no_infinite_surviving_progression"
+  ],
+  "definition_names": [
+    "Papers.manoharan_collatz_four_block_progression_rigidity.shortcut",
+    "Papers.manoharan_collatz_four_block_progression_rigidity.allowed",
+    "Papers.manoharan_collatz_four_block_progression_rigidity.block",
+    "Papers.manoharan_collatz_four_block_progression_rigidity.survives",
+    "Papers.manoharan_collatz_four_block_progression_rigidity.parityWord"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
