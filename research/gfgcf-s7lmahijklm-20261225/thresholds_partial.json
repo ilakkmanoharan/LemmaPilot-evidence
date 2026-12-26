@@ -1,0 +1,722 @@
+[
+  {
+    "expansions": 11,
+    "id": 0,
+    "N": 16,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": "0-shortcut",
+    "N": 16,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 1,
+    "N": 256,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 10,
+    "N": 4194304,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 12,
+    "N": 512,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 13,
+    "N": 256,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 14,
+    "N": 1024,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 15,
+    "N": 16384,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 16,
+    "N": 32768,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 17,
+    "N": 65536,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 18,
+    "N": 262144,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 19,
+    "N": 67108864,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 2,
+    "N": 512,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 20,
+    "N": 16384,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 21,
+    "N": 8192,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 22,
+    "N": 268435456,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 23,
+    "N": 1048576,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 24,
+    "N": 32768,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 25,
+    "N": 65536,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 26,
+    "N": 512,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 27,
+    "N": 2097152,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 28,
+    "N": 65536,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 29,
+    "N": 262144,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 3,
+    "N": 4096,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 30,
+    "N": 128,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 31,
+    "N": 64,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 32,
+    "N": 256,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 33,
+    "N": 128,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 34,
+    "N": 32,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 35,
+    "N": 32,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 36,
+    "N": 64,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 37,
+    "N": 256,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 38,
+    "N": 512,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 39,
+    "N": 2048,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 4,
+    "N": 256,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 40,
+    "N": 4096,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 41,
+    "N": 16384,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 42,
+    "N": 32768,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 43,
+    "N": 32,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 44,
+    "N": 32,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 45,
+    "N": 16,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 46,
+    "N": 8,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 47,
+    "N": 8,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 48,
+    "N": 8,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 49,
+    "N": 8,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 5,
+    "N": 2048,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 50,
+    "N": 8,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 51,
+    "N": 8,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 52,
+    "N": 128,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 53,
+    "N": 4096,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 54,
+    "N": 16,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 55,
+    "N": 32,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 56,
+    "N": 256,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 57,
+    "N": 4096,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 58,
+    "N": 4096,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 59,
+    "N": 2048,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 6,
+    "N": 65536,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 7,
+    "N": 131072,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 8,
+    "N": 524288,
+    "status": "threshold"
+  },
+  {
+    "expansions": 11,
+    "id": 9,
+    "N": 1024,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 0,
+    "N": 8,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": "0-shortcut",
+    "N": 8,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 1,
+    "N": 32,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 10,
+    "N": 524288,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 12,
+    "N": 64,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 13,
+    "N": 512,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 14,
+    "N": 2048,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 15,
+    "N": 16384,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 16,
+    "N": 8192,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 17,
+    "N": 65536,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 18,
+    "N": 131072,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 19,
+    "N": 262144,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 2,
+    "N": 64,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 20,
+    "N": 65536,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 21,
+    "N": 65536,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 22,
+    "N": 268435456,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 23,
+    "N": 524288,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 24,
+    "N": 32768,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 25,
+    "N": 32768,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 26,
+    "N": 128,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 27,
+    "N": 262144,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 28,
+    "N": 524288,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 29,
+    "N": 131072,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 3,
+    "N": 1024,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 30,
+    "N": 256,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 31,
+    "N": 64,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 32,
+    "N": 32,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 33,
+    "N": 256,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 34,
+    "N": 32,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 35,
+    "N": 32,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 36,
+    "N": 64,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 37,
+    "N": 256,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 38,
+    "N": 512,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 39,
+    "N": 2048,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 4,
+    "N": 1024,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 40,
+    "N": 4096,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 41,
+    "N": 16384,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 42,
+    "N": 32768,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 43,
+    "N": 128,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 44,
+    "N": 32,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 45,
+    "N": 16,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 46,
+    "N": 8,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 47,
+    "N": 8,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 48,
+    "N": 8,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 49,
+    "N": 8,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 5,
+    "N": 32768,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 50,
+    "N": 8,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 51,
+    "N": 8,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 52,
+    "N": 8,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 53,
+    "N": 512,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 54,
+    "N": 16,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 55,
+    "N": 32,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 56,
+    "N": 512,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 57,
+    "N": 256,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 58,
+    "N": 1024,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 59,
+    "N": 4096,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 6,
+    "N": 131072,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 7,
+    "N": 131072,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 8,
+    "N": 2097152,
+    "status": "threshold"
+  },
+  {
+    "expansions": 12,
+    "id": 9,
+    "N": 2048,
+    "status": "threshold"
+  }
+]

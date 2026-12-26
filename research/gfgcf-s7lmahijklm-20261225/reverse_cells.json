@@ -1,0 +1,2557 @@
+[
+  {
+    "id": 0,
+    "name": "Classical Collatz (ordinary)",
+    "K": 3,
+    "cells": 2,
+    "unbounded": 2,
+    "mu1": "1/6",
+    "muK": "1/2",
+    "zero_residue": 1,
+    "zero_period": 6,
+    "zero_threshold": 1,
+    "pair_checks": 410,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          1,
+          0
+        ],
+        "x": 1,
+        "H": 2,
+        "y": 2,
+        "d": 3,
+        "Q": null
+      },
+      {
+        "w": [
+          1
+        ],
+        "x": 1,
+        "H": 2,
+        "y": 4,
+        "d": 6,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 1,
+    "name": "Ternary seven-cycle",
+    "K": 3,
+    "cells": 2,
+    "unbounded": 2,
+    "mu1": "1/2",
+    "muK": "1/2",
+    "zero_residue": 1,
+    "zero_period": 4,
+    "zero_threshold": 1,
+    "pair_checks": 394,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          2
+        ],
+        "x": 2,
+        "H": 3,
+        "y": 3,
+        "d": 4,
+        "Q": null
+      },
+      {
+        "w": [
+          1
+        ],
+        "x": 1,
+        "H": 3,
+        "y": 4,
+        "d": 4,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Sierpi\u0144ski triangle",
+    "K": 3,
+    "cells": 3,
+    "unbounded": 1,
+    "mu1": "1/4",
+    "muK": "1/4",
+    "zero_residue": 1,
+    "zero_period": 4,
+    "zero_threshold": 4,
+    "pair_checks": 368,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          2
+        ],
+        "x": 2,
+        "H": 3,
+        "y": 3,
+        "d": 1,
+        "Q": 0
+      },
+      {
+        "w": [
+          1
+        ],
+        "x": 1,
+        "H": 3,
+        "y": 4,
+        "d": 4,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Koch curve",
+    "K": 3,
+    "cells": 4,
+    "unbounded": 2,
+    "mu1": "12/35",
+    "muK": "12/35",
+    "zero_residue": 1,
+    "zero_period": 35,
+    "zero_threshold": 4,
+    "pair_checks": 396,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          2,
+          3,
+          1
+        ],
+        "x": 6,
+        "H": 64,
+        "y": 7,
+        "d": 35,
+        "Q": 0
+      },
+      {
+        "w": [
+          2
+        ],
+        "x": 2,
+        "H": 4,
+        "y": 4,
+        "d": 7,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Cantor dust",
+    "K": 3,
+    "cells": 3,
+    "unbounded": 2,
+    "mu1": "2/5",
+    "muK": "2/5",
+    "zero_residue": 2,
+    "zero_period": 5,
+    "zero_threshold": 3,
+    "pair_checks": 378,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          2
+        ],
+        "x": 2,
+        "H": 4,
+        "y": 6,
+        "d": 5,
+        "Q": null
+      },
+      {
+        "w": [
+          3
+        ],
+        "x": 3,
+        "H": 4,
+        "y": 8,
+        "d": 5,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Vicsek fractal",
+    "K": 3,
+    "cells": 5,
+    "unbounded": 3,
+    "mu1": "191/504",
+    "muK": "191/504",
+    "zero_residue": 2,
+    "zero_period": 504,
+    "zero_threshold": 6,
+    "pair_checks": 410,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          2,
+          4
+        ],
+        "x": 2,
+        "H": 25,
+        "y": 6,
+        "d": 8,
+        "Q": 0
+      },
+      {
+        "w": [
+          3
+        ],
+        "x": 3,
+        "H": 5,
+        "y": 8,
+        "d": 9,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Hexaflake",
+    "K": 3,
+    "cells": 14,
+    "unbounded": 6,
+    "mu1": "15/44",
+    "muK": "4/11",
+    "zero_residue": 1,
+    "zero_period": 88,
+    "zero_threshold": 15,
+    "pair_checks": 332,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          4
+        ],
+        "x": 4,
+        "H": 7,
+        "y": 12,
+        "d": 8,
+        "Q": null
+      },
+      {
+        "w": [
+          2
+        ],
+        "x": 2,
+        "H": 7,
+        "y": 6,
+        "d": 1,
+        "Q": 0
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Sierpi\u0144ski carpet",
+    "K": 3,
+    "cells": 12,
+    "unbounded": 4,
+    "mu1": "20/99",
+    "muK": "1118/5445",
+    "zero_residue": 1,
+    "zero_period": 99,
+    "zero_threshold": 11,
+    "pair_checks": 328,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          4,
+          4,
+          7
+        ],
+        "x": 20,
+        "H": 512,
+        "y": 25,
+        "d": 605,
+        "Q": null
+      },
+      {
+        "w": [
+          1,
+          7
+        ],
+        "x": 1,
+        "H": 64,
+        "y": 5,
+        "d": 15,
+        "Q": 0
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Three-of-four Cantor product",
+    "K": 2,
+    "cells": 10,
+    "unbounded": 6,
+    "mu1": "4671/14960",
+    "muK": "2157/6545",
+    "zero_residue": 1,
+    "zero_period": 14960,
+    "zero_threshold": 24,
+    "pair_checks": 376,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          3
+        ],
+        "x": 3,
+        "H": 9,
+        "y": 6,
+        "d": 2,
+        "Q": 0
+      },
+      {
+        "w": [
+          6
+        ],
+        "x": 6,
+        "H": 9,
+        "y": 13,
+        "d": 11,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Pentaflake",
+    "K": 3,
+    "cells": 12,
+    "unbounded": 2,
+    "mu1": "2/7",
+    "muK": "2/7",
+    "zero_residue": 1,
+    "zero_period": 7,
+    "zero_threshold": 45,
+    "pair_checks": 346,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          2,
+          5,
+          1
+        ],
+        "x": 110,
+        "H": 216,
+        "y": 120,
+        "d": 196,
+        "Q": 0
+      },
+      {
+        "w": [
+          5
+        ],
+        "x": 5,
+        "H": 6,
+        "y": 10,
+        "d": 7,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Gosper curve",
+    "K": 3,
+    "cells": 16,
+    "unbounded": 4,
+    "mu1": "23/130",
+    "muK": "69/325",
+    "zero_residue": 2,
+    "zero_period": 130,
+    "zero_threshold": 28,
+    "pair_checks": 336,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          4,
+          1,
+          2
+        ],
+        "x": 11,
+        "H": 343,
+        "y": 21,
+        "d": 40,
+        "Q": 0
+      },
+      {
+        "w": [
+          2,
+          3
+        ],
+        "x": 9,
+        "H": 49,
+        "y": 16,
+        "d": 2,
+        "Q": 0
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Menger sponge",
+    "K": 2,
+    "cells": 50,
+    "unbounded": 20,
+    "mu1": "140831/889824",
+    "muK": "32530831/173515680",
+    "zero_residue": 1,
+    "zero_period": 889824,
+    "zero_threshold": 137,
+    "pair_checks": 316,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          2,
+          15
+        ],
+        "x": 222,
+        "H": 400,
+        "y": 301,
+        "d": 465,
+        "Q": null
+      },
+      {
+        "w": [
+          2
+        ],
+        "x": 2,
+        "H": 20,
+        "y": 14,
+        "d": 31,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Terdragon",
+    "K": 3,
+    "cells": 4,
+    "unbounded": 2,
+    "mu1": "7/12",
+    "muK": "7/12",
+    "zero_residue": 1,
+    "zero_period": 12,
+    "zero_threshold": 1,
+    "pair_checks": 434,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          1,
+          0
+        ],
+        "x": 1,
+        "H": 9,
+        "y": 2,
+        "d": 4,
+        "Q": 0
+      },
+      {
+        "w": [
+          1
+        ],
+        "x": 1,
+        "H": 3,
+        "y": 6,
+        "d": 4,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Hilbert curve",
+    "K": 3,
+    "cells": 3,
+    "unbounded": 3,
+    "mu1": "7/10",
+    "muK": "7/10",
+    "zero_residue": 1,
+    "zero_period": 20,
+    "zero_threshold": 1,
+    "pair_checks": 500,
+    "brute_root_checks": 7,
+    "example_incompatible": null,
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Sierpi\u0144ski pentagon",
+    "K": 3,
+    "cells": 6,
+    "unbounded": 3,
+    "mu1": "1/9",
+    "muK": "5/27",
+    "zero_residue": 1,
+    "zero_period": 9,
+    "zero_threshold": 14,
+    "pair_checks": 354,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          1
+        ],
+        "x": 1,
+        "H": 5,
+        "y": 8,
+        "d": 9,
+        "Q": null
+      },
+      {
+        "w": [
+          3
+        ],
+        "x": 3,
+        "H": 5,
+        "y": 4,
+        "d": 3,
+        "Q": 0
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Sierpi\u0144ski hexagon",
+    "K": 3,
+    "cells": 10,
+    "unbounded": 5,
+    "mu1": "1/11",
+    "muK": "113/726",
+    "zero_residue": 1,
+    "zero_period": 11,
+    "zero_threshold": 21,
+    "pair_checks": 326,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          4
+        ],
+        "x": 4,
+        "H": 6,
+        "y": 6,
+        "d": 1,
+        "Q": 0
+      },
+      {
+        "w": [
+          1,
+          2,
+          5
+        ],
+        "x": 1,
+        "H": 54,
+        "y": 7,
+        "d": 12,
+        "Q": 0
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Minkowski sausage",
+    "K": 3,
+    "cells": 10,
+    "unbounded": 4,
+    "mu1": "1/15",
+    "muK": "419/5400",
+    "zero_residue": 1,
+    "zero_period": 15,
+    "zero_threshold": 17,
+    "pair_checks": 316,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          1,
+          4
+        ],
+        "x": 1,
+        "H": 32,
+        "y": 3,
+        "d": 1,
+        "Q": 0
+      },
+      {
+        "w": [
+          7,
+          2
+        ],
+        "x": 15,
+        "H": 64,
+        "y": 17,
+        "d": 15,
+        "Q": 0
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Two-by-five Cantor product",
+    "K": 2,
+    "cells": 16,
+    "unbounded": 4,
+    "mu1": "23/130",
+    "muK": "51/260",
+    "zero_residue": 1,
+    "zero_period": 130,
+    "zero_threshold": 30,
+    "pair_checks": 310,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          1
+        ],
+        "x": 1,
+        "H": 10,
+        "y": 17,
+        "d": 13,
+        "Q": null
+      },
+      {
+        "w": [
+          4,
+          8
+        ],
+        "x": 24,
+        "H": 50,
+        "y": 27,
+        "d": 16,
+        "Q": 0
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Three-by-four Cantor product",
+    "K": 2,
+    "cells": 8,
+    "unbounded": 3,
+    "mu1": "1/17",
+    "muK": "71/1020",
+    "zero_residue": 1,
+    "zero_period": 17,
+    "zero_threshold": 58,
+    "pair_checks": 338,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          4
+        ],
+        "x": 4,
+        "H": 12,
+        "y": 8,
+        "d": 17,
+        "Q": null
+      },
+      {
+        "w": [
+          8
+        ],
+        "x": 8,
+        "H": 12,
+        "y": 17,
+        "d": 10,
+        "Q": 4
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Four-by-five Cantor product",
+    "K": 2,
+    "cells": 28,
+    "unbounded": 2,
+    "mu1": "1/23",
+    "muK": "21/460",
+    "zero_residue": 1,
+    "zero_period": 23,
+    "zero_threshold": 104,
+    "pair_checks": 316,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          1
+        ],
+        "x": 1,
+        "H": 20,
+        "y": 16,
+        "d": 8,
+        "Q": 1
+      },
+      {
+        "w": [
+          4,
+          8
+        ],
+        "x": 84,
+        "H": 400,
+        "y": 104,
+        "d": 299,
+        "Q": 0
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Eleven-of-thirteen Cantor set",
+    "K": 2,
+    "cells": 12,
+    "unbounded": 3,
+    "mu1": "23/132",
+    "muK": "2/11",
+    "zero_residue": 1,
+    "zero_period": 132,
+    "zero_threshold": 39,
+    "pair_checks": 322,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          9
+        ],
+        "x": 9,
+        "H": 11,
+        "y": 14,
+        "d": 4,
+        "Q": 0
+      },
+      {
+        "w": [
+          4
+        ],
+        "x": 4,
+        "H": 11,
+        "y": 17,
+        "d": 7,
+        "Q": 3
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Thirteen-of-fifteen Cantor set",
+    "K": 2,
+    "cells": 8,
+    "unbounded": 1,
+    "mu1": "1/16",
+    "muK": "1/16",
+    "zero_residue": 1,
+    "zero_period": 16,
+    "zero_threshold": 32,
+    "pair_checks": 356,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          7
+        ],
+        "x": 7,
+        "H": 13,
+        "y": 13,
+        "d": 5,
+        "Q": 0
+      },
+      {
+        "w": [
+          11
+        ],
+        "x": 11,
+        "H": 13,
+        "y": 18,
+        "d": 7,
+        "Q": 1
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Three-by-five Cantor product",
+    "K": 2,
+    "cells": 21,
+    "unbounded": 5,
+    "mu1": "1/29",
+    "muK": "1235/26796",
+    "zero_residue": 1,
+    "zero_period": 29,
+    "zero_threshold": 36,
+    "pair_checks": 316,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          12
+        ],
+        "x": 12,
+        "H": 15,
+        "y": 13,
+        "d": 11,
+        "Q": 0
+      },
+      {
+        "w": [
+          7,
+          12
+        ],
+        "x": 112,
+        "H": 225,
+        "y": 167,
+        "d": 319,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Four-by-four Cantor product",
+    "K": 2,
+    "cells": 15,
+    "unbounded": 3,
+    "mu1": "1/23",
+    "muK": "237/4784",
+    "zero_residue": 1,
+    "zero_period": 23,
+    "zero_threshold": 44,
+    "pair_checks": 310,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          6
+        ],
+        "x": 6,
+        "H": 16,
+        "y": 21,
+        "d": 3,
+        "Q": 1
+      },
+      {
+        "w": [
+          7,
+          14
+        ],
+        "x": 135,
+        "H": 256,
+        "y": 148,
+        "d": 299,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Quadratic Koch",
+    "K": 3,
+    "cells": 7,
+    "unbounded": 3,
+    "mu1": "1/7",
+    "muK": "109/588",
+    "zero_residue": 1,
+    "zero_period": 7,
+    "zero_threshold": 19,
+    "pair_checks": 348,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          2
+        ],
+        "x": 2,
+        "H": 5,
+        "y": 9,
+        "d": 3,
+        "Q": 3
+      },
+      {
+        "w": [
+          1,
+          1,
+          2
+        ],
+        "x": 86,
+        "H": 125,
+        "y": 117,
+        "d": 147,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Revised Peano",
+    "K": 2,
+    "cells": 6,
+    "unbounded": 2,
+    "mu1": "1/11",
+    "muK": "9/88",
+    "zero_residue": 1,
+    "zero_period": 11,
+    "zero_threshold": 24,
+    "pair_checks": 336,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          1,
+          6
+        ],
+        "x": 19,
+        "H": 81,
+        "y": 26,
+        "d": 88,
+        "Q": null
+      },
+      {
+        "w": [
+          1,
+          4
+        ],
+        "x": 10,
+        "H": 81,
+        "y": 17,
+        "d": 77,
+        "Q": 1
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Revised Sierpi\u0144ski arrowhead",
+    "K": 3,
+    "cells": 3,
+    "unbounded": 1,
+    "mu1": "1/4",
+    "muK": "1/4",
+    "zero_residue": 2,
+    "zero_period": 4,
+    "zero_threshold": 1,
+    "pair_checks": 362,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          1,
+          0
+        ],
+        "x": 1,
+        "H": 9,
+        "y": 3,
+        "d": 4,
+        "Q": 0
+      },
+      {
+        "w": [
+          1,
+          1,
+          2
+        ],
+        "x": 13,
+        "H": 27,
+        "y": 14,
+        "d": 16,
+        "Q": 0
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 27,
+    "name": "17-of-35 Cantor",
+    "K": 2,
+    "cells": 22,
+    "unbounded": 4,
+    "mu1": "1/21",
+    "muK": "253/4410",
+    "zero_residue": 1,
+    "zero_period": 21,
+    "zero_threshold": 260,
+    "pair_checks": 326,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          3
+        ],
+        "x": 3,
+        "H": 17,
+        "y": 34,
+        "d": 15,
+        "Q": 15
+      },
+      {
+        "w": [
+          10,
+          11
+        ],
+        "x": 10,
+        "H": 289,
+        "y": 21,
+        "d": 28,
+        "Q": 0
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 28,
+    "name": "19-of-39 Cantor",
+    "K": 2,
+    "cells": 22,
+    "unbounded": 1,
+    "mu1": "1/22",
+    "muK": "1/22",
+    "zero_residue": 1,
+    "zero_period": 22,
+    "zero_threshold": 67,
+    "pair_checks": 308,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          5,
+          11
+        ],
+        "x": 5,
+        "H": 361,
+        "y": 21,
+        "d": 18,
+        "Q": 0
+      },
+      {
+        "w": [
+          11
+        ],
+        "x": 11,
+        "H": 19,
+        "y": 19,
+        "d": 2,
+        "Q": 0
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 29,
+    "name": "23-of-47 Cantor",
+    "K": 2,
+    "cells": 29,
+    "unbounded": 2,
+    "mu1": "1/26",
+    "muK": "11/273",
+    "zero_residue": 1,
+    "zero_period": 26,
+    "zero_threshold": 110,
+    "pair_checks": 310,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          1,
+          11
+        ],
+        "x": 254,
+        "H": 529,
+        "y": 258,
+        "d": 468,
+        "Q": 0
+      },
+      {
+        "w": [
+          13
+        ],
+        "x": 13,
+        "H": 23,
+        "y": 37,
+        "d": 18,
+        "Q": 4
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Hilbert octant",
+    "K": 3,
+    "cells": 7,
+    "unbounded": 7,
+    "mu1": "31/36",
+    "muK": "31/36",
+    "zero_residue": 1,
+    "zero_period": 72,
+    "zero_threshold": 1,
+    "pair_checks": 500,
+    "brute_root_checks": 7,
+    "example_incompatible": null,
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Vicsek corners and center",
+    "K": 2,
+    "cells": 6,
+    "unbounded": 5,
+    "mu1": "1/2",
+    "muK": "1/2",
+    "zero_residue": 1,
+    "zero_period": 10,
+    "zero_threshold": 3,
+    "pair_checks": 348,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          6
+        ],
+        "x": 6,
+        "H": 9,
+        "y": 8,
+        "d": 10,
+        "Q": null
+      },
+      {
+        "w": [
+          2
+        ],
+        "x": 2,
+        "H": 9,
+        "y": 4,
+        "d": 10,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 32,
+    "name": "Ternary Cantor endpoints",
+    "K": 3,
+    "cells": 3,
+    "unbounded": 2,
+    "mu1": "1/2",
+    "muK": "1/2",
+    "zero_residue": 1,
+    "zero_period": 4,
+    "zero_threshold": 3,
+    "pair_checks": 390,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          2
+        ],
+        "x": 2,
+        "H": 3,
+        "y": 3,
+        "d": 4,
+        "Q": null
+      },
+      {
+        "w": [
+          1
+        ],
+        "x": 1,
+        "H": 3,
+        "y": 2,
+        "d": 1,
+        "Q": 0
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 33,
+    "name": "Binary Sierpinski triangle",
+    "K": 3,
+    "cells": 3,
+    "unbounded": 1,
+    "mu1": "1/5",
+    "muK": "1/5",
+    "zero_residue": 1,
+    "zero_period": 5,
+    "zero_threshold": 4,
+    "pair_checks": 362,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          1
+        ],
+        "x": 1,
+        "H": 4,
+        "y": 2,
+        "d": 1,
+        "Q": 0
+      },
+      {
+        "w": [
+          3
+        ],
+        "x": 3,
+        "H": 4,
+        "y": 4,
+        "d": 5,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "id": 34,
+    "name": "Deleted cells d=2",
+    "K": 2,
+    "cells": 4,
+    "unbounded": 1,
+    "mu1": "1/10",
+    "muK": "1/10",
+    "zero_residue": 1,
+    "zero_period": 10,
+    "zero_threshold": 5,
+    "pair_checks": 414,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          4
+        ],
+        "x": 4,
+        "H": 9,
+        "y": 5,
+        "d": 10,
+        "Q": null
+      },
+      {
+        "w": [
+          1
+        ],
+        "x": 1,
+        "H": 9,
+        "y": 4,
+        "d": 1,
+        "Q": 0
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 35,
+    "name": "Deleted cells d=3",
+    "K": 2,
+    "cells": 16,
+    "unbounded": 7,
+    "mu1": "1/4",
+    "muK": "1/4",
+    "zero_residue": 1,
+    "zero_period": 28,
+    "zero_threshold": 14,
+    "pair_checks": 388,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          16
+        ],
+        "x": 16,
+        "H": 27,
+        "y": 17,
+        "d": 28,
+        "Q": null
+      },
+      {
+        "w": [
+          6
+        ],
+        "x": 6,
+        "H": 27,
+        "y": 13,
+        "d": 1,
+        "Q": 0
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 36,
+    "name": "Deleted cells d=4",
+    "K": 2,
+    "cells": 56,
+    "unbounded": 33,
+    "mu1": "33/82",
+    "muK": "33/82",
+    "zero_residue": 1,
+    "zero_period": 82,
+    "zero_threshold": 41,
+    "pair_checks": 326,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          5
+        ],
+        "x": 5,
+        "H": 81,
+        "y": 40,
+        "d": 1,
+        "Q": 0
+      },
+      {
+        "w": [
+          49
+        ],
+        "x": 49,
+        "H": 81,
+        "y": 50,
+        "d": 82,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "id": 37,
+    "name": "Deleted cells d=5",
+    "K": 1,
+    "cells": 186,
+    "unbounded": 131,
+    "mu1": "131/244",
+    "muK": "131/244",
+    "zero_residue": 1,
+    "zero_period": 244,
+    "zero_threshold": 122,
+    "pair_checks": 334,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          52
+        ],
+        "x": 52,
+        "H": 243,
+        "y": 53,
+        "d": 244,
+        "Q": null
+      },
+      {
+        "w": [
+          158
+        ],
+        "x": 158,
+        "H": 243,
+        "y": 159,
+        "d": 244,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 38,
+    "name": "Deleted cells d=6",
+    "K": 1,
+    "cells": 600,
+    "unbounded": 473,
+    "mu1": "473/730",
+    "muK": "473/730",
+    "zero_residue": 1,
+    "zero_period": 730,
+    "zero_threshold": 365,
+    "pair_checks": 302,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          636
+        ],
+        "x": 636,
+        "H": 729,
+        "y": 637,
+        "d": 730,
+        "Q": null
+      },
+      {
+        "w": [
+          99
+        ],
+        "x": 99,
+        "H": 729,
+        "y": 364,
+        "d": 1,
+        "Q": 0
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 39,
+    "name": "Deleted cells d=7",
+    "K": 1,
+    "cells": 1898,
+    "unbounded": 1611,
+    "mu1": "1611/2188",
+    "muK": "1611/2188",
+    "zero_residue": 1,
+    "zero_period": 2188,
+    "zero_threshold": 1094,
+    "pair_checks": 302,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          816
+        ],
+        "x": 816,
+        "H": 2187,
+        "y": 817,
+        "d": 2188,
+        "Q": null
+      },
+      {
+        "w": [
+          1797
+        ],
+        "x": 1797,
+        "H": 2187,
+        "y": 1798,
+        "d": 2188,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 40,
+    "name": "Deleted cells d=8",
+    "K": 1,
+    "cells": 5920,
+    "unbounded": 5281,
+    "mu1": "5281/6562",
+    "muK": "5281/6562",
+    "zero_residue": 1,
+    "zero_period": 6562,
+    "zero_threshold": 3281,
+    "pair_checks": 306,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          2386
+        ],
+        "x": 2386,
+        "H": 6561,
+        "y": 2387,
+        "d": 6562,
+        "Q": null
+      },
+      {
+        "w": [
+          219
+        ],
+        "x": 219,
+        "H": 6561,
+        "y": 3280,
+        "d": 1,
+        "Q": 0
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 41,
+    "name": "Deleted cells d=9",
+    "K": 1,
+    "cells": 18274,
+    "unbounded": 16867,
+    "mu1": "16867/19684",
+    "muK": "16867/19684",
+    "zero_residue": 1,
+    "zero_period": 19684,
+    "zero_threshold": 9842,
+    "pair_checks": 302,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          12625
+        ],
+        "x": 12625,
+        "H": 19683,
+        "y": 12626,
+        "d": 19684,
+        "Q": null
+      },
+      {
+        "w": [
+          6802
+        ],
+        "x": 6802,
+        "H": 19683,
+        "y": 6803,
+        "d": 19684,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 42,
+    "name": "Deleted cells d=10",
+    "K": 1,
+    "cells": 55976,
+    "unbounded": 52905,
+    "mu1": "10581/11810",
+    "muK": "10581/11810",
+    "zero_residue": 1,
+    "zero_period": 59050,
+    "zero_threshold": 29525,
+    "pair_checks": 300,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          54748
+        ],
+        "x": 54748,
+        "H": 59049,
+        "y": 54749,
+        "d": 59050,
+        "Q": null
+      },
+      {
+        "w": [
+          56971
+        ],
+        "x": 56971,
+        "H": 59049,
+        "y": 56972,
+        "d": 59050,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 43,
+    "name": "Thue-Morse d=2",
+    "K": 3,
+    "cells": 2,
+    "unbounded": 2,
+    "mu1": "2/5",
+    "muK": "2/5",
+    "zero_residue": 1,
+    "zero_period": 5,
+    "zero_threshold": 1,
+    "pair_checks": 396,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          2
+        ],
+        "x": 2,
+        "H": 4,
+        "y": 3,
+        "d": 5,
+        "Q": null
+      },
+      {
+        "w": [
+          1
+        ],
+        "x": 1,
+        "H": 4,
+        "y": 2,
+        "d": 5,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 44,
+    "name": "Thue-Morse d=3",
+    "K": 3,
+    "cells": 4,
+    "unbounded": 4,
+    "mu1": "4/9",
+    "muK": "4/9",
+    "zero_residue": 1,
+    "zero_period": 9,
+    "zero_threshold": 1,
+    "pair_checks": 350,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          1
+        ],
+        "x": 1,
+        "H": 8,
+        "y": 2,
+        "d": 9,
+        "Q": null
+      },
+      {
+        "w": [
+          2
+        ],
+        "x": 2,
+        "H": 8,
+        "y": 3,
+        "d": 9,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 45,
+    "name": "Thue-Morse d=4",
+    "K": 2,
+    "cells": 8,
+    "unbounded": 8,
+    "mu1": "8/17",
+    "muK": "8/17",
+    "zero_residue": 1,
+    "zero_period": 17,
+    "zero_threshold": 1,
+    "pair_checks": 334,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          2
+        ],
+        "x": 2,
+        "H": 16,
+        "y": 3,
+        "d": 17,
+        "Q": null
+      },
+      {
+        "w": [
+          14
+        ],
+        "x": 14,
+        "H": 16,
+        "y": 15,
+        "d": 17,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 46,
+    "name": "Thue-Morse d=5",
+    "K": 2,
+    "cells": 16,
+    "unbounded": 16,
+    "mu1": "16/33",
+    "muK": "16/33",
+    "zero_residue": 1,
+    "zero_period": 33,
+    "zero_threshold": 1,
+    "pair_checks": 322,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          14
+        ],
+        "x": 14,
+        "H": 32,
+        "y": 15,
+        "d": 33,
+        "Q": null
+      },
+      {
+        "w": [
+          2
+        ],
+        "x": 2,
+        "H": 32,
+        "y": 3,
+        "d": 33,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 47,
+    "name": "Thue-Morse d=6",
+    "K": 2,
+    "cells": 32,
+    "unbounded": 32,
+    "mu1": "32/65",
+    "muK": "32/65",
+    "zero_residue": 1,
+    "zero_period": 65,
+    "zero_threshold": 1,
+    "pair_checks": 306,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          55
+        ],
+        "x": 55,
+        "H": 64,
+        "y": 56,
+        "d": 65,
+        "Q": null
+      },
+      {
+        "w": [
+          28
+        ],
+        "x": 28,
+        "H": 64,
+        "y": 29,
+        "d": 65,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 48,
+    "name": "Thue-Morse d=7",
+    "K": 1,
+    "cells": 64,
+    "unbounded": 64,
+    "mu1": "64/129",
+    "muK": "64/129",
+    "zero_residue": 1,
+    "zero_period": 129,
+    "zero_threshold": 1,
+    "pair_checks": 306,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          22
+        ],
+        "x": 22,
+        "H": 128,
+        "y": 23,
+        "d": 129,
+        "Q": null
+      },
+      {
+        "w": [
+          31
+        ],
+        "x": 31,
+        "H": 128,
+        "y": 32,
+        "d": 129,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "id": 49,
+    "name": "Thue-Morse d=8",
+    "K": 1,
+    "cells": 128,
+    "unbounded": 128,
+    "mu1": "128/257",
+    "muK": "128/257",
+    "zero_residue": 1,
+    "zero_period": 257,
+    "zero_threshold": 1,
+    "pair_checks": 304,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          217
+        ],
+        "x": 217,
+        "H": 256,
+        "y": 218,
+        "d": 257,
+        "Q": null
+      },
+      {
+        "w": [
+          213
+        ],
+        "x": 213,
+        "H": 256,
+        "y": 214,
+        "d": 257,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 50,
+    "name": "Thue-Morse d=9",
+    "K": 1,
+    "cells": 256,
+    "unbounded": 256,
+    "mu1": "256/513",
+    "muK": "256/513",
+    "zero_residue": 1,
+    "zero_period": 513,
+    "zero_threshold": 1,
+    "pair_checks": 300,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          230
+        ],
+        "x": 230,
+        "H": 512,
+        "y": 231,
+        "d": 513,
+        "Q": null
+      },
+      {
+        "w": [
+          31
+        ],
+        "x": 31,
+        "H": 512,
+        "y": 32,
+        "d": 513,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 51,
+    "name": "Thue-Morse d=10",
+    "K": 1,
+    "cells": 512,
+    "unbounded": 512,
+    "mu1": "512/1025",
+    "muK": "512/1025",
+    "zero_residue": 1,
+    "zero_period": 1025,
+    "zero_threshold": 1,
+    "pair_checks": 300,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          285
+        ],
+        "x": 285,
+        "H": 1024,
+        "y": 286,
+        "d": 1025,
+        "Q": null
+      },
+      {
+        "w": [
+          109
+        ],
+        "x": 109,
+        "H": 1024,
+        "y": 110,
+        "d": 1025,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 52,
+    "name": "Bedford-McMullen carpet",
+    "K": 3,
+    "cells": 4,
+    "unbounded": 4,
+    "mu1": "4/7",
+    "muK": "4/7",
+    "zero_residue": 1,
+    "zero_period": 7,
+    "zero_threshold": 1,
+    "pair_checks": 344,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          1
+        ],
+        "x": 1,
+        "H": 6,
+        "y": 2,
+        "d": 7,
+        "Q": null
+      },
+      {
+        "w": [
+          0
+        ],
+        "x": 6,
+        "H": 6,
+        "y": 7,
+        "d": 7,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "id": 53,
+    "name": "Pascal cells modulo 3",
+    "K": 2,
+    "cells": 8,
+    "unbounded": 6,
+    "mu1": "21/38",
+    "muK": "21/38",
+    "zero_residue": 1,
+    "zero_period": 190,
+    "zero_threshold": 4,
+    "pair_checks": 364,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          2
+        ],
+        "x": 2,
+        "H": 9,
+        "y": 3,
+        "d": 1,
+        "Q": 0
+      },
+      {
+        "w": [
+          8
+        ],
+        "x": 8,
+        "H": 9,
+        "y": 9,
+        "d": 10,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      1,
+      1,
+      0
+    ]
+  },
+  {
+    "id": 54,
+    "name": "Fibonacci-word curve",
+    "K": 2,
+    "cells": 5,
+    "unbounded": 5,
+    "mu1": "5/14",
+    "muK": "5/14",
+    "zero_residue": 1,
+    "zero_period": 14,
+    "zero_threshold": 1,
+    "pair_checks": 348,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          12
+        ],
+        "x": 12,
+        "H": 13,
+        "y": 13,
+        "d": 14,
+        "Q": null
+      },
+      {
+        "w": [
+          4
+        ],
+        "x": 4,
+        "H": 13,
+        "y": 5,
+        "d": 14,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 55,
+    "name": "Paperfolding dragon",
+    "K": 2,
+    "cells": 11,
+    "unbounded": 8,
+    "mu1": "8/17",
+    "muK": "8/17",
+    "zero_residue": 1,
+    "zero_period": 17,
+    "zero_threshold": 9,
+    "pair_checks": 328,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          2
+        ],
+        "x": 2,
+        "H": 16,
+        "y": 3,
+        "d": 17,
+        "Q": null
+      },
+      {
+        "w": [
+          5
+        ],
+        "x": 5,
+        "H": 16,
+        "y": 6,
+        "d": 17,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 56,
+    "name": "Vicsek cross adjacency",
+    "K": 3,
+    "cells": 6,
+    "unbounded": 5,
+    "mu1": "1/9",
+    "muK": "7/27",
+    "zero_residue": 1,
+    "zero_period": 9,
+    "zero_threshold": 3,
+    "pair_checks": 318,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          2
+        ],
+        "x": 2,
+        "H": 5,
+        "y": 4,
+        "d": 9,
+        "Q": null
+      },
+      {
+        "w": [
+          2,
+          3
+        ],
+        "x": 7,
+        "H": 25,
+        "y": 8,
+        "d": 27,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 57,
+    "name": "Rauzy substitution",
+    "K": 3,
+    "cells": 4,
+    "unbounded": 3,
+    "mu1": "19/60",
+    "muK": "19/60",
+    "zero_residue": 1,
+    "zero_period": 120,
+    "zero_threshold": 4,
+    "pair_checks": 408,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          3
+        ],
+        "x": 3,
+        "H": 7,
+        "y": 7,
+        "d": 15,
+        "Q": null
+      },
+      {
+        "w": [
+          2
+        ],
+        "x": 2,
+        "H": 7,
+        "y": 3,
+        "d": 1,
+        "Q": 0
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 58,
+    "name": "Sierpinski tetrahedron omitted-corner weights",
+    "K": 3,
+    "cells": 6,
+    "unbounded": 4,
+    "mu1": "20/51",
+    "muK": "20/51",
+    "zero_residue": 1,
+    "zero_period": 153,
+    "zero_threshold": 4,
+    "pair_checks": 384,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          5
+        ],
+        "x": 5,
+        "H": 8,
+        "y": 6,
+        "d": 9,
+        "Q": null
+      },
+      {
+        "w": [
+          6
+        ],
+        "x": 6,
+        "H": 8,
+        "y": 7,
+        "d": 9,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 59,
+    "name": "Koch turns at two scales",
+    "K": 2,
+    "cells": 11,
+    "unbounded": 5,
+    "mu1": "149/561",
+    "muK": "149/561",
+    "zero_residue": 1,
+    "zero_period": 561,
+    "zero_threshold": 9,
+    "pair_checks": 366,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          14
+        ],
+        "x": 14,
+        "H": 16,
+        "y": 15,
+        "d": 17,
+        "Q": null
+      },
+      {
+        "w": [
+          7
+        ],
+        "x": 7,
+        "H": 16,
+        "y": 8,
+        "d": 1,
+        "Q": 0
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "0-shortcut",
+    "name": "Classical Collatz (shortcut)",
+    "K": 3,
+    "cells": 2,
+    "unbounded": 2,
+    "mu1": "1/3",
+    "muK": "4/9",
+    "zero_residue": 1,
+    "zero_period": 3,
+    "zero_threshold": 1,
+    "pair_checks": 404,
+    "brute_root_checks": 7,
+    "example_incompatible": [
+      {
+        "w": [
+          1
+        ],
+        "x": 1,
+        "H": 2,
+        "y": 2,
+        "d": 3,
+        "Q": null
+      },
+      {
+        "w": [
+          1,
+          1,
+          0
+        ],
+        "x": 3,
+        "H": 8,
+        "y": 4,
+        "d": 9,
+        "Q": null
+      }
+    ],
+    "tree_level_sizes": [
+      1,
+      0,
+      0,
+      0
+    ]
+  }
+]
