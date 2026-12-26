@@ -15,3 +15,8 @@ This section takes precedence over blanket destination lists above whenever they
 - Preserve earlier revisions and historical PRs; do not delete or rewrite them to implement new routing. Stop adding new out-of-scope material. Fix only the current routing metadata without destroying provenance.
 
 Future research agents should apply this checklist automatically without another reminder.
+
+
+## Author-profile and bibliographic routing — owner directive (2026-12-25)
+
+For all eligible public research releases, record the canonical preprint DOI and ORCID https://orcid.org/0009-0008-8073-5416 (Ilakkuvaselvi Manoharan). Check and update the owner's ORCID Works and Google Scholar profile https://scholar.google.com/citations?user=15tm5G8AAAAJ when authorized and authenticated, deduplicate by DOI/title, and label preprints honestly; never report manual addition as indexing or publication as peer review. Record receipt or blocker. Do not publish private credentials or make personal attestations for the owner. Topic-specific routing and venue policies take priority over numerical dissemination targets.
