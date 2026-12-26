@@ -1,0 +1,978 @@
+[
+  {
+    "N": 16,
+    "contractions": 17,
+    "status": "threshold",
+    "id": 0,
+    "name": "Classical Collatz (ordinary)",
+    "expansions": 11
+  },
+  {
+    "N": 256,
+    "contractions": 2,
+    "status": "threshold",
+    "id": 1,
+    "name": "Ternary seven-cycle",
+    "expansions": 11
+  },
+  {
+    "N": 512,
+    "contractions": 2,
+    "status": "threshold",
+    "id": 2,
+    "name": "Sierpi\u0144ski triangle",
+    "expansions": 11
+  },
+  {
+    "N": 4096,
+    "contractions": 4,
+    "status": "threshold",
+    "id": 3,
+    "name": "Koch curve",
+    "expansions": 11
+  },
+  {
+    "N": 256,
+    "contractions": 1,
+    "status": "threshold",
+    "id": 4,
+    "name": "Cantor dust",
+    "expansions": 11
+  },
+  {
+    "N": 2048,
+    "contractions": 4,
+    "status": "threshold",
+    "id": 5,
+    "name": "Vicsek fractal",
+    "expansions": 11
+  },
+  {
+    "N": 65536,
+    "contractions": 14,
+    "status": "threshold",
+    "id": 6,
+    "name": "Hexaflake",
+    "expansions": 11
+  },
+  {
+    "N": 131072,
+    "contractions": 7,
+    "status": "threshold",
+    "id": 7,
+    "name": "Sierpi\u0144ski carpet",
+    "expansions": 11
+  },
+  {
+    "N": 524288,
+    "contractions": 27,
+    "status": "threshold",
+    "id": 8,
+    "name": "Three-of-four Cantor product",
+    "expansions": 11
+  },
+  {
+    "N": 1024,
+    "contractions": 4,
+    "status": "threshold",
+    "id": 9,
+    "name": "Pentaflake",
+    "expansions": 11
+  },
+  {
+    "N": 4194304,
+    "contractions": 20,
+    "status": "threshold",
+    "id": 10,
+    "name": "Gosper curve",
+    "expansions": 11
+  },
+  {
+    "N": 1073741824,
+    "contractions": 32,
+    "status": "threshold",
+    "id": 11,
+    "name": "Menger sponge",
+    "expansions": 11
+  },
+  {
+    "N": 512,
+    "contractions": 2,
+    "status": "threshold",
+    "id": 12,
+    "name": "Terdragon",
+    "expansions": 11
+  },
+  {
+    "N": 256,
+    "contractions": 1,
+    "status": "threshold",
+    "id": 13,
+    "name": "Hilbert curve",
+    "expansions": 11
+  },
+  {
+    "N": 1024,
+    "contractions": 12,
+    "status": "threshold",
+    "id": 14,
+    "name": "Sierpi\u0144ski pentagon",
+    "expansions": 11
+  },
+  {
+    "N": 16384,
+    "contractions": 16,
+    "status": "threshold",
+    "id": 15,
+    "name": "Sierpi\u0144ski hexagon",
+    "expansions": 11
+  },
+  {
+    "N": 32768,
+    "contractions": 9,
+    "status": "threshold",
+    "id": 16,
+    "name": "Minkowski sausage",
+    "expansions": 11
+  },
+  {
+    "N": 65536,
+    "contractions": 12,
+    "status": "threshold",
+    "id": 17,
+    "name": "Two-by-five Cantor product",
+    "expansions": 11
+  },
+  {
+    "N": 262144,
+    "contractions": 21,
+    "status": "threshold",
+    "id": 18,
+    "name": "Three-by-four Cantor product",
+    "expansions": 11
+  },
+  {
+    "N": 67108864,
+    "contractions": 9,
+    "status": "threshold",
+    "id": 19,
+    "name": "Four-by-five Cantor product",
+    "expansions": 11
+  },
+  {
+    "N": 16384,
+    "contractions": 4,
+    "status": "threshold",
+    "id": 20,
+    "name": "Eleven-of-thirteen Cantor set",
+    "expansions": 11
+  },
+  {
+    "N": 8192,
+    "contractions": 4,
+    "status": "threshold",
+    "id": 21,
+    "name": "Thirteen-of-fifteen Cantor set",
+    "expansions": 11
+  },
+  {
+    "N": 268435456,
+    "contractions": 105,
+    "status": "threshold",
+    "id": 22,
+    "name": "Three-by-five Cantor product",
+    "expansions": 11
+  },
+  {
+    "N": 1048576,
+    "contractions": 19,
+    "status": "threshold",
+    "id": 23,
+    "name": "Four-by-four Cantor product",
+    "expansions": 11
+  },
+  {
+    "N": 32768,
+    "contractions": 16,
+    "status": "threshold",
+    "id": 24,
+    "name": "Quadratic Koch",
+    "expansions": 11
+  },
+  {
+    "N": 65536,
+    "contractions": 18,
+    "status": "threshold",
+    "id": 25,
+    "name": "Revised Peano",
+    "expansions": 11
+  },
+  {
+    "N": 512,
+    "contractions": 2,
+    "status": "threshold",
+    "id": 26,
+    "name": "Revised Sierpi\u0144ski arrowhead",
+    "expansions": 11
+  },
+  {
+    "N": 2097152,
+    "contractions": 18,
+    "status": "threshold",
+    "id": 27,
+    "name": "17-of-35 Cantor",
+    "expansions": 11
+  },
+  {
+    "N": 65536,
+    "contractions": 9,
+    "status": "threshold",
+    "id": 28,
+    "name": "19-of-39 Cantor",
+    "expansions": 11
+  },
+  {
+    "N": 262144,
+    "contractions": 14,
+    "status": "threshold",
+    "id": 29,
+    "name": "23-of-47 Cantor",
+    "expansions": 11
+  },
+  {
+    "N": 128,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 30,
+    "name": "Hilbert octant",
+    "expansions": 11
+  },
+  {
+    "N": 64,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 31,
+    "name": "Vicsek corners and center",
+    "expansions": 11
+  },
+  {
+    "N": 256,
+    "contractions": 2,
+    "status": "threshold",
+    "id": 32,
+    "name": "Ternary Cantor endpoints",
+    "expansions": 11
+  },
+  {
+    "N": 128,
+    "contractions": 1,
+    "status": "threshold",
+    "id": 33,
+    "name": "Binary Sierpinski triangle",
+    "expansions": 11
+  },
+  {
+    "N": 32,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 34,
+    "name": "Deleted cells d=2",
+    "expansions": 11
+  },
+  {
+    "N": 32,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 35,
+    "name": "Deleted cells d=3",
+    "expansions": 11
+  },
+  {
+    "N": 64,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 36,
+    "name": "Deleted cells d=4",
+    "expansions": 11
+  },
+  {
+    "N": 256,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 37,
+    "name": "Deleted cells d=5",
+    "expansions": 11
+  },
+  {
+    "N": 512,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 38,
+    "name": "Deleted cells d=6",
+    "expansions": 11
+  },
+  {
+    "N": 2048,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 39,
+    "name": "Deleted cells d=7",
+    "expansions": 11
+  },
+  {
+    "N": 4096,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 40,
+    "name": "Deleted cells d=8",
+    "expansions": 11
+  },
+  {
+    "N": 16384,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 41,
+    "name": "Deleted cells d=9",
+    "expansions": 11
+  },
+  {
+    "N": 32768,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 42,
+    "name": "Deleted cells d=10",
+    "expansions": 11
+  },
+  {
+    "N": 32,
+    "contractions": 1,
+    "status": "threshold",
+    "id": 43,
+    "name": "Thue-Morse d=2",
+    "expansions": 11
+  },
+  {
+    "N": 32,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 44,
+    "name": "Thue-Morse d=3",
+    "expansions": 11
+  },
+  {
+    "N": 16,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 45,
+    "name": "Thue-Morse d=4",
+    "expansions": 11
+  },
+  {
+    "N": 8,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 46,
+    "name": "Thue-Morse d=5",
+    "expansions": 11
+  },
+  {
+    "N": 8,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 47,
+    "name": "Thue-Morse d=6",
+    "expansions": 11
+  },
+  {
+    "N": 8,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 48,
+    "name": "Thue-Morse d=7",
+    "expansions": 11
+  },
+  {
+    "N": 8,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 49,
+    "name": "Thue-Morse d=8",
+    "expansions": 11
+  },
+  {
+    "N": 8,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 50,
+    "name": "Thue-Morse d=9",
+    "expansions": 11
+  },
+  {
+    "N": 8,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 51,
+    "name": "Thue-Morse d=10",
+    "expansions": 11
+  },
+  {
+    "N": 128,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 52,
+    "name": "Bedford-McMullen carpet",
+    "expansions": 11
+  },
+  {
+    "N": 4096,
+    "contractions": 3,
+    "status": "threshold",
+    "id": 53,
+    "name": "Pascal cells modulo 3",
+    "expansions": 11
+  },
+  {
+    "N": 16,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 54,
+    "name": "Fibonacci-word curve",
+    "expansions": 11
+  },
+  {
+    "N": 32,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 55,
+    "name": "Paperfolding dragon",
+    "expansions": 11
+  },
+  {
+    "N": 256,
+    "contractions": 12,
+    "status": "threshold",
+    "id": 56,
+    "name": "Vicsek cross adjacency",
+    "expansions": 11
+  },
+  {
+    "N": 4096,
+    "contractions": 4,
+    "status": "threshold",
+    "id": 57,
+    "name": "Rauzy substitution",
+    "expansions": 11
+  },
+  {
+    "N": 4096,
+    "contractions": 3,
+    "status": "threshold",
+    "id": 58,
+    "name": "Sierpinski tetrahedron omitted-corner weights",
+    "expansions": 11
+  },
+  {
+    "N": 2048,
+    "contractions": 2,
+    "status": "threshold",
+    "id": 59,
+    "name": "Koch turns at two scales",
+    "expansions": 11
+  },
+  {
+    "N": 16,
+    "contractions": 6,
+    "status": "threshold",
+    "id": "0-shortcut",
+    "name": "Classical Collatz (shortcut)",
+    "expansions": 11
+  },
+  {
+    "N": 8,
+    "contractions": 19,
+    "status": "threshold",
+    "id": 0,
+    "name": "Classical Collatz (ordinary)",
+    "expansions": 12
+  },
+  {
+    "N": 32,
+    "contractions": 3,
+    "status": "threshold",
+    "id": 1,
+    "name": "Ternary seven-cycle",
+    "expansions": 12
+  },
+  {
+    "N": 64,
+    "contractions": 3,
+    "status": "threshold",
+    "id": 2,
+    "name": "Sierpi\u0144ski triangle",
+    "expansions": 12
+  },
+  {
+    "N": 1024,
+    "contractions": 4,
+    "status": "threshold",
+    "id": 3,
+    "name": "Koch curve",
+    "expansions": 12
+  },
+  {
+    "N": 1024,
+    "contractions": 1,
+    "status": "threshold",
+    "id": 4,
+    "name": "Cantor dust",
+    "expansions": 12
+  },
+  {
+    "N": 32768,
+    "contractions": 4,
+    "status": "threshold",
+    "id": 5,
+    "name": "Vicsek fractal",
+    "expansions": 12
+  },
+  {
+    "N": 131072,
+    "contractions": 16,
+    "status": "threshold",
+    "id": 6,
+    "name": "Hexaflake",
+    "expansions": 12
+  },
+  {
+    "N": 131072,
+    "contractions": 8,
+    "status": "threshold",
+    "id": 7,
+    "name": "Sierpi\u0144ski carpet",
+    "expansions": 12
+  },
+  {
+    "N": 2097152,
+    "contractions": 30,
+    "status": "threshold",
+    "id": 8,
+    "name": "Three-of-four Cantor product",
+    "expansions": 12
+  },
+  {
+    "N": 2048,
+    "contractions": 4,
+    "status": "threshold",
+    "id": 9,
+    "name": "Pentaflake",
+    "expansions": 12
+  },
+  {
+    "N": 524288,
+    "contractions": 22,
+    "status": "threshold",
+    "id": 10,
+    "name": "Gosper curve",
+    "expansions": 12
+  },
+  {
+    "N": 1073741824,
+    "contractions": 35,
+    "status": "threshold",
+    "id": 11,
+    "name": "Menger sponge",
+    "expansions": 12
+  },
+  {
+    "N": 64,
+    "contractions": 3,
+    "status": "threshold",
+    "id": 12,
+    "name": "Terdragon",
+    "expansions": 12
+  },
+  {
+    "N": 512,
+    "contractions": 1,
+    "status": "threshold",
+    "id": 13,
+    "name": "Hilbert curve",
+    "expansions": 12
+  },
+  {
+    "N": 2048,
+    "contractions": 13,
+    "status": "threshold",
+    "id": 14,
+    "name": "Sierpi\u0144ski pentagon",
+    "expansions": 12
+  },
+  {
+    "N": 16384,
+    "contractions": 17,
+    "status": "threshold",
+    "id": 15,
+    "name": "Sierpi\u0144ski hexagon",
+    "expansions": 12
+  },
+  {
+    "N": 8192,
+    "contractions": 10,
+    "status": "threshold",
+    "id": 16,
+    "name": "Minkowski sausage",
+    "expansions": 12
+  },
+  {
+    "N": 65536,
+    "contractions": 14,
+    "status": "threshold",
+    "id": 17,
+    "name": "Two-by-five Cantor product",
+    "expansions": 12
+  },
+  {
+    "N": 131072,
+    "contractions": 22,
+    "status": "threshold",
+    "id": 18,
+    "name": "Three-by-four Cantor product",
+    "expansions": 12
+  },
+  {
+    "N": 262144,
+    "contractions": 10,
+    "status": "threshold",
+    "id": 19,
+    "name": "Four-by-five Cantor product",
+    "expansions": 12
+  },
+  {
+    "N": 65536,
+    "contractions": 5,
+    "status": "threshold",
+    "id": 20,
+    "name": "Eleven-of-thirteen Cantor set",
+    "expansions": 12
+  },
+  {
+    "N": 65536,
+    "contractions": 5,
+    "status": "threshold",
+    "id": 21,
+    "name": "Thirteen-of-fifteen Cantor set",
+    "expansions": 12
+  },
+  {
+    "N": 268435456,
+    "contractions": 114,
+    "status": "threshold",
+    "id": 22,
+    "name": "Three-by-five Cantor product",
+    "expansions": 12
+  },
+  {
+    "N": 524288,
+    "contractions": 20,
+    "status": "threshold",
+    "id": 23,
+    "name": "Four-by-four Cantor product",
+    "expansions": 12
+  },
+  {
+    "N": 32768,
+    "contractions": 18,
+    "status": "threshold",
+    "id": 24,
+    "name": "Quadratic Koch",
+    "expansions": 12
+  },
+  {
+    "N": 32768,
+    "contractions": 20,
+    "status": "threshold",
+    "id": 25,
+    "name": "Revised Peano",
+    "expansions": 12
+  },
+  {
+    "N": 128,
+    "contractions": 3,
+    "status": "threshold",
+    "id": 26,
+    "name": "Revised Sierpi\u0144ski arrowhead",
+    "expansions": 12
+  },
+  {
+    "N": 262144,
+    "contractions": 20,
+    "status": "threshold",
+    "id": 27,
+    "name": "17-of-35 Cantor",
+    "expansions": 12
+  },
+  {
+    "N": 524288,
+    "contractions": 10,
+    "status": "threshold",
+    "id": 28,
+    "name": "19-of-39 Cantor",
+    "expansions": 12
+  },
+  {
+    "N": 131072,
+    "contractions": 16,
+    "status": "threshold",
+    "id": 29,
+    "name": "23-of-47 Cantor",
+    "expansions": 12
+  },
+  {
+    "N": 256,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 30,
+    "name": "Hilbert octant",
+    "expansions": 12
+  },
+  {
+    "N": 64,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 31,
+    "name": "Vicsek corners and center",
+    "expansions": 12
+  },
+  {
+    "N": 32,
+    "contractions": 3,
+    "status": "threshold",
+    "id": 32,
+    "name": "Ternary Cantor endpoints",
+    "expansions": 12
+  },
+  {
+    "N": 256,
+    "contractions": 1,
+    "status": "threshold",
+    "id": 33,
+    "name": "Binary Sierpinski triangle",
+    "expansions": 12
+  },
+  {
+    "N": 32,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 34,
+    "name": "Deleted cells d=2",
+    "expansions": 12
+  },
+  {
+    "N": 32,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 35,
+    "name": "Deleted cells d=3",
+    "expansions": 12
+  },
+  {
+    "N": 64,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 36,
+    "name": "Deleted cells d=4",
+    "expansions": 12
+  },
+  {
+    "N": 256,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 37,
+    "name": "Deleted cells d=5",
+    "expansions": 12
+  },
+  {
+    "N": 512,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 38,
+    "name": "Deleted cells d=6",
+    "expansions": 12
+  },
+  {
+    "N": 2048,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 39,
+    "name": "Deleted cells d=7",
+    "expansions": 12
+  },
+  {
+    "N": 4096,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 40,
+    "name": "Deleted cells d=8",
+    "expansions": 12
+  },
+  {
+    "N": 16384,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 41,
+    "name": "Deleted cells d=9",
+    "expansions": 12
+  },
+  {
+    "N": 32768,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 42,
+    "name": "Deleted cells d=10",
+    "expansions": 12
+  },
+  {
+    "N": 128,
+    "contractions": 1,
+    "status": "threshold",
+    "id": 43,
+    "name": "Thue-Morse d=2",
+    "expansions": 12
+  },
+  {
+    "N": 32,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 44,
+    "name": "Thue-Morse d=3",
+    "expansions": 12
+  },
+  {
+    "N": 16,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 45,
+    "name": "Thue-Morse d=4",
+    "expansions": 12
+  },
+  {
+    "N": 8,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 46,
+    "name": "Thue-Morse d=5",
+    "expansions": 12
+  },
+  {
+    "N": 8,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 47,
+    "name": "Thue-Morse d=6",
+    "expansions": 12
+  },
+  {
+    "N": 8,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 48,
+    "name": "Thue-Morse d=7",
+    "expansions": 12
+  },
+  {
+    "N": 8,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 49,
+    "name": "Thue-Morse d=8",
+    "expansions": 12
+  },
+  {
+    "N": 8,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 50,
+    "name": "Thue-Morse d=9",
+    "expansions": 12
+  },
+  {
+    "N": 8,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 51,
+    "name": "Thue-Morse d=10",
+    "expansions": 12
+  },
+  {
+    "N": 8,
+    "contractions": 1,
+    "status": "threshold",
+    "id": 52,
+    "name": "Bedford-McMullen carpet",
+    "expansions": 12
+  },
+  {
+    "N": 512,
+    "contractions": 4,
+    "status": "threshold",
+    "id": 53,
+    "name": "Pascal cells modulo 3",
+    "expansions": 12
+  },
+  {
+    "N": 16,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 54,
+    "name": "Fibonacci-word curve",
+    "expansions": 12
+  },
+  {
+    "N": 32,
+    "contractions": 0,
+    "status": "threshold",
+    "id": 55,
+    "name": "Paperfolding dragon",
+    "expansions": 12
+  },
+  {
+    "N": 512,
+    "contractions": 13,
+    "status": "threshold",
+    "id": 56,
+    "name": "Vicsek cross adjacency",
+    "expansions": 12
+  },
+  {
+    "N": 256,
+    "contractions": 4,
+    "status": "threshold",
+    "id": 57,
+    "name": "Rauzy substitution",
+    "expansions": 12
+  },
+  {
+    "N": 1024,
+    "contractions": 4,
+    "status": "threshold",
+    "id": 58,
+    "name": "Sierpinski tetrahedron omitted-corner weights",
+    "expansions": 12
+  },
+  {
+    "N": 4096,
+    "contractions": 3,
+    "status": "threshold",
+    "id": 59,
+    "name": "Koch turns at two scales",
+    "expansions": 12
+  },
+  {
+    "N": 8,
+    "contractions": 7,
+    "status": "threshold",
+    "id": "0-shortcut",
+    "name": "Classical Collatz (shortcut)",
+    "expansions": 12
+  }
+]

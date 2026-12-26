@@ -118,3 +118,5 @@
 12 59 4096 threshold
 12 0-shortcut 8 threshold
 12 22 268435456 threshold
+11 11 1073741824 threshold
+12 11 1073741824 threshold
