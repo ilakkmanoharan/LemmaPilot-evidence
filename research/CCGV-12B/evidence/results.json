@@ -1,0 +1,120 @@
+{
+  "status": "pass",
+  "checks": 3,
+  "n": 15,
+  "alpha_log_scale": 0.04325666482790048,
+  "mass_scale": 1.044205871379337,
+  "equivalent_sigma_scale": 1.0218639201867032,
+  "train_rmse_baseline": 0.10582064289048622,
+  "train_rmse_scaled": 0.09657571853070775,
+  "heldout_rmse_baseline": 0.19390899871695844,
+  "heldout_rmse_scaled": 0.18414789666956843,
+  "rows": [
+    {
+      "name": "J0037-0942",
+      "ratio": 1.0481390280629928,
+      "log_ratio": 0.04701623746569338,
+      "approx_log_sigma_uncertainty": 0.1003584229390681,
+      "split": "train"
+    },
+    {
+      "name": "J0216-0813",
+      "ratio": 1.093938642497794,
+      "log_ratio": 0.08978461695874511,
+      "approx_log_sigma_uncertainty": 0.13813813813813813,
+      "split": "test"
+    },
+    {
+      "name": "J0912+0029",
+      "ratio": 1.1194195206021147,
+      "log_ratio": 0.11281026577413246,
+      "approx_log_sigma_uncertainty": 0.09815950920245399,
+      "split": "train"
+    },
+    {
+      "name": "J0935-0003",
+      "ratio": 0.8156307357516656,
+      "log_ratio": -0.20379355615659878,
+      "approx_log_sigma_uncertainty": 0.17676767676767677,
+      "split": "test"
+    },
+    {
+      "name": "J0959+0410",
+      "ratio": 1.1968606913320832,
+      "log_ratio": 0.17970203829260933,
+      "approx_log_sigma_uncertainty": 0.1319796954314721,
+      "split": "train"
+    },
+    {
+      "name": "J1204+0358",
+      "ratio": 0.9080074020127904,
+      "log_ratio": -0.09650274841760591,
+      "approx_log_sigma_uncertainty": 0.12734082397003746,
+      "split": "test"
+    },
+    {
+      "name": "J1250+0523",
+      "ratio": 0.9386517769395846,
+      "log_ratio": -0.06331071313351241,
+      "approx_log_sigma_uncertainty": 0.1111111111111111,
+      "split": "train"
+    },
+    {
+      "name": "J1330-0148",
+      "ratio": 1.0000161961919116,
+      "log_ratio": 1.6196060754721524e-05,
+      "approx_log_sigma_uncertainty": 0.0972972972972973,
+      "split": "test"
+    },
+    {
+      "name": "J1443+0304",
+      "ratio": 0.9743429590769966,
+      "log_ratio": -0.025991923275111902,
+      "approx_log_sigma_uncertainty": 0.10526315789473684,
+      "split": "train"
+    },
+    {
+      "name": "J1451-0239",
+      "ratio": 1.039746595540378,
+      "log_ratio": 0.038977025329563326,
+      "approx_log_sigma_uncertainty": 0.12556053811659193,
+      "split": "test"
+    },
+    {
+      "name": "J1627-0053",
+      "ratio": 0.8918127699490823,
+      "log_ratio": -0.11449906759426107,
+      "approx_log_sigma_uncertainty": 0.10344827586206896,
+      "split": "train"
+    },
+    {
+      "name": "J2238-0754",
+      "ratio": 1.4625781978886976,
+      "log_ratio": 0.38020076733632213,
+      "approx_log_sigma_uncertainty": 0.1111111111111111,
+      "split": "test"
+    },
+    {
+      "name": "J2300+0022",
+      "ratio": 1.15039649421548,
+      "log_ratio": 0.14010666053170553,
+      "approx_log_sigma_uncertainty": 0.12186379928315412,
+      "split": "train"
+    },
+    {
+      "name": "J2303+1422",
+      "ratio": 1.2729068179446783,
+      "log_ratio": 0.24130311810952335,
+      "approx_log_sigma_uncertainty": 0.12549019607843137,
+      "split": "test"
+    },
+    {
+      "name": "J2321-0939",
+      "ratio": 1.0727439665195895,
+      "log_ratio": 0.07021982056194852,
+      "approx_log_sigma_uncertainty": 0.0963855421686747,
+      "split": "train"
+    }
+  ],
+  "warning": "exploratory; GR-derived lens masses, aperture kinematics, no full likelihood"
+}
