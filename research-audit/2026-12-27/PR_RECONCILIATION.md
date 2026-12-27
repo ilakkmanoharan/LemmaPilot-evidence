@@ -91,3 +91,17 @@ Snapshot: 2026-12-27 (America/Chicago). Owner PRs retrieved across all states. T
 - Read audit files: [new-conjectures-catelog/ROUTING_RECEIPTS.md](https://github.com/ilakkmanoharan/LemmaPilot-evidence/blob/dcf76e0d544393aa35e1daa2d38fe701340f76e9/new-conjectures-catelog/ROUTING_RECEIPTS.md) (blob `9fbc273144ebe393ce20207cc5acbec6079f56e4`); [new-conjectures-catelog/CCGV-RELEASE-RECEIPT-2026-12-27.md](https://github.com/ilakkmanoharan/LemmaPilot-evidence/blob/dcf76e0d544393aa35e1daa2d38fe701340f76e9/new-conjectures-catelog/CCGV-RELEASE-RECEIPT-2026-12-27.md) (blob `6692798b03e071b5305e8b45660136c414c3dbfe`); [new-conjectures-catelog/VERIFICATION.md](https://github.com/ilakkmanoharan/LemmaPilot-evidence/blob/dcf76e0d544393aa35e1daa2d38fe701340f76e9/new-conjectures-catelog/VERIFICATION.md) (blob `0a037f3ca0a029463f9a8eb57f1aa999abfae651`).
 - Recorded CI evidence: https://github.com/ilakkmanoharan/LemmaPilot/actions/runs/52182552895.
 - Additional changed files: https://github.com/ilakkmanoharan/LemmaPilot-evidence/pull/7/files.
+
+## Remediation additions after inventory snapshot
+
+### Exact H2 manuscript association (YM-32 and YM-33)
+
+- [Existing SciLayer preprint](https://sci-layer.vercel.app/articles/yang-mills-conditional-spectral-reductions); [prior finite-measure preprint](https://doi.org/10.5281/zenodo.25641912); [exact public sources and selected checker receipts](https://github.com/ilakkmanoharan/ilak-conjectures/blob/2bcb14250944900533c4bb26a743dc2b83a15ca3/research/yang-mills-wilson-2026-12-24/h2-certificates/README.md).
+- Exact current original Lean source blobs matched the published archive: H2-32 `e8298596b1931928f950d426c2d790ce0d2a6486`; H2-33 `4d34bc2664c9a14c23d6dfcddce34d35dbacf2ec`. The original and post-merge checker verdicts are recorded as accepted with permitted standard axioms, not a new run.
+
+Neither physical H1 hypothesis nor the full mass gap is proved.
+
+### SG and RS companion manuscripts
+
+- [Metric Distortion, Causal Boundaries and Dimension: Fifteen Scoped Reductions in Spacetime Geometry](https://github.com/ilakkmanoharan/lemmalib/blob/ed9744d88803e5c994a9c516b821e9c32ac6be56/research/spacetime-geometry-20261224/SG01-SG15_PAPER.md) — source-grounded archival research manuscript; covers all numbered results, with original Lean/test scope and pinned public provenance. [Existing public archive PR #24](https://github.com/ilakkmanoharan/lemmalib/pull/24). No new DOI or kernel run; SciLayer source staged pending venue release/review.
+- [Recursive Metric Refinement, Curvature and Spectral Dimension: Eleven Mathematical Reductions and Control Experiments](https://github.com/ilakkmanoharan/lemmalib/blob/68c1788322704342f7d9c4ce454d401c74a7cdf6/research/recursive-spacetime-20261224/RS01-RS11_PAPER.md) — source-grounded archival research manuscript; covers all numbered results, with original Lean/test scope and pinned public provenance. [Existing public archive PR #25](https://github.com/ilakkmanoharan/lemmalib/pull/25). No new DOI or kernel run; SciLayer source staged pending venue release/review.
