@@ -1,0 +1,98 @@
+[
+  {
+    "id": "CCGV-01",
+    "title": "Universal spiral trajectory theorem",
+    "concept": "Dynamical systems and geometry",
+    "status": "Analytical theorem (conditional kinematics); discrete contraction candidate",
+    "source_chat": "https://chatgpt.com/share/6b318db5-ca3c-83ea-832b-504c40f36e16",
+    "paper": "CCGV-01/PAPER.md"
+  },
+  {
+    "id": "CCGV-02",
+    "title": "Fluid vortex and gravitational accretion correspondence",
+    "concept": "Fluid dynamics and accretion",
+    "status": "Analytical model; physical correspondence open",
+    "source_chat": "https://chatgpt.com/share/6b318db5-ca3c-83ea-832b-504c40f36e16",
+    "paper": "CCGV-02/PAPER.md"
+  },
+  {
+    "id": "CCGV-03",
+    "title": "Kerr spacetime and rotational transport",
+    "concept": "Spacetime geometry and general relativity",
+    "status": "Restricted analytical counterexample; Kerr transport open",
+    "source_chat": "https://chatgpt.com/share/6b318db5-ca3c-83ea-832b-504c40f36e16",
+    "paper": "CCGV-03/PAPER.md"
+  },
+  {
+    "id": "CCGV-04",
+    "title": "Angular momentum loss and eventual capture criteria",
+    "concept": "Dynamical systems and accretion",
+    "status": "Analytical sufficient criterion; general capture open",
+    "source_chat": "https://chatgpt.com/share/6b318db5-ca3c-83ea-832b-504c40f36e16",
+    "paper": "CCGV-04/PAPER.md"
+  },
+  {
+    "id": "CCGV-05",
+    "title": "Stellar tidal disruption and vortex-induced deformation",
+    "concept": "Spacetime geometry and continuum mechanics",
+    "status": "Analytical scaling and strain comparison; nonlinear disruption open",
+    "source_chat": "https://chatgpt.com/share/6b318db5-ca3c-83ea-832b-504c40f36e16",
+    "paper": "CCGV-05/PAPER.md"
+  },
+  {
+    "id": "CCGV-06",
+    "title": "Spiral pitch angle and radial velocity correspondence",
+    "concept": "Galactic kinematics",
+    "status": "Analytical identity; observational test open",
+    "source_chat": "https://chatgpt.com/share/6b318db5-ca3c-83ea-832b-504c40f36e16",
+    "paper": "CCGV-06/PAPER.md"
+  },
+  {
+    "id": "CCGV-07",
+    "title": "Galactic spiral density formation under central inflow",
+    "concept": "Galactic dynamics",
+    "status": "Analytical symmetry obstruction; mechanism conjecture",
+    "source_chat": "https://chatgpt.com/share/6b318db5-ca3c-83ea-832b-504c40f36e16",
+    "paper": "CCGV-07/PAPER.md"
+  },
+  {
+    "id": "CCGV-08",
+    "title": "Computational workload and effective stress-energy conjecture",
+    "concept": "Computational spacetime",
+    "status": "Conservation reduction; speculative physical hypothesis",
+    "source_chat": "https://chatgpt.com/share/6b318db5-ca3c-83ea-832b-504c40f36e16",
+    "paper": "CCGV-08/PAPER.md"
+  },
+  {
+    "id": "CCGV-09",
+    "title": "Information compression during gravitational collapse",
+    "concept": "Information theory and black holes",
+    "status": "Finite information-theoretic theorem; physical interpretation open",
+    "source_chat": "https://chatgpt.com/share/6b318db5-ca3c-83ea-832b-504c40f36e16",
+    "paper": "CCGV-09/PAPER.md"
+  },
+  {
+    "id": "CCGV-10",
+    "title": "Multiscale vortex formation across physical systems",
+    "concept": "Fractal-inspired dynamical systems",
+    "status": "Analytical scaling theorem; universality conjecture restricted",
+    "source_chat": "https://chatgpt.com/share/6b318db5-ca3c-83ea-832b-504c40f36e16",
+    "paper": "CCGV-10/PAPER.md"
+  },
+  {
+    "id": "CCGV-11",
+    "title": "Yang-Mills field interactions and gravitational curvature",
+    "concept": "Einstein\u2013Yang\u2013Mills",
+    "status": "Analytical local stress-energy identity; coupled dynamics open",
+    "source_chat": "https://chatgpt.com/share/6b318db5-ca3c-83ea-832b-504c40f36e16",
+    "paper": "CCGV-11/PAPER.md"
+  },
+  {
+    "id": "CCGV-12",
+    "title": "Observational distinguishability from conventional galactic dynamics",
+    "concept": "Galactic dynamics and model comparison",
+    "status": "Numerical scale bound; preregistered observation plan",
+    "source_chat": "https://chatgpt.com/share/6b318db5-ca3c-83ea-832b-504c40f36e16",
+    "paper": "CCGV-12/PAPER.md"
+  }
+]
