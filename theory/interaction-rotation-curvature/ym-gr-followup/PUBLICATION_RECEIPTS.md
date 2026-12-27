@@ -42,4 +42,25 @@ These are draft archive/review packages in the owner's forks, not submissions or
 7. Historical PR reconciliation is a separate audit: this release does not certify that every earlier PR has a paper or all appropriate publication entries.
 
 ## Pending venues
-No verified new Zenodo DOI, alphaXiv publication, ORCID work or Google Scholar entry as of this receipt. arXiv reserved for appropriate author review and submissions; Figshare only if its deposit policy permits. No duplicate DOI or unverified indexing claim.
+## Zenodo — published
+- Record: https://zenodo.org/records/25699713
+- DOI: https://doi.org/10.5281/zenodo.25699713
+- Report with all four independent preprint PDFs plus the reproducibility ZIP, CC BY 4.0, publication date 2026-12-27, author Ilakkuvaselvi Manoharan, ORCID 0009-0008-8073-5416. AI assistance disclosed. The ZIP contains the initial, pre-publication receipt snapshot; the repository receipt is updated after publication to avoid a circular checksum dependency.
+- All five published Zenodo MD5 values matched the local files:
+  - YM_GR_01_Research.pdf: 7e03cd5b69750b8c5d78828f5c55bda5
+  - YM_GR_04_Research.pdf: f73569ff8a2f20a959257df3b02ec0ad
+  - YM_GR_05_Research.pdf: f415cadfd0ae2a3edffc84b6677c521c
+  - YM_GR_06_Research.pdf: bbaeaea8334845247905d8b6cabd958c
+  - YM_GR_Four_Papers_Research_Packet.zip: a5c6c273d24dd30c2a54fe0eb321c5ea
+
+## Google Scholar
+- Manually added and verified the grouped Zenodo research report citation on https://scholar.google.com/citations?user=15tm5G8AAAAJ
+- Citation: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=15tm5G8AAAAJ&citation_for_view=15tm5G8AAAAJ:9yKSN-GCB0IC
+- Manual profile entry is not proof of search indexing; profile is flagged as email-unverified.
+
+## Pending venues
+- ORCID identity linked on published Zenodo record, but ORCID work list update not confirmed; direct ORCID sign-in required.
+- alphaXiv Publish reopens the existing RS-35 draft. Left untouched; new papers not published there. Existing author/originality review remains unresolved.
+- arXiv: independent author/mathematical review and submission required; not submitted.
+- Figshare: no duplicate deposit.
+- No duplicate DOI or unverified indexing claim.
