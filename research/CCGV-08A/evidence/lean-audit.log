@@ -1,0 +1,9 @@
+2026-12-27T23:14:02.3457070Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-27T23:14:07.7388812Z CCGV-08A 'CCGV08A.exchange_cancellation' depends on axioms: [propext, Quot.sound]
+2026-12-27T23:14:07.7389618Z 'CCGV08A.no_unbalanced_source' depends on axioms: [propext, Quot.sound]
+2026-12-27T23:14:07.7920495Z CCGV-08A PASS deterministic rerun: 784 checks
+2026-12-27T23:14:10.0524495Z Ran 8 tests in 4.292s
+2026-12-27T23:14:10.0524995Z OK
+2026-12-27T23:14:11.4375124Z   "checker_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+2026-12-27T23:14:11.4388858Z   "checker_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+2026-12-27T23:14:11.4399939Z   "checker_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",

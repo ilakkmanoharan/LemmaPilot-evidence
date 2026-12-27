@@ -1,0 +1,9 @@
+2026-12-27T23:14:02.3457070Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-27T23:14:09.1511897Z CCGV-12A 'CCGV12A.lensing_sum_invariant' depends on axioms: [propext, Quot.sound]
+2026-12-27T23:14:09.1512598Z 'CCGV12A.recover_scalar_shift' depends on axioms: [propext, Quot.sound]
+2026-12-27T23:14:09.2304734Z CCGV-12A PASS deterministic rerun: 773 checks
+2026-12-27T23:14:10.0524495Z Ran 8 tests in 4.292s
+2026-12-27T23:14:10.0524995Z OK
+2026-12-27T23:14:11.4375124Z   "checker_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+2026-12-27T23:14:11.4388858Z   "checker_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+2026-12-27T23:14:11.4399939Z   "checker_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",

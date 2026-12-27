@@ -11,4 +11,4 @@
 - ORCID / Google Scholar: add only independently verified public bibliographic receipt; pending.
 - CCChallenge: not Collatz. Not applicable.
 - LeftToSolve, Mathlib, CSLib Frontier, Formal Conjectures, Formal Papers 2026, TauCeti: no demonstrated nonduplicate in-scope upstream contribution from this restricted supporting result; no submission. Formal Conjectures scope: https://github.com/google-deepmind/formal-conjectures/blob/main/AGENTS.md
-- GitHub: existing research branches to be synchronized; exact immutable commits and verification receipts to follow.
+- GitHub: [manuscript](https://github.com/ilakkmanoharan/ilak-conjectures/blob/1b81d74a00acb1037eaef48132c72559a2f38ded/research/CCGV-11A/manuscript.md) · [PDF](https://github.com/ilakkmanoharan/ilak-conjectures/blob/1b81d74a00acb1037eaef48132c72559a2f38ded/research/CCGV-11A/Research_Paper.pdf) · [Lean audit run](https://github.com/ilakkmanoharan/LemmaPilot/actions/runs/52186461030). Exact primary routes in the milestone register. No other venue publication is claimed.

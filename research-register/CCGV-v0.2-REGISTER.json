@@ -1,0 +1,108 @@
+{
+  "milestones": [
+    {
+      "id": "CCGV-07A",
+      "parent": "CCGV-07",
+      "concept": "Dynamical systems and galactic transport",
+      "title": "Compressible spiral transport and density-arm amplification",
+      "status": "Conditional exact density solution, constant mass flux; restricted integer conservation verified",
+      "next": "Coupled self-consistent disk velocity and stability",
+      "source_chat": "https://chatgpt.com/share/6b318db5-ca3c-83ea-832b-504c40f36e16",
+      "followup_chat": null,
+      "paper": "https://github.com/ilakkmanoharan/ilak-conjectures/blob/4fd88d2fadebf135f501ca5c4e0a5da407ea6e09/research/CCGV-07A/manuscript.md",
+      "pdf": "https://github.com/ilakkmanoharan/ilak-conjectures/blob/4fd88d2fadebf135f501ca5c4e0a5da407ea6e09/research/CCGV-07A/Research_Paper.pdf",
+      "pr": "https://github.com/ilakkmanoharan/ilak-conjectures/pull/21",
+      "commit": "4fd88d2fadebf135f501ca5c4e0a5da407ea6e09",
+      "lean": "https://github.com/ilakkmanoharan/LemmaPilot/actions/runs/52186461030",
+      "publication": {
+        "SciLayer": "prepared; not submitted",
+        "Zenodo": "prepared; author validation required",
+        "alphaXiv": "AI Track; attestations pending",
+        "arXiv": "review and eligibility pending",
+        "Figshare": "eligibility/dedup pending",
+        "ORCID": "pending public deposit",
+        "GoogleScholar": "pending public deposit",
+        "CCChallenge": "not applicable"
+      },
+      "upstream": "No eligible nonduplicate contribution confirmed"
+    },
+    {
+      "id": "CCGV-08A",
+      "parent": "CCGV-08",
+      "concept": "Computational stress-energy and gravity",
+      "title": "Covariant workload-proxy stress-energy and a screened scalar force",
+      "status": "Conditional conventional scalar-tensor model; restricted exchange cancellation verified",
+      "next": "Independent covariant workload observable and nondegenerate prediction",
+      "source_chat": "https://chatgpt.com/share/6b318db5-ca3c-83ea-832b-504c40f36e16",
+      "followup_chat": null,
+      "paper": "https://github.com/ilakkmanoharan/ilak-conjectures/blob/a874c992d1a0ee5cb761ffc0da6314c10637c63f/research/CCGV-08A/manuscript.md",
+      "pdf": "https://github.com/ilakkmanoharan/ilak-conjectures/blob/a874c992d1a0ee5cb761ffc0da6314c10637c63f/research/CCGV-08A/Research_Paper.pdf",
+      "pr": "https://github.com/ilakkmanoharan/ilak-conjectures/pull/19",
+      "commit": "a874c992d1a0ee5cb761ffc0da6314c10637c63f",
+      "lean": "https://github.com/ilakkmanoharan/LemmaPilot/actions/runs/52186461030",
+      "publication": {
+        "SciLayer": "prepared; not submitted",
+        "Zenodo": "prepared; author validation required",
+        "alphaXiv": "AI Track; attestations pending",
+        "arXiv": "review and eligibility pending",
+        "Figshare": "eligibility/dedup pending",
+        "ORCID": "pending public deposit",
+        "GoogleScholar": "pending public deposit",
+        "CCChallenge": "not applicable"
+      },
+      "upstream": "No eligible nonduplicate contribution confirmed"
+    },
+    {
+      "id": "CCGV-11A",
+      "parent": "CCGV-11",
+      "concept": "Yang–Mills and spacetime geometry",
+      "title": "Yang–Mills null-energy budgets and conditional optical focusing",
+      "status": "Classical conditional focusing; restricted discrete budget verified",
+      "next": "Derive integrated flux lower bound on both null normals from EYM initial data",
+      "source_chat": "https://chatgpt.com/share/6b318db5-ca3c-83ea-832b-504c40f36e16",
+      "followup_chat": null,
+      "paper": "https://github.com/ilakkmanoharan/ilak-conjectures/blob/1b81d74a00acb1037eaef48132c72559a2f38ded/research/CCGV-11A/manuscript.md",
+      "pdf": "https://github.com/ilakkmanoharan/ilak-conjectures/blob/1b81d74a00acb1037eaef48132c72559a2f38ded/research/CCGV-11A/Research_Paper.pdf",
+      "pr": "https://github.com/ilakkmanoharan/ilak-conjectures/pull/18",
+      "commit": "1b81d74a00acb1037eaef48132c72559a2f38ded",
+      "lean": "https://github.com/ilakkmanoharan/LemmaPilot/actions/runs/52186461030",
+      "publication": {
+        "SciLayer": "prepared; not submitted",
+        "Zenodo": "prepared; author validation required",
+        "alphaXiv": "AI Track; attestations pending",
+        "arXiv": "review and eligibility pending",
+        "Figshare": "eligibility/dedup pending",
+        "ORCID": "pending public deposit",
+        "GoogleScholar": "pending public deposit",
+        "CCChallenge": "not applicable"
+      },
+      "upstream": "No eligible nonduplicate contribution confirmed"
+    },
+    {
+      "id": "CCGV-12A",
+      "parent": "CCGV-12",
+      "concept": "Observational distinguishability",
+      "title": "Joint dynamical and lensing discrimination of a screened scalar proxy",
+      "status": "Conditional ideal two-radius identifiability; restricted additive lensing arithmetic verified",
+      "next": "Joint real-data validation, workload-specific observable, calibrated null competitors",
+      "source_chat": "https://chatgpt.com/share/6b318db5-ca3c-83ea-832b-504c40f36e16",
+      "followup_chat": null,
+      "paper": "https://github.com/ilakkmanoharan/ilak-conjectures/blob/fdeade5346e45e2b7b86ca353f5ee2c2b9c125e6/research/CCGV-12A/manuscript.md",
+      "pdf": "https://github.com/ilakkmanoharan/ilak-conjectures/blob/fdeade5346e45e2b7b86ca353f5ee2c2b9c125e6/research/CCGV-12A/Research_Paper.pdf",
+      "pr": "https://github.com/ilakkmanoharan/ilak-conjectures/pull/20",
+      "commit": "fdeade5346e45e2b7b86ca353f5ee2c2b9c125e6",
+      "lean": "https://github.com/ilakkmanoharan/LemmaPilot/actions/runs/52186461030",
+      "publication": {
+        "SciLayer": "prepared; not submitted",
+        "Zenodo": "prepared; author validation required",
+        "alphaXiv": "AI Track; attestations pending",
+        "arXiv": "review and eligibility pending",
+        "Figshare": "eligibility/dedup pending",
+        "ORCID": "pending public deposit",
+        "GoogleScholar": "pending public deposit",
+        "CCChallenge": "not applicable"
+      },
+      "upstream": "No eligible nonduplicate contribution confirmed"
+    }
+  ]
+}

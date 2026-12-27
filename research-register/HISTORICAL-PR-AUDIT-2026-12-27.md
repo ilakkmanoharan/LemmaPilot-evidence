@@ -1,0 +1,3 @@
+# Historical PR reconciliation — LemmaPilot-evidence
+
+Inventory date 2026-12-27. 7 available PRs indexed; 3 descriptions with no explicit paper/manuscript/preprint/PDF mention; 3 of these changed-file inventories completed; 1 had candidate manuscript/PDF paths. 2 had no candidate paper among the examined changed files, which is not proof a corresponding paper is absent elsewhere. 0 diff scans exceeded the bounded page limit. Inspect the per-PR list, classify research vs operational, resolve existing source and DOI before generating missing papers. Preserve prior timestamps. No historical PR content was overwritten solely on the basis of the heuristic.
