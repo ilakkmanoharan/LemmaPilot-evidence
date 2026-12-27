@@ -1,0 +1,29 @@
+{
+  "status": "pass",
+  "checks": 773,
+  "max_exact_inversion_error": 2.6645352591003757e-15,
+  "synthetic_parameters": {
+    "C": 0.32,
+    "mu": 0.7,
+    "noise": 0.01,
+    "seed": 1221
+  },
+  "fit": {
+    "mu": 0.718,
+    "C": 0.3240048264884219,
+    "holdout_rmse": 0.013363425722463561,
+    "null_rmse": 0.16743900868509146
+  },
+  "null_case": {
+    "mu": 0.0,
+    "C": 0,
+    "holdout_rmse": 0.0,
+    "null_rmse": 0.0
+  },
+  "constant_calibration_degeneracy": {
+    "mu": 0.0,
+    "C": 0.12,
+    "holdout_rmse": 0.0,
+    "null_rmse": 0.12000000000000001
+  }
+}

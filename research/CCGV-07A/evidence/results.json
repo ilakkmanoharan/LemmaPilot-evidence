@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "checks": 434,
+  "parameters": {
+    "A": 1.1,
+    "B": 2.3,
+    "delta": 0.18,
+    "m": 3,
+    "R": 5.0
+  },
+  "max_phase_error": 8.509859483751825e-13,
+  "max_flux_error": 2.220446049250313e-16,
+  "max_fourier_error": 2.220446049250313e-16,
+  "max_continuity_residual": 3.2022562336184164e-06,
+  "contrast_at_half": 9.58999060745998,
+  "mode_at_half": 0.5118106426997926
+}

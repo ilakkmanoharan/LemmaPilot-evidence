@@ -1,0 +1,7 @@
+{
+  "status": "pass",
+  "checks": 784,
+  "max_yukawa_derivative_error": 4.216202442730577e-09,
+  "max_exterior_helmholtz_residual": 1.5075895490324065e-08,
+  "force_ratio_beta_point4_mu_r_one": 0.23544284234972315
+}

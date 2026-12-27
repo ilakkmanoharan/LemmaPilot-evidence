@@ -1,0 +1,7 @@
+{
+  "status": "pass",
+  "checks": 788,
+  "maximum_Riccati_error": 1.303901431271015e-12,
+  "focus_bound_q_one_theta_zero": 2.221441469079183,
+  "scope": "classical algebra and scalar ODE, not EYM evolution"
+}
