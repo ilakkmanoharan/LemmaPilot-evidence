@@ -1,0 +1,47 @@
+{
+  "model": "prescribed 2D sink-vortex, dimensionless units",
+  "radii": [
+    1,
+    1.4,
+    2,
+    3,
+    4.5
+  ],
+  "angles_per_ring": 64,
+  "A": 0.15,
+  "B": 0.8,
+  "T": 0.9,
+  "perturbed_weight": "1 + 0.3 cos(2theta0)",
+  "results": [
+    {
+      "steps": 10,
+      "max_coordinate_error": 6.337018021440599e-09,
+      "max_uniform_mode_1_to_6": 7.159587803827412e-16,
+      "max_perturbed_m2_amplitude_error": 1.6653345369377348e-16
+    },
+    {
+      "steps": 20,
+      "max_coordinate_error": 3.9940095675206067e-10,
+      "max_uniform_mode_1_to_6": 6.548207743532496e-16,
+      "max_perturbed_m2_amplitude_error": 1.942890293094024e-16
+    },
+    {
+      "steps": 40,
+      "max_coordinate_error": 2.5063506825517834e-11,
+      "max_uniform_mode_1_to_6": 5.401959612720938e-16,
+      "max_perturbed_m2_amplitude_error": 1.942890293094024e-16
+    },
+    {
+      "steps": 80,
+      "max_coordinate_error": 1.5702994460298214e-12,
+      "max_uniform_mode_1_to_6": 1.2872516108700259e-15,
+      "max_perturbed_m2_amplitude_error": 6.938893903907228e-16
+    }
+  ],
+  "error_ratios": [
+    15.866306563142462,
+    15.935557603033418,
+    15.960972850678733
+  ],
+  "limitations": "No self-gravity, feedback, viscosity, GR or real data; ring weights are deterministic sampling, not independently observed objects."
+}

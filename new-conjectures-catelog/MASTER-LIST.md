@@ -266,3 +266,8 @@ Local-first distributed world graphs, parallel decisions, spatial memory, vector
 OEIS sequences, additive combinatorics, graph theory, geometric sums, finite dynamics, Lonely Runner and miscellaneous reusable formal results.
 - [The Squarefree Members of OEIS A374464](https://sci-layer.vercel.app/articles/oeis-a374464-squarefree-members) · [archived source](https://github.com/ilakkmanoharan/ilak-conjectures/blob/537d89988241ec09a8b2e0749d1aad349b06ea7e/papers/oeis-a374464-squarefree-members/manuscript.md). Original chat: unknown.
 - [Record Positions in Kimberling's Left–Right Filling Permutation](https://sci-layer.vercel.app/articles/record-positions-kimberling-left-right-filling-permutation) · [archived source](https://github.com/ilakkmanoharan/ilak-conjectures/blob/537d89988241ec09a8b2e0749d1aad349b06ea7e/papers/record-positions-kimberling-left-right-filling-permutation/manuscript.md). Original chat: unknown.
+
+
+## Verified update — 2026-12-27
+
+Three restricted *natural-number, cross-multiplied* CCGV supporting statements are now kernel-checked by the pinned Lean 4.33.1 core workflow, with only `propext` and `Quot.sound`. This advances CCGV-01, CCGV-04 and CCGV-10. It does not verify the four earlier Mathlib-draft declarations, the continuous spiral ODE, Collatz or any physical model. [Exact source and audit](verification/CCGV-core-2026-12-27/CORE_VERIFICATION.md). The controlled prescribed-flow experiment is a separate synthetic result for CCGV-02/07 in full archives; it is not a self-gravitating galaxy simulation.

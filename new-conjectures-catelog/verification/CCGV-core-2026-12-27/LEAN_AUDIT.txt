@@ -1,0 +1,10 @@
+2026-12-27T22:40:21.7337502Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-27T22:40:24.2246627Z test_ccgv_core_candidates (test_proof_jobs.ProofJobTests.test_ccgv_core_candidates)
+2026-12-27T22:40:24.8968180Z 'CCGVCore.scaled_radial_recurrence' depends on axioms: [propext, Quot.sound]
+2026-12-27T22:40:24.8982981Z 'CCGVCore.scaled_radial_bound' depends on axioms: [propext, Quot.sound]
+2026-12-27T22:40:24.8986789Z 'CCGVCore.radial_scale_commutes' depends on axioms: [propext, Quot.sound]
+2026-12-27T22:40:26.1002098Z Ran 7 tests in 1.876s
+2026-12-27T22:40:26.1002663Z OK
+2026-12-27T22:40:27.3012432Z   "checker_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+2026-12-27T22:40:27.3033911Z   "checker_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+2026-12-27T22:40:27.3046814Z   "checker_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
