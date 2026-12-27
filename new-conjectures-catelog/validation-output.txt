@@ -1,0 +1,16 @@
+Deterministic synthetic/finite assertions (not Lean or observational evidence):
+CCGV-01: 195
+CCGV-02: 18
+CCGV-03: 45
+CCGV-04: 48
+CCGV-05: 6
+CCGV-06: 4
+CCGV-07: 36
+CCGV-08: 4
+CCGV-09: 44
+CCGV-10: 36
+CCGV-11: 361
+CCGV-12: 3
+Total: 800
+Point mass circular speed: 1.448449 km/s; squared fraction 3.8645119e-05; proxy mass 1.0350596e+11 solar masses
+Pitch endpoints: 28.6088, 84.8051 km/s
