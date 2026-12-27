@@ -15,14 +15,15 @@
       "commit": "4fd88d2fadebf135f501ca5c4e0a5da407ea6e09",
       "lean": "https://github.com/ilakkmanoharan/LemmaPilot/actions/runs/52186461030",
       "publication": {
-        "SciLayer": "prepared; not submitted",
+        "SciLayer": "upload confirmed; public indexing and DOI unconfirmed",
         "Zenodo": "prepared; author validation required",
         "alphaXiv": "AI Track; attestations pending",
         "arXiv": "review and eligibility pending",
         "Figshare": "eligibility/dedup pending",
         "ORCID": "pending public deposit",
         "GoogleScholar": "pending public deposit",
-        "CCChallenge": "not applicable"
+        "CCChallenge": "not applicable",
+        "SciLayer_receipt": "https://sci-layer.vercel.app/submissions?submitted=ccgv-07a-compressible-spiral-transport-and-density-arm-amplification-my6h5jt6"
       },
       "upstream": "No eligible nonduplicate contribution confirmed"
     },
@@ -41,14 +42,15 @@
       "commit": "a874c992d1a0ee5cb761ffc0da6314c10637c63f",
       "lean": "https://github.com/ilakkmanoharan/LemmaPilot/actions/runs/52186461030",
       "publication": {
-        "SciLayer": "prepared; not submitted",
+        "SciLayer": "upload confirmed; public indexing and DOI unconfirmed",
         "Zenodo": "prepared; author validation required",
         "alphaXiv": "AI Track; attestations pending",
         "arXiv": "review and eligibility pending",
         "Figshare": "eligibility/dedup pending",
         "ORCID": "pending public deposit",
         "GoogleScholar": "pending public deposit",
-        "CCChallenge": "not applicable"
+        "CCChallenge": "not applicable",
+        "SciLayer_receipt": "https://sci-layer.vercel.app/submissions?submitted=ccgv-08a-covariant-workload-proxy-stress-energy-and-a-screened-scalar-force-my6h6abx"
       },
       "upstream": "No eligible nonduplicate contribution confirmed"
     },
@@ -67,14 +69,15 @@
       "commit": "1b81d74a00acb1037eaef48132c72559a2f38ded",
       "lean": "https://github.com/ilakkmanoharan/LemmaPilot/actions/runs/52186461030",
       "publication": {
-        "SciLayer": "prepared; not submitted",
+        "SciLayer": "upload confirmed; public indexing and DOI unconfirmed",
         "Zenodo": "prepared; author validation required",
         "alphaXiv": "AI Track; attestations pending",
         "arXiv": "review and eligibility pending",
         "Figshare": "eligibility/dedup pending",
         "ORCID": "pending public deposit",
         "GoogleScholar": "pending public deposit",
-        "CCChallenge": "not applicable"
+        "CCChallenge": "not applicable",
+        "SciLayer_receipt": "https://sci-layer.vercel.app/submissions?submitted=ccgv-11a-yang-mills-null-energy-budgets-and-conditional-optical-focusing-my6h6sht"
       },
       "upstream": "No eligible nonduplicate contribution confirmed"
     },
@@ -93,14 +96,15 @@
       "commit": "fdeade5346e45e2b7b86ca353f5ee2c2b9c125e6",
       "lean": "https://github.com/ilakkmanoharan/LemmaPilot/actions/runs/52186461030",
       "publication": {
-        "SciLayer": "prepared; not submitted",
+        "SciLayer": "upload confirmed; public indexing and DOI unconfirmed",
         "Zenodo": "prepared; author validation required",
         "alphaXiv": "AI Track; attestations pending",
         "arXiv": "review and eligibility pending",
         "Figshare": "eligibility/dedup pending",
         "ORCID": "pending public deposit",
         "GoogleScholar": "pending public deposit",
-        "CCChallenge": "not applicable"
+        "CCChallenge": "not applicable",
+        "SciLayer_receipt": "https://sci-layer.vercel.app/submissions?submitted=ccgv-12a-joint-dynamical-and-lensing-discrimination-of-a-screened-scalar-proxy-my6h7a4v"
       },
       "upstream": "No eligible nonduplicate contribution confirmed"
     }

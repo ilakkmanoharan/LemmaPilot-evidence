@@ -1,0 +1,62 @@
+{
+  "research_id": "CCGV-07A",
+  "title": "Compressible spiral transport and density-arm amplification",
+  "version": "0.2",
+  "date": "2026-12-27",
+  "creators": [
+    {
+      "name": "Ilakkuvaselvi Manoharan",
+      "orcid": "0009-0008-8073-5416",
+      "role": "research program owner"
+    }
+  ],
+  "resource_type": "research draft / technical note",
+  "intended_license": "CC-BY-4.0",
+  "description": "Conditional exact density solution, constant mass flux; restricted integer conservation verified",
+  "AI_disclosure": "User supplied research question and concept; ChatGPT assisted mathematical development, writing, experiment code and reproducibility checks. Author review and accountability confirmation pending. No observations or peer review claimed.",
+  "paper": "https://github.com/ilakkmanoharan/ilak-conjectures/blob/4fd88d2fadebf135f501ca5c4e0a5da407ea6e09/research/CCGV-07A/Research_Paper.pdf",
+  "editable_source": "https://github.com/ilakkmanoharan/ilak-conjectures/blob/4fd88d2fadebf135f501ca5c4e0a5da407ea6e09/research/CCGV-07A/manuscript.md",
+  "related_PR": "https://github.com/ilakkmanoharan/ilak-conjectures/pull/21",
+  "verified_support": "https://github.com/ilakkmanoharan/LemmaPilot/actions/runs/52186461030",
+  "scilayer": {
+    "receipt": "https://sci-layer.vercel.app/submissions?submitted=ccgv-07a-compressible-spiral-transport-and-density-arm-amplification-my6h5jt6",
+    "status": "successful upload; public indexing and acceptance unconfirmed"
+  },
+  "zenodo": {
+    "status": "metadata prepared; author validation and research-grounding required per AI policy",
+    "policy": "https://support.zenodo.org/help/en-gb/13-policies/227-what-is-your-usage-policy-for-generative-ai-for-depositors",
+    "doi": null
+  },
+  "alphaxiv": {
+    "track": "AI Track",
+    "status": "metadata prepared; authorization for specific originality and rights attestation pending; preserve previous draft",
+    "policy": "https://www.alphaxiv.org/docs/submission-policy"
+  },
+  "arxiv": {
+    "status": "independent author review and eligibility pending",
+    "policy": "https://info.arxiv.org/help/submit/index.html"
+  },
+  "figshare": {
+    "status": "metadata prepared; no conflicting DOI deposit",
+    "policy": "https://info.figshare.com/user-guide/is-publishing-in-figshare-considered-pre-publication/"
+  },
+  "orcid": {
+    "status": "wait for public bibliographic identity",
+    "profile": "https://orcid.org/0009-0008-8073-5416"
+  },
+  "google_scholar": {
+    "status": "wait for citable public bibliographic identity; manual add is not indexing",
+    "profile": "https://scholar.google.com/citations?user=15tm5G8AAAAJ"
+  },
+  "ccchallenge": {
+    "status": "not applicable; non-Collatz"
+  },
+  "upstream": {
+    "mathlib": "restricted integer identities likely elementary, no distinct library contribution confirmed",
+    "CSLib": "no computer-science formal development",
+    "LeftToSolve": "no registered matching problem/checker",
+    "FormalConjectures": "no faithful open formal statement of physical conjecture",
+    "FormalPapers": "no complete formalized paper theorem",
+    "TauCeti": "no matching roadmap issue"
+  }
+}
