@@ -1,0 +1,11 @@
+2026-12-28T09:21:19Z
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+7c6e82d893f3f4e625a4319b047749772af18ca650495cee48a12ae499e33874  csad-next/15/ExcursionCap.lean
+'CSAD15.prefix_excursion_upper' depends on axioms: [propext, Quot.sound]
+'CSAD15.composed_lift_certificate' depends on axioms: [propext, Quot.sound]
+'CSAD15.compose_affine' depends on axioms: [propext, Quot.sound]
+'CSAD15.scaled_excursion_cap' depends on axioms: [propext, Quot.sound]
+'CSAD15.strict_excursion_descent' depends on axioms: [propext, Quot.sound]
+'CSAD15.lift_reset' depends on axioms: [propext, Quot.sound]
+'CSAD15.cap_index_monotone' does not depend on any axioms
+exit=0

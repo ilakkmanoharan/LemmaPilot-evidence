@@ -1,0 +1,5 @@
+'CSAD15.compose_affine' depends on axioms: [propext, Quot.sound]
+'CSAD15.scaled_excursion_cap' depends on axioms: [propext, Quot.sound]
+'CSAD15.strict_excursion_descent' depends on axioms: [propext, Quot.sound]
+'CSAD15.lift_reset' depends on axioms: [propext, Quot.sound]
+'CSAD15.cap_index_monotone' does not depend on any axioms
