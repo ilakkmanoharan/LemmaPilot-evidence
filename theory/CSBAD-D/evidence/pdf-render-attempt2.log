@@ -1,0 +1,64 @@
+MATH FALLBACK w_{95}=\frac{1.96\sigma/(2\sqrt B)+\epsilon_{\rm sys}}{|s_0|}. 
+w_{95}=\frac{1.96\sigma/(2\sqrt B)+\epsilon_{\rm sys}}{|s_0|}.
+                                ^
+ParseSyntaxException: Expected \sqrt{value}, found 'B'  (at char 32), (line:1, col:33)
+MATH FALLBACK \mathcal R_h=2\lambda^2/(1+\lambda h). 
+\mathcal R_h=2\lambda^2/(1+\lambda h).
+^
+ParseFatalException: Unknown symbol: \mathcal, found '\'  (at char 0), (line:1, col:1)
+MATH FALLBACK V_p|\psi\rangle=\sqrt{1-p}|\psi,e\rangle+\sqrt p|e,\psi\rangle. 
+V_p|\psi\rangle=\sqrt{1-p}|\psi,e\rangle+\sqrt p|e,\psi\rangle.
+                                               ^
+ParseSyntaxException: Expected \sqrt{value}, found 'p'  (at char 47), (line:1, col:48)
+/workspace/scratch/052389d50b94/csbad-d/theory/CSBAD-D/Research_Paper.pdf
+MATH FALLBACK \mathcal R_h(n)=2\frac{a_{n+1}-2a_n+a_{n-1}}{h^2a_n} =\frac{2\lambda^2}{1+\lambda h}. 
+\mathcal R_h(n)=2\frac{a_{n+1}-2a_n+a_{n-1}}{h^2a_n} =\frac{2\lambda^2}{1+\lambda h}.
+^
+ParseFatalException: Unknown symbol: \mathcal, found '\'  (at char 0), (line:1, col:1)
+MATH FALLBACK -dt^2+a^2d\mathbf x^2 
+-dt^2+a^2d\mathbf x^2
+          ^
+ParseFatalException: Unknown symbol: \mathbf, found '\'  (at char 10), (line:1, col:11)
+MATH FALLBACK \sqrt3\delta 
+\sqrt3\delta
+     ^
+ParseSyntaxException: Expected \sqrt{value}, found '3'  (at char 5), (line:1, col:6)
+/workspace/scratch/052389d50b94/csbad-d/theory/CSBAD-D/modules/CSBAD-03D/Research_Paper.pdf
+MATH FALLBACK V_p|\psi\rangle=\sqrt{1-p}|\psi\rangle_B|e\rangle_E+ \sqrt p|e\rangle_B|\psi\rangle_E. 
+V_p|\psi\rangle=\sqrt{1-p}|\psi\rangle_B|e\rangle_E+ \sqrt p|e\rangle_B|\psi\rangle_E.
+                                                           ^
+ParseSyntaxException: Expected \sqrt{value}, found 'p'  (at char 59), (line:1, col:60)
+MATH FALLBACK \mathcal N_p(\rho)=(1-p)\rho\oplus p|e\rangle\langle e|, 
+\mathcal N_p(\rho)=(1-p)\rho\oplus p|e\rangle\langle e|,
+^
+ParseFatalException: Unknown symbol: \mathcal, found '\'  (at char 0), (line:1, col:1)
+MATH FALLBACK \mathcal N_p^c(\rho)=p\rho\oplus (1-p)|e\rangle\langle e|. 
+\mathcal N_p^c(\rho)=p\rho\oplus (1-p)|e\rangle\langle e|.
+^
+ParseFatalException: Unknown symbol: \mathcal, found '\'  (at char 0), (line:1, col:1)
+MATH FALLBACK \mathcal R 
+\mathcal R
+^
+ParseFatalException: Unknown symbol: \mathcal, found '\'  (at char 0), (line:1, col:1)
+MATH FALLBACK \max_{\mathcal R} F_e(\mathcal R\circ\mathcal N_p) = 1-p+p/d^2. 
+\max_{\mathcal R} F_e(\mathcal R\circ\mathcal N_p) = 1-p+p/d^2.
+      ^
+ParseSyntaxException: Unknown symbol: \mathcal, found '\'  (at char 6), (line:1, col:7)
+MATH FALLBACK \epsilon_*=\inf_{\mathcal R}\sup_\rho \frac{1}{2}\Vert \mathcal R\mathcal N_p(\rho)-\rho\Vert _1. 
+\epsilon_*=\inf_{\mathcal R}\sup_\rho \frac{1}{2}\Vert \mathcal R\mathcal N_p(\rho)-\rho\Vert _1.
+                 ^
+ParseSyntaxException: Unknown symbol: \mathcal, found '\'  (at char 17), (line:1, col:18)
+MATH FALLBACK \mathcal D_E(\xi)=\operatorname{Tr}(\xi)\tau_E 
+\mathcal D_E(\xi)=\operatorname{Tr}(\xi)\tau_E
+^
+ParseFatalException: Unknown symbol: \mathcal, found '\'  (at char 0), (line:1, col:1)
+MATH FALLBACK \mathcal N_p(\rho)\otimes\tau_E 
+\mathcal N_p(\rho)\otimes\tau_E
+^
+ParseFatalException: Unknown symbol: \mathcal, found '\'  (at char 0), (line:1, col:1)
+/workspace/scratch/052389d50b94/csbad-d/theory/CSBAD-D/modules/CSBAD-04D/Research_Paper.pdf
+MATH FALLBACK w_{95}=\frac{1.96\sigma/(2\sqrt B)+\epsilon_{\rm sys}}{|s_0|}. 
+w_{95}=\frac{1.96\sigma/(2\sqrt B)+\epsilon_{\rm sys}}{|s_0|}.
+                                ^
+ParseSyntaxException: Expected \sqrt{value}, found 'B'  (at char 32), (line:1, col:33)
+/workspace/scratch/052389d50b94/csbad-d/theory/CSBAD-D/modules/CSBAD-07D/Research_Paper.pdf

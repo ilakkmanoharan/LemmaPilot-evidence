@@ -1,0 +1,13 @@
+lean/CSBAD03D.lean:12:14: error: unknown tactic
+lean/CSBAD03D.lean:11:79: error: unsolved goals
+q n : Nat
+hq : 1 ≤ q
+⊢ scale q n ≤ q * scale q n
+'CSBAD03D.step' does not depend on any axioms
+'CSBAD03D.positive' depends on axioms: [propext]
+'CSBAD03D.noncontracting' depends on axioms: [sorryAx]
+'CSBAD03D.curvature_numerator' depends on axioms: [propext, Quot.sound]
+'CSBAD03D.curvature_nonnegative' depends on axioms: [propext]
+'CSBAD03D.edge_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD03D.rounding_floor_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD03D.duration_refine' depends on axioms: [propext]

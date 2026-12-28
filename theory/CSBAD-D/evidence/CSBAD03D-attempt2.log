@@ -1,0 +1,10 @@
+'CSBAD03D.step' does not depend on any axioms
+'CSBAD03D.positive' depends on axioms: [propext]
+'CSBAD03D.noncontracting' does not depend on any axioms
+'CSBAD03D.curvature_numerator' depends on axioms: [propext, Quot.sound]
+'CSBAD03D.curvature_nonnegative' depends on axioms: [propext]
+'CSBAD03D.edge_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD03D.rounding_floor_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD03D.duration_refine' depends on axioms: [propext]
+'CSBAD03D.budget_nonneg' depends on axioms: [propext, Quot.sound]
+'CSBAD03D.reach_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
