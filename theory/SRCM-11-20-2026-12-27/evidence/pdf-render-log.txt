@@ -1,0 +1,45 @@
+
+kpathsea: Running mktexfmt xelatex.fmt
+mktexfmt: mktexfmt is using the following fmtutil.cnf files (in precedence order):
+mktexfmt: mktexfmt is using the following fmtutil.cnf file for writing changes:
+mktexfmt:   /home/agent/.texlive2025/texmf-config/web2c/fmtutil.cnf
+mktexfmt [INFO]: writing formats under /home/agent/.texlive2025/texmf-var/web2c
+mktexfmt [INFO]: Did not find entry for byfmt=xelatex skipped
+mktexfmt [INFO]: total formats: 0
+mktexfmt [INFO]: exiting with status 0
+Error producing PDF.
+This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian) (preloaded format=xelatex)
+ restricted \write18 enabled.
+I can't find the format file `xelatex.fmt'!
+
+
+kpathsea: Running mktexfmt xelatex.fmt
+mktexfmt: mktexfmt is using the following fmtutil.cnf files (in precedence order):
+mktexfmt: mktexfmt is using the following fmtutil.cnf file for writing changes:
+mktexfmt:   /home/agent/.texlive2025/texmf-config/web2c/fmtutil.cnf
+mktexfmt [INFO]: writing formats under /home/agent/.texlive2025/texmf-var/web2c
+mktexfmt [INFO]: Did not find entry for byfmt=xelatex skipped
+mktexfmt [INFO]: total formats: 0
+mktexfmt [INFO]: exiting with status 0
+Error producing PDF.
+This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2025/dev/Debian) (preloaded format=xelatex)
+ restricted \write18 enabled.
+I can't find the format file `xelatex.fmt'!
+
+/usr/bin/chromium: 9: [: 5225701376: unexpected operator
+/usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found
+warning: texput.tex:172: Overfull \hbox (54.60002pt too wide) in paragraph at lines 168--172
+warning: texput.tex:253: Overfull \hbox (25.8563pt too wide) in paragraph at lines 249--253
+warning: texput.tex:335: Overfull \hbox (66.0975pt too wide) in paragraph at lines 331--335
+warning: texput.tex:375: Overfull \hbox (8.61002pt too wide) in paragraph at lines 371--375
+warning: texput.tex:416: Underfull \hbox (badness 2980) in paragraph at lines 412--416
+warning: texput.tex:498: Underfull \hbox (badness 4713) in paragraph at lines 494--498
+warning: texput.tex:588: Overfull \hbox (6.87708pt too wide) in paragraph at lines 585--588
+warning: texput.tex:172: Overfull \hbox (54.60002pt too wide) in paragraph at lines 168--172
+warning: texput.tex:253: Overfull \hbox (25.8563pt too wide) in paragraph at lines 249--253
+warning: texput.tex:335: Overfull \hbox (66.0975pt too wide) in paragraph at lines 331--335
+warning: texput.tex:375: Overfull \hbox (8.61002pt too wide) in paragraph at lines 371--375
+warning: texput.tex:416: Underfull \hbox (badness 2980) in paragraph at lines 412--416
+warning: texput.tex:498: Underfull \hbox (badness 4713) in paragraph at lines 494--498
+warning: texput.tex:588: Overfull \hbox (6.87708pt too wide) in paragraph at lines 585--588
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.

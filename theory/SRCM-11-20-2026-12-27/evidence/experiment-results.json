@@ -1,0 +1,115 @@
+{
+  "scope": "exact synthetic arithmetic; no laboratory data",
+  "counts": {
+    "11_threshold": 1680,
+    "11_phase_channel": 576,
+    "12_stationary": 121,
+    "13_cnot": 2400,
+    "13_recovery": 1,
+    "14_confusion": 625,
+    "15_marginal": 2401,
+    "16_majority": 6160,
+    "16_independence": 15,
+    "17_hidden": 16,
+    "18_split": 200,
+    "19_calibration": 2500,
+    "20_exclusion": 1331
+  },
+  "total_checks": 18026,
+  "majority_tail_exact": [
+    {
+      "n": 1,
+      "p": "1/10",
+      "independent_error": "1/10",
+      "correlated_error": "1/10"
+    },
+    {
+      "n": 1,
+      "p": "1/5",
+      "independent_error": "1/5",
+      "correlated_error": "1/5"
+    },
+    {
+      "n": 1,
+      "p": "2/5",
+      "independent_error": "2/5",
+      "correlated_error": "2/5"
+    },
+    {
+      "n": 3,
+      "p": "1/10",
+      "independent_error": "7/250",
+      "correlated_error": "1/10"
+    },
+    {
+      "n": 3,
+      "p": "1/5",
+      "independent_error": "13/125",
+      "correlated_error": "1/5"
+    },
+    {
+      "n": 3,
+      "p": "2/5",
+      "independent_error": "44/125",
+      "correlated_error": "2/5"
+    },
+    {
+      "n": 5,
+      "p": "1/10",
+      "independent_error": "107/12500",
+      "correlated_error": "1/10"
+    },
+    {
+      "n": 5,
+      "p": "1/5",
+      "independent_error": "181/3125",
+      "correlated_error": "1/5"
+    },
+    {
+      "n": 5,
+      "p": "2/5",
+      "independent_error": "992/3125",
+      "correlated_error": "2/5"
+    },
+    {
+      "n": 11,
+      "p": "1/10",
+      "independent_error": "1848163/6250000000",
+      "correlated_error": "1/10"
+    },
+    {
+      "n": 11,
+      "p": "1/5",
+      "independent_error": "569053/48828125",
+      "correlated_error": "1/5"
+    },
+    {
+      "n": 11,
+      "p": "2/5",
+      "independent_error": "12036224/48828125",
+      "correlated_error": "2/5"
+    },
+    {
+      "n": 21,
+      "p": "1/10",
+      "independent_error": "84566560747711/62500000000000000000",
+      "correlated_error": "1/10"
+    },
+    {
+      "n": 21,
+      "p": "1/5",
+      "independent_error": "462387293941/476837158203125",
+      "correlated_error": "1/5"
+    },
+    {
+      "n": 21,
+      "p": "2/5",
+      "independent_error": "83149846249472/476837158203125",
+      "correlated_error": "2/5"
+    }
+  ],
+  "reversible_record": {
+    "unitary_p_plus": "1",
+    "fully_dephased_p_plus": "1/2"
+  }
+}

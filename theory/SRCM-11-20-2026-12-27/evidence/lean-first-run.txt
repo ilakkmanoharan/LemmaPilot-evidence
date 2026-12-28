@@ -1,0 +1,29 @@
+SRCM-11-20-2026-12-27/lean/SRCMAdvanced.lean:163:5: warning: unused variable `ro`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+SRCM-11-20-2026-12-27/lean/SRCMAdvanced.lean:163:24: warning: unused variable `rc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'SRCMAdvanced.threshold_persists' does not depend on any axioms
+'SRCMAdvanced.threshold_first_unique' does not depend on any axioms
+'SRCMAdvanced.stationary_commutator_zero' depends on axioms: [propext]
+'SRCMAdvanced.stationary_X_uncertain' does not depend on any axioms
+'SRCMAdvanced.cnot_involution' does not depend on any axioms
+'SRCMAdvanced.cnot_preserves_norm' depends on axioms: [propext, Quot.sound]
+'SRCMAdvanced.coherent_recovery' does not depend on any axioms
+'SRCMAdvanced.collapsed_recovery' does not depend on any axioms
+'SRCMAdvanced.correct_error_partition' depends on axioms: [propext, Quot.sound]
+'SRCMAdvanced.perfect_error_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRCMAdvanced.perfect_correct' depends on axioms: [propext, Quot.sound]
+'SRCMAdvanced.local_marginal_conserved' depends on axioms: [propext, Quot.sound]
+'SRCMAdvanced.commute_in_context' does not depend on any axioms
+'SRCMAdvanced.overlapping_operations_not_commuting' does not depend on any axioms
+'SRCMAdvanced.majority_correct_true' depends on axioms: [propext, Quot.sound]
+'SRCMAdvanced.majority_correct_false' depends on axioms: [propext, Quot.sound]
+'SRCMAdvanced.correlated_error_persists' depends on axioms: [propext]
+'SRCMAdvanced.separating_records_unique' does not depend on any axioms
+'SRCMAdvanced.hidden_extension_nonunique' does not depend on any axioms
+'SRCMAdvanced.latent_split_mass' depends on axioms: [propext]
+'SRCMAdvanced.identical_observable_test' does not depend on any axioms
+'SRCMAdvanced.incompatible_intervals' depends on axioms: [propext, Quot.sound]
+'SRCMAdvanced.calibration_difference_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRCMAdvanced.bounded_class_exclusion' depends on axioms: [propext, Quot.sound]
+'SRCMAdvanced.ontology_not_identified' does not depend on any axioms

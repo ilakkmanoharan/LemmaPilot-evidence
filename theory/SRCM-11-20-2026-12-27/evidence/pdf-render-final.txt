@@ -1,0 +1,53 @@
+warning: texput.tex:173: Overfull \hbox (33.03513pt too wide) in paragraph at lines 168--173
+warning: texput.tex:253: Overfull \hbox (8.51808pt too wide) in paragraph at lines 249--253
+warning: texput.tex:336: Overfull \hbox (54.5387pt too wide) in paragraph at lines 331--336
+warning: texput.tex:417: Underfull \hbox (badness 2521) in paragraph at lines 413--417
+warning: texput.tex:499: Underfull \hbox (badness 3780) in paragraph at lines 495--499
+warning: texput.tex:588: Overfull \hbox (6.87708pt too wide) in paragraph at lines 585--588
+warning: texput.tex:173: Overfull \hbox (33.03513pt too wide) in paragraph at lines 168--173
+warning: texput.tex:253: Overfull \hbox (8.51808pt too wide) in paragraph at lines 249--253
+warning: texput.tex:336: Overfull \hbox (54.5387pt too wide) in paragraph at lines 331--336
+warning: texput.tex:417: Underfull \hbox (badness 2521) in paragraph at lines 413--417
+warning: texput.tex:499: Underfull \hbox (badness 3780) in paragraph at lines 495--499
+warning: texput.tex:588: Overfull \hbox (6.87708pt too wide) in paragraph at lines 585--588
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+warning: texput.tex:134: Overfull \hbox (33.03513pt too wide) in paragraph at lines 129--134
+warning: texput.tex:179: Overfull \hbox (6.87708pt too wide) in paragraph at lines 176--179
+warning: texput.tex:134: Overfull \hbox (33.03513pt too wide) in paragraph at lines 129--134
+warning: texput.tex:179: Overfull \hbox (6.87708pt too wide) in paragraph at lines 176--179
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+warning: texput.tex:166: Overfull \hbox (6.87708pt too wide) in paragraph at lines 163--166
+warning: texput.tex:166: Overfull \hbox (6.87708pt too wide) in paragraph at lines 163--166
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+warning: texput.tex:123: Overfull \hbox (8.51808pt too wide) in paragraph at lines 119--123
+warning: texput.tex:168: Overfull \hbox (6.87708pt too wide) in paragraph at lines 165--168
+warning: texput.tex:123: Overfull \hbox (8.51808pt too wide) in paragraph at lines 119--123
+warning: texput.tex:168: Overfull \hbox (6.87708pt too wide) in paragraph at lines 165--168
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+warning: texput.tex:164: Overfull \hbox (6.87708pt too wide) in paragraph at lines 161--164
+warning: texput.tex:164: Overfull \hbox (6.87708pt too wide) in paragraph at lines 161--164
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+warning: texput.tex:128: Overfull \hbox (54.5387pt too wide) in paragraph at lines 123--128
+warning: texput.tex:173: Overfull \hbox (6.87708pt too wide) in paragraph at lines 170--173
+warning: texput.tex:128: Overfull \hbox (54.5387pt too wide) in paragraph at lines 123--128
+warning: texput.tex:173: Overfull \hbox (6.87708pt too wide) in paragraph at lines 170--173
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+warning: texput.tex:167: Overfull \hbox (6.87708pt too wide) in paragraph at lines 164--167
+warning: texput.tex:167: Overfull \hbox (6.87708pt too wide) in paragraph at lines 164--167
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+warning: texput.tex:123: Underfull \hbox (badness 2521) in paragraph at lines 119--123
+warning: texput.tex:168: Overfull \hbox (6.87708pt too wide) in paragraph at lines 165--168
+warning: texput.tex:123: Underfull \hbox (badness 2521) in paragraph at lines 119--123
+warning: texput.tex:168: Overfull \hbox (6.87708pt too wide) in paragraph at lines 165--168
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+warning: texput.tex:166: Overfull \hbox (6.87708pt too wide) in paragraph at lines 163--166
+warning: texput.tex:166: Overfull \hbox (6.87708pt too wide) in paragraph at lines 163--166
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+warning: texput.tex:124: Underfull \hbox (badness 3780) in paragraph at lines 120--124
+warning: texput.tex:169: Overfull \hbox (6.87708pt too wide) in paragraph at lines 166--169
+warning: texput.tex:124: Underfull \hbox (badness 3780) in paragraph at lines 120--124
+warning: texput.tex:169: Overfull \hbox (6.87708pt too wide) in paragraph at lines 166--169
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+warning: texput.tex:170: Overfull \hbox (6.87708pt too wide) in paragraph at lines 167--170
+warning: texput.tex:170: Overfull \hbox (6.87708pt too wide) in paragraph at lines 167--170
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.

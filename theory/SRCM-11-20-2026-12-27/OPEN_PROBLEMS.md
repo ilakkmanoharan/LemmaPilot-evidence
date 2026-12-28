@@ -1,0 +1,3 @@
+# Open obligations
+
+H11 independently measurable trigger; H12 revised context dependence; H13 calibrated coherent reversal; H14 information/entropy distinction; H15 covariant instruments; H16 correlated error control; H17 existence/separation and shared-record premise; H18 model identification; H19 laboratory confidence bounds; H20 noncircular class exclusion. SRCM-21: independently bounded environment noise and covariant instrument. General multiverse exclusion remains open.
