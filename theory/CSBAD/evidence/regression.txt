@@ -1,0 +1,9 @@
+CSBAD01: 16 cases passed
+CSBAD02: 27 cases passed
+CSBAD03: 216 cases passed
+CSBAD04: 2688 cases passed
+CSBAD05: 72 cases passed
+CSBAD06: 63 cases passed
+CSBAD07: 3125 cases passed
+CSBAD08: 144 cases passed
+Total: 6351

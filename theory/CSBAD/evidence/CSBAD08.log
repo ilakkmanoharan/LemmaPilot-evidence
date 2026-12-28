@@ -1,0 +1,2 @@
+'CSBAD08.silent_latents_collide' does not depend on any axioms
+'CSBAD08.active_output_injective' depends on axioms: [propext]

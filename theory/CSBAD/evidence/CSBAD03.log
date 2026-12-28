@@ -1,0 +1,2 @@
+'CSBAD03.clock_step_strict' depends on axioms: [propext, Quot.sound]
+'CSBAD03.clock_comparison' does not depend on any axioms

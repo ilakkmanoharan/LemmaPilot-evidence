@@ -1,0 +1,2 @@
+'CSBAD06.denominator_step' depends on axioms: [propext]
+'CSBAD06.denominator_strict' depends on axioms: [propext, Quot.sound]

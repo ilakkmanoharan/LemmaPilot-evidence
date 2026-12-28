@@ -1,0 +1,34 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking lean/CSBAD01.lean
+'CSBAD01.liveness_collision' does not depend on any axioms
+'CSBAD01.liveness_decoder' does not depend on any axioms
+Checking lean/CSBAD02.lean
+'CSBAD02.organization_trans' does not depend on any axioms
+'CSBAD02.inventory_not_organization' does not depend on any axioms
+Checking lean/CSBAD03.lean
+'CSBAD03.clock_step_strict' depends on axioms: [propext, Quot.sound]
+'CSBAD03.clock_comparison' does not depend on any axioms
+Checking lean/CSBAD04.lean
+'CSBAD04.region_closed' does not depend on any axioms
+'CSBAD04.no_escape' does not depend on any axioms
+Checking lean/CSBAD05.lean
+'CSBAD05.recovery_injective' does not depend on any axioms
+'CSBAD05.collision_no_recovery' does not depend on any axioms
+Checking lean/CSBAD06.lean
+'CSBAD06.denominator_step' depends on axioms: [propext]
+'CSBAD06.denominator_strict' depends on axioms: [propext, Quot.sound]
+Checking lean/CSBAD07.lean
+'CSBAD07.pair_flux_conservation' depends on axioms: [propext, Quot.sound]
+'CSBAD07.chain_flux_conservation' depends on axioms: [propext, Quot.sound]
+Checking lean/CSBAD08.lean
+'CSBAD08.silent_latents_collide' does not depend on any axioms
+'CSBAD08.active_output_injective' depends on axioms: [propext]
+CSBAD01: 16 cases passed
+CSBAD02: 27 cases passed
+CSBAD03: 216 cases passed
+CSBAD04: 2688 cases passed
+CSBAD05: 72 cases passed
+CSBAD06: 63 cases passed
+CSBAD07: 3125 cases passed
+CSBAD08: 144 cases passed
+Total: 6351
