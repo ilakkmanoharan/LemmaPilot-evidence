@@ -1,3 +1,3 @@
-# Lean verification status
+# Lean verification record
 
-Lean 4.33.1 candidate; compiler not available in the local workspace. Hosted CI must check the exact source before any verification claim. No continuum formalization or proof of the full physical target is claimed. The audit register will distinguish actual CI from candidate status.
+All four declarations in this module passed hosted Lean 4.33.1 compiler and axiom audit with only permitted standard axioms (propext, Classical.choice, Quot.sound). Exact declarations and outputs in parent LEAN_AUDIT.md. This is a discrete companion audit; no full Wilson or continuum formalization.

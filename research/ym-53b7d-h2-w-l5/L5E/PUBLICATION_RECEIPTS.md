@@ -1,3 +1,3 @@
-# Publication receipts
+# Publication register
 
-Paper prepared. No publication or upstream acceptance claimed at generation. See parent register for verified repository and venue links.
+Canonical packet and current venue status in [parent publication register](../PUBLICATION_RECEIPTS.md). This module has a distinct manuscript and PDF. No unverified DOI or upstream proof acceptance is asserted.
