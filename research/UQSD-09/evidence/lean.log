@@ -1,0 +1,2 @@
+'UQSD09.plaquette_gauge_invariant' depends on axioms: [propext, Quot.sound]
+'UQSD09.pure_gauge_flat' depends on axioms: [propext, Quot.sound]
