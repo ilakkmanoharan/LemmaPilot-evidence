@@ -1,0 +1,8 @@
+test_data (test_analysis.TestPacket.test_data) ... ok
+test_design (test_analysis.TestPacket.test_design) ... ok
+test_independent_model (test_analysis.TestPacket.test_independent_model) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+OK

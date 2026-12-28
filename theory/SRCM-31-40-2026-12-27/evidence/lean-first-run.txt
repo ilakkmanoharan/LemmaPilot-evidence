@@ -1,0 +1,68 @@
+lean/SRCMIV.lean:107:34: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≥ 0
+  e ≥ 0
+  d ≥ 1
+  c ≥ 0
+  b ≥ 0
+  b - c ≥ 0
+  b - e ≤ -1
+  b - f ≤ -1
+where
+ b := ↑u
+ c := ↑a * ↑l
+ d := ↑a
+ e := ↑a * ↑(l + 1)
+ f := ↑l * ↑a
+lean/SRCMIV.lean:107:43: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≥ 0
+  e ≥ 0
+  e - f ≥ 0
+  e ≥ 0
+  d ≥ 0
+  c ≥ 0
+  b ≥ 0
+  b - c ≥ 0
+  b - d ≤ -1
+  b - e ≥ 1
+where
+ b := ↑u
+ c := ↑a * ↑l
+ d := ↑a * ↑(l + 1)
+ e := ↑(l * a + a - 1)
+ f := ↑l * ↑a
+'SRCMIV.calibrated_lower_bound' depends on axioms: [propext, Quot.sound]
+'SRCMIV.calibrated_upper_bound' depends on axioms: [propext, Quot.sound]
+'SRCMIV.calibrated_positive' depends on axioms: [propext, Quot.sound]
+'SRCMIV.common_offset_cancels' depends on axioms: [propext, Quot.sound]
+'SRCMIV.square_dominates_linear' does not depend on any axioms
+'SRCMIV.square_scaling_strict' depends on axioms: [propext, Quot.sound]
+'SRCMIV.scaling_separates_two_masses' depends on axioms: [propext, Quot.sound]
+'SRCMIV.proportional_observations' depends on axioms: [propext, Quot.sound]
+'SRCMIV.transported_equivariance' depends on axioms: [propext]
+'SRCMIV.independent_local_operations' does not depend on any axioms
+'SRCMIV.invertible_transport_preserves_commutation' depends on axioms: [propext]
+'SRCMIV.energy_balance_shift' depends on axioms: [propext, Quot.sound]
+'SRCMIV.equal_shell_preservation' depends on axioms: [propext, Quot.sound]
+'SRCMIV.transfer_requires_budget' depends on axioms: [propext, Quot.sound]
+'SRCMIV.degenerate_record_equal_energy' depends on axioms: [propext]
+'SRCMIV.contrast_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRCMIV.visibility_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRCMIV.sufficient_detection' depends on axioms: [propext, Quot.sound]
+'SRCMIV.nuisance_floor' depends on axioms: [propext, Quot.sound]
+'SRCMIV.four_phase_cosine_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRCMIV.four_phase_mean' depends on axioms: [propext, Quot.sound]
+'SRCMIV.two_partial_count_sums' depends on axioms: [propext, Quot.sound]
+'SRCMIV.repeated_read' does not depend on any axioms
+'SRCMIV.overlap_consistency' does not depend on any axioms
+'SRCMIV.erase_many_to_one' does not depend on any axioms
+'SRCMIV.disjoint_prediction_bands' depends on axioms: [propext, Quot.sound]
+'SRCMIV.identical_laws_same_test' does not depend on any axioms
+'SRCMIV.fit_affine_residual_cancel' depends on axioms: [propext, Quot.sound]
+'SRCMIV.bounded_effect_excludes_minimum' depends on axioms: [propext, Quot.sound]
+'SRCMIV.scaled_upper_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'SRCMIV.grid_nonnegative_bound' depends on axioms: [propext, Quot.sound]
+'SRCMIV.excludes_family' does not depend on any axioms
+'SRCMIV.no_inference_from_compatible_alternative' does not depend on any axioms
+'SRCMIV.decision_partition' does not depend on any axioms
