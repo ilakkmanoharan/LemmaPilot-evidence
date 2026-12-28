@@ -1,0 +1,3 @@
+# Open problems CSAD-16
+
+ 16.A (effective prefix clearance).** Are there $C,a>0$ such that $D_L\le C2^{aL}$ for all $L\ge2$? If true, taking $L=\lfloor a^{-1}\log_2(k/C)\rfloor$ for sufficiently large $k$ in Corollary 16.3 yields polynomial decay (at least exponent $1/a$ for $s=2$, with an extra positive exponent from $\rho$). In particular $W_k(2)\to0$ and universal Collatz convergence follows by positivity and strong induction. We have not proved this clearance hypothesis. A weaker hypothesis $D_L<\infty$ for each $L$ is already equivalent to Collatz. Exponential parity-density estimates do not prove either hypothesis: a fixed small surviving atom could have arbitrarily low residue density yet a positive fixed weight.
