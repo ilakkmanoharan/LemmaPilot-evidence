@@ -1,0 +1,3 @@
+# Publication and verification register
+
+Status at package generation: six manuscripts and source files prepared, local rational tests run separately, Lean compiler not available locally; hosted CI planned. No DOI, public venue indexing or upstream acceptance is claimed. Public repository release and venue receipts will be recorded on read-back. Owner-fork archival PRs are not upstream submissions. The pure Wilson mass-gap program belongs in LemmaPilot, LemmaLib, Ilak Conjectures, evidence and book archives, and eligible mathematical publication platforms; FractalDynamicsAtlas and CCChallenge excluded (Collatz-only); SpacetimeGeometryLab excluded for this flat-spacetime quantum problem unless a distinct gravity extension is produced.
