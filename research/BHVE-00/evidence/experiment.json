@@ -1,0 +1,115 @@
+{
+  "cases": [
+    {
+      "A": 0.5,
+      "B": 0.0,
+      "cs": 1.25,
+      "horizon": 0.4,
+      "ergosurface": 0.4
+    },
+    {
+      "A": 0.5,
+      "B": 0.5,
+      "cs": 1.25,
+      "horizon": 0.4,
+      "ergosurface": 0.565685424949238
+    },
+    {
+      "A": 0.5,
+      "B": 1.0,
+      "cs": 1.25,
+      "horizon": 0.4,
+      "ergosurface": 0.894427190999916
+    },
+    {
+      "A": 0.5,
+      "B": 2.0,
+      "cs": 1.25,
+      "horizon": 0.4,
+      "ergosurface": 1.6492422502470643
+    },
+    {
+      "A": 1.0,
+      "B": 0.0,
+      "cs": 1.25,
+      "horizon": 0.8,
+      "ergosurface": 0.8
+    },
+    {
+      "A": 1.0,
+      "B": 0.5,
+      "cs": 1.25,
+      "horizon": 0.8,
+      "ergosurface": 0.894427190999916
+    },
+    {
+      "A": 1.0,
+      "B": 1.0,
+      "cs": 1.25,
+      "horizon": 0.8,
+      "ergosurface": 1.131370849898476
+    },
+    {
+      "A": 1.0,
+      "B": 2.0,
+      "cs": 1.25,
+      "horizon": 0.8,
+      "ergosurface": 1.788854381999832
+    },
+    {
+      "A": 2.0,
+      "B": 0.0,
+      "cs": 1.25,
+      "horizon": 1.6,
+      "ergosurface": 1.6
+    },
+    {
+      "A": 2.0,
+      "B": 0.5,
+      "cs": 1.25,
+      "horizon": 1.6,
+      "ergosurface": 1.6492422502470643
+    },
+    {
+      "A": 2.0,
+      "B": 1.0,
+      "cs": 1.25,
+      "horizon": 1.6,
+      "ergosurface": 1.788854381999832
+    },
+    {
+      "A": 2.0,
+      "B": 2.0,
+      "cs": 1.25,
+      "horizon": 1.6,
+      "ergosurface": 2.262741699796952
+    }
+  ],
+  "scalings": [
+    {
+      "r": 1.0,
+      "vortex": 1.0,
+      "gravity": 1.0,
+      "ratio": 1.0
+    },
+    {
+      "r": 2.0,
+      "vortex": 0.125,
+      "gravity": 0.25,
+      "ratio": 0.5
+    },
+    {
+      "r": 4.0,
+      "vortex": 0.015625,
+      "gravity": 0.0625,
+      "ratio": 0.25
+    },
+    {
+      "r": 8.0,
+      "vortex": 0.001953125,
+      "gravity": 0.015625,
+      "ratio": 0.125
+    }
+  ],
+  "status": "synthetic idealized checks; no gravitational equivalence"
+}
