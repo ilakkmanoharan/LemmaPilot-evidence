@@ -1,0 +1,102 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'CSBAD03B.causal_trans' does not depend on any axioms
+'CSBAD03B.causal_antisymm' does not depend on any axioms
+'CSBAD03B.reach_sound' does not depend on any axioms
+'CSBAD03B.reach_offset' does not depend on any axioms
+'CSBAD03B.reach_complete' depends on axioms: [propext]
+'CSBAD03B.reach_iff' depends on axioms: [propext]
+'CSBAD03B.cone_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD03B.cumulative_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD03B.clock_concat' depends on axioms: [propext, Quot.sound]
+'CSBAD04B.cut_forward_closed' does not depend on any axioms
+'CSBAD04B.no_escape' does not depend on any axioms
+'CSBAD04B.enter_cut' depends on axioms: [propext]
+'CSBAD04B.bracket_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD04B.collision_persists' does not depend on any axioms
+'CSBAD04B.no_exact_recovery' does not depend on any axioms
+'CSBAD04B.swap_involution' does not depend on any axioms
+'CSBAD04B.coarse_swap_collision' does not depend on any axioms
+'CSBAD07B.ledger_update' depends on axioms: [propext, Quot.sound]
+'CSBAD07B.ledger_is_weak_update' depends on axioms: [propext, Quot.sound]
+'CSBAD07B.ledger_total_conserved' depends on axioms: [propext, Quot.sound]
+'CSBAD07B.work_const' depends on axioms: [propext]
+'CSBAD07B.work_append' depends on axioms: [propext, Quot.sound]
+'CSBAD07B.work_add' depends on axioms: [propext, Quot.sound]
+'CSBAD07B.discrete_gauss' depends on axioms: [propext]
+'CSBAD07B.total_conserved' depends on axioms: [propext, Quot.sound]
+'CSBAD07B.region_balance' depends on axioms: [propext]
+'CSBAD07B.compose_update' depends on axioms: [propext, Quot.sound]
+'CSBAD07B.reverse_pair_cancels' depends on axioms: [propext, Quot.sound]
+{
+  "checks": {
+    "03B_reachability_and_cone": 1296,
+    "03B_tick_error_prefixes": 2916,
+    "03B_clock_quadrature": 5,
+    "04B_cut_cases": 7776,
+    "04B_cut_quantization": 1220,
+    "04B_coarse_collision": 288,
+    "07B_ledger_weighted_cases": 54675,
+    "07B_regional_flux_cases": 16200,
+    "07B_advection_grid_runs": 5
+  },
+  "total": 84381,
+  "clock": [
+    {
+      "N": 8,
+      "estimate": "39/32",
+      "abs_error": "1/32"
+    },
+    {
+      "N": 16,
+      "estimate": "79/64",
+      "abs_error": "1/64"
+    },
+    {
+      "N": 32,
+      "estimate": "159/128",
+      "abs_error": "1/128"
+    },
+    {
+      "N": 64,
+      "estimate": "319/256",
+      "abs_error": "1/256"
+    },
+    {
+      "N": 128,
+      "estimate": "639/512",
+      "abs_error": "1/512"
+    }
+  ],
+  "advection": [
+    {
+      "N": 20,
+      "max_error": 0.21945393021886006,
+      "Taylor_bound": 0.246740110027234,
+      "mass_error": 0.0
+    },
+    {
+      "N": 40,
+      "max_error": 0.11617579460341534,
+      "Taylor_bound": 0.123370055013617,
+      "mass_error": 0.0
+    },
+    {
+      "N": 80,
+      "max_error": 0.05983594126153775,
+      "Taylor_bound": 0.0616850275068085,
+      "mass_error": 0.0
+    },
+    {
+      "N": 160,
+      "max_error": 0.03037365762995825,
+      "Taylor_bound": 0.03084251375340425,
+      "mass_error": 0.0
+    },
+    {
+      "N": 320,
+      "max_error": 0.015303202119866022,
+      "Taylor_bound": 0.015421256876702125,
+      "mass_error": 1.1102230246251565e-16
+    }
+  ]
+}

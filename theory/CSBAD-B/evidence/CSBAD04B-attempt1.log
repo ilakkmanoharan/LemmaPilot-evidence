@@ -1,0 +1,5 @@
+CSBAD04B.lean:1:0: error: unknown module prefix 'CSBAD03B'
+
+No directory 'CSBAD03B' or file 'CSBAD03B.olean' in the search path entries:
+.
+/workspace/scratch/46dc9c689c3a/toolchain/lean-4.19.0-linux/lib/lean

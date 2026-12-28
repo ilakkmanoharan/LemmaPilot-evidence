@@ -1,0 +1,65 @@
+CSBAD03B.lean:24:2: error: too many variable names provided at alternative 'refl', #1 provided, but #0 expected
+CSBAD03B.lean:34:19: error: tactic 'simp' failed, nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+CSBAD03B.lean:35:17: error: tactic 'simp' failed, nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+CSBAD03B.lean:38:42: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 1
+where
+ a := ↑p.fst
+ b := ↑q.fst
+CSBAD03B.lean:39:42: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  c - d ≥ 1
+  b ≥ 0
+  a ≥ 0
+  a - b ≤ 0
+  a ≥ 0
+where
+ a := ↑(q.fst - p.fst)
+ b := ↑q.fst
+ c := ↑p.snd
+ d := ↑q.snd
+CSBAD03B.lean:53:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e - f ≤ -1
+  d ≥ 0
+  c ≥ 0
+  c - d ≥ 0
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 0
+where
+ a := ↑q.fst
+ b := ↑p.fst
+ c := ↑q.snd
+ d := ↑p.snd
+ e := Int.ofNat q.snd
+ f := Int.ofNat p.snd
+CSBAD03B.lean:78:4: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b + c + d - e - f ≥ 1
+where
+ b := sumTicks a m
+ c := sumTicks (fun k => a (m + k)) n
+ d := a (m + n)
+ e := sumTicks a (m.add n)
+ f := a (m.add n)
+'CSBAD03B.causal_trans' does not depend on any axioms
+'CSBAD03B.causal_antisymm' does not depend on any axioms
+'CSBAD03B.reach_sound' does not depend on any axioms
+'CSBAD03B.reach_offset' depends on axioms: [sorryAx]
+'CSBAD03B.reach_complete' depends on axioms: [sorryAx]
+'CSBAD03B.reach_iff' depends on axioms: [sorryAx]
+'CSBAD03B.cone_iff' depends on axioms: [sorryAx]
+'CSBAD03B.cumulative_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD03B.clock_concat' depends on axioms: [propext, sorryAx]

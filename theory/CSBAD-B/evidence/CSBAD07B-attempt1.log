@@ -1,0 +1,8 @@
+'CSBAD07B.work_const' depends on axioms: [propext]
+'CSBAD07B.work_append' depends on axioms: [propext, Quot.sound]
+'CSBAD07B.work_add' depends on axioms: [propext, Quot.sound]
+'CSBAD07B.discrete_gauss' depends on axioms: [propext]
+'CSBAD07B.total_conserved' depends on axioms: [propext, Quot.sound]
+'CSBAD07B.region_balance' depends on axioms: [propext]
+'CSBAD07B.compose_update' depends on axioms: [propext, Quot.sound]
+'CSBAD07B.reverse_pair_cancels' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,8 @@
+'CSBAD04B.cut_forward_closed' does not depend on any axioms
+'CSBAD04B.no_escape' does not depend on any axioms
+'CSBAD04B.enter_cut' depends on axioms: [propext]
+'CSBAD04B.bracket_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD04B.collision_persists' does not depend on any axioms
+'CSBAD04B.no_exact_recovery' does not depend on any axioms
+'CSBAD04B.swap_involution' does not depend on any axioms
+'CSBAD04B.coarse_swap_collision' does not depend on any axioms
