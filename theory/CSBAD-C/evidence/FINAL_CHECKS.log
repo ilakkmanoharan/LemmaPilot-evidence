@@ -1,0 +1,133 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'CSBAD03C.walk_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD03C.walk_extend_left' does not depend on any axioms
+'CSBAD03C.walk_extend_right' does not depend on any axioms
+'CSBAD03C.walk_complete' depends on axioms: [propext]
+'CSBAD03C.walk_length_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD03C.interval_count' depends on axioms: [propext, Quot.sound]
+'CSBAD03C.corrected_count' depends on axioms: [propext, Quot.sound]
+'CSBAD03C.intrinsic_product' depends on axioms: [propext, Quot.sound]
+'CSBAD03C.null_product_zero' does not depend on any axioms
+'CSBAD03C.coordinate_product' depends on axioms: [propext, Quot.sound]
+'CSBAD03C.coordinate_product_nonneg' depends on axioms: [propext, Quot.sound]
+'CSBAD04C.advance_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD04C.advance_max' depends on axioms: [propext, Quot.sound]
+'CSBAD04C.escape_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD04C.horizon_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD04C.trapped_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD04C.capacity_append' depends on axioms: [propext]
+'CSBAD04C.future_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD04C.future_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD04C.shell_match' depends on axioms: [propext]
+'CSBAD04C.horizon_slope' depends on axioms: [propext, Quot.sound]
+'CSBAD04C.horizon_origin' depends on axioms: [propext, Quot.sound]
+'CSBAD04C.encoding_injective' does not depend on any axioms
+'CSBAD04C.exterior_collision' does not depend on any axioms
+'CSBAD04C.full_distinct' does not depend on any axioms
+'CSBAD04C.destruction_collision' does not depend on any axioms
+'CSBAD04C.no_exterior_decoder' depends on axioms: [propext]
+'CSBAD04C.detector_bound' depends on axioms: [propext, Quot.sound]
+'CSBAD04C.identical_detector' depends on axioms: [propext, Quot.sound]
+'CSBAD07C.enthalpy' depends on axioms: [propext, Quot.sound]
+'CSBAD07C.trace4' depends on axioms: [propext, Quot.sound]
+'CSBAD07C.dominant_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD07C.energy_nonneg' depends on axioms: [propext, Quot.sound]
+'CSBAD07C.sound_cross_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD07C.sound_cross_strict' depends on axioms: [propext, Quot.sound]
+'CSBAD07C.divergence_cancel' depends on axioms: [propext, Quot.sound]
+'CSBAD07C.on_shell_cancel' depends on axioms: [propext]
+'CSBAD07C.exchange_conserved' depends on axioms: [propext, Quot.sound]
+'CSBAD07C.exchange_composed' depends on axioms: [propext, Quot.sound]
+'CSBAD07C.exchange_separate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD07C.balance_three' depends on axioms: [propext, Quot.sound]
+'CSBAD07C.same_total_source' depends on axioms: [propext, Quot.sound]
+'CSBAD07C.decomposition_nonidentifiable' depends on axioms: [propext, Quot.sound]
+'CSBAD07C.residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+{
+  "case_counts": {
+    "03C.diamond": 441,
+    "03C.interval": 441,
+    "03C.metric": 441,
+    "03C.snap_clock": 7000,
+    "03C.snap_interval": 7000,
+    "03C.snap_order": 7000,
+    "04C.detector": 10415,
+    "04C.euler": 6,
+    "04C.reach": 6050,
+    "04C.reference": 1,
+    "04C.shell": 860,
+    "07C.energy": 2145,
+    "07C.exchange": 9261,
+    "07C.sound": 2145
+  },
+  "clock_mesh_examples": [
+    {
+      "h": 0.125,
+      "max_sampled_tau_error": 0.8078052158875836
+    },
+    {
+      "h": 0.0625,
+      "max_sampled_tau_error": 0.5855115232172552
+    },
+    {
+      "h": 0.03125,
+      "max_sampled_tau_error": 0.39754011035776216
+    },
+    {
+      "h": 0.015625,
+      "max_sampled_tau_error": 0.13315672303952586
+    },
+    {
+      "h": 0.0078125,
+      "max_sampled_tau_error": 0.1621997994700367
+    },
+    {
+      "h": 0.00390625,
+      "max_sampled_tau_error": 0.034530117753861556
+    },
+    {
+      "h": 0.001953125,
+      "max_sampled_tau_error": 0.038032691692411816
+    }
+  ],
+  "mass_energy_example": {
+    "delta_acceleration_m_s2": 7.426160269118664e-24,
+    "delta_energy_J": 100.0,
+    "delta_mass_kg": 1.1126500560536184e-15,
+    "radius_m": 0.1
+  },
+  "total": 53206,
+  "vaidya_euler": [
+    {
+      "error_vs_rk4": 0.015136877948576766,
+      "r_at_0": 1.7683260952412567,
+      "steps": 16
+    },
+    {
+      "error_vs_rk4": 0.007563545705584485,
+      "r_at_0": 1.7607527629982644,
+      "steps": 32
+    },
+    {
+      "error_vs_rk4": 0.003780540782694519,
+      "r_at_0": 1.7569697580753745,
+      "steps": 64
+    },
+    {
+      "error_vs_rk4": 0.001889961950404473,
+      "r_at_0": 1.7550791792430844,
+      "steps": 128
+    },
+    {
+      "error_vs_rk4": 0.0009449038547277855,
+      "r_at_0": 1.7541341211474077,
+      "steps": 256
+    },
+    {
+      "error_vs_rk4": 0.00047243264865537427,
+      "r_at_0": 1.7536616499413353,
+      "steps": 512
+    }
+  ],
+  "vaidya_rk4_reference_r_at_0": 1.75318921729268
+}

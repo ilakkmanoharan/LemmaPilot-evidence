@@ -1,0 +1,5 @@
+# Initial release snapshot
+
+Author Ilakkuvaselvi Manoharan, ORCID 0009-0008-8073-5416. CC BY 4.0 manuscripts. Four separate papers (CSBAD-C consolidated, CSBAD-03C, CSBAD-04C, CSBAD-07C) in a single source packet; parent CSBAD-B publication is distinct. Exact post-push/deployment receipts recorded in dated register, not falsely claimed in this immutable artifact.
+
+Zenodo: current generative AI policy https://support.zenodo.org/help/en-gb/13-policies/227 requires verifiable research conducted by authors; this substantially AI-developed new sequel does not have documented independent author-conducted mathematical/experimental research beyond conceptual questions. No new deposit until eligible. AlphaXiv AI Track policy https://www.alphaxiv.org/docs/submission-policy permits AI-written papers, screen not peer review. Preserve other draft, use eligible submission only, no new DOI to avoid duplicates. ORCID and Scholar bibliographic records only following verified publication. Other venues topic/eligibility and novelty review, no unrelated upstream PR. CCChallenge/FractalDynamicsAtlas outside scope. Historical v1 and B immutable.

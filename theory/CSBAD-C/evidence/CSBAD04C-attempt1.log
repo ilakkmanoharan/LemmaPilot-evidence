@@ -1,0 +1,18 @@
+'CSBAD04C.advance_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD04C.advance_max' depends on axioms: [propext, Quot.sound]
+'CSBAD04C.escape_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD04C.horizon_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD04C.trapped_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD04C.capacity_append' depends on axioms: [propext]
+'CSBAD04C.future_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD04C.future_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD04C.shell_match' depends on axioms: [propext]
+'CSBAD04C.horizon_slope' depends on axioms: [propext, Quot.sound]
+'CSBAD04C.horizon_origin' depends on axioms: [propext, Quot.sound]
+'CSBAD04C.encoding_injective' does not depend on any axioms
+'CSBAD04C.exterior_collision' does not depend on any axioms
+'CSBAD04C.full_distinct' does not depend on any axioms
+'CSBAD04C.destruction_collision' does not depend on any axioms
+'CSBAD04C.no_exterior_decoder' depends on axioms: [propext]
+'CSBAD04C.detector_bound' depends on axioms: [propext, Quot.sound]
+'CSBAD04C.identical_detector' depends on axioms: [propext, Quot.sound]

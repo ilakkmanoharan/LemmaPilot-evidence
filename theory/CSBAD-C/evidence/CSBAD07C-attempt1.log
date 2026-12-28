@@ -1,0 +1,30 @@
+lean/CSBAD07C.lean:33:34: error: unsolved goals
+a b q : Int
+⊢ a + q = a ↔ q = 0
+lean/CSBAD07C.lean:35:46: error: unexpected token 'export'; expected ')'
+lean/CSBAD07C.lean:35:53: error: unexpected token ':'; expected identifier
+lean/CSBAD07C.lean:36:40: error: unexpected token ')'; expected identifier
+lean/CSBAD07C.lean:37:28: error: unexpected token '='; expected identifier
+lean/CSBAD07C.lean:46:11: error: application type mismatch
+  hq h1
+argument
+  h1
+has type
+  a + q = a : Prop
+but is expected to have type
+  q = 0 : Prop
+'CSBAD07C.enthalpy' depends on axioms: [propext, Quot.sound]
+'CSBAD07C.trace4' depends on axioms: [propext, Quot.sound]
+'CSBAD07C.dominant_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD07C.energy_nonneg' depends on axioms: [propext, Quot.sound]
+'CSBAD07C.sound_cross_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD07C.sound_cross_strict' depends on axioms: [propext, Quot.sound]
+'CSBAD07C.divergence_cancel' depends on axioms: [propext, Quot.sound]
+'CSBAD07C.on_shell_cancel' depends on axioms: [propext]
+'CSBAD07C.exchange_conserved' depends on axioms: [propext, Quot.sound]
+'CSBAD07C.exchange_composed' depends on axioms: [propext, Quot.sound]
+'CSBAD07C.exchange_separate_iff' depends on axioms: [sorryAx]
+lean/CSBAD07C.lean:62:14: error: unknown constant 'balance_three'
+'CSBAD07C.same_total_source' depends on axioms: [propext, Quot.sound]
+'CSBAD07C.decomposition_nonidentifiable' depends on axioms: [sorryAx]
+'CSBAD07C.residual_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

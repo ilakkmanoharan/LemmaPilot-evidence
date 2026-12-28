@@ -1,0 +1,11 @@
+'CSBAD03C.walk_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD03C.walk_extend_left' does not depend on any axioms
+'CSBAD03C.walk_extend_right' does not depend on any axioms
+'CSBAD03C.walk_complete' depends on axioms: [propext]
+'CSBAD03C.walk_length_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD03C.interval_count' depends on axioms: [propext, Quot.sound]
+'CSBAD03C.corrected_count' depends on axioms: [propext, Quot.sound]
+'CSBAD03C.intrinsic_product' depends on axioms: [propext, Quot.sound]
+'CSBAD03C.null_product_zero' does not depend on any axioms
+'CSBAD03C.coordinate_product' depends on axioms: [propext, Quot.sound]
+'CSBAD03C.coordinate_product_nonneg' depends on axioms: [propext, Quot.sound]
