@@ -1,0 +1,2 @@
+'UQSD02.local_agreement' depends on axioms: [propext]
+'UQSD02.zero_outside_cone' depends on axioms: [propext, Quot.sound]
