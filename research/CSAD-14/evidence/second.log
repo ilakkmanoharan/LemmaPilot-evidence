@@ -1,0 +1,17 @@
+csad-next/14/ArithmeticDrift.lean:81:54: error: no goals to be solved
+csad-next/14/ArithmeticDrift.lean:87:3: error: unknown tactic
+csad-next/14/ArithmeticDrift.lean:86:42: error: unsolved goals
+o m : Nat
+hm : 0 < m
+h : 2 ^ (7 * m) * 4 ^ o ≤ 13 ^ o
+⊢ 4 * m < o
+'CSAD14.scaled_odd_requirement' depends on axioms: [propext, sorryAx, Quot.sound]
+'CSAD14.block_odd_threshold' depends on axioms: [sorryAx]
+'CSAD14.survivor_block_threshold' depends on axioms: [propext, sorryAx, Quot.sound]
+'CSAD14.even_step' depends on axioms: [propext, Quot.sound]
+'CSAD14.odd_step_upper' depends on axioms: [propext, Quot.sound]
+'CSAD14.trajectory_factor' depends on axioms: [propext, Quot.sound]
+'CSAD14.factor_scaled' depends on axioms: [propext, Quot.sound]
+'CSAD14.survivor_factor' depends on axioms: [propext, Quot.sound]
+'CSAD14.seven_step_threshold_constant' does not depend on any axioms
+'CSAD14.tilted_count_constant' does not depend on any axioms
