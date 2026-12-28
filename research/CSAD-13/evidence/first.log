@@ -1,0 +1,12 @@
+csad-next/13/WeightedTail.lean:37:12: error: tactic 'rfl' failed, no @[refl] lemma registered for relation
+  LE.le
+case zero
+w v : Nat → Nat
+h : ∀ (n : Nat), w n ≤ v n
+a : Nat
+⊢ spanSum w a 0 ≤ spanSum w a 0
+'CSAD13.tail_budget' depends on axioms: [propext, Quot.sound]
+'CSAD13.exact_tail_telescope' depends on axioms: [propext, Quot.sound]
+'CSAD13.spanSum_mono' depends on axioms: [sorryAx]
+'CSAD13.masked_tail_bound' depends on axioms: [propext, Quot.sound]
+'CSAD13.split_span' depends on axioms: [propext, Quot.sound]

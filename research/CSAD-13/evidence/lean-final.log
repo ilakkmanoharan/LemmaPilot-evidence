@@ -1,0 +1,9 @@
+2026-12-28T09:21:17Z
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+10953467cc0d2827d05859f28ac79504a54042f944435129fcf10e08bc8c3846  csad-next/13/WeightedTail.lean
+'CSAD13.tail_budget' depends on axioms: [propext, Quot.sound]
+'CSAD13.exact_tail_telescope' depends on axioms: [propext, Quot.sound]
+'CSAD13.spanSum_mono' depends on axioms: [propext]
+'CSAD13.masked_tail_bound' depends on axioms: [propext, Quot.sound]
+'CSAD13.split_span' depends on axioms: [propext, Quot.sound]
+exit=0
