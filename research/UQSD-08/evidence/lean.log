@@ -1,0 +1,2 @@
+'UQSD08.stencil_even' depends on axioms: [propext, Quot.sound]
+'UQSD08.odd_cancel' depends on axioms: [propext, Quot.sound]
