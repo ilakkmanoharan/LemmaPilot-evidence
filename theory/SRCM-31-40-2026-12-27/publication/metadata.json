@@ -1,0 +1,116 @@
+{
+  "title": "Single-Reality Commit Model IV: Calibrated Experimental Designs, Real Interferometry and Conditional Model Exclusion",
+  "id": "SRCM-31-40-2026-12-27",
+  "version": "1.0",
+  "author": "Ilakkuvaselvi Manoharan",
+  "orcid": "0009-0008-8073-5416",
+  "date": "2026-12-27",
+  "license_intended": "CC BY 4.0 where permitted",
+  "ai_disclosure": "Extensive AI assistance with mathematical development, Lean implementation, literature, real-data computational analysis, synthetic checks and drafting; original concept and objectives from named author, independent review not asserted.",
+  "modules": [
+    {
+      "id": "SRCM-31",
+      "title": "Independently Calibrated Record-Commit Interferometry",
+      "lean": [
+        "calibrated_lower_bound",
+        "calibrated_upper_bound",
+        "calibrated_positive",
+        "common_offset_cancels"
+      ],
+      "open_hypothesis": "H31: construct and independently validate a physical record exposure and a sufficiently small B, with genuinely matched conventional channel predictions. The current data do not test H31."
+    },
+    {
+      "id": "SRCM-32",
+      "title": "Quantitative GRW, CSL and Record-Sensitive Loss Signatures",
+      "lean": [
+        "square_dominates_linear",
+        "square_scaling_strict",
+        "scaling_separates_two_masses",
+        "proportional_observations"
+      ],
+      "open_hypothesis": "H32: find settings whose full calibrated predicted rate signatures for GRW, CSL and SRCM are separated over their parameter ranges, including finite-size effects and environmental channels."
+    },
+    {
+      "id": "SRCM-33",
+      "title": "Covariant Instrument Transport and Causal Factorization",
+      "lean": [
+        "transported_equivariance",
+        "independent_local_operations",
+        "invertible_transport_preserves_commutation"
+      ],
+      "open_hypothesis": "H33: construct a Lorentz-covariant record-sensitive local instrument law on a specified QFT, with no preferred foliation, covariant outcome law and energy budget; demonstrate a nontrivial empirical prediction."
+    },
+    {
+      "id": "SRCM-34",
+      "title": "Energy-Preserving Stochastic Records in Degenerate Sectors",
+      "lean": [
+        "energy_balance_shift",
+        "equal_shell_preservation",
+        "transfer_requires_budget",
+        "degenerate_record_equal_energy"
+      ],
+      "open_hypothesis": "H34: build local stochastic record dynamics that preserve an explicit total stress-energy budget (and appropriate expectation/event distinction), recover Born weights and predict an observable beyond standard instruments."
+    },
+    {
+      "id": "SRCM-35",
+      "title": "Conservative Statistical Power and Detectable Visibility Loss",
+      "lean": [
+        "contrast_error_bound",
+        "visibility_error_bound",
+        "sufficient_detection",
+        "nuisance_floor"
+      ],
+      "open_hypothesis": "H35: establish experimentally justified independence or concentration for real acquisition blocks, valid phase estimation and a calibrated systematic-error bound small enough for a feasible design."
+    },
+    {
+      "id": "SRCM-36",
+      "title": "Independent Analysis of Vienna Sodium-Cluster Interferometry",
+      "lean": [
+        "four_phase_cosine_contrast",
+        "four_phase_mean",
+        "two_partial_count_sums"
+      ],
+      "open_hypothesis": "H36: acquire independently controlled record/sham data and per-run channel calibration; reproduce apparatus theory and fit loss parameters with uncertainty. The existing dataset is a real-data baseline, not this decisive test."
+    },
+    {
+      "id": "SRCM-37",
+      "title": "Observer-Independent Consistency of Committed Records",
+      "lean": [
+        "repeated_read",
+        "overlap_consistency",
+        "erase_many_to_one"
+      ],
+      "open_hypothesis": "H37: provide a record ontology with stable actual-event assignments and specified dynamics under nested coherent reversal that respects operational constraints and yields a new prediction."
+    },
+    {
+      "id": "SRCM-38",
+      "title": "Model Discrimination with Independent Calibration",
+      "lean": [
+        "disjoint_prediction_bands",
+        "identical_laws_same_test",
+        "fit_affine_residual_cancel"
+      ],
+      "open_hypothesis": "H38: show predictive regions disjoint under a physically justified covariant measurement/record model and independently measured nuisance; estimate likelihoods on confirmatory data."
+    },
+    {
+      "id": "SRCM-39",
+      "title": "Conditional Exclusion Bounds for Physical Collapse Families",
+      "lean": [
+        "bounded_effect_excludes_minimum",
+        "scaled_upper_bound",
+        "grid_nonnegative_bound"
+      ],
+      "open_hypothesis": "H39: acquire calibrated visibility ratio intervals and strictly positive exposure lower bounds across settings and apply the above inequalities to a specified physical rate family."
+    },
+    {
+      "id": "SRCM-40",
+      "title": "Integrated Falsifiable Single-Reality Research Framework",
+      "lean": [
+        "excludes_family",
+        "no_inference_from_compatible_alternative",
+        "decision_partition"
+      ],
+      "open_hypothesis": "H40: construct a complete falsifiable dynamical record-selection law satisfying P1\u2013P5 and demonstrating model-family separation on actual calibrated data. An unconditional multiverse exclusion remains unjustified."
+    }
+  ]
+}

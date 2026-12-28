@@ -1,0 +1,1 @@
+All 31 final paper pages rendered using Poppler; 11 PDFs open, synthesis 11 pages, 10 companion PDFs 2 pages each. Contact sheets inspected; long unbroken identifiers/hash typography corrected, final changed pages re-rendered and inspected. Final affected render log has no overfull warnings.

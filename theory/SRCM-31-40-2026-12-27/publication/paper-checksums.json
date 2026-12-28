@@ -1,0 +1,68 @@
+[
+  {
+    "file": "Research_Paper.pdf",
+    "sha256": "3771b2d9ffbbfc8c634e322efbf21ad0d12b662dca398b69b0e4212441d1b4e4",
+    "bytes": 231581,
+    "pages": 11
+  },
+  {
+    "file": "modules/SRCM-31/Research_Paper.pdf",
+    "sha256": "f12a09c453159a98bfb3f07d756625f1ed7828511a3ec809520bd12087cc8dec",
+    "bytes": 37083,
+    "pages": 2
+  },
+  {
+    "file": "modules/SRCM-32/Research_Paper.pdf",
+    "sha256": "f50bcc76263b7bced8cf616cce6a6ec75281ccd99087f8cba8bd1a66dfe5606e",
+    "bytes": 38012,
+    "pages": 2
+  },
+  {
+    "file": "modules/SRCM-33/Research_Paper.pdf",
+    "sha256": "f2261d7fd7add231ad93810ebb5610cf4d1923d0346c2e176c2a66a454a64334",
+    "bytes": 35431,
+    "pages": 2
+  },
+  {
+    "file": "modules/SRCM-34/Research_Paper.pdf",
+    "sha256": "bd0293a28e127930f6f32dccd4c319a06f8c284349fe5819e82bac4557a6114c",
+    "bytes": 35879,
+    "pages": 2
+  },
+  {
+    "file": "modules/SRCM-35/Research_Paper.pdf",
+    "sha256": "b6b846a9ff4ebd20086307493387ef4b73c8a46ac13a276124e7041006c62b97",
+    "bytes": 38462,
+    "pages": 2
+  },
+  {
+    "file": "modules/SRCM-36/Research_Paper.pdf",
+    "sha256": "2d4e2ece79c8fb3745400d0845f816115a47a31d3ed5b02767b86ff0eaf0c02a",
+    "bytes": 163371,
+    "pages": 2
+  },
+  {
+    "file": "modules/SRCM-37/Research_Paper.pdf",
+    "sha256": "2155f20fe2600c821ed8b9d2510761c02c35b698f9a94b2de7a27fb89650fccc",
+    "bytes": 32808,
+    "pages": 2
+  },
+  {
+    "file": "modules/SRCM-38/Research_Paper.pdf",
+    "sha256": "e8f0601427bd6059dd5da14c622e6551f2948397d79e174d1a00f88ee9ecd9fc",
+    "bytes": 36051,
+    "pages": 2
+  },
+  {
+    "file": "modules/SRCM-39/Research_Paper.pdf",
+    "sha256": "b4d095bbe032f65446d50869225fca2f0a286bd1fbe0a36e595f906b94fae0bd",
+    "bytes": 37614,
+    "pages": 2
+  },
+  {
+    "file": "modules/SRCM-40/Research_Paper.pdf",
+    "sha256": "fe4de103167bd73e78daca2a7d81a98537ecf7707213c7f091c4d5cc7d1dd21b",
+    "bytes": 35184,
+    "pages": 2
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "source_doi": "10.5281/zenodo.17502163",
+  "source_url": "https://zenodo.org/records/17502163/files/Na-Cluster-Interference.zip?download=1",
+  "license": "CC BY 4.0; third-party data remain attributed",
+  "archive_md5": "7917961b27676f4e9df3af6d3b01c374",
+  "archive_sha256": "b92355d06e06f16b3c746020ef7bc6c6eac6a629d36d739aff79e6a894003b9a",
+  "period_nm": 133,
+  "all": {
+    "scans": 95,
+    "points": 3895,
+    "counts": 10772714,
+    "median_visibility": 0.02376544084253078,
+    "max_visibility": {
+      "name": "Sodium_int_powerscan_55",
+      "g1_mW": 61.62,
+      "g2_mW": 15.252,
+      "g3_mW": 67.86,
+      "n": 41,
+      "mean": 3155.008162637354,
+      "visibility": 0.09753509831689507,
+      "se": 0.006983146106861194,
+      "F": 98.88472598651677,
+      "p_nominal": 8.682108112049261e-16,
+      "counts": 129863
+    },
+    "nominal_F_p_lt_005": 52,
+    "bonferroni_95": 41
+  },
+  "active": {
+    "scans": 95,
+    "points": 3895,
+    "counts": 10772714,
+    "median_visibility": 0.02376544084253078,
+    "max_visibility": {
+      "name": "Sodium_int_powerscan_55",
+      "g1_mW": 61.62,
+      "g2_mW": 15.252,
+      "g3_mW": 67.86,
+      "n": 41,
+      "mean": 3155.008162637354,
+      "visibility": 0.09753509831689507,
+      "se": 0.006983146106861194,
+      "F": 98.88472598651677,
+      "p_nominal": 8.682108112049261e-16,
+      "counts": 129863
+    },
+    "nominal_F_p_lt_005": 52,
+    "bonferroni_95": 41
+  },
+  "reference": {},
+  "limitations": "Exploratory fixed-period OLS, conditional on independent homoskedastic Gaussian residuals; amplitude biased positive near zero; no calibrated record arms, no collapse-parameter fit, no proof of ontology. Max visibility selected after search, not a confidence interval. Bonferroni is descriptive under stated model; correlations and systematics not checked."
+}

@@ -1,0 +1,3 @@
+# Lean verification audit
+
+Lean 4.19.0 commit 6caaee842e94, compiler SHA in evidence. Two independent clean compiler invocations and identical axiom output. 34 checked declarations; no sorry/admit or custom axiom in source, no sorryAx in final output. Standard axioms propext, Quot.sound, Classical.choice only. First failed compile log retained; corrected scaled_upper_bound and clean verification supersede that attempt. No claim of formalizing physical dynamics, continuum real analysis, OLS distribution or statistical concentration. All 34 declaration names mapped to individual manuscripts. Three regression tests and 4,375 synthetic arithmetic checks pass; independent OLS of real third-party data verified against source archive bytes, not laboratory replication.

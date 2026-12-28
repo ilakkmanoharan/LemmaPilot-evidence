@@ -1,0 +1,141 @@
+{
+  "synthetic_assertions": 4375,
+  "alpha": 0.05,
+  "beta": 0.2,
+  "design": [
+    {
+      "target_visibility_loss": 0.01,
+      "nuisance": 0.0,
+      "n_per_arm": 1169929
+    },
+    {
+      "target_visibility_loss": 0.01,
+      "nuisance": 0.005,
+      "n_per_arm": 4679714
+    },
+    {
+      "target_visibility_loss": 0.01,
+      "nuisance": 0.02,
+      "n_per_arm": null
+    },
+    {
+      "target_visibility_loss": 0.02,
+      "nuisance": 0.0,
+      "n_per_arm": 292483
+    },
+    {
+      "target_visibility_loss": 0.02,
+      "nuisance": 0.005,
+      "n_per_arm": 519969
+    },
+    {
+      "target_visibility_loss": 0.02,
+      "nuisance": 0.02,
+      "n_per_arm": null
+    },
+    {
+      "target_visibility_loss": 0.05,
+      "nuisance": 0.0,
+      "n_per_arm": 46798
+    },
+    {
+      "target_visibility_loss": 0.05,
+      "nuisance": 0.005,
+      "n_per_arm": 57775
+    },
+    {
+      "target_visibility_loss": 0.05,
+      "nuisance": 0.02,
+      "n_per_arm": 129993
+    },
+    {
+      "target_visibility_loss": 0.1,
+      "nuisance": 0.0,
+      "n_per_arm": 11700
+    },
+    {
+      "target_visibility_loss": 0.1,
+      "nuisance": 0.005,
+      "n_per_arm": 12964
+    },
+    {
+      "target_visibility_loss": 0.1,
+      "nuisance": 0.02,
+      "n_per_arm": 18281
+    }
+  ],
+  "model_scaling": [
+    {
+      "nucleon_number": 1,
+      "d_over_rc": 0.01,
+      "grw_exponent_per_lambda_t": 2.499968750260415e-05,
+      "csl_point_exponent_per_lambda_t": 2.499968750260415e-05
+    },
+    {
+      "nucleon_number": 1,
+      "d_over_rc": 1,
+      "grw_exponent_per_lambda_t": 0.22119921692859512,
+      "csl_point_exponent_per_lambda_t": 0.22119921692859512
+    },
+    {
+      "nucleon_number": 1,
+      "d_over_rc": 10,
+      "grw_exponent_per_lambda_t": 0.9999999999861121,
+      "csl_point_exponent_per_lambda_t": 0.9999999999861121
+    },
+    {
+      "nucleon_number": 100,
+      "d_over_rc": 0.01,
+      "grw_exponent_per_lambda_t": 0.002499968750260415,
+      "csl_point_exponent_per_lambda_t": 0.2499968750260415
+    },
+    {
+      "nucleon_number": 100,
+      "d_over_rc": 1,
+      "grw_exponent_per_lambda_t": 22.119921692859513,
+      "csl_point_exponent_per_lambda_t": 2211.992169285951
+    },
+    {
+      "nucleon_number": 100,
+      "d_over_rc": 10,
+      "grw_exponent_per_lambda_t": 99.99999999861122,
+      "csl_point_exponent_per_lambda_t": 9999.999999861122
+    },
+    {
+      "nucleon_number": 10000,
+      "d_over_rc": 0.01,
+      "grw_exponent_per_lambda_t": 0.2499968750260415,
+      "csl_point_exponent_per_lambda_t": 2499.968750260415
+    },
+    {
+      "nucleon_number": 10000,
+      "d_over_rc": 1,
+      "grw_exponent_per_lambda_t": 2211.992169285951,
+      "csl_point_exponent_per_lambda_t": 22119921.69285951
+    },
+    {
+      "nucleon_number": 10000,
+      "d_over_rc": 10,
+      "grw_exponent_per_lambda_t": 9999.999999861122,
+      "csl_point_exponent_per_lambda_t": 99999999.99861121
+    },
+    {
+      "nucleon_number": 170000,
+      "d_over_rc": 0.01,
+      "grw_exponent_per_lambda_t": 4.249946875442705,
+      "csl_point_exponent_per_lambda_t": 722490.96882526
+    },
+    {
+      "nucleon_number": 170000,
+      "d_over_rc": 1,
+      "grw_exponent_per_lambda_t": 37603.86687786117,
+      "csl_point_exponent_per_lambda_t": 6392657369.236399
+    },
+    {
+      "nucleon_number": 170000,
+      "d_over_rc": 10,
+      "grw_exponent_per_lambda_t": 169999.99999763907,
+      "csl_point_exponent_per_lambda_t": 28899999999.59864
+    }
+  ]
+}
