@@ -1,0 +1,2 @@
+convert /workspace/scratch/e7ba4732acc0/research/CSAD-17/Research_Paper.docx as a Writer document -> /workspace/scratch/e7ba4732acc0/research/CSAD-17/Research_Paper.pdf using filter : writer_pdf_Export
+Overwriting: /workspace/scratch/e7ba4732acc0/research/CSAD-17/Research_Paper.pdf
