@@ -1,0 +1,188 @@
+{
+  "N": 200000,
+  "K": 20,
+  "scale": 1000000000000000000,
+  "membership_checks": 3999980,
+  "rows": [
+    {
+      "depth": 1,
+      "lanes": 1,
+      "bounded": 0,
+      "minimum": 3,
+      "survivors_to_N": 99999,
+      "lower_scaled": 233698050136119769,
+      "upper_scaled": 233700550148719582
+    },
+    {
+      "depth": 2,
+      "lanes": 1,
+      "bounded": 0,
+      "minimum": 3,
+      "survivors_to_N": 50000,
+      "lower_scaled": 158866227985700304,
+      "upper_scaled": 158867477991999837
+    },
+    {
+      "depth": 3,
+      "lanes": 2,
+      "bounded": 0,
+      "minimum": 3,
+      "survivors_to_N": 50000,
+      "lower_scaled": 158866227985700304,
+      "upper_scaled": 158867478004498713
+    },
+    {
+      "depth": 4,
+      "lanes": 3,
+      "bounded": 0,
+      "minimum": 7,
+      "survivors_to_N": 37500,
+      "lower_scaled": 42731563995345588,
+      "upper_scaled": 42732501518815428
+    },
+    {
+      "depth": 5,
+      "lanes": 4,
+      "bounded": 0,
+      "minimum": 7,
+      "survivors_to_N": 25000,
+      "lower_scaled": 30754704766662721,
+      "upper_scaled": 30755329804175400
+    },
+    {
+      "depth": 6,
+      "lanes": 8,
+      "bounded": 0,
+      "minimum": 7,
+      "survivors_to_N": 25000,
+      "lower_scaled": 30754704766662721,
+      "upper_scaled": 30755329854141419
+    },
+    {
+      "depth": 7,
+      "lanes": 13,
+      "bounded": 0,
+      "minimum": 27,
+      "survivors_to_N": 20311,
+      "lower_scaled": 5377343964493660,
+      "upper_scaled": 5377851942698524
+    },
+    {
+      "depth": 8,
+      "lanes": 19,
+      "bounded": 0,
+      "minimum": 27,
+      "survivors_to_N": 14843,
+      "lower_scaled": 4201393411718290,
+      "upper_scaled": 4201764730356271
+    },
+    {
+      "depth": 9,
+      "lanes": 38,
+      "bounded": 0,
+      "minimum": 27,
+      "survivors_to_N": 14843,
+      "lower_scaled": 4201393411718290,
+      "upper_scaled": 4201764966628860
+    },
+    {
+      "depth": 10,
+      "lanes": 64,
+      "bounded": 0,
+      "minimum": 27,
+      "survivors_to_N": 12502,
+      "lower_scaled": 4141478014869513,
+      "upper_scaled": 4141791262229651
+    },
+    {
+      "depth": 11,
+      "lanes": 128,
+      "bounded": 0,
+      "minimum": 27,
+      "survivors_to_N": 12502,
+      "lower_scaled": 4141478014869513,
+      "upper_scaled": 4141792045830038
+    },
+    {
+      "depth": 12,
+      "lanes": 226,
+      "bounded": 0,
+      "minimum": 27,
+      "survivors_to_N": 11036,
+      "lower_scaled": 4097941281578381,
+      "upper_scaled": 4098219893685307
+    },
+    {
+      "depth": 13,
+      "lanes": 367,
+      "bounded": 0,
+      "minimum": 27,
+      "survivors_to_N": 8964,
+      "lower_scaled": 3994944378970360,
+      "upper_scaled": 3995172642568801
+    },
+    {
+      "depth": 14,
+      "lanes": 734,
+      "bounded": 0,
+      "minimum": 27,
+      "survivors_to_N": 8964,
+      "lower_scaled": 3994944378970360,
+      "upper_scaled": 3995176549733382
+    },
+    {
+      "depth": 15,
+      "lanes": 1295,
+      "bounded": 0,
+      "minimum": 27,
+      "survivors_to_N": 7904,
+      "lower_scaled": 3912364163404104,
+      "upper_scaled": 3912574922917998
+    },
+    {
+      "depth": 16,
+      "lanes": 2114,
+      "bounded": 0,
+      "minimum": 27,
+      "survivors_to_N": 6454,
+      "lower_scaled": 3884551986527138,
+      "upper_scaled": 3884731236030844
+    },
+    {
+      "depth": 17,
+      "lanes": 4228,
+      "bounded": 0,
+      "minimum": 27,
+      "survivors_to_N": 6454,
+      "lower_scaled": 3884551986527138,
+      "upper_scaled": 3884739813111967
+    },
+    {
+      "depth": 18,
+      "lanes": 7495,
+      "bounded": 0,
+      "minimum": 27,
+      "survivors_to_N": 5720,
+      "lower_scaled": 3876442755363888,
+      "upper_scaled": 3876614965948624
+    },
+    {
+      "depth": 19,
+      "lanes": 14990,
+      "bounded": 0,
+      "minimum": 27,
+      "survivors_to_N": 5720,
+      "lower_scaled": 3876442755363888,
+      "upper_scaled": 3876616191538427
+    },
+    {
+      "depth": 20,
+      "lanes": 27328,
+      "bounded": 0,
+      "minimum": 27,
+      "survivors_to_N": 5179,
+      "lower_scaled": 3848671719799824,
+      "upper_scaled": 3848826855677188
+    }
+  ]
+}
