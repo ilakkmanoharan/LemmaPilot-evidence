@@ -1,0 +1,9 @@
+test_coarse_fine_energy (__main__.TestActionBudget.test_coarse_fine_energy) ... ok
+test_four_state_comparison (__main__.TestActionBudget.test_four_state_comparison) ... ok
+test_strict_physical_slack (__main__.TestActionBudget.test_strict_physical_slack) ... ok
+test_two_sided_comparison (__main__.TestActionBudget.test_two_sided_comparison) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+OK

@@ -1,0 +1,57 @@
+{
+  "status": "Historical successful Lean 4.33.1 original job re-read; exact checked and public source blob match; no new Lean run",
+  "run": 51870516023,
+  "job": 160366351709,
+  "source_blob": "d6f7ff66cf0c93b5ec21ad18b7c997da0c19f589",
+  "selected_declarations": [
+    {
+      "declaration": "LemmaPilot.ActionBudget.two_sided_positive",
+      "source_blob": "d6f7ff66cf0c93b5ec21ad18b7c997da0c19f589",
+      "sha256": "062212a493e326e297b6a7ee09e360dbe5d5ac44ef4fdff5c33b6462b6942704",
+      "checked_commit": "809850717c4bf3eb94f87c9b0181539bb765b850",
+      "checked_time": "2026-12-26T00:29:37.5893223Z",
+      "run": 51870516023,
+      "job": 160366351709,
+      "axioms": "none",
+      "source_verified": true,
+      "log_line": "2026-12-26T00:29:37.5893223Z 'LemmaPilot.ActionBudget.two_sided_positive' does not depend on any axioms"
+    },
+    {
+      "declaration": "LemmaPilot.ActionBudget.two_sided_budget",
+      "source_blob": "d6f7ff66cf0c93b5ec21ad18b7c997da0c19f589",
+      "sha256": "062212a493e326e297b6a7ee09e360dbe5d5ac44ef4fdff5c33b6462b6942704",
+      "checked_commit": "809850717c4bf3eb94f87c9b0181539bb765b850",
+      "checked_time": "2026-12-26T00:29:37.5902278Z",
+      "run": 51870516023,
+      "job": 160366351709,
+      "axioms": "propext",
+      "source_verified": true,
+      "log_line": "2026-12-26T00:29:37.5902278Z 'LemmaPilot.ActionBudget.two_sided_budget' depends on axioms: [propext]"
+    },
+    {
+      "declaration": "LemmaPilot.ActionBudget.coarse_fine_energy",
+      "source_blob": "d6f7ff66cf0c93b5ec21ad18b7c997da0c19f589",
+      "sha256": "062212a493e326e297b6a7ee09e360dbe5d5ac44ef4fdff5c33b6462b6942704",
+      "checked_commit": "809850717c4bf3eb94f87c9b0181539bb765b850",
+      "checked_time": "2026-12-26T00:29:37.5905378Z",
+      "run": 51870516023,
+      "job": 160366351709,
+      "axioms": "none",
+      "source_verified": true,
+      "log_line": "2026-12-26T00:29:37.5905378Z 'LemmaPilot.ActionBudget.coarse_fine_energy' does not depend on any axioms"
+    },
+    {
+      "declaration": "LemmaPilot.ActionBudget.strict_physical_budget",
+      "source_blob": "d6f7ff66cf0c93b5ec21ad18b7c997da0c19f589",
+      "sha256": "062212a493e326e297b6a7ee09e360dbe5d5ac44ef4fdff5c33b6462b6942704",
+      "checked_commit": "809850717c4bf3eb94f87c9b0181539bb765b850",
+      "checked_time": "2026-12-26T00:29:37.5906877Z",
+      "run": 51870516023,
+      "job": 160366351709,
+      "axioms": "propext, Quot.sound",
+      "source_verified": true,
+      "log_line": "2026-12-26T00:29:37.5906877Z 'LemmaPilot.ActionBudget.strict_physical_budget' depends on axioms: [propext, Quot.sound]"
+    }
+  ],
+  "scope": "Natural-number scalar results only. No private repo URL or runner data copied."
+}
