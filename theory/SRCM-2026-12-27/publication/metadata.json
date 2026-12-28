@@ -1,0 +1,46 @@
+{
+  "research_id": "SRCM-2026-12-27",
+  "title": "From Quantum Potentiality to Single Reality: An Information-Theoretic Actualization Hypothesis",
+  "creator": {
+    "name": "Manoharan, Ilakkuvaselvi",
+    "given_name": "Ilakkuvaselvi",
+    "family_name": "Manoharan",
+    "orcid": "0009-0008-8073-5416",
+    "affiliation": "Independent Researcher, Naperville, Illinois, USA"
+  },
+  "date": "2026-12-27",
+  "version": "1.0",
+  "resource_type": "preprint",
+  "license": "CC-BY-4.0",
+  "description": "We develop the author’s Single-Reality Commit Model as ten modular objectives. A finite perfect-record theorem, logical countermodels, reversible-record example, binary amplitude normalization, causal commutation, and a coherence witness clarify the boundary between conditional information and physical ontology. Nineteen supporting declarations were kernel checked in Lean 4.19.0, and 1,839 exact finite checks passed. Global uniqueness and unconditional branching exclusion remain open; no cosmological multiverse is excluded.",
+  "public_article": "https://sci-layer.vercel.app/articles/single-reality-actualization",
+  "public_pdf": "https://sci-layer.vercel.app/papers/single-reality-actualization/single-reality-actualization.pdf",
+  "pdf_sha256": "3875f5b6743cb2117a1ef664a30cbebdde2b46ebb216bc8253a3ccf20696ae49",
+  "doi": null,
+  "keywords": [
+    "quantum foundations",
+    "measurement",
+    "decoherence",
+    "information theory",
+    "single reality",
+    "Lean formal verification"
+  ],
+  "ai_assistance": {
+    "track": "AI Track",
+    "idea": "mixed",
+    "literature": "ai",
+    "experiments": "ai",
+    "analysis": "ai",
+    "writing": "ai",
+    "tool": "ChatGPT",
+    "disclosure": "Author provided initiating theory and publication instructions; ChatGPT developed formal models, literature references, proofs, code, verification and most manuscript prose. No independent human review."
+  },
+  "venue_status": {
+    "zenodo": "prepared; exact public-title query zero matches, private drafts not checked",
+    "alphaxiv": "prepared; AI Track only; authenticated review needed",
+    "orcid": "prepared manual work metadata",
+    "google_scholar": "prepared bibliography",
+    "arxiv": "hold independent review and endorsement requirements",
+    "figshare": "hold DOI deduplication"
+  }
+}
