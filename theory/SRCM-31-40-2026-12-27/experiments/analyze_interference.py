@@ -38,7 +38,7 @@ def main():
     raw=Path(a.archive).read_bytes() if a.archive else urllib.request.urlopen(URL,timeout=60).read()
     rows=analyze(raw);out=Path(a.out);out.mkdir(parents=True,exist_ok=True)
     with (out/"real-interferometry-fits.csv").open("w") as f:
-        w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+        w=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator="\n");w.writeheader();w.writerows(rows)
     active=[r for r in rows if r["g1_mW"]>=1];ref=[r for r in rows if r["g1_mW"]<1]
     def summary(g):
         if not g:return {}
