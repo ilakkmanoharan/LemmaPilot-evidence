@@ -1,0 +1,42 @@
+{
+  "model": "periodic linear oscillator, c=k=m=1",
+  "cases": [
+    {
+      "N": 8,
+      "omega": 0.9744953584044327,
+      "continuum_error": 0.025504641595567312,
+      "eigen_residual": 3.3306690738754696e-16
+    },
+    {
+      "N": 16,
+      "omega": 0.9935868511442058,
+      "continuum_error": 0.006413148855794248,
+      "eigen_residual": 5.10702591327572e-15
+    },
+    {
+      "N": 32,
+      "omega": 0.9983943930356184,
+      "continuum_error": 0.0016056069643816118,
+      "eigen_residual": 2.098321516541546e-14
+    },
+    {
+      "N": 64,
+      "omega": 0.9995984531496791,
+      "continuum_error": 0.00040154685032089965,
+      "eigen_residual": 9.309220061481938e-14
+    },
+    {
+      "N": 128,
+      "omega": 0.9998996042161418,
+      "continuum_error": 0.00010039578385823145,
+      "eigen_residual": 3.60961260881254e-13
+    },
+    {
+      "N": 256,
+      "omega": 0.9999749004870501,
+      "continuum_error": 2.5099512949933178e-05,
+      "eigen_residual": 1.4814816040598089e-12
+    }
+  ],
+  "status": "synthetic regression only"
+}

@@ -1,0 +1,132 @@
+[
+  {
+    "id": "QMWE-03.R1.H1",
+    "lean": "QMWE.QMWE_03_R1_H1",
+    "file": "lean/QMWE.lean",
+    "statement": "(x y c s : \u211d) (h : c^2 + s^2 = 1) :     intensity (c*x-s*y) (s*x+c*y) = intensity x y",
+    "scope": "Expand both squares; mixed terms cancel and the result factors as (c^2+s^2)I.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "QMWE-04.R1.H1",
+    "lean": "QMWE.QMWE_04_R1_H1",
+    "file": "lean/QMWE.lean",
+    "statement": "(m K q1 q2 v1 v2 a1 a2 : \u211d)     (h1 : m*a1 = -K*(q1-q2)) (h2 : m*a2 = K*(q1-q2)) :     m*v1*a1 + m*v2*a2 + K*(q1-q2)*(v1-v2) = 0",
+    "scope": "Substitute m*a1=-K*(q1-q2) and m*a2=K*(q1-q2) into the derivative; distributivity cancels the spring contribution.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "QMWE-05.R1.H1",
+    "lean": "QMWE.QMWE_05_R1_H1",
+    "file": "lean/QMWE.lean",
+    "statement": "(m K q1 q2 a1 a2 : \u211d)     (h1 : m*a1 = -K*(q1-q2)) (h2 : m*a2 = K*(q1-q2)) :     m*(a1+a2)=0",
+    "scope": "Distribute m and add equal and opposite forces.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "QMWE-08.R1.H1",
+    "lean": "QMWE.QMWE_08_R1_H1",
+    "file": "lean/QMWE.lean",
+    "statement": "(m K c s c2 w2 : \u211d)     (hm : m \u2260 0) (hunit : c^2+s^2=1) (hcos : c2=c^2-s^2)     (hmode : m*w2=2*K*(1-c2)) : w2=4*K/m*s^2",
+    "scope": "Use c^2+s^2=1 and c2=c^2-s^2 to obtain m*w2=4K*s^2; divide by nonzero m.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "QMWE-08.R1.H2",
+    "lean": "QMWE.QMWE_08_R1_H2",
+    "file": "lean/QMWE.lean",
+    "statement": "(m K z w2 : \u211d) (hm : m \u2260 0)     (hmode : m*w2 = 2*K*(1-Real.cos (2*z))) :     w2 = 4*K/m*(Real.sin z)^2",
+    "scope": "Apply the previous result with real cosine and sine, using the actual library double-angle and Pythagorean identities.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "QMWE-09.R1.H1",
+    "lean": "QMWE.QMWE_09_R1_H1",
+    "file": "lean/QMWE.lean",
+    "statement": "(x y u v : \u211d) :     intensity (x+u) (y+v) = intensity x y + intensity u v + 2*(x*u+y*v)",
+    "scope": "Expand (x+u)^2+(y+v)^2 and collect cross terms.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "QMWE-09.R1.H2",
+    "lean": "QMWE.QMWE_09_R1_H2",
+    "file": "lean/QMWE.lean",
+    "statement": "(x y : \u211d) : intensity (x + -x) (y + -y) = 0",
+    "scope": "Opposite coordinates sum to zero.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "QMWE-13.R1.H1",
+    "lean": "QMWE.QMWE_13_R1_H1",
+    "file": "lean/QMWE.lean",
+    "statement": "(p h lam : \u211d) (hl : lam \u2260 0) (heq : p*lam=h) : p=h/lam",
+    "scope": "Multiply the desired equality by nonzero wavelength; the result is the assumed relation.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "QMWE-20.R1.H1",
+    "lean": "QMWE.QMWE_20_R1_H1",
+    "file": "lean/QMWE.lean",
+    "statement": "(z p m : \u211d) (hp : p \u2260 0) (hm : m \u2260 0) :     intensity (Real.cos z) (Real.sin z) = 1 \u2227     (p/m)*intensity (Real.cos z) (Real.sin z) \u2260 0",
+    "scope": "Use cos^2+sin^2=1; p/m is nonzero for p,m nonzero.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "QMWE-21.R1.H1",
+    "lean": "QMWE.QMWE_21_R1_H1",
+    "file": "lean/QMWE.lean",
+    "statement": "(m c : \u211d) (hm : 0 < m) (hc : 0 < c) :     (m*c^2)^2 = (0:\u211d)^2*c^2+m^2*c^4 \u2227 0 < m*c^2",
+    "scope": "At p=0 expand (mc^2)^2=m^2c^4; positivity follows from positive m,c.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+]
