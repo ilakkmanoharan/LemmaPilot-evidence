@@ -16,11 +16,11 @@ Author Ilakkuvaselvi Manoharan, ORCID 0009-0008-8073-5416; AI-assisted preprints
 - FractalDynamicsAtlas: https://github.com/ilakkmanoharan/FractalDynamicsAtlas/commit/4072b29e984bfaa9a8e7f5397f4ba1bf96f8a5b3 ; PR https://github.com/ilakkmanoharan/FractalDynamicsAtlas/pull/40
 - LemmaPilot-evidence: https://github.com/ilakkmanoharan/LemmaPilot-evidence/commit/35894191ce1d69223289fa47b19c6e9f36adc0a9 ; PR https://github.com/ilakkmanoharan/LemmaPilot-evidence/pull/5
 - book_writing: https://github.com/ilakkmanoharan/book_writing/commit/ef4b6e6d84f45854c2837525a161cfcc5f3f550e ; PR https://github.com/ilakkmanoharan/book_writing/pull/4
-- LemmaPilot-backup and lemmalib-backup exact-ref mirror confirmed at the respective primary packet commits above. Existing mirrored PRs #7 in both. 
+- LemmaPilot-backup and lemmalib-backup exact-ref mirror confirmed at the respective primary packet commits above. Existing mirrored PRs #7 in both. Receipt-bearing heads independently matched exactly: LemmaPilot/back-up `86b50ba75a8d12aa3461d9299ac7dd6969b55cd8`; lemmalib/back-up `a4b09120e5c36f18ae3a48803dd4c43a53da3599`. 
 - Public canonical AR-E6 source: https://github.com/ilakkmanoharan/ilak-conjectures/tree/2cc236504018348fdbc3aacfd5851ea3f28182e4/research/AR-E6-FORMAL-2026-12-27
 - Public canonical CIRAC source: https://github.com/ilakkmanoharan/ilak-conjectures/tree/c2de1773a75b18cf5ca53a97a624d57937f2141c/research/CIRAC-2026-12-27
 - Retrieved PDF, Lean source, manuscript, SHA256SUMS and audit log matched local source in every primary repository.
-- FDA existing GFGCF CI success at packet commit: https://github.com/ilakkmanoharan/FractalDynamicsAtlas/actions/runs/52212321494; separate exact AR-E6/CIRAC module replay workflow added, status must be checked separately. No claim the older job covered new modules.
+- FDA existing GFGCF CI success at packet commit: https://github.com/ilakkmanoharan/FractalDynamicsAtlas/actions/runs/52212321494. Dedicated AR-E6/CIRAC kernel replay subsequently PASSED https://github.com/ilakkmanoharan/FractalDynamicsAtlas/actions/runs/52213553931 ; GFGCF certificate verification PASSED https://github.com/ilakkmanoharan/FractalDynamicsAtlas/actions/runs/52213554197 ; exact tested commit `fdba03f68e6a97571d1d4bae648ea291eb02d199`. Source modules and historical proof status unchanged.
 - SpacetimeGeometryLab intentionally excluded by scope.
 
 ## Remaining mathematical obligations
