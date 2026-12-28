@@ -1,0 +1,33 @@
+'SRCMIII.nuisance_identified_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRCMIII.extra_loss_positive' depends on axioms: [propext, Quot.sound]
+'SRCMIII.uncalibrated_nonidentifiable' depends on axioms: [propext, Quot.sound]
+'SRCMIII.equivariant_composition' does not depend on any axioms
+'SRCMIII.run_append' depends on axioms: [propext, Quot.sound]
+'SRCMIII.adjacent_commute' depends on axioms: [propext, Quot.sound]
+'SRCMIII.schedule_independent' depends on axioms: [propext, Quot.sound]
+'SRCMIII.finite_mass_permutation' depends on axioms: [propext, Quot.sound]
+'SRCMIII.split_probability_mass' depends on axioms: [propext, Quot.sound]
+'SRCMIII.two_cell_independent_zero' depends on axioms: [propext, Quot.sound]
+'SRCMIII.coarse_grain' depends on axioms: [propext]
+'SRCMIII.equiprobable_count' depends on axioms: [propext]
+'SRCMIII.equal_weight_normalization' does not depend on any axioms
+'SRCMIII.rational_amplitude_example' does not depend on any axioms
+'SRCMIII.energy_transfer' depends on axioms: [propext, Quot.sound]
+'SRCMIII.equal_energy_transfer' depends on axioms: [propext, Quot.sound]
+'SRCMIII.energy_budget' depends on axioms: [propext, Quot.sound]
+'SRCMIII.glue_left' depends on axioms: [propext]
+'SRCMIII.glue_right' depends on axioms: [propext]
+'SRCMIII.glue_unique_on_cover' depends on axioms: [Quot.sound]
+'SRCMIII.local_chsh' does not depend on any axioms
+'SRCMIII.nested_reverse' does not depend on any axioms
+'SRCMIII.residual_witness_leak' does not depend on any axioms
+'SRCMIII.coherent_mixture_gap' does not depend on any axioms
+'SRCMIII.integrated_exposure_monotone' does not depend on any axioms
+'SRCMIII.threshold_resolved' depends on axioms: [propext, Quot.sound]
+'SRCMIII.wider_nuisance_weakens' depends on axioms: [propext, Quot.sound]
+'SRCMIII.binary_test_advantage' depends on axioms: [propext, Quot.sound]
+'SRCMIII.randomized_effect_bound' depends on axioms: [propext, Quot.sound]
+'SRCMIII.observational_equivalence' depends on axioms: [propext, Quot.sound]
+'SRCMIII.robust_separation' depends on axioms: [propext, Quot.sound]
+'SRCMIII.class_exclusion' depends on axioms: [propext, Quot.sound]
+'SRCMIII.label_copy_indistinguishable' does not depend on any axioms
