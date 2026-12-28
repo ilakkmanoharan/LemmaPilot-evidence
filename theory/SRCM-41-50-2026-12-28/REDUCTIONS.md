@@ -1,0 +1,11 @@
+# Dependency DAG and proof scope
+- 41: finite scheduled count -> score range -> Hoeffding (analytical) -> fixed N; pilot independence open.
+- 42: two-slot potential outcomes -> exact assignment balance -> differential channel identification; actual gate recovery open.
+- 43: component sum -> trace norm bound (analytical) -> independent joint coverage; certificate open.
+- 44: frozen mapping -> loss accounting, alpha allocation -> guarded decision; custody open.
+- 45: bounded error interval -> strict monotonicity -> rate inversion; q,A calibration open.
+- 46: algebraic signature cancellation / rank -> competing model predictions; realistic mass geometry open.
+- 47: finite stochastic row mixing -> Kraus marginal invariance (analytical) -> relativistic dynamics open.
+- 48: interval intersection -> cross-lab consistency -> independence and replications open.
+- 49: disjoint/overlap witness -> model-family rejection on coverage event -> operational equivalence counterexample.
+- 50: conjunction of gates -> theory revision. Not an exclusion of many worlds.

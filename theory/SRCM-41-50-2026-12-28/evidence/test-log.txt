@@ -1,0 +1,14 @@
+test_paired_fixture (test_protocol.BlindAnalyzerTests.test_paired_fixture) ... ok
+test_all_events (test_protocol.ProtocolTests.test_all_events) ... ok
+test_assignment_exhaustive (test_protocol.ProtocolTests.test_assignment_exhaustive) ... ok
+test_dephasing_exhaustive (test_protocol.ProtocolTests.test_dephasing_exhaustive) ... ok
+test_gate (test_protocol.ProtocolTests.test_gate) ... ok
+test_inversion (test_protocol.ProtocolTests.test_inversion) ... ok
+test_label (test_protocol.ProtocolTests.test_label) ... ok
+test_n (test_protocol.ProtocolTests.test_n) ... ok
+test_observational_equivalence (test_protocol.ProtocolTests.test_observational_equivalence) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.004s
+
+OK

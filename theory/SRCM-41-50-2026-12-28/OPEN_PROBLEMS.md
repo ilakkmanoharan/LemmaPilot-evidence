@@ -1,0 +1,2 @@
+# Next actions
+SRCM-51: recruit qualified quantum optics lab, select physical marker and recovery channel, validate positive conventional headroom, pilot noise and independence, register actual apparatus protocol before any confirmatory collection. No lab has been engaged in this packet. Follow with real acquisition, blind locked analysis, independent replication, and held-out model comparison. Current protocol must be revised rather than used if independent B/independence assumptions fail.
