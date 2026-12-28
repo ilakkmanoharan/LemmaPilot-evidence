@@ -1,0 +1,34 @@
+# CSBAD-B — publication and verification register
+
+Recorded 2026-12-27 (date of local verification and release). Research parent: *CSBAD-B: Causal Lattice Geometry, Information Cuts, and Conservative Continuum Transport*, Ilakkuvaselvi Manoharan, independent researcher; ORCID 0009-0008-8073-5416; v1.0; CC BY 4.0. AI-assisted mathematical development, proof implementation, experiments and manuscript preparation; no independent expert review or physical experiment claimed.
+
+## Immutable paper-first release
+
+- [Parent PDF](https://github.com/ilakkmanoharan/ilak-conjectures/blob/6a0be99d73483ae6ae75e31bd4ead2cedeb3e264/theory/CSBAD-B/Research_Paper.pdf), [editable manuscript](https://github.com/ilakkmanoharan/ilak-conjectures/blob/6a0be99d73483ae6ae75e31bd4ead2cedeb3e264/theory/CSBAD-B/manuscript.md), [audit](https://github.com/ilakkmanoharan/ilak-conjectures/blob/6a0be99d73483ae6ae75e31bd4ead2cedeb3e264/theory/CSBAD-B/LEAN_AUDIT.md), [SHA256SUMS](https://github.com/ilakkmanoharan/ilak-conjectures/blob/6a0be99d73483ae6ae75e31bd4ead2cedeb3e264/theory/CSBAD-B/SHA256SUMS), [full source packet](https://github.com/ilakkmanoharan/ilak-conjectures/blob/6a0be99d73483ae6ae75e31bd4ead2cedeb3e264/theory/CSBAD-B/CSBAD_B_Research_Packet.zip).
+- [CSBAD-03B paper](https://github.com/ilakkmanoharan/ilak-conjectures/blob/6a0be99d73483ae6ae75e31bd4ead2cedeb3e264/theory/CSBAD-B/modules/CSBAD-03B/Research_Paper.pdf) · [Lean](https://github.com/ilakkmanoharan/ilak-conjectures/blob/6a0be99d73483ae6ae75e31bd4ead2cedeb3e264/theory/CSBAD-B/lean/CSBAD03B.lean)
+- [CSBAD-04B paper](https://github.com/ilakkmanoharan/ilak-conjectures/blob/6a0be99d73483ae6ae75e31bd4ead2cedeb3e264/theory/CSBAD-B/modules/CSBAD-04B/Research_Paper.pdf) · [Lean](https://github.com/ilakkmanoharan/ilak-conjectures/blob/6a0be99d73483ae6ae75e31bd4ead2cedeb3e264/theory/CSBAD-B/lean/CSBAD04B.lean)
+- [CSBAD-07B paper](https://github.com/ilakkmanoharan/ilak-conjectures/blob/6a0be99d73483ae6ae75e31bd4ead2cedeb3e264/theory/CSBAD-B/modules/CSBAD-07B/Research_Paper.pdf) · [Lean](https://github.com/ilakkmanoharan/ilak-conjectures/blob/6a0be99d73483ae6ae75e31bd4ead2cedeb3e264/theory/CSBAD-B/lean/CSBAD07B.lean)
+- 28 local kernel-checked supporting statements (9 + 8 + 11), standard Lean axioms only; no sorryAx or nonstandard axioms. 84,381 synthetic regression cases and runs passed (4,217 + 9,284 + 70,880). Analytical clock, continuum transport and scalar stress-energy derivations not kernel-formalized. Nine new physical/model hypotheses open; no proof of simulation ontology, black-hole deletion, gravity due to computing, or physical validation. Source commit 6a0be99d73483ae6ae75e31bd4ead2cedeb3e264; archive prior CSBAD v1.0 DOI 10.5281/zenodo.25704476 is separate and unchanged.
+
+## Publication receipts
+
+- [SciLayer v1 published preprint](https://sci-layer.vercel.app/articles/csbad-b-causal-lattice-information-cuts-conservative-transport) — live article verified, published 2026-12-27; [parent PDF](https://sci-layer.vercel.app/papers/csbad-b-causal-lattice-information-cuts-conservative-transport/CSBAD_B_Research_Paper.pdf), [full packet](https://sci-layer.vercel.app/papers/csbad-b-causal-lattice-information-cuts-conservative-transport/CSBAD_B_Research_Packet.zip). Deployment verified; not peer reviewed.
+- [ORCID](https://orcid.org/0009-0008-8073-5416) — new self-asserted public Preprint entry with exact title, date, and SciLayer URL, verified after saving.
+- [Google Scholar manual preprint record](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=15tm5G8AAAAJ&citation_for_view=15tm5G8AAAAJ:zYLM7Y9cAGgC) — exact metadata and SciLayer source verified on signed-in profile; profile email unverified, indexing not claimed.
+- alphaXiv AI Track — no new submission or receipt. Publish interface resumes unrelated existing SRCM-II draft; preserved without overwriting. Parent preprint prepared for AI Track; explicit substantial AI assistance disclosure, no new DOI requested.
+- Zenodo — no new deposit or DOI: existing v1.0 is distinct; new sequel's research basis is extensively AI-assisted. Human-conducted research specific to this sequel is not documented beyond originating questions/direction. Standing rights authorization does not resolve eligibility. Do not claim independently conducted mathematical or experimental work without evidence.
+- arXiv / Figshare — not deposited: venue-specific eligibility, author review and duplicate-identifier coordination outstanding. CCChallenge and FractalDynamicsAtlas out of scope (not Collatz/fractal dynamics).
+- LeftToSolve, Mathlib, CSLib Frontier, DeepMind Formal Conjectures, Formal Papers 2026, TauCeti — no eligible novel upstream target identified for these restricted supporting identities/benchmarks; no external PR submitted or acceptance claimed. Formal continuum obligations remain open. Reusable library extraction must first pass novelty, scope and compatible toolchain review.
+
+## Integration and backups
+
+- Canonical immutable release: [public archive](https://github.com/ilakkmanoharan/ilak-conjectures/tree/6a0be99d73483ae6ae75e31bd4ead2cedeb3e264/theory/CSBAD-B). Six applicable primary owner-repository copies have identical checked research contents (canonical adds exact zip); parent and all module PDFs preserved, same source checksums. Existing related owner-repository PRs: [LemmaLib #35](https://github.com/ilakkmanoharan/lemmalib/pull/35) and SpacetimeGeometryLab #30 (private; existing draft). No upstream PR/merge claimed.
+- Backup snapshots verified by exact source commit: LemmaPilot, LemmaLib and Ilak-conjectures corresponding backups each returned identical SHA256SUMS blob c4002df6a96a784a2b9a5a8f49f38593d2c034c7. GitHub Actions source push backup workflows reported success for LemmaPilot and Ilak-conjectures. No hosted Lean CI run reported for this release at check time; local successful compiler logs and axiom audit provide verification evidence, not hosted CI.
+
+## Next decisive objectives
+
+03C: derive continuum causal and clock geometry from a dynamical graph without prescribing the metric; establish compactness and convergence with explicit errors. 04C: formulate operationally measurable information access for a genuine dynamical horizon and distinguish recoverability from destruction. 07C: define dimensionful locally measurable workload from an action, prove conserved covariant source and establish convergence and observable distinction from conventional stress-energy.
+
+Register is additive to the immutable packet; it does not alter the original verification logs, timestamps or manifest.
+
+Repository copy: LemmaPilot-evidence, branch main, immutable packet commit 2008f8f79890f8d42a1a077330d3639a5e8b2757. This register links only canonical public sources and does not disclose private repository contents.
