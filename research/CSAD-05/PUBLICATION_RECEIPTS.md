@@ -46,3 +46,10 @@ Author: Ilakkuvaselvi Manoharan; ORCID 0009-0008-8073-5416. Version 0.1, 2026-12
 - Figshare: no deposit; settle canonical deposit/DOI strategy and check duplicate records.
 - ORCID and Google Scholar: profile not changed; add verified canonical records after publication metadata is settled.
 - Historical reconciliation: only the four requested new milestones addressed; complete historical inventory remains outstanding.
+
+## 2026-12-28: official LeftToSolve research-note submission
+
+- Official upstream PR: https://github.com/lefttosolve2/open-math-agents/pull/393495 (open and non-draft, author @ilakkmanoharan, manual review pending).
+- Owner-fork PR: https://github.com/ilakkmanoharan/open-math-agents/pull/46.
+- Submitted commit: `6709c0d56d5dcf080dffacd08a17833b1666ab64`.
+- 4 locally kernel-checked supporting declarations; exact source and audit in lefttosolve/. No official registered-proof checker verdict, merge, or new DOI is claimed. This supersedes the prior owner-only status.

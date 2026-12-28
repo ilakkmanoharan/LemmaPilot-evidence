@@ -1,0 +1,8 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+UTC verification: 2026-12-28T08:38:55Z
+SHA-256: ee20916b1498460feaea0893b6bf3a32b6e4591560bcc773ec3c0051906b3d23
+'CSAD05.lane_duplicate' depends on axioms: [propext, Quot.sound]
+'CSAD05.doubled_step' depends on axioms: [propext, Quot.sound]
+'CSAD05.orbit_affine' depends on axioms: [propext, Quot.sound]
+'CSAD05.scaled_survival' depends on axioms: [propext, Quot.sound]
+Compiler exit: 0; olean generated.
