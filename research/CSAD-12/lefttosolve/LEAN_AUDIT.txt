@@ -1,0 +1,13 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+UTC verification: 2026-12-28T08:38:57Z
+SHA-256: a083e51430ff3c279c106655f613c2f76fe2993941ccdf264a9db061d3b69fc6
+'CSAD12.one_seed_le_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSAD12.finite_window_moments_imply_collatz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSAD12.moment_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSAD12.finite_layer_cake' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSAD12.iter_add' depends on axioms: [propext]
+'CSAD12.iter_pos' depends on axioms: [propext, Quot.sound]
+'CSAD12.persistent_trunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSAD12.rational_moment_excludes_persistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSAD12.universal_moment_implies_collatz' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiler exit: 0; olean generated.
