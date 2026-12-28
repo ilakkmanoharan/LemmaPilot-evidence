@@ -1,0 +1,33 @@
+{
+  "seed": 103,
+  "numpy": "2.3.5",
+  "graphs_exhausted": 1099,
+  "connected_graphs": 772,
+  "assertions": 144204,
+  "max_swap_transfer_error": 0.0,
+  "checks": {
+    "left-right product": 320,
+    "right-left product": 320,
+    "commutator": 320,
+    "tensor unitary": 320,
+    "probability preserved": 320,
+    "remote observable fixed": 320,
+    "remote expectation fixed": 320,
+    "exact arrival amplitude": 23493,
+    "arrival norm": 23493,
+    "distance reflexivity and separation": 772,
+    "distance symmetry": 772,
+    "triangle inequality": 3807,
+    "local complex gate": 10810,
+    "outside causal cone": 10810,
+    "circuit total probability": 10810,
+    "disconnected pair": 3212,
+    "swap local": 26990,
+    "swap unitary": 26990,
+    "overlapping operators may not commute": 1,
+    "identity evolution never transfers": 1,
+    "interference cancels reachable amplitude": 1,
+    "bell state changes globally": 1,
+    "bell remote reduced state unchanged": 1
+  }
+}

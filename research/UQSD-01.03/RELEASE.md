@@ -1,0 +1,2 @@
+# Release v0.1 — 28 December 2026
+Author Ilakkuvaselvi Manoharan; ORCID 0009-0008-8073-5416. CC BY 4.0 original manuscript where permitted. AI assistance disclosed. Independent review not attested. One paper and one modular batch PR per applicable owner repository. The work is self-contained, mathematically independent of the earlier classical certificate; prior UQSD-01 PR is a conceptual predecessor, not a build dependency. Hosted CI and external publication status are tracked in the receipts separately and are not inferred from local verification.
