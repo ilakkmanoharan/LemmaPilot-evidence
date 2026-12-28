@@ -1,0 +1,1 @@
+Rendered all 30 pages, inspected three contact sheets; no evident clipping or missing glyphs; nonempty text extraction and no replacement characters on all pages. Tectonic succeeded after missing pdflatex format and correcting header path.

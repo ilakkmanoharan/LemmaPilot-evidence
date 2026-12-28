@@ -1,0 +1,47 @@
+SRCM-41-50-2026-12-28/lean/SRCMV.lean:58:5: error: unknown tactic
+SRCM-41-50-2026-12-28/lean/SRCMV.lean:58:2: error: unsolved goals
+case left
+f : Int → Int
+strict : ∀ (a b : Int), a < b → f a < f b
+θ lo hi : Int
+hlo : f lo ≤ f θ
+hhi : f θ ≤ f hi
+⊢ lo ≤ θ
+SRCM-41-50-2026-12-28/lean/SRCMV.lean:56:23: error: unsolved goals
+case right
+f : Int → Int
+strict : ∀ (a b : Int), a < b → f a < f b
+θ lo hi : Int
+hlo : f lo ≤ f θ
+hhi : f θ ≤ f hi
+⊢ θ ≤ hi
+'SRCMV.paired_score_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRCMV.loss_included' depends on axioms: [propext, Quot.sound]
+'SRCMV.score_numerator_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRCMV.assignment_balance' depends on axioms: [propext, Quot.sound]
+'SRCMV.time_offset_balance' depends on axioms: [propext, Quot.sound]
+'SRCMV.unmatched_offset' depends on axioms: [propext, Quot.sound]
+'SRCMV.component_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRCMV.calibrated_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRCMV.calibration_failure_not_hidden' depends on axioms: [propext, Quot.sound]
+'SRCMV.relabel_twice' depends on axioms: [propext, Quot.sound]
+'SRCMV.alpha_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRCMV.missing_outcome_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRCMV.effect_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRCMV.bounded_reference_excludes' depends on axioms: [propext, Quot.sound]
+'SRCMV.monotone_interval_transport' depends on axioms: [sorryAx]
+'SRCMV.same_mass_terms_cancel' depends on axioms: [propext, Quot.sound]
+'SRCMV.exposure_separation' does not depend on any axioms
+'SRCMV.dephasing_equivalence' depends on axioms: [propext]
+'SRCMV.marginal_equal' depends on axioms: [propext, Quot.sound]
+'SRCMV.local_trace_preservation' depends on axioms: [propext, Quot.sound]
+'SRCMV.disjoint_actions_commute' does not depend on any axioms
+'SRCMV.interval_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRCMV.disjoint_intervals_no_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRCMV.conjunction_requires_both' does not depend on any axioms
+'SRCMV.separate_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRCMV.overlapping_bands' depends on axioms: [propext, Quot.sound]
+'SRCMV.distinguishability_requires_difference' does not depend on any axioms
+'SRCMV.gate_requires_calibration' does not depend on any axioms
+'SRCMV.failure_of_gate' does not depend on any axioms
+'SRCMV.operational_equivalence' depends on axioms: [Quot.sound]

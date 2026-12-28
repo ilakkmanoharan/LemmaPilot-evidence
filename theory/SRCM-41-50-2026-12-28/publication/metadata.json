@@ -1,0 +1,102 @@
+{
+  "id": "SRCM-41-50-2026-12-28",
+  "title": "Single-Reality Commit Model V: Preregistration-Ready Interferometry, Blinded Analysis and Experimental Model Exclusion",
+  "version": "1.0",
+  "author": "Ilakkuvaselvi Manoharan",
+  "orcid": "0009-0008-8073-5416",
+  "date": "2026-12-28",
+  "license_intended": "CC BY 4.0 where permitted",
+  "status": "pre-acquisition protocol preprints; no laboratory measurements",
+  "modules": [
+    {
+      "id": "SRCM-41",
+      "title": "Preregistered Pair-Randomized Record-Commit Interferometry",
+      "lean": [
+        "paired_score_range",
+        "loss_included",
+        "score_numerator_bound"
+      ]
+    },
+    {
+      "id": "SRCM-42",
+      "title": "Matched Record/Sham Channels and Randomization Balance",
+      "lean": [
+        "assignment_balance",
+        "time_offset_balance",
+        "unmatched_offset"
+      ]
+    },
+    {
+      "id": "SRCM-43",
+      "title": "Independent Environmental Calibration and Error Budget",
+      "lean": [
+        "component_budget",
+        "calibrated_contrast",
+        "calibration_failure_not_hidden"
+      ]
+    },
+    {
+      "id": "SRCM-44",
+      "title": "Blinded Analysis, Fixed Stopping and Complete Outcomes",
+      "lean": [
+        "relabel_twice",
+        "alpha_budget",
+        "missing_outcome_bound"
+      ]
+    },
+    {
+      "id": "SRCM-45",
+      "title": "Physical Rate Estimation and Confidence Bounds",
+      "lean": [
+        "effect_interval",
+        "bounded_reference_excludes",
+        "monotone_interval_transport"
+      ]
+    },
+    {
+      "id": "SRCM-46",
+      "title": "Record-Sensitive Discrimination from GRW and CSL",
+      "lean": [
+        "same_mass_terms_cancel",
+        "exposure_separation",
+        "dephasing_equivalence"
+      ]
+    },
+    {
+      "id": "SRCM-47",
+      "title": "Relativistic Consistency and No-Signaling Controls",
+      "lean": [
+        "marginal_equal",
+        "local_trace_preservation",
+        "disjoint_actions_commute"
+      ]
+    },
+    {
+      "id": "SRCM-48",
+      "title": "Independent Replication and Cross-Laboratory Compatibility",
+      "lean": [
+        "interval_intersection",
+        "disjoint_intervals_no_common",
+        "conjunction_requires_both"
+      ]
+    },
+    {
+      "id": "SRCM-49",
+      "title": "Falsification of Specified Model Families",
+      "lean": [
+        "separate_bands",
+        "overlapping_bands",
+        "distinguishability_requires_difference"
+      ]
+    },
+    {
+      "id": "SRCM-50",
+      "title": "Integrated Experimental Synthesis and Theory Revision",
+      "lean": [
+        "gate_requires_calibration",
+        "failure_of_gate",
+        "operational_equivalence"
+      ]
+    }
+  ]
+}

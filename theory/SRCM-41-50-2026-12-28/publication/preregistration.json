@@ -1,0 +1,23 @@
+{
+  "research_id": "SRCM-41-50-2026-12-28",
+  "protocol_version": "1.0",
+  "status": "pre-acquisition proposal; no laboratory or registry enrollment",
+  "estimand": "mean paired sham-minus-record signed quadrature score, per scheduled trial, minus frozen standard quantum prediction",
+  "outcomes": {"plus": 1, "minus": -1, "loss": 0},
+  "randomization": "independent fair bit per reset pair; blinded mapping held by independent custodian",
+  "primary_phase": "locked X quadrature; independently calibrated",
+  "B": 0.005,
+  "budget_components": {"channel": 0.002, "phase_and_timing": 0.0015, "loss_and_detector": 0.0015},
+  "alpha_calibration": 0.025,
+  "alpha_stat": 0.025,
+  "beta": 0.2,
+  "target_effect": 0.05,
+  "stopping": "fixed N independent pairs; no efficacy peeking; hard safety or calibration abort reported inconclusive; no replacement of missing trials",
+  "calibration_gate": "independent joint coverage >=0.975 for residual B; invalid if pilot cannot justify B, reset independence, frozen standard prediction or assignment integrity",
+  "replication_gate": "independent second laboratory with same locked endpoints; no pooling incompatible settings",
+  "simulation_seed": 414150,
+  "simulation_replicates": 20000,
+  "synthetic_sham_mean": 0.8,
+  "synthetic_standard_contrast": 0.1,
+  "synthetic_loss": 0.05
+}

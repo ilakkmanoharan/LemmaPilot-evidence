@@ -1,0 +1,64 @@
+{
+  "data_class": "SYNTHETIC ONLY",
+  "pairs": 56515,
+  "scheduled_trials": 113030,
+  "r_alpha": 0.02490580789797968,
+  "r_beta": 0.015093857351967018,
+  "scenarios": [
+    {
+      "scenario": "null_worst",
+      "theta": 0,
+      "nuisance": 0.005,
+      "pairs": 56515,
+      "replicates": 20000,
+      "rejections": 0,
+      "frequency": 0.0,
+      "mean_residual": 0.005022698398655218,
+      "threshold": 0.02990580789797968
+    },
+    {
+      "scenario": "null_center",
+      "theta": 0,
+      "nuisance": 0,
+      "pairs": 56515,
+      "replicates": 20000,
+      "rejections": 0,
+      "frequency": 0.0,
+      "mean_residual": 1.5548969300180204e-05,
+      "threshold": 0.02990580789797968
+    },
+    {
+      "scenario": "effect_worst",
+      "theta": 0.05,
+      "nuisance": -0.005,
+      "pairs": 56515,
+      "replicates": 20000,
+      "rejections": 19999,
+      "frequency": 0.99995,
+      "mean_residual": 0.04502595771034238,
+      "threshold": 0.02990580789797968
+    },
+    {
+      "scenario": "effect_center",
+      "theta": 0.05,
+      "nuisance": 0,
+      "pairs": 56515,
+      "replicates": 20000,
+      "rejections": 20000,
+      "frequency": 1.0,
+      "mean_residual": 0.05000231000619304,
+      "threshold": 0.02990580789797968
+    },
+    {
+      "scenario": "subfloor",
+      "theta": 0.005,
+      "nuisance": -0.005,
+      "pairs": 56515,
+      "replicates": 20000,
+      "rejections": 0,
+      "frequency": 0.0,
+      "mean_residual": 2.801026276209303e-05,
+      "threshold": 0.02990580789797968
+    }
+  ]
+}
