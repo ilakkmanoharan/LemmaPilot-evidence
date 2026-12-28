@@ -15,3 +15,7 @@ This section takes precedence over blanket destination lists above whenever they
 - Preserve earlier revisions and historical PRs; do not delete or rewrite them to implement new routing. Stop adding new out-of-scope material. Fix only the current routing metadata without destroying provenance.
 
 Future research agents should apply this checklist automatically without another reminder.
+
+
+## Yang–Mills dedicated catalog and upstream batching
+Keep https://github.com/ilakkmanoharan/YangMillsResearch synchronized with every public Yang–Mills milestone and individually named proof/paper/receipt. Preserve private raw theories and chat separately. Verify parent and downstream reductions; use eligible official LeftToSolve parent-child batching only after checking current rules, assignment and competing work. On pending parents immediately preserve verified children in stacked owner-fork PRs; record timestamp, source hash, DOI or specific blocker and dependency; rerun and submit after target registration. Never duplicate existing upstream submissions. Attribute other researchers' lemmas and link original proof, authors and immutable source. Continue all eligible venues, no fabricated attestation.
