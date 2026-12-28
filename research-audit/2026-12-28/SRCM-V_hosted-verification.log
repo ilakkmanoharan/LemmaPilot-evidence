@@ -1,0 +1,390 @@
+﻿2026-12-28T06:39:38.8400986Z Current runner version: '2.338.2'
+2026-12-28T06:39:38.8419042Z ##[group]Runner Image Provisioner
+2026-12-28T06:39:38.8420089Z Hosted Compute Agent
+2026-12-28T06:39:38.8420546Z Version: 20261111.635
+2026-12-28T06:39:38.8420998Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-28T06:39:38.8421533Z Build Date: 2026-11-11T01:49:01Z
+2026-12-28T06:39:38.8422031Z Worker ID: {7fe92ba3-f9d3-406e-b35a-b9db5a9307ee}
+2026-12-28T06:39:38.8422565Z Region: us-west-2
+2026-12-28T06:39:38.8422970Z Cloud: AWS
+2026-12-28T06:39:38.8423344Z ##[endgroup]
+2026-12-28T06:39:38.8424489Z ##[group]Operating System
+2026-12-28T06:39:38.8424933Z Ubuntu
+2026-12-28T06:39:38.8425323Z 24.04.5
+2026-12-28T06:39:38.8425702Z LTS
+2026-12-28T06:39:38.8426061Z ##[endgroup]
+2026-12-28T06:39:38.8426482Z ##[group]Runner Image
+2026-12-28T06:39:38.8426920Z Image: ubuntu-24.04
+2026-12-28T06:39:38.8427325Z Version: 20261129.29.1
+2026-12-28T06:39:38.8428246Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-28T06:39:38.8429349Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-28T06:39:38.8430318Z ##[endgroup]
+2026-12-28T06:39:38.8431117Z ##[group]GITHUB_TOKEN Permissions
+2026-12-28T06:39:38.8432884Z Contents: read
+2026-12-28T06:39:38.8433462Z Metadata: read
+2026-12-28T06:39:38.8433848Z ##[endgroup]
+2026-12-28T06:39:38.8435303Z Secret source: Actions
+2026-12-28T06:39:38.8436007Z Cache mode: write
+2026-12-28T06:39:38.8436471Z Prepare workflow directory
+2026-12-28T06:39:38.8666592Z Prepare all required actions
+2026-12-28T06:39:38.8717830Z Getting action download info
+2026-12-28T06:39:39.3675393Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-28T06:39:39.7610738Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-28T06:39:39.9925716Z Complete job name: verify-srcm-v
+2026-12-28T06:39:40.0523173Z ##[group]Run actions/checkout@v4
+2026-12-28T06:39:40.0523814Z with:
+2026-12-28T06:39:40.0524222Z   repository: ilakkmanoharan/formal-papers-2026
+2026-12-28T06:39:40.0527369Z   token: ***
+2026-12-28T06:39:40.0527730Z   ssh-strict: true
+2026-12-28T06:39:40.0528118Z   ssh-user: git
+2026-12-28T06:39:40.0528492Z   persist-credentials: true
+2026-12-28T06:39:40.0528879Z   clean: true
+2026-12-28T06:39:40.0529294Z   sparse-checkout-cone-mode: true
+2026-12-28T06:39:40.0529996Z   fetch-depth: 1
+2026-12-28T06:39:40.0530403Z   fetch-tags: false
+2026-12-28T06:39:40.0530784Z   show-progress: true
+2026-12-28T06:39:40.0531155Z   lfs: false
+2026-12-28T06:39:40.0531555Z   submodules: false
+2026-12-28T06:39:40.0531928Z   set-safe-directory: true
+2026-12-28T06:39:40.0532403Z   allow-unsafe-pr-checkout: false
+2026-12-28T06:39:40.0533021Z ##[endgroup]
+2026-12-28T06:39:41.9842469Z Syncing repository: ilakkmanoharan/formal-papers-2026
+2026-12-28T06:39:41.9843891Z ##[group]Getting Git version info
+2026-12-28T06:39:41.9844488Z Working directory is '/home/runner/work/formal-papers-2026/formal-papers-2026'
+2026-12-28T06:39:41.9845161Z [command]/usr/bin/git version
+2026-12-28T06:39:42.0834787Z git version 2.56.1
+2026-12-28T06:39:42.0849914Z ##[endgroup]
+2026-12-28T06:39:42.0860493Z Temporarily overriding HOME='/home/runner/work/_temp/350d6c26-de4d-4b0d-b11c-7fce07723642' before making global git config changes
+2026-12-28T06:39:42.0861389Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T06:39:42.0865250Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/formal-papers-2026/formal-papers-2026
+2026-12-28T06:39:42.0918603Z Deleting the contents of '/home/runner/work/formal-papers-2026/formal-papers-2026'
+2026-12-28T06:39:42.0921412Z ##[group]Initializing the repository
+2026-12-28T06:39:42.0924870Z [command]/usr/bin/git init /home/runner/work/formal-papers-2026/formal-papers-2026
+2026-12-28T06:39:42.1078471Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-28T06:39:42.1079214Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-28T06:39:42.1080048Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-28T06:39:42.1080512Z hint: call:
+2026-12-28T06:39:42.1080768Z hint:
+2026-12-28T06:39:42.1081128Z hint: 	git config --global init.defaultBranch <name>
+2026-12-28T06:39:42.1081444Z hint:
+2026-12-28T06:39:42.1081809Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-28T06:39:42.1082253Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-28T06:39:42.1082611Z hint:
+2026-12-28T06:39:42.1082885Z hint: 	git branch -m <name>
+2026-12-28T06:39:42.1083173Z hint:
+2026-12-28T06:39:42.1083562Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-28T06:39:42.1095041Z Initialized empty Git repository in /home/runner/work/formal-papers-2026/formal-papers-2026/.git/
+2026-12-28T06:39:42.1102987Z [command]/usr/bin/git remote add origin https://github.com/ilakkmanoharan/formal-papers-2026
+2026-12-28T06:39:42.1157605Z ##[endgroup]
+2026-12-28T06:39:42.1158145Z ##[group]Disabling automatic garbage collection
+2026-12-28T06:39:42.1160665Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-28T06:39:42.1182866Z ##[endgroup]
+2026-12-28T06:39:42.1183320Z ##[group]Setting up auth
+2026-12-28T06:39:42.1187667Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T06:39:42.1215275Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T06:39:42.2298166Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T06:39:42.2324163Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T06:39:42.2478035Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T06:39:42.2502081Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T06:39:42.2654650Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-28T06:39:42.2682366Z ##[endgroup]
+2026-12-28T06:39:42.2683152Z ##[group]Fetching the repository
+2026-12-28T06:39:42.2693332Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +371e53b52d14634d76e1cf6391b1649b82345f5c:refs/remotes/origin/research/srcm-41-50-2026-12-28
+2026-12-28T06:42:38.6202976Z From https://github.com/ilakkmanoharan/formal-papers-2026
+2026-12-28T06:42:38.6204699Z  * [new ref]             371e53b52d14634d76e1cf6391b1649b82345f5c -> origin/research/srcm-41-50-2026-12-28
+2026-12-28T06:42:38.6206539Z ##[endgroup]
+2026-12-28T06:42:38.6207306Z ##[group]Determining the checkout info
+2026-12-28T06:42:38.6210428Z ##[endgroup]
+2026-12-28T06:42:38.6214349Z [command]/usr/bin/git sparse-checkout disable
+2026-12-28T06:42:38.6296246Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-28T06:42:38.6319228Z ##[group]Checking out the ref
+2026-12-28T06:42:38.6331079Z [command]/usr/bin/git checkout --progress --force -B research/srcm-41-50-2026-12-28 refs/remotes/origin/research/srcm-41-50-2026-12-28
+2026-12-28T06:42:39.7489021Z Updating files:  14% (10141/71168)
+2026-12-28T06:42:39.8218746Z Updating files:  15% (10676/71168)
+2026-12-28T06:42:39.8924349Z Updating files:  16% (11387/71168)
+2026-12-28T06:42:39.9614724Z Updating files:  17% (12099/71168)
+2026-12-28T06:42:40.0343394Z Updating files:  18% (12811/71168)
+2026-12-28T06:42:40.1028895Z Updating files:  19% (13522/71168)
+2026-12-28T06:42:40.1796588Z Updating files:  20% (14234/71168)
+2026-12-28T06:42:40.2496537Z Updating files:  21% (14946/71168)
+2026-12-28T06:42:40.3182815Z Updating files:  22% (15657/71168)
+2026-12-28T06:42:40.3897072Z Updating files:  23% (16369/71168)
+2026-12-28T06:42:40.4628237Z Updating files:  24% (17081/71168)
+2026-12-28T06:42:40.5332932Z Updating files:  25% (17792/71168)
+2026-12-28T06:42:40.5988854Z Updating files:  26% (18504/71168)
+2026-12-28T06:42:40.6690126Z Updating files:  27% (19216/71168)
+2026-12-28T06:42:40.6872324Z Updating files:  28% (19928/71168)
+2026-12-28T06:42:40.7387776Z Updating files:  28% (20106/71168)
+2026-12-28T06:42:40.8076645Z Updating files:  29% (20639/71168)
+2026-12-28T06:42:40.8851918Z Updating files:  30% (21351/71168)
+2026-12-28T06:42:40.9553711Z Updating files:  31% (22063/71168)
+2026-12-28T06:42:41.0287453Z Updating files:  32% (22774/71168)
+2026-12-28T06:42:41.1040833Z Updating files:  33% (23486/71168)
+2026-12-28T06:42:41.1739610Z Updating files:  34% (24198/71168)
+2026-12-28T06:42:41.2432458Z Updating files:  35% (24909/71168)
+2026-12-28T06:42:41.3129282Z Updating files:  36% (25621/71168)
+2026-12-28T06:42:41.3862533Z Updating files:  37% (26333/71168)
+2026-12-28T06:42:41.4581819Z Updating files:  38% (27044/71168)
+2026-12-28T06:42:41.5290667Z Updating files:  39% (27756/71168)
+2026-12-28T06:42:41.5958756Z Updating files:  40% (28468/71168)
+2026-12-28T06:42:41.6667850Z Updating files:  41% (29179/71168)
+2026-12-28T06:42:41.6870966Z Updating files:  42% (29891/71168)
+2026-12-28T06:42:41.7377797Z Updating files:  42% (30123/71168)
+2026-12-28T06:42:41.8098915Z Updating files:  43% (30603/71168)
+2026-12-28T06:42:41.8780303Z Updating files:  44% (31314/71168)
+2026-12-28T06:42:41.9433647Z Updating files:  45% (32026/71168)
+2026-12-28T06:42:42.0263092Z Updating files:  46% (32738/71168)
+2026-12-28T06:42:42.0947761Z Updating files:  47% (33449/71168)
+2026-12-28T06:42:42.1657042Z Updating files:  48% (34161/71168)
+2026-12-28T06:42:42.2344360Z Updating files:  49% (34873/71168)
+2026-12-28T06:42:42.3048452Z Updating files:  50% (35584/71168)
+2026-12-28T06:42:42.3741531Z Updating files:  51% (36296/71168)
+2026-12-28T06:42:42.4444227Z Updating files:  52% (37008/71168)
+2026-12-28T06:42:42.5112472Z Updating files:  53% (37720/71168)
+2026-12-28T06:42:42.5808245Z Updating files:  54% (38431/71168)
+2026-12-28T06:42:42.6456873Z Updating files:  55% (39143/71168)
+2026-12-28T06:42:42.6873137Z Updating files:  56% (39855/71168)
+2026-12-28T06:42:42.7174947Z Updating files:  56% (40264/71168)
+2026-12-28T06:42:42.7891459Z Updating files:  57% (40566/71168)
+2026-12-28T06:42:42.8529954Z Updating files:  58% (41278/71168)
+2026-12-28T06:42:42.9213806Z Updating files:  59% (41990/71168)
+2026-12-28T06:42:42.9932884Z Updating files:  60% (42701/71168)
+2026-12-28T06:42:43.0673715Z Updating files:  61% (43413/71168)
+2026-12-28T06:42:43.1360087Z Updating files:  62% (44125/71168)
+2026-12-28T06:42:43.2301052Z Updating files:  63% (44836/71168)
+2026-12-28T06:42:43.3042320Z Updating files:  64% (45548/71168)
+2026-12-28T06:42:43.3750346Z Updating files:  65% (46260/71168)
+2026-12-28T06:42:43.4446970Z Updating files:  66% (46971/71168)
+2026-12-28T06:42:43.5178985Z Updating files:  67% (47683/71168)
+2026-12-28T06:42:43.5934325Z Updating files:  68% (48395/71168)
+2026-12-28T06:42:43.6614482Z Updating files:  69% (49106/71168)
+2026-12-28T06:42:43.6871195Z Updating files:  70% (49818/71168)
+2026-12-28T06:42:43.7480982Z Updating files:  70% (50035/71168)
+2026-12-28T06:42:43.8205685Z Updating files:  71% (50530/71168)
+2026-12-28T06:42:43.8914051Z Updating files:  72% (51241/71168)
+2026-12-28T06:42:43.9601965Z Updating files:  73% (51953/71168)
+2026-12-28T06:42:44.0292459Z Updating files:  74% (52665/71168)
+2026-12-28T06:42:44.1000529Z Updating files:  75% (53376/71168)
+2026-12-28T06:42:44.1925800Z Updating files:  76% (54088/71168)
+2026-12-28T06:42:44.2641432Z Updating files:  77% (54800/71168)
+2026-12-28T06:42:44.3373530Z Updating files:  78% (55512/71168)
+2026-12-28T06:42:44.4037229Z Updating files:  79% (56223/71168)
+2026-12-28T06:42:44.4721803Z Updating files:  80% (56935/71168)
+2026-12-28T06:42:44.5439451Z Updating files:  81% (57647/71168)
+2026-12-28T06:42:44.6218362Z Updating files:  82% (58358/71168)
+2026-12-28T06:42:44.6870843Z Updating files:  83% (59070/71168)
+2026-12-28T06:42:44.6952554Z Updating files:  83% (59701/71168)
+2026-12-28T06:42:44.7640201Z Updating files:  84% (59782/71168)
+2026-12-28T06:42:44.8355814Z Updating files:  85% (60493/71168)
+2026-12-28T06:42:44.9152901Z Updating files:  86% (61205/71168)
+2026-12-28T06:42:44.9871130Z Updating files:  87% (61917/71168)
+2026-12-28T06:42:45.0580275Z Updating files:  88% (62628/71168)
+2026-12-28T06:42:45.1320353Z Updating files:  89% (63340/71168)
+2026-12-28T06:42:45.2073625Z Updating files:  90% (64052/71168)
+2026-12-28T06:42:45.2793941Z Updating files:  91% (64763/71168)
+2026-12-28T06:42:45.3487635Z Updating files:  92% (65475/71168)
+2026-12-28T06:42:45.4217732Z Updating files:  93% (66187/71168)
+2026-12-28T06:42:45.4994219Z Updating files:  94% (66898/71168)
+2026-12-28T06:42:45.5736060Z Updating files:  95% (67610/71168)
+2026-12-28T06:42:45.6523459Z Updating files:  96% (68322/71168)
+2026-12-28T06:42:45.6870334Z Updating files:  97% (69033/71168)
+2026-12-28T06:42:45.8473614Z Updating files:  97% (69344/71168)
+2026-12-28T06:42:45.9271830Z Updating files:  98% (69745/71168)
+2026-12-28T06:42:45.9940617Z Updating files:  99% (70457/71168)
+2026-12-28T06:42:45.9941593Z Updating files: 100% (71168/71168)
+2026-12-28T06:42:45.9942129Z Updating files: 100% (71168/71168), done.
+2026-12-28T06:42:46.0685111Z Switched to a new branch 'research/srcm-41-50-2026-12-28'
+2026-12-28T06:42:46.0686082Z branch 'research/srcm-41-50-2026-12-28' set up to track 'origin/research/srcm-41-50-2026-12-28'.
+2026-12-28T06:42:46.0754530Z ##[endgroup]
+2026-12-28T06:42:46.0804114Z [command]/usr/bin/git log -1 --format=%H
+2026-12-28T06:42:46.0825744Z 371e53b52d14634d76e1cf6391b1649b82345f5c
+2026-12-28T06:42:46.1035334Z ##[group]Run curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+2026-12-28T06:42:46.1036382Z [36;1mcurl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"[0m
+2026-12-28T06:42:46.1037026Z [36;1mtar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"[0m
+2026-12-28T06:42:46.1037418Z [36;1mecho "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"[0m
+2026-12-28T06:42:46.1037981Z [36;1mecho "92c3d35b5bfaa5e0fea413a775d504cf46cd95e1345df61c2274f76779e7e023  $RUNNER_TEMP/lean-4.19.0-linux/bin/lean" | sha256sum -c -[0m
+2026-12-28T06:42:46.3872467Z shell: /usr/bin/bash -e {0}
+2026-12-28T06:42:46.3872848Z ##[endgroup]
+2026-12-28T06:42:46.4045325Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+2026-12-28T06:42:46.4045943Z                                  Dload  Upload   Total   Spent    Left  Speed
+2026-12-28T06:42:46.4046232Z 
+2026-12-28T06:42:46.6362198Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-28T06:42:46.6362690Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-28T06:42:46.8999850Z 
+2026-12-28T06:42:47.9020051Z  14  327M   14 47.7M    0     0  96.3M      0  0:00:03 --:--:--  0:00:03 96.3M
+2026-12-28T06:42:48.3994169Z  73  327M   73  240M    0     0   160M      0  0:00:02  0:00:01  0:00:01  192M
+2026-12-28T06:42:48.3994706Z 100  327M  100  327M    0     0   164M      0  0:00:01  0:00:01 --:--:--  186M
+2026-12-28T06:42:51.9080011Z /home/runner/work/_temp/lean-4.19.0-linux/bin/lean: OK
+2026-12-28T06:42:51.9120703Z ##[group]Run set -euo pipefail
+2026-12-28T06:42:51.9121090Z [36;1mset -euo pipefail[0m
+2026-12-28T06:42:51.9121355Z [36;1msha256sum -c SHA256SUMS[0m
+2026-12-28T06:42:51.9121599Z [36;1mlean --version[0m
+2026-12-28T06:42:51.9121922Z [36;1mlean lean/SRCMV.lean | tee "$RUNNER_TEMP/hosted-axioms.txt"[0m
+2026-12-28T06:42:51.9122351Z [36;1mdiff -u evidence/lean-axioms.txt "$RUNNER_TEMP/hosted-axioms.txt"[0m
+2026-12-28T06:42:51.9122769Z [36;1mtest "$(grep -c SRCMV "$RUNNER_TEMP/hosted-axioms.txt")" = 30[0m
+2026-12-28T06:42:51.9123372Z [36;1m! grep -En '\b(sorry|admit|axiom)\b' lean/SRCMV.lean[0m
+2026-12-28T06:42:51.9123742Z [36;1m! grep -E 'sorryAx|error:|warning:' "$RUNNER_TEMP/hosted-axioms.txt"[0m
+2026-12-28T06:42:51.9156638Z shell: /usr/bin/bash -e {0}
+2026-12-28T06:42:51.9157006Z ##[endgroup]
+2026-12-28T06:42:51.9230865Z CONJECTURES.md: OK
+2026-12-28T06:42:51.9231155Z LEAN_AUDIT.md: OK
+2026-12-28T06:42:51.9231574Z OPEN_PROBLEMS.md: OK
+2026-12-28T06:42:51.9232017Z PUBLICATION_RECEIPTS.md: OK
+2026-12-28T06:42:51.9232316Z README.md: OK
+2026-12-28T06:42:51.9232563Z REDUCTIONS.md: OK
+2026-12-28T06:42:51.9232823Z RELEASE.md: OK
+2026-12-28T06:42:51.9233115Z Research_Paper.pdf: OK
+2026-12-28T06:42:51.9233483Z evidence/PDF_QA.md: OK
+2026-12-28T06:42:51.9233800Z evidence/lean-axioms.txt: OK
+2026-12-28T06:42:51.9234106Z evidence/lean-binary-sha256.txt: OK
+2026-12-28T06:42:51.9234464Z evidence/lean-first-run.txt: OK
+2026-12-28T06:42:51.9234761Z evidence/lean-repeat.txt: OK
+2026-12-28T06:42:51.9235078Z evidence/lean-second-run.txt: OK
+2026-12-28T06:42:51.9235404Z evidence/lean-version.txt: OK
+2026-12-28T06:42:51.9235711Z evidence/pdf-build-tectonic.log: OK
+2026-12-28T06:42:51.9236017Z evidence/pdf-build.log: OK
+2026-12-28T06:42:51.9236353Z evidence/pre-acquisition-hashes.txt: OK
+2026-12-28T06:42:51.9236702Z evidence/python-version.txt: OK
+2026-12-28T06:42:51.9237408Z evidence/simulation-run.json: OK
+2026-12-28T06:42:51.9237710Z evidence/simulation.csv: OK
+2026-12-28T06:42:51.9238093Z evidence/test-log.txt: OK
+2026-12-28T06:42:51.9238384Z experiments/analyze_blinded.py: OK
+2026-12-28T06:42:51.9238714Z experiments/protocol.py: OK
+2026-12-28T06:42:51.9238996Z experiments/requirements.txt: OK
+2026-12-28T06:42:51.9239337Z lean/SRCMV.lean: OK
+2026-12-28T06:42:51.9239599Z lean/lean-toolchain: OK
+2026-12-28T06:42:51.9240016Z manuscript.md: OK
+2026-12-28T06:42:51.9240346Z modules/SRCM-41/README.md: OK
+2026-12-28T06:42:51.9240772Z modules/SRCM-41/Research_Paper.pdf: OK
+2026-12-28T06:42:51.9241146Z modules/SRCM-41/manuscript.md: OK
+2026-12-28T06:42:51.9241471Z modules/SRCM-42/README.md: OK
+2026-12-28T06:42:51.9241735Z modules/SRCM-42/Research_Paper.pdf: OK
+2026-12-28T06:42:51.9242057Z modules/SRCM-42/manuscript.md: OK
+2026-12-28T06:42:51.9242316Z modules/SRCM-43/README.md: OK
+2026-12-28T06:42:51.9242565Z modules/SRCM-43/Research_Paper.pdf: OK
+2026-12-28T06:42:51.9242812Z modules/SRCM-43/manuscript.md: OK
+2026-12-28T06:42:51.9243133Z modules/SRCM-44/README.md: OK
+2026-12-28T06:42:51.9243398Z modules/SRCM-44/Research_Paper.pdf: OK
+2026-12-28T06:42:51.9243689Z modules/SRCM-44/manuscript.md: OK
+2026-12-28T06:42:51.9243930Z modules/SRCM-45/README.md: OK
+2026-12-28T06:42:51.9244161Z modules/SRCM-45/Research_Paper.pdf: OK
+2026-12-28T06:42:51.9244447Z modules/SRCM-45/manuscript.md: OK
+2026-12-28T06:42:51.9244705Z modules/SRCM-46/README.md: OK
+2026-12-28T06:42:51.9245073Z modules/SRCM-46/Research_Paper.pdf: OK
+2026-12-28T06:42:51.9245336Z modules/SRCM-46/manuscript.md: OK
+2026-12-28T06:42:51.9245580Z modules/SRCM-47/README.md: OK
+2026-12-28T06:42:51.9245836Z modules/SRCM-47/Research_Paper.pdf: OK
+2026-12-28T06:42:51.9246136Z modules/SRCM-47/manuscript.md: OK
+2026-12-28T06:42:51.9246377Z modules/SRCM-48/README.md: OK
+2026-12-28T06:42:51.9246628Z modules/SRCM-48/Research_Paper.pdf: OK
+2026-12-28T06:42:51.9246878Z modules/SRCM-48/manuscript.md: OK
+2026-12-28T06:42:51.9247130Z modules/SRCM-49/README.md: OK
+2026-12-28T06:42:51.9247409Z modules/SRCM-49/Research_Paper.pdf: OK
+2026-12-28T06:42:51.9247907Z modules/SRCM-49/manuscript.md: OK
+2026-12-28T06:42:51.9248200Z modules/SRCM-50/README.md: OK
+2026-12-28T06:42:51.9248440Z modules/SRCM-50/Research_Paper.pdf: OK
+2026-12-28T06:42:51.9248744Z modules/SRCM-50/manuscript.md: OK
+2026-12-28T06:42:51.9249007Z publication/LAB_REGISTRATION_CHECKLIST.md: OK
+2026-12-28T06:42:51.9249279Z publication/latex-header.tex: OK
+2026-12-28T06:42:51.9249552Z publication/metadata.json: OK
+2026-12-28T06:42:51.9250010Z publication/preregistration.json: OK
+2026-12-28T06:42:51.9250377Z tests/test_protocol.py: OK
+2026-12-28T06:42:51.9541126Z Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+2026-12-28T06:42:52.9256160Z 'SRCMV.paired_score_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:42:52.9256794Z 'SRCMV.loss_included' depends on axioms: [propext, Quot.sound]
+2026-12-28T06:42:52.9257279Z 'SRCMV.score_numerator_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:42:52.9257851Z 'SRCMV.assignment_balance' depends on axioms: [propext, Quot.sound]
+2026-12-28T06:42:52.9258363Z 'SRCMV.time_offset_balance' depends on axioms: [propext, Quot.sound]
+2026-12-28T06:42:52.9258909Z 'SRCMV.unmatched_offset' depends on axioms: [propext, Quot.sound]
+2026-12-28T06:42:52.9259505Z 'SRCMV.component_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:42:52.9260299Z 'SRCMV.calibrated_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:42:52.9260926Z 'SRCMV.calibration_failure_not_hidden' depends on axioms: [propext, Quot.sound]
+2026-12-28T06:42:52.9261503Z 'SRCMV.relabel_twice' depends on axioms: [propext, Quot.sound]
+2026-12-28T06:42:52.9262040Z 'SRCMV.alpha_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:42:52.9262687Z 'SRCMV.missing_outcome_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:42:52.9263320Z 'SRCMV.effect_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:42:52.9264066Z 'SRCMV.bounded_reference_excludes' depends on axioms: [propext, Quot.sound]
+2026-12-28T06:42:52.9264659Z 'SRCMV.monotone_interval_transport' depends on axioms: [propext, Quot.sound]
+2026-12-28T06:42:52.9265211Z 'SRCMV.same_mass_terms_cancel' depends on axioms: [propext, Quot.sound]
+2026-12-28T06:42:52.9265767Z 'SRCMV.exposure_separation' does not depend on any axioms
+2026-12-28T06:42:52.9266228Z 'SRCMV.dephasing_equivalence' depends on axioms: [propext]
+2026-12-28T06:42:52.9266733Z 'SRCMV.marginal_equal' depends on axioms: [propext, Quot.sound]
+2026-12-28T06:42:52.9267229Z 'SRCMV.local_trace_preservation' depends on axioms: [propext, Quot.sound]
+2026-12-28T06:42:52.9267735Z 'SRCMV.disjoint_actions_commute' does not depend on any axioms
+2026-12-28T06:42:52.9268302Z 'SRCMV.interval_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:42:52.9268973Z 'SRCMV.disjoint_intervals_no_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:42:52.9269527Z 'SRCMV.conjunction_requires_both' does not depend on any axioms
+2026-12-28T06:42:52.9270270Z 'SRCMV.separate_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-28T06:42:52.9270831Z 'SRCMV.overlapping_bands' depends on axioms: [propext, Quot.sound]
+2026-12-28T06:42:52.9271637Z 'SRCMV.distinguishability_requires_difference' does not depend on any axioms
+2026-12-28T06:42:52.9272206Z 'SRCMV.gate_requires_calibration' does not depend on any axioms
+2026-12-28T06:42:52.9272804Z 'SRCMV.failure_of_gate' does not depend on any axioms
+2026-12-28T06:42:52.9273363Z 'SRCMV.operational_equivalence' depends on axioms: [Quot.sound]
+2026-12-28T06:42:52.9492198Z ##[group]Run actions/setup-python@v5
+2026-12-28T06:42:52.9492519Z with:
+2026-12-28T06:42:52.9492746Z   python-version: 3.12
+2026-12-28T06:42:52.9492973Z   check-latest: false
+2026-12-28T06:42:52.9494903Z   token: ***
+2026-12-28T06:42:52.9495108Z   update-environment: true
+2026-12-28T06:42:52.9495426Z   allow-prereleases: false
+2026-12-28T06:42:52.9495661Z   freethreaded: false
+2026-12-28T06:42:52.9495888Z ##[endgroup]
+2026-12-28T06:42:53.0608589Z ##[group]Installed versions
+2026-12-28T06:42:53.2212296Z (node:2245) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T06:42:53.2213031Z Successfully set up CPython (3.12.16)
+2026-12-28T06:42:53.2213965Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T06:42:53.2214808Z ##[endgroup]
+2026-12-28T06:42:53.2603579Z ##[group]Run python -m pip install -r experiments/requirements.txt
+2026-12-28T06:42:53.2604383Z [36;1mpython -m pip install -r experiments/requirements.txt[0m
+2026-12-28T06:42:53.2604806Z [36;1mpython -m unittest discover -s tests -v[0m
+2026-12-28T06:42:53.2947649Z shell: /usr/bin/bash -e {0}
+2026-12-28T06:42:53.2948123Z env:
+2026-12-28T06:42:53.2948406Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-28T06:42:53.2948812Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-28T06:42:53.2949246Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-28T06:42:53.2949578Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-28T06:42:53.2950083Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-28T06:42:53.2950422Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-28T06:42:53.2950718Z ##[endgroup]
+2026-12-28T06:42:57.5683253Z Collecting numpy==2.3.5 (from -r experiments/requirements.txt (line 1))
+2026-12-28T06:42:57.6256255Z   Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-12-28T06:42:57.7707000Z Downloading numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.6 MB)
+2026-12-28T06:42:58.4598187Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.6/16.6 MB 24.8 MB/s  0:00:00
+2026-12-28T06:42:58.7489368Z Installing collected packages: numpy
+2026-12-28T06:43:00.2745231Z Successfully installed numpy-2.3.5
+2026-12-28T06:43:00.2751005Z 
+2026-12-28T06:43:00.2751218Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-28T06:43:00.2751676Z [notice] To update, run: pip install --upgrade pip
+2026-12-28T06:43:00.5331288Z test_paired_fixture (test_protocol.BlindAnalyzerTests.test_paired_fixture) ... ok
+2026-12-28T06:43:00.5340664Z test_all_events (test_protocol.ProtocolTests.test_all_events) ... ok
+2026-12-28T06:43:00.5361288Z test_assignment_exhaustive (test_protocol.ProtocolTests.test_assignment_exhaustive) ... ok
+2026-12-28T06:43:00.5390941Z test_dephasing_exhaustive (test_protocol.ProtocolTests.test_dephasing_exhaustive) ... ok
+2026-12-28T06:43:00.5420581Z test_gate (test_protocol.ProtocolTests.test_gate) ... ok
+2026-12-28T06:43:00.5421363Z test_inversion (test_protocol.ProtocolTests.test_inversion) ... ok
+2026-12-28T06:43:00.5450537Z test_label (test_protocol.ProtocolTests.test_label) ... ok
+2026-12-28T06:43:00.5480658Z test_n (test_protocol.ProtocolTests.test_n) ... ok
+2026-12-28T06:43:00.5507818Z test_observational_equivalence (test_protocol.ProtocolTests.test_observational_equivalence) ... ok
+2026-12-28T06:43:00.5508463Z 
+2026-12-28T06:43:00.5508701Z ----------------------------------------------------------------------
+2026-12-28T06:43:00.5509237Z Ran 9 tests in 0.005s
+2026-12-28T06:43:00.5509449Z 
+2026-12-28T06:43:00.5509579Z OK
+2026-12-28T06:43:00.5636299Z Post job cleanup.
+2026-12-28T06:43:00.6599756Z (node:2284) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T06:43:00.6600511Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T06:43:00.6835624Z Post job cleanup.
+2026-12-28T06:43:00.7557330Z [command]/usr/bin/git version
+2026-12-28T06:43:00.7576897Z git version 2.56.1
+2026-12-28T06:43:00.7604620Z Temporarily overriding HOME='/home/runner/work/_temp/aaa7010b-faa7-4d1d-a3b8-441f4765d821' before making global git config changes
+2026-12-28T06:43:00.7605772Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T06:43:00.7608945Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/formal-papers-2026/formal-papers-2026
+2026-12-28T06:43:00.7642777Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T06:43:00.7667375Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T06:43:00.7969390Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T06:43:00.7992972Z http.https://github.com/.extraheader
+2026-12-28T06:43:00.8001806Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-28T06:43:00.8074071Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T06:43:00.8337852Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T06:43:00.8371936Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T06:43:00.8773297Z Cleaning up orphan processes
+2026-12-28T06:43:00.9062756Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
