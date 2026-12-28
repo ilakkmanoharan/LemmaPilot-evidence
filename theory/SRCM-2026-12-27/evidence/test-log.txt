@@ -1,0 +1,6 @@
+test_exact_regression (test_srcm.SRCMTests.test_exact_regression) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK

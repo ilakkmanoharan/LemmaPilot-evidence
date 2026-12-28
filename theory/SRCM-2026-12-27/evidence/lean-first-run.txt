@@ -1,0 +1,21 @@
+SRCM-2026-12-27/lean/SRCM.lean:53:7: warning: unused variable `b`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'SRCM.mass_eq_of_agree' depends on axioms: [propext]
+'SRCM.perfect_record_mass' depends on axioms: [propext]
+'SRCM.excluded_record_mass' depends on axioms: [propext]
+'SRCM.zero_mass' depends on axioms: [propext]
+'SRCM.support_not_ontology' does not depend on any axioms
+'SRCM.single_excludes_distinct' does not depend on any axioms
+'SRCM.single_of_existence_pairwise' does not depend on any axioms
+'SRCM.same_record_same_outcome' does not depend on any axioms
+'SRCM.encode_twice' does not depend on any axioms
+'SRCM.exact_record' does not depend on any axioms
+'SRCM.interference_identity' depends on axioms: [propext, Quot.sound]
+'SRCM.independent_commute' does not depend on any axioms
+'SRCM.same_z' does not depend on any axioms
+'SRCM.different_x' does not depend on any axioms
+'SRCM.coherent_x' does not depend on any axioms
+'SRCM.dephased_x' does not depend on any axioms
+'SRCM.commit_idempotent' does not depend on any axioms
+'SRCM.commit_stable' does not depend on any axioms
+'SRCM.local_definite_not_global' does not depend on any axioms
