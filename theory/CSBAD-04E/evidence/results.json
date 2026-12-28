@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "synthetic_assertions": {
+    "07E": 5827,
+    "03E": 3022,
+    "04E": 2702
+  },
+  "total": 11551,
+  "gravity": {
+    "a_star_m_s2": 7.426160269118664e-24,
+    "n": 1024,
+    "sigma_m_s2": 1e-12,
+    "projected_B_m_s2": 2.24e-12,
+    "k_m_s2": 2.3763712861179726e-22,
+    "synthetic_zero_95_absolute_bound": 17673854288.153316,
+    "simulated_coverage": 0.9975
+  },
+  "geometry": [
+    {
+      "h": 0.2,
+      "factor_error": 1.3795131539318106e-06,
+      "curvature_error": 0.0004954673533528187,
+      "certificate": 0.006939502969538578
+    },
+    {
+      "h": 0.1,
+      "factor_error": 1.071577115929756e-07,
+      "curvature_error": 7.596161672740465e-05,
+      "certificate": 0.0020821171993361527
+    },
+    {
+      "h": 0.05,
+      "factor_error": 4.572898504306977e-09,
+      "curvature_error": 2.735273692699991e-05,
+      "certificate": 0.00035225220094616807
+    },
+    {
+      "h": 0.025,
+      "factor_error": 3.8449265993278914e-10,
+      "curvature_error": 9.110451136606912e-06,
+      "certificate": 0.00011820473224020132
+    },
+    {
+      "h": 0.0125,
+      "factor_error": 2.8891999903635224e-11,
+      "curvature_error": 3.109783622612383e-06,
+      "certificate": 3.5509146198364756e-05
+    }
+  ],
+  "quantum": {
+    "access_probabilities_revival": [
+      1.0,
+      0.0,
+      1.0
+    ]
+  }
+}
