@@ -1,0 +1,1 @@
+'UQSD10.cube_bianchi' depends on axioms: [propext, Quot.sound]
