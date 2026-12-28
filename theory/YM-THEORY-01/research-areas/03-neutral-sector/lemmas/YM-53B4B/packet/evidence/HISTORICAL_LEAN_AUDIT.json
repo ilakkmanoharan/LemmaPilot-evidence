@@ -1,0 +1,33 @@
+{
+  "status": "Historical successful Lean 4.33.1 original job re-read; exact checked and public source blob match; no new Lean run",
+  "run": 51870516023,
+  "job": 160366351709,
+  "source_blob": "504ca7fe61b71ff34f735fc57a39d333372e61cc",
+  "selected_declarations": [
+    {
+      "declaration": "LemmaPilot.WeakCoupling.quadratic_pivot",
+      "source_blob": "504ca7fe61b71ff34f735fc57a39d333372e61cc",
+      "sha256": "42940fa1ec3c8304b610016b5309b1dd3d2261b1a2b70de857fc248708bb4ba3",
+      "checked_commit": "809850717c4bf3eb94f87c9b0181539bb765b850",
+      "checked_time": "2026-12-26T00:29:34.8153811Z",
+      "run": 51870516023,
+      "job": 160366351709,
+      "axioms": "propext, Quot.sound",
+      "source_verified": true,
+      "log_line": "2026-12-26T00:29:34.8153811Z 'LemmaPilot.WeakCoupling.quadratic_pivot' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "declaration": "LemmaPilot.WeakCoupling.combined_slack",
+      "source_blob": "504ca7fe61b71ff34f735fc57a39d333372e61cc",
+      "sha256": "42940fa1ec3c8304b610016b5309b1dd3d2261b1a2b70de857fc248708bb4ba3",
+      "checked_commit": "809850717c4bf3eb94f87c9b0181539bb765b850",
+      "checked_time": "2026-12-26T00:29:34.8154914Z",
+      "run": 51870516023,
+      "job": 160366351709,
+      "axioms": "propext, Quot.sound",
+      "source_verified": true,
+      "log_line": "2026-12-26T00:29:34.8154914Z 'LemmaPilot.WeakCoupling.combined_slack' depends on axioms: [propext, Quot.sound]"
+    }
+  ],
+  "scope": "Natural-number scalar results only. No private repo URL or runner data copied."
+}

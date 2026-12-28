@@ -1,0 +1,9 @@
+test_harmonic_square_budget (__main__.TestQuadraticLeakage.test_harmonic_square_budget) ... ok
+test_pivot_grid (__main__.TestQuadraticLeakage.test_pivot_grid) ... ok
+test_strict_slack (__main__.TestQuadraticLeakage.test_strict_slack) ... ok
+test_zero_margin_linear_increment (__main__.TestQuadraticLeakage.test_zero_margin_linear_increment) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+OK
