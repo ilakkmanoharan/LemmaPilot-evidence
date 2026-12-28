@@ -1,0 +1,14 @@
+lts-csad/11/LiftCap.lean:25:3: error: unknown tactic
+lts-csad/11/LiftCap.lean:23:47: error: unsolved goals
+d a m r stride q b x : Nat
+hm : m = a + d
+hd : 0 < d
+hs : 0 < stride
+he : m * x = a * (r + stride * q) + b
+h : b / d < r + stride * q
+hiff : r + stride * q ≤ x ↔ r + stride * q ≤ b / d
+⊢ x < r + stride * q
+'CSAD11.cap_iff' depends on axioms: [propext, Quot.sound]
+'CSAD11.excluded_lift' depends on axioms: [propext, sorryAx, Quot.sound]
+'CSAD11.lane_index_bound' depends on axioms: [propext, Quot.sound]
+'CSAD11.inherited_cap' depends on axioms: [propext]
