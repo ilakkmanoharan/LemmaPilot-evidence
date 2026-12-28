@@ -21,4 +21,14 @@ The matching public archives and owner-fork PR branches contain the updated audi
 
 ## Additional publication venues
 
-Zenodo and alphaXiv: pending independently confirmed new publication receipts. ORCID and Google Scholar new records pending; arXiv requires eligibility and independent review. Figshare: avoid duplicate DOI. Pure Wilson-lattice research is outside CCChallenge, FractalDynamicsAtlas and SpacetimeGeometryLab scope. No duplicate H2 upstream submission.
+Zenodo: published as a single archival collection containing six standalone PDFs and the complete source ZIP, CC BY 4.0, version 1.0. DOI https://doi.org/10.5281/zenodo.25704849 ; public record https://zenodo.org/records/25704849 . All seven published MD5 checksums independently matched:
+
+- L5A: 4ccf9f89d13da5cbbfbe15635e6bc904
+- L5B: 6298fd0189d4b85642a3091d667b1eb0
+- L5C: b4ec37a0cca7fc3095a56950f80897da
+- L5D: 39c5ac0e967f5e5400f9dabc7c2f4620
+- L5E: 625a7d1862789d7e0c87ec06b275245e
+- L5F: 19225244ca09cdf3ddfb8ae12fee81d2
+- Source ZIP: 09faac1c96795d429fe12c8b232335ac
+
+alphaXiv AI Track L5A: published https://www.alphaxiv.org/abs/2612.center-equivariant-label-hierarchies . L5B draft uploaded; further submissions require explicit platform-specific attestation approval. No duplicate alphaXiv DOI registered. ORCID and Google Scholar new records pending; arXiv requires eligibility and independent review. Figshare: avoid duplicate DOI. Pure Wilson-lattice research is outside CCChallenge, FractalDynamicsAtlas and SpacetimeGeometryLab scope. No duplicate H2 upstream submission.
