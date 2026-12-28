@@ -40,5 +40,17 @@ Eight restricted integer Lean declarations verified on pinned Lean 4.33.1 (commi
 - lemmalib PR #32: e34e460477f37df0d0431a781da4235f38dc0bad
 - LemmaPilot PR #93: 1a6d626969d8427da9b18d5a7c86e1dcc7edb071
 - Private backup exact head at verification: 1a6d626969d8427da9b18d5a7c86e1dcc7edb071
-- SpacetimeGeometryLab: workload scope check rejected broad copy; narrower gravitational routing pending.
+- SpacetimeGeometryLab: gravity-only commit 78486ea61db0cf2d80bbe65871f65d0b956d672b; 07B,11B,12B routed, 08B excluded by scope.
 - FractalDynamicsAtlas excluded: this milestone is not Collatz/fractal-specific.
+
+## SciLayer upload receipts — B stage
+
+Four uploaded manuscript packets; each had the actual PDF and source ZIP, successful upload and reviewer-access banner. Dashboard list remained empty. Public indexing, acceptance, remote checksums and DOI unconfirmed. No duplicate retry.
+- CCGV-07B: https://sci-layer.vercel.app/submissions?submitted=ccgv-07b-self-consistent-local-euler-poisson-disk-waves-and-spiral-compression-my6ift25
+- CCGV-08B: https://sci-layer.vercel.app/submissions?submitted=ccgv-08b-operational-covariant-interaction-workloads-and-stress-energy-nonidentifiability-my6igfue
+- CCGV-11B: https://sci-layer.vercel.app/submissions?submitted=ccgv-11b-double-null-einstein-yang-mills-flux-thresholds-for-trapped-spheres-my6ih51x
+- CCGV-12B: https://sci-layer.vercel.app/submissions?submitted=ccgv-12b-exploratory-joint-lensing-dynamics-comparison-with-15-slacs-galaxies-my6ihrlc
+
+## Venue and routing decision
+
+Zenodo: policy prohibits AI-generated material without human research basis; human author review and accountability confirmation pending. arXiv/alphaXiv: author review, rights/originality attestations and eligibility pending. Figshare: avoid conflicting DOI; no duplicate deposit. ORCID/Google Scholar: no verified publication/index to add; profile changes pending. Formal Conjectures: research-level precise open statements require correct mathlib definitions; restricted omega lemmas are not eligible open conjectures. Formal Papers 2026: whole-paper Lean formalization missing. CSLib Frontier: physical collision rates not computer-science theory. Mathlib: no nonduplicate reusable lemma beyond elementary arithmetic established. LeftToSolve: no matching checked problem solved. TauCeti: separately scoped verified roadmap objective needed. CCChallenge: not Collatz.
