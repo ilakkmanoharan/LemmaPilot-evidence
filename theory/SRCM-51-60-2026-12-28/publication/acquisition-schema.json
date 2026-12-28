@@ -1,0 +1,7 @@
+{
+  "classification": "schema only; no real data",
+  "required": ["protocol_sha256","session_id","pair_id","slot","blinded_arm","herald_id","scheduled_timestamp_utc","outcome","detector_event_code","calibration_block_id","phase_lock","reset_status","raw_event_sha256"],
+  "outcome": {"allowed": [-1,0,1],"missing": "null; record missingness and use worst-case bounds, never silently code null as a zero"},
+  "zero": "scheduled herald with no usable detector output, including predefined ambiguous double click",
+  "data_lock": "all scheduled trials including losses; lock manifest, code, calibration and blinded descriptive report before opening key"
+}

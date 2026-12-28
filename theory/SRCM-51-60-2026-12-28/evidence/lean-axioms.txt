@@ -1,0 +1,28 @@
+'SRCMVI.ready_partner' does not depend on any axioms
+'SRCMVI.calibration_required' does not depend on any axioms
+'SRCMVI.absence_blocks' depends on axioms: [propext]
+'SRCMVI.raw_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRCMVI.max_effect' does not depend on any axioms
+'SRCMVI.inadequate_headroom' depends on axioms: [propext, Quot.sound]
+'SRCMVI.positive_headroom_margin' depends on axioms: [propext, Quot.sound]
+'SRCMVI.calibration_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRCMVI.margin_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRCMVI.confounding_identity' depends on axioms: [propext, Quot.sound]
+'SRCMVI.order_balance' depends on axioms: [propext, Quot.sound]
+'SRCMVI.carryover_bias' depends on axioms: [propext, Quot.sound]
+'SRCMVI.phase_flip_identity' depends on axioms: [propext, Quot.sound]
+'SRCMVI.missing_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRCMVI.cluster_duplicate' depends on axioms: [propext, Quot.sound]
+'SRCMVI.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRCMVI.prereg_required' does not depend on any axioms
+'SRCMVI.custody_required' does not depend on any axioms
+'SRCMVI.score_invariant_swap' depends on axioms: [propext, Quot.sound]
+'SRCMVI.identified_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRCMVI.interval_excludes' depends on axioms: [propext, Quot.sound]
+'SRCMVI.monotone_inverse_order' depends on axioms: [propext, Quot.sound]
+'SRCMVI.saturation_not_finite_bound' depends on axioms: [propext, Quot.sound]
+'SRCMVI.replication_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SRCMVI.incompatible_intervals' depends on axioms: [propext, Quot.sound]
+'SRCMVI.excluded_family' depends on axioms: [propext, Quot.sound]
+'SRCMVI.observationally_equivalent' does not depend on any axioms
+'SRCMVI.one_gate_failure' depends on axioms: [propext]
