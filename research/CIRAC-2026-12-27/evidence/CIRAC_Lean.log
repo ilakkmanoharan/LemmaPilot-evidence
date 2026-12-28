@@ -1,0 +1,10 @@
+'CIRAC.three_pow_odd' depends on axioms: [propext]
+'CIRAC.powers_distinct' depends on axioms: [propext, Quot.sound]
+'CIRAC.affine' depends on axioms: [propext, Quot.sound]
+'CIRAC.numerator_pos' depends on axioms: [propext, Quot.sound]
+'CIRAC.cycle_denominator_pos' depends on axioms: [propext, Quot.sound]
+'CIRAC.cycle_factor' depends on axioms: [propext, Quot.sound]
+'CIRAC.cycle_divisibility' depends on axioms: [propext, Quot.sound]
+'CIRAC.fixed_point' depends on axioms: [propext, Quot.sound]
+'CIRAC.all_one_modulus' depends on axioms: [propext, Quot.sound]
+'CIRAC.repeat_propagates' does not depend on any axioms

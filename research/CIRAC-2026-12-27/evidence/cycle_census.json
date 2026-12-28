@@ -1,0 +1,170 @@
+{
+  "total": 244994,
+  "rows": [
+    {
+      "odd_steps": 1,
+      "words": 1,
+      "positive_cycles": [
+        [
+          1,
+          [
+            2
+          ]
+        ]
+      ]
+    },
+    {
+      "odd_steps": 2,
+      "words": 3,
+      "positive_cycles": [
+        [
+          1,
+          [
+            2,
+            2
+          ]
+        ]
+      ]
+    },
+    {
+      "odd_steps": 3,
+      "words": 16,
+      "positive_cycles": [
+        [
+          1,
+          [
+            2,
+            2,
+            2
+          ]
+        ]
+      ]
+    },
+    {
+      "odd_steps": 4,
+      "words": 55,
+      "positive_cycles": [
+        [
+          1,
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ]
+      ]
+    },
+    {
+      "odd_steps": 5,
+      "words": 231,
+      "positive_cycles": [
+        [
+          1,
+          [
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ]
+      ]
+    },
+    {
+      "odd_steps": 6,
+      "words": 840,
+      "positive_cycles": [
+        [
+          1,
+          [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ]
+      ]
+    },
+    {
+      "odd_steps": 7,
+      "words": 3102,
+      "positive_cycles": [
+        [
+          1,
+          [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ]
+      ]
+    },
+    {
+      "odd_steps": 8,
+      "words": 12375,
+      "positive_cycles": [
+        [
+          1,
+          [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ]
+      ]
+    },
+    {
+      "odd_steps": 9,
+      "words": 46618,
+      "positive_cycles": [
+        [
+          1,
+          [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ]
+      ]
+    },
+    {
+      "odd_steps": 10,
+      "words": 181753,
+      "positive_cycles": [
+        [
+          1,
+          [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        ]
+      ]
+    }
+  ]
+}
