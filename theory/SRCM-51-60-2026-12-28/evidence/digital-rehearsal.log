@@ -1,0 +1,109 @@
+{
+  "classification": "SYNTHETIC ONLY -- no laboratory, registration, or physical observations",
+  "seed": 20261228,
+  "literature_benchmark_net_visibility": 0.992,
+  "assumed_efficiency": 0.65,
+  "hypothetical_raw_headroom": 0.6448,
+  "target_dimensionless_lambda_A": 0.08071497660641852,
+  "statistical_pairs": 56515,
+  "stat_radius": 0.02490580789797968,
+  "power_grid": [
+    {
+      "target": 0.1,
+      "sufficient_pairs": 11164
+    },
+    {
+      "target": 0.05,
+      "sufficient_pairs": 56515
+    },
+    {
+      "target": 0.03,
+      "sufficient_pairs": 226057
+    },
+    {
+      "target": 0.02,
+      "sufficient_pairs": 904225
+    },
+    {
+      "target": 0.01,
+      "sufficient_pairs": null
+    }
+  ],
+  "calibration_halfwidth_examples": [
+    {
+      "halfwidth": 0.005,
+      "alpha": 0.025,
+      "pairs": 1402249
+    },
+    {
+      "halfwidth": 0.002,
+      "alpha": 0.008333333333333333,
+      "pairs": 10961278
+    },
+    {
+      "halfwidth": 0.0015,
+      "alpha": 0.008333333333333333,
+      "pairs": 19486717
+    }
+  ],
+  "pilot_2500_arm_radius": 0.05432406062962478,
+  "scenarios": [
+    {
+      "scenario": "null",
+      "n_pairs": 56515,
+      "mean_contrast": -0.00017694417411306734,
+      "synthetic_interval": [
+        -0.030082752072092746,
+        0.029728863723866614
+      ],
+      "reject_if_calibration_valid": false,
+      "raw_canonical_json_sha256": "f04ac64b080307a8c1470bec246bc891bef21589f552c730c1de4c21e6c4fb5b",
+      "physical_inference_permitted": false
+    },
+    {
+      "scenario": "target",
+      "n_pairs": 56515,
+      "mean_contrast": 0.050676811465982484,
+      "synthetic_interval": [
+        0.020771003568002808,
+        0.08058261936396216
+      ],
+      "reject_if_calibration_valid": true,
+      "raw_canonical_json_sha256": "84fb51d4d9bf6bb6f5779671bce3797fe6b73c2b4923cb44702ea972a18291c4",
+      "physical_inference_permitted": false
+    },
+    {
+      "scenario": "unmatched_noise",
+      "n_pairs": 56515,
+      "mean_contrast": 0.050676811465982484,
+      "synthetic_interval": [
+        0.020771003568002808,
+        0.08058261936396216
+      ],
+      "reject_if_calibration_valid": true,
+      "raw_canonical_json_sha256": "84fb51d4d9bf6bb6f5779671bce3797fe6b73c2b4923cb44702ea972a18291c4",
+      "physical_inference_permitted": false
+    }
+  ],
+  "lab_status": {
+    "documentary_gate": false,
+    "missing": [
+      "partner_confirmation",
+      "instrument_configuration",
+      "calibration_certificate",
+      "reset_design",
+      "positive_headroom_certificate",
+      "external_preregistration_receipt",
+      "blind_custodian",
+      "locked_analysis_hash",
+      "raw_data_manifest"
+    ],
+    "authenticity_verified": false
+  },
+  "illustrative_rate_bound": {
+    "status": "set_bound",
+    "lower": 0.0,
+    "upper": 0.03456441416313756
+  },
+  "actual_empirical_records": 0
+}

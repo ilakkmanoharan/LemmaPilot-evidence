@@ -1,0 +1,17 @@
+test_counts (test_readiness.ReadinessTests.test_counts) ... ok
+test_duplicate (test_readiness.ReadinessTests.test_duplicate) ... ok
+test_equivalence (test_readiness.ReadinessTests.test_equivalence) ... ok
+test_gate (test_readiness.ReadinessTests.test_gate) ... ok
+test_invalid_assignment (test_readiness.ReadinessTests.test_invalid_assignment) ... ok
+test_invalid_rates (test_readiness.ReadinessTests.test_invalid_rates) ... ok
+test_invalid_row (test_readiness.ReadinessTests.test_invalid_row) ... ok
+test_missing (test_readiness.ReadinessTests.test_missing) ... ok
+test_missing_pair (test_readiness.ReadinessTests.test_missing_pair) ... ok
+test_power (test_readiness.ReadinessTests.test_power) ... ok
+test_random_order (test_readiness.ReadinessTests.test_random_order) ... ok
+test_rate_bound (test_readiness.ReadinessTests.test_rate_bound) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.001s
+
+OK
