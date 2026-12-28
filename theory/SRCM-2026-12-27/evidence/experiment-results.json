@@ -1,0 +1,120 @@
+{
+  "counts": {
+    "perfect_record_positive_fibres": 60,
+    "realization_masks": 4,
+    "record_reversals": 4,
+    "born_normalization_pairs": 1680,
+    "disjoint_event_orderings": 64,
+    "visibility_points": 21,
+    "idempotent_commit_cases": 6
+  },
+  "total_cases": 1839,
+  "visibility": [
+    {
+      "coherence": "0",
+      "p_plus": "1/2",
+      "contrast": "0"
+    },
+    {
+      "coherence": "1/20",
+      "p_plus": "21/40",
+      "contrast": "1/40"
+    },
+    {
+      "coherence": "1/10",
+      "p_plus": "11/20",
+      "contrast": "1/20"
+    },
+    {
+      "coherence": "3/20",
+      "p_plus": "23/40",
+      "contrast": "3/40"
+    },
+    {
+      "coherence": "1/5",
+      "p_plus": "3/5",
+      "contrast": "1/10"
+    },
+    {
+      "coherence": "1/4",
+      "p_plus": "5/8",
+      "contrast": "1/8"
+    },
+    {
+      "coherence": "3/10",
+      "p_plus": "13/20",
+      "contrast": "3/20"
+    },
+    {
+      "coherence": "7/20",
+      "p_plus": "27/40",
+      "contrast": "7/40"
+    },
+    {
+      "coherence": "2/5",
+      "p_plus": "7/10",
+      "contrast": "1/5"
+    },
+    {
+      "coherence": "9/20",
+      "p_plus": "29/40",
+      "contrast": "9/40"
+    },
+    {
+      "coherence": "1/2",
+      "p_plus": "3/4",
+      "contrast": "1/4"
+    },
+    {
+      "coherence": "11/20",
+      "p_plus": "31/40",
+      "contrast": "11/40"
+    },
+    {
+      "coherence": "3/5",
+      "p_plus": "4/5",
+      "contrast": "3/10"
+    },
+    {
+      "coherence": "13/20",
+      "p_plus": "33/40",
+      "contrast": "13/40"
+    },
+    {
+      "coherence": "7/10",
+      "p_plus": "17/20",
+      "contrast": "7/20"
+    },
+    {
+      "coherence": "3/4",
+      "p_plus": "7/8",
+      "contrast": "3/8"
+    },
+    {
+      "coherence": "4/5",
+      "p_plus": "9/10",
+      "contrast": "2/5"
+    },
+    {
+      "coherence": "17/20",
+      "p_plus": "37/40",
+      "contrast": "17/40"
+    },
+    {
+      "coherence": "9/10",
+      "p_plus": "19/20",
+      "contrast": "9/20"
+    },
+    {
+      "coherence": "19/20",
+      "p_plus": "39/40",
+      "contrast": "19/40"
+    },
+    {
+      "coherence": "1",
+      "p_plus": "1",
+      "contrast": "1/2"
+    }
+  ],
+  "scope": "Exact finite model only; no physical experiment or ontology test."
+}
