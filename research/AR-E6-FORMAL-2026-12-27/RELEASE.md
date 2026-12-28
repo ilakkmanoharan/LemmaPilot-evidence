@@ -1,0 +1,2 @@
+# v0.2 — 27 December 2026 CT
+Paper-first supplement to AR-E6 and CIRAC. 30 checked declarations and 96,085 reproducible cases. Explicit scope: checked discrete reductions, analytic real/symbolic steps, open global claims. Preserve initial AR-E6 timestamp, CI and bibliography registration. No claim of independent referee review or new priority. See PUBLICATION_RECEIPTS.md for initial routing register.

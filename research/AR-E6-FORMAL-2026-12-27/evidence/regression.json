@@ -1,0 +1,9 @@
+{
+  "result": "pass",
+  "cases": {
+    "prefix_and_affine_cases": 2044,
+    "cutoff_seed_cases": 101,
+    "rational_phase_factor_cases": 93940
+  },
+  "total": 96085
+}
