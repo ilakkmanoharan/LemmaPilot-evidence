@@ -1,0 +1,2 @@
+'UQSD06.constant_mode' depends on axioms: [propext, Quot.sound]
+'UQSD06.affine_mode' depends on axioms: [propext, Quot.sound]
