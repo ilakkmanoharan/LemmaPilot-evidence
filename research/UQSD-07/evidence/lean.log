@@ -1,0 +1,4 @@
+'UQSD07.nonnegative' depends on axioms: [propext, Quot.sound]
+'UQSD07.symmetric' depends on axioms: [propext, Quot.sound]
+'UQSD07.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UQSD07.triangle' depends on axioms: [propext, Quot.sound]
