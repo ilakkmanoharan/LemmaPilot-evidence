@@ -1,0 +1,16 @@
+/workspace/scratch/052389d50b94/csbad-e/theory/CSBAD-E/lean/CSBAD07E.lean:33:19: error: Application type mismatch: The argument
+  add_le_add_left h2 ?m.135
+has type
+  |k * a - s| + ?m.135 ≤ e + ?m.135
+but is expected to have type
+  |s| + |k * a - s| ≤ |s| + e
+in the application
+  LE.le.trans ht (add_le_add_left h2 ?m.135)
+'CSBAD07E.on_shell_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD07E.identifiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD07E.confounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD07E.projected_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD07E.bounded_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD07E.budget_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD07E.robust_upper' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CSBAD07E.standardized_sensitivity' depends on axioms: [propext, Classical.choice, Quot.sound]
