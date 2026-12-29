@@ -38,10 +38,11 @@
         "reviewed": true,
         "review_scope": "visual page inspection only; not independent scientific peer review"
       },
-      "depends_on": []
+      "depends_on": [],
+      "canonical_hypothesis_id": "W6-D1.R3.H4.R1.H1"
     },
     {
-      "id": "W6-D1.R3.H4.R1.H1",
+      "id": "W6-D1.R3.H4.R1.H2",
       "kind": "hypothesis",
       "parent_id": "W6-D1.R3.H4.R1",
       "status": "conditional",
@@ -61,7 +62,8 @@
       },
       "depends_on": [
         "W6-D1.R3.H4.R1"
-      ]
+      ],
+      "canonical_hypothesis_id": "W6-D1.R3.H4.R2.H1"
     }
   ],
   "formal_candidates": [
@@ -80,5 +82,7 @@
   ],
   "kernel_verdict": "unexecuted",
   "axiom_verdict": "unobserved",
-  "official_receipt": null
+  "official_receipt": null,
+  "scientific_identity_map": "IDENTITIES.json",
+  "component_ids_scope": "Workflow graph aliases only; canonical scientific IDs as stated by the manuscripts, explicitly mapped above. No scientific claim ID reused."
 }
