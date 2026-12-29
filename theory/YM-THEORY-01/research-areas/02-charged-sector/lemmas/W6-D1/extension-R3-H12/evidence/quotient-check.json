@@ -1,0 +1,11 @@
+{
+  "quotient_strata": 4,
+  "signs_per_stratum": 4,
+  "sign_states": 4096,
+  "forest_marginal_equalities": 4096,
+  "gauge_equalities": 262144,
+  "transport_pointwise_equalities": 327680,
+  "partition_equalities": 80,
+  "charged_cycle_flip_counterexample": true,
+  "scope": "Exact finite integer factor model on 2x2 planar squares; no physical Wilson samples or Lean verdict."
+}
