@@ -1,0 +1,76 @@
+{
+  "schema": "lemmapilot.lemma-batch.v2",
+  "theory_id": "YM-THEORY-01",
+  "area_id": "02-charged-sector",
+  "question_id": "W6-D1",
+  "lemma_id": "W6-D1.R3.H11",
+  "classification": "public-safe",
+  "parent_paper": {
+    "id": "W6-D1.R3.H11-v0.1",
+    "source": {
+      "path": "manuscript.md",
+      "sha256": "b2fcf8c4fde2dd68912113692e3efcb7408d0e77a515d25f11633d9614b3a52e"
+    },
+    "pdf": {
+      "path": "pdf/manuscript.pdf",
+      "sha256": "05fd80d81659f03990f0266137b00ab18ba125974550085e22d04c92b68dbdde"
+    },
+    "reviewed": true,
+    "review_scope": "Local analytic self-review and rendered PDF layout/metadata inspection only; independent scientific review and kernel verification pending"
+  },
+  "components": [
+    {
+      "id": "W6-D1.R3.H11.R1",
+      "kind": "reduction",
+      "parent_id": "W6-D1.R3.H11",
+      "depends_on": [],
+      "status": "conditional",
+      "statement": "For a fixed reveal graph and an attainable residual t, hidden-supported transport to t exists iff the unrestricted witness parity on every binary graph cycle agrees with one global four-bit seam character. Forest case exact. Finite analytic proof only.",
+      "paper": {
+        "id": "W6-D1.R3.H11.R1-v0.1",
+        "source": {
+          "path": "companion/fixed-cycle-character.md",
+          "sha256": "0d3dab3a38248d28bf267e489522481635dddf5b41b8f0d0348d8c4a2357c0f4"
+        },
+        "pdf": {
+          "path": "pdf/fixed-cycle-character.pdf",
+          "sha256": "944158659457e19c8e644f20b2f958e1ff7daf4b8abc19ad7d5cde2ae9f97037"
+        },
+        "reviewed": true,
+        "review_scope": "Local analytic self-review and rendered PDF layout/metadata inspection only; independent scientific review and kernel verification pending"
+      },
+      "component_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/84",
+      "component_head": "06d2ed53664974956b69fe2f5bad0c6b45d9c8db"
+    },
+    {
+      "id": "W6-D1.R3.H11.R1.H1",
+      "kind": "hypothesis",
+      "parent_id": "W6-D1.R3.H11.R1",
+      "depends_on": [
+        "W6-D1.R3.H11.R1"
+      ],
+      "status": "conditional",
+      "statement": "For a chosen unrestricted minimum residual count d0, d0 <= dR <= d0+6 q_star, with sharp coefficient, graph certificate and matched-value conditional Wilson likelihood bounds. Analytic only; physical history and continuum open.",
+      "paper": {
+        "id": "W6-D1.R3.H11.R1.H1-v0.1",
+        "source": {
+          "path": "companion/restoration-budget.md",
+          "sha256": "237d6589ecf4219b3588b21aa0d4b4a095e6f2f2d0cfff14bb096a7579cadb82"
+        },
+        "pdf": {
+          "path": "pdf/restoration-budget.pdf",
+          "sha256": "efcb9008867439f6175feb6ad8746c471dfa4dc599062a223328a25a7a14bc7f"
+        },
+        "reviewed": true,
+        "review_scope": "Local analytic self-review and rendered PDF layout/metadata inspection only; independent scientific review and kernel verification pending"
+      },
+      "candidate_lean": {
+        "path": "formal/RevealRestore.lean",
+        "sha256": "9fa60923e93b33b5a159e5c7b7eb8494d732c20fa53c9b5526a8de62eff0d4bb"
+      },
+      "kernel_status": "unexecuted",
+      "component_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/85",
+      "component_head": "02eec7485e67be3ab4e64ce3f4e642beccaffb69"
+    }
+  ]
+}

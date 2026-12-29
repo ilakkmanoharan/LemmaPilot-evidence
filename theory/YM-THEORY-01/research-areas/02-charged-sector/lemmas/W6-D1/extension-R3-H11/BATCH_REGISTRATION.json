@@ -1,0 +1,33 @@
+{
+  "schema": "lemmapilot.lemma-batch-registration.v1",
+  "lemma_id": "W6-D1.R3.H11",
+  "classification": "public-safe",
+  "predecessor_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/83",
+  "predecessor_head": "ff00d87dc4a9565c5ebd7cb1160c22f12f78fb02",
+  "components": [
+    {
+      "number": 84,
+      "head": "06d2ed53664974956b69fe2f5bad0c6b45d9c8db",
+      "base": "ff00d87dc4a9565c5ebd7cb1160c22f12f78fb02",
+      "branch": "research/w6-d1.r3.h11.r1",
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/84",
+      "author": "ilakkmanoharan",
+      "state": "open",
+      "draft": false,
+      "files": 7
+    },
+    {
+      "number": 85,
+      "head": "02eec7485e67be3ab4e64ce3f4e642beccaffb69",
+      "base": "06d2ed53664974956b69fe2f5bad0c6b45d9c8db",
+      "branch": "research/w6-d1.r3.h11.r1.h1",
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/85",
+      "author": "ilakkmanoharan",
+      "state": "open",
+      "draft": false,
+      "files": 8
+    }
+  ],
+  "scope": "Finite analytical fixed-reveal graph and conditional Wilson likelihood; scalar Lean candidate unexecuted, actual physical history and continuum open; integrate only via parent after prerequisites.",
+  "registration_scope": "Observed component PR receipts; parent receipt recorded separately after creation."
+}

@@ -1,0 +1,32 @@
+{
+  "counts": {
+    "compatible_cases": 149,
+    "forest_exact": 60,
+    "graph_vs_linear_consistency": 240,
+    "incompatible_cycles": 91,
+    "restoration_bound": 240,
+    "sharp_all_fixed": 9
+  },
+  "scope": "Exact bitset arithmetic on finite synthetic F2 cell complexes; independent linear feasibility comparison, not Gibbs, topology theorem, or Lean verification.",
+  "seed": 20261229,
+  "tori": [
+    [
+      3,
+      3,
+      3,
+      3
+    ],
+    [
+      3,
+      3,
+      3,
+      4
+    ],
+    [
+      3,
+      3,
+      4,
+      4
+    ]
+  ]
+}
