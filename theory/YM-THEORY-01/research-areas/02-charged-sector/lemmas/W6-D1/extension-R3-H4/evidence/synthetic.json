@@ -1,0 +1,40 @@
+{
+  "scope": "synthetic deterministic floating quadrature and exact rational scalar algebra; no lattice ensemble or Lean kernel",
+  "python": "3.12.16",
+  "scipy": "1.17.0",
+  "quadrature_radii": 12,
+  "max_logZ_error": 1.865174681370263e-14,
+  "max_mean_error": 6.328271240363392e-15,
+  "evaluated_triples": 1152,
+  "minimum_KL": 0.0,
+  "max_upper_bound_violation": 0,
+  "max_decomposition_error": 2.842170943040401e-14,
+  "max_log_affinity": 0,
+  "exact_rational_scalar_cases": 7161,
+  "examples": [
+    {
+      "r": 1,
+      "A": 0.2401937238700899,
+      "antipodal_KL": 0.4803874477401798,
+      "angular_KL_cos_0_99": 0.002401937238700901
+    },
+    {
+      "r": 8,
+      "A": 0.8192494103556204,
+      "antipodal_KL": 13.107990565689926,
+      "angular_KL_cos_0_99": 0.06553995282844968
+    },
+    {
+      "r": 32,
+      "A": 0.9535031514532271,
+      "antipodal_KL": 61.02420169300653,
+      "angular_KL_cos_0_99": 0.30512100846503293
+    },
+    {
+      "r": 100,
+      "A": 0.9850378800081565,
+      "antipodal_KL": 197.0075760016313,
+      "angular_KL_cos_0_99": 0.9850378800081565
+    }
+  ]
+}

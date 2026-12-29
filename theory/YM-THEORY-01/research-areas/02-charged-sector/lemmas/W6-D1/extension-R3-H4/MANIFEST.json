@@ -1,0 +1,84 @@
+{
+  "schema": "lemmapilot.lemma-batch.v2",
+  "lemma_id": "W6-D1.R3.H4",
+  "theory_id": "YM-THEORY-01",
+  "area_id": "02-charged-sector",
+  "question_id": "W6-D1",
+  "classification": "public-safe",
+  "parent_paper": {
+    "id": "W6-D1.R3.H4-v0.1",
+    "source": {
+      "path": "manuscript.md",
+      "sha256": "b2b53874dbff27b1df031bacfe696fcafd8aa5e849a8b8b54c4a335b10dcf5b2"
+    },
+    "pdf": {
+      "path": "pdf/manuscript.pdf",
+      "sha256": "dd9b3af77f4fb5e3cb73a32c83ae2d86f422dec34e63cc69db1be283810aa7a9"
+    },
+    "reviewed": true,
+    "review_scope": "visual page inspection only; not independent scientific peer review"
+  },
+  "components": [
+    {
+      "id": "W6-D1.R3.H4.R1",
+      "kind": "reduction",
+      "parent_id": "W6-D1.R3.H4",
+      "status": "conditional",
+      "statement": "For fixed-environment normalized Haar SU(2) Wilson staple conditionals, exact KL decomposes into radial Bregman and directional cost with bounded radial term.",
+      "paper": {
+        "id": "W6-D1.R3.H4.R1-review-v0.1",
+        "source": {
+          "path": "companion/local.md",
+          "sha256": "7910e9e0ed086cc943af1c5a2e6251bfbf4ac8734a33cb1daacc9c2d198e86ef"
+        },
+        "pdf": {
+          "path": "pdf/local.pdf",
+          "sha256": "00e1c53e1ed779758b49147fda91966d2f1dea42d51036fc5c3e98efbdbf8193"
+        },
+        "reviewed": true,
+        "review_scope": "visual page inspection only; not independent scientific peer review"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "W6-D1.R3.H4.R1.H1",
+      "kind": "hypothesis",
+      "parent_id": "W6-D1.R3.H4.R1",
+      "status": "conditional",
+      "statement": "Finite common-history Wilson staple conditionals with a common endpoint pushforward satisfy the initial/residual plus expected radial-angular KL path budget; actual representation and uniform physical budgets remain open.",
+      "paper": {
+        "id": "W6-D1.R3.H4.R1.H1-review-v0.1",
+        "source": {
+          "path": "companion/chain.md",
+          "sha256": "1042010398918d01cd8ca0bb794175bd16d1a9a0c6abde6d3fbf376b012b1e5d"
+        },
+        "pdf": {
+          "path": "pdf/chain.pdf",
+          "sha256": "e3a62545b5e40c9a076b076006c90c1b5f8ba9db0565a247b2193a2c4055315c"
+        },
+        "reviewed": true,
+        "review_scope": "visual page inspection only; not independent scientific peer review"
+      },
+      "depends_on": [
+        "W6-D1.R3.H4.R1"
+      ]
+    }
+  ],
+  "formal_candidates": [
+    {
+      "path": "formal/StapleBudget.lean",
+      "sha256": "2457c29f5daec299115a607d2b7721ef5401d07ebb3e3a69c16cd1d9cde004ab"
+    },
+    {
+      "path": "formal/lean-toolchain",
+      "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+    },
+    {
+      "path": "formal/lakefile.toml",
+      "sha256": "862b4cd08ff16f7478e2f03c4bc67209aa912a55240893315869739a7a84b21d"
+    }
+  ],
+  "kernel_verdict": "unexecuted",
+  "axiom_verdict": "unobserved",
+  "official_receipt": null
+}
