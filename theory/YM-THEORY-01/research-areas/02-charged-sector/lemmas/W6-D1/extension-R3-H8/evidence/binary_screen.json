@@ -1,0 +1,44 @@
+{
+  "scope": "synthetic binary plaquette analogue; floating-point enumeration, not SU(2), experiment, Lean or official checker",
+  "betas": [
+    0,
+    0.005,
+    0.025,
+    0.05
+  ],
+  "plaquettes": [
+    [
+      0,
+      1,
+      2,
+      3
+    ],
+    [
+      3,
+      4,
+      5,
+      6
+    ],
+    [
+      6,
+      7,
+      8,
+      9
+    ]
+  ],
+  "states": 1024,
+  "counts": {
+    "observed": 384,
+    "conditional": 3968,
+    "full": 64,
+    "distance": 384
+  },
+  "max_positive_excess": {
+    "observed": 0.0,
+    "conditional": 0.0,
+    "full": 0.0,
+    "distance": 0.0
+  },
+  "tolerance": 2e-12,
+  "result": "passed"
+}

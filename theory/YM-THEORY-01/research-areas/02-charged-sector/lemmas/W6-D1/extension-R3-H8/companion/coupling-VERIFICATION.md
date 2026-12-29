@@ -1,0 +1,3 @@
+# W6-D1.R3.H8.R1 verification record
+
+Status conditional analytic. Source companion/coupling.md SHA256 fcb9184a0e939462b07a45ba78662986555404dcaab911dbf06ae8be154fdb07; PDF 9de6f0c88e2f03b527eb0cb1e206999cc7d2145e9129ea3a0edad480ce39f74d. Immutable predecessor YangMillsResearch #72 at 3ae2a5672c90cc8e538addfd197ceabd4ca7f84d, H7 coupled reveal. Source commit identified by review-component head and integration registration. Classical TV interpolation, finite heat-bath coupling, nonnegative recurrence. No kernel or axiom audit of these arguments. Binary analogue test is included in the subsequent H1 component, not an SU(2) test. Review and exact formalization remain open.

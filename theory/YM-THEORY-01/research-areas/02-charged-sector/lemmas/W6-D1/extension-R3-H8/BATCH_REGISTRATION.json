@@ -1,0 +1,31 @@
+{
+  "schema": "lemmapilot.lemma-batch-registration.v1",
+  "lemma_id": "W6-D1.R3.H8",
+  "classification": "public-safe",
+  "predecessor_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/72",
+  "predecessor_head": "3ae2a5672c90cc8e538addfd197ceabd4ca7f84d",
+  "components": [
+    {
+      "number": 73,
+      "head": "b48ed789059ad57fc03c34d0db4c975bd922438e",
+      "base": "3ae2a5672c90cc8e538addfd197ceabd4ca7f84d",
+      "branch": "research/w6-d1.r3.h8.r1",
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/73",
+      "author": "ilakkmanoharan",
+      "state": "open",
+      "draft": false
+    },
+    {
+      "number": 74,
+      "head": "1d9e802dd18db7bab6adaec9e3f8b906b50ff324",
+      "base": "b48ed789059ad57fc03c34d0db4c975bd922438e",
+      "branch": "research/w6-d1.r3.h8.r1.h1",
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/74",
+      "author": "ilakkmanoharan",
+      "state": "open",
+      "draft": false
+    }
+  ],
+  "scope": "conditional analytic; no actual kernel or axiom verdict; integrate once via parent, predecessor remains open",
+  "registration_scope": "component PR receipts observed; parent receipt recorded in root catalog after creation"
+}
