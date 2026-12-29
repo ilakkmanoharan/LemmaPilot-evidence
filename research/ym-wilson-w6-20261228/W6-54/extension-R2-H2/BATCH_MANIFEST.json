@@ -1,0 +1,100 @@
+{
+  "schema": "lemmapilot.lemma-batch.v2-extension",
+  "theory_id": "YM-THEORY-01",
+  "area_id": "05-continuum-correlations",
+  "question_id": "positive-finite-energy-spectral-witness",
+  "lemma_id": "W6-54",
+  "classification": "public-safe",
+  "predecessor": {
+    "component": "W6-54.R2",
+    "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/12",
+    "head": "95345eb12a46093c45cc85ef2cec0d73983a1a88",
+    "source_blob": "e7b01c916c2d7a21f598631fe019fc24cfbf983f"
+  },
+  "parent_paper": {
+    "id": "W6-54.R2.H2-INTEGRATION-v0.1",
+    "source": {
+      "path": "manuscript.md",
+      "sha256": "7eb724082a21bb7a37b48418fc3e303f3ec2555562c155a7d5c7ecc4f45e04d9"
+    },
+    "pdf": {
+      "path": "pdf/manuscript.pdf",
+      "sha256": "26fed0a39ca88b7a79af83d38d691af460294dba6cb8dee1f6930cff2024fc97"
+    },
+    "render_review": true,
+    "independent_review": false
+  },
+  "components": [
+    {
+      "id": "W6-54.R2.H2",
+      "kind": "hypothesis",
+      "parent_id": "W6-54.R2",
+      "status": "conditional",
+      "statement": "For 0<La<1, positive self-adjoint contraction P_a, unit F, norm G <= B, energy <= Ma, overlap >= c > 0, q=M/L<c^2, p=||E_[0,La](I-P_a) F||^2 >= (c sqrt(B^2-q)-sqrt(q(B^2-c^2)))^2/B^4; zero guaranteed for q>=c^2; infimum sharp in abstract model.",
+      "paper": {
+        "id": "W6-54.R2.H2-COMPANION-v0.1",
+        "source": {
+          "path": "companion/proof.md",
+          "sha256": "1840ecbbd5f793bceb8dcda3eefa35b2c6b95b3373a67d79850c82f51f39f84a"
+        },
+        "pdf": {
+          "path": "companion/proof.pdf",
+          "sha256": "2b6fee5e757a63090359b4ae94241b1beab4fd909a4f56b8e10e8ec7b81d23f3"
+        },
+        "render_review": true,
+        "independent_review": false
+      },
+      "proof_reuse": "Companion contains analytic derivation; no duplicate proof PR",
+      "lean_source": {
+        "path": "lean/SharpProbe.lean",
+        "sha256": "765645990540a96fc550c4fe678a1d05ad8f2d21fad8273d44e4a9d5dda31e1c"
+      },
+      "verification": {
+        "verdict": "not_run",
+        "statement_match": false,
+        "axiom_policy_pass": null,
+        "scope": "scalar rotation and equality identities only"
+      }
+    }
+  ],
+  "gate": "Manual dependency and exact file hash gates for reused predecessor; not kernel verification",
+  "files": [
+    {
+      "path": "OPEN_PROBLEMS.md",
+      "sha256": "e207fbda9b806c7805ee966eb8d8079fdcca0790c1eee7afd004d54b9afff7d7"
+    },
+    {
+      "path": "README.md",
+      "sha256": "b7cceb4b37fcb847ec6cc6afd4b9aea24ae5ecc428c12d4c6aa909a5c7e7b2fa"
+    },
+    {
+      "path": "companion/proof.md",
+      "sha256": "1840ecbbd5f793bceb8dcda3eefa35b2c6b95b3373a67d79850c82f51f39f84a"
+    },
+    {
+      "path": "companion/proof.pdf",
+      "sha256": "2b6fee5e757a63090359b4ae94241b1beab4fd909a4f56b8e10e8ec7b81d23f3"
+    },
+    {
+      "path": "evidence/CHECKER_STATUS.md",
+      "sha256": "ed5c052cfae80b01ef66b300a10926485795ddf1551b4afc8863995373a4bbab"
+    },
+    {
+      "path": "lean/SharpProbe.lean",
+      "sha256": "765645990540a96fc550c4fe678a1d05ad8f2d21fad8273d44e4a9d5dda31e1c"
+    },
+    {
+      "path": "manuscript.md",
+      "sha256": "7eb724082a21bb7a37b48418fc3e303f3ec2555562c155a7d5c7ecc4f45e04d9"
+    },
+    {
+      "path": "pdf/manuscript.pdf",
+      "sha256": "26fed0a39ca88b7a79af83d38d691af460294dba6cb8dee1f6930cff2024fc97"
+    },
+    {
+      "path": "tests/test_sharp_probe.py",
+      "sha256": "edc50583f28d930051ed563ee3934faa81d9b8a084d732a5225d3912c2397edc"
+    }
+  ],
+  "official_receipt": null
+}
