@@ -1,0 +1,6 @@
+{
+  "radius_cases": 15,
+  "ordered_pairs": 225,
+  "max_observed_cost_to_bound_ratio": 0.3994924102803136,
+  "scope": "synthetic 1D quadrature, no empirical Wilson data or kernel proof"
+}

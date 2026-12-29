@@ -1,0 +1,16 @@
+{
+  "schema": "lemmapilot.lemma-batch.registration.v2",
+  "lemma_id": "W6-D1.R3.H6",
+  "component_prs": [
+    {
+      "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/65",
+      "head": "67c15e46057da37a3fd74ca29a0b49b9922a606d"
+    },
+    {
+      "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/67",
+      "head": "f114c774959039ce62eaa2200a02174174af5c96"
+    }
+  ],
+  "previous_packet_head": "d81be61a998669d2a17f6edf57ac0ec9711d0cc3",
+  "scope": "conditional analytic; scalar Lean candidates unexecuted; no official receipt"
+}

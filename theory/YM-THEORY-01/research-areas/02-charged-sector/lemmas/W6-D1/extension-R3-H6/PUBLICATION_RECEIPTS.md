@@ -1,0 +1,2 @@
+# Receipt register
+One canonical parent manuscript plus modular analytic companion; no independent scholarly review or novelty verdict. Owner repository archive/PR receipts recorded only when actually created; no official LeftToSolve registered target shown, no accepted checker evidence for this exact statement. SciLayer, Zenodo, alphaXiv and formal-math venues pending eligibility, deduplication and actual submission receipt. No DOI, upstream acceptance, or indexing claimed. Do not submit open physical hypotheses as solved. No cost-bearing route authorized.
