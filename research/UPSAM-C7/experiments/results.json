@@ -1,0 +1,13 @@
+{
+  "kind": "exact synthetic rational complex checks; not empirical data",
+  "counts": {
+    "trace": 1056,
+    "no_signalling": 1056,
+    "composition": 11616,
+    "hermiticity": 1056,
+    "kraus_equivalence": 1056,
+    "port_probability": 33
+  },
+  "total": 15873,
+  "result": "pass"
+}
