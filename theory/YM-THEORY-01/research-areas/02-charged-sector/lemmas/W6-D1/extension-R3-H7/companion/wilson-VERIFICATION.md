@@ -1,0 +1,3 @@
+# W6-D1.R3.H7.R2.H1
+
+Exact statement, assumptions and analytic proof in wilson.md (SHA256 c58b79f5b50932c7f29fd49758118d78af5dd380f352e40584cc42ac02ea53b7). Formal candidate WilsonReveal.endpoint_cost_le in formal/RevealBudget.lean SHA256 650d509e0724bddf350000517cd104782fab96e9a3e8a63895894bd5ab996957; scalar order bookkeeping only, no kernel or axiom verdict. Pinned Lean/Mathlib, reproduction and actual synthetic categorical evidence in evidence/CHECKER_STATUS.md and evidence/synthetic.json. No real Wilson data or official receipt. Independent scientific review pending. Component commits recorded in integration registration; no verified full hypothesis claim.

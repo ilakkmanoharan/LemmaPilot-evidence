@@ -1,0 +1,11 @@
+{
+  "identical_Ising_diagonal_cost": 0.0,
+  "identical_Ising_product_coupling_cost": 1.2394923074831676,
+  "max_mixture_error": 3.3306690738754696e-16,
+  "max_positive_inequality_violation": 0.0,
+  "min_total_slack": 0.008802539651024288,
+  "prefix_cases": 1860,
+  "random_positive_tables": 180,
+  "scope": "synthetic finite categorical analog only; not SU(2) Wilson field data",
+  "seed": 20261229
+}

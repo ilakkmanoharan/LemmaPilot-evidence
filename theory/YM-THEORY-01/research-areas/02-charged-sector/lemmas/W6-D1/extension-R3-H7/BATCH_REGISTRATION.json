@@ -1,0 +1,45 @@
+{
+  "schema": "lemmapilot.lemma-batch.registration.v2",
+  "lemma_id": "W6-D1.R3.H7",
+  "predecessor_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/66",
+  "predecessor_head": "a313ac7b7446760cc87985be64a12f8e42257f5f",
+  "component_prs": [
+    {
+      "key": "r1",
+      "n": 68,
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/68",
+      "head": "eb926cd749e153e6768f519cb4d1216c50666050",
+      "branch": "research/w6-d1.r3.h7.r1",
+      "base": "a313ac7b7446760cc87985be64a12f8e42257f5f",
+      "baseRef": "batch/w6-d1.r3.h6-relative-radius"
+    },
+    {
+      "key": "r1.h1",
+      "n": 69,
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/69",
+      "head": "f97fafc94947158f4ff1b81be76826a6426a4311",
+      "branch": "research/w6-d1.r3.h7.r1.h1",
+      "base": "eb926cd749e153e6768f519cb4d1216c50666050",
+      "baseRef": "research/w6-d1.r3.h7.r1"
+    },
+    {
+      "key": "r2",
+      "n": 70,
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/70",
+      "head": "921ff34ca771276118340c845ef7a35b60b2e328",
+      "branch": "research/w6-d1.r3.h7.r2",
+      "base": "f97fafc94947158f4ff1b81be76826a6426a4311",
+      "baseRef": "research/w6-d1.r3.h7.r1.h1"
+    },
+    {
+      "key": "r2.h1",
+      "n": 71,
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/71",
+      "head": "d6a1b234a2c5175505fd2582f11468c929805f8e",
+      "branch": "research/w6-d1.r3.h7.r2.h1",
+      "base": "921ff34ca771276118340c845ef7a35b60b2e328",
+      "baseRef": "research/w6-d1.r3.h7.r2"
+    }
+  ],
+  "status": "analytic conditional partial batch, full kernel proofs open; no official receipt; preserve stack, review-only components"
+}
