@@ -1,0 +1,121 @@
+{
+  "schema": "synthetic-exact-f2-v1",
+  "scope": "Finite bitset ranks and sampled edge-sign transports; no SU(2) Gibbs simulation, no kernel proof.",
+  "instances": [
+    {
+      "lengths": [
+        3,
+        4
+      ],
+      "cell_counts": [
+        12,
+        24,
+        12
+      ],
+      "ranks": [
+        11,
+        11
+      ],
+      "h2": 1,
+      "flux_patterns": 2,
+      "sampled_center_transports": 16,
+      "plane_count": 1,
+      "minimum_sheet_weights": [
+        1
+      ]
+    },
+    {
+      "lengths": [
+        3,
+        3,
+        3
+      ],
+      "cell_counts": [
+        27,
+        81,
+        81,
+        27
+      ],
+      "ranks": [
+        26,
+        52,
+        26
+      ],
+      "h2": 3,
+      "flux_patterns": 8,
+      "sampled_center_transports": 64,
+      "plane_count": 9,
+      "minimum_sheet_weights": [
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "lengths": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "cell_counts": [
+        81,
+        324,
+        486,
+        324,
+        81
+      ],
+      "ranks": [
+        80,
+        240,
+        240,
+        80
+      ],
+      "h2": 6,
+      "flux_patterns": 64,
+      "sampled_center_transports": 512,
+      "plane_count": 54,
+      "minimum_sheet_weights": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "lengths": [
+        3,
+        3,
+        4,
+        3
+      ],
+      "cell_counts": [
+        108,
+        432,
+        648,
+        432,
+        108
+      ],
+      "ranks": [
+        107,
+        321,
+        321,
+        107
+      ],
+      "h2": 6,
+      "flux_patterns": 64,
+      "sampled_center_transports": 512,
+      "plane_count": 63,
+      "minimum_sheet_weights": [
+        12,
+        9,
+        12,
+        9,
+        12,
+        9
+      ]
+    }
+  ]
+}
