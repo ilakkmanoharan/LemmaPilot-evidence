@@ -1,0 +1,3 @@
+# W6-D1.R3.H7 — coupled hidden-complement disintegration
+
+A finite-volume analytic step toward actual Wilson conditional likelihood budgets. The full complement conditioned one-link law is not a prefix law; use exact conditional mixtures and compare paired hidden environments. See manuscript and two independently inspectable components. Analytic result only; full Lean probability proof, physical common endpoint identification and uniform coupling budgets remain open. See HYPOTHESES, VERIFICATION_MATRIX, evidence, and venue status. No mass-gap, novelty, checker acceptance or official delivery claim.

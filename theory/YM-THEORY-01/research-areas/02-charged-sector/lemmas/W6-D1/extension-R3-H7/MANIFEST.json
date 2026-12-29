@@ -1,0 +1,142 @@
+{
+  "schema": "lemmapilot.lemma-batch.v2",
+  "theory_id": "YM-THEORY-01",
+  "area_id": "02-charged-sector",
+  "question_id": "W6-D1",
+  "lemma_id": "W6-D1.R3.H7",
+  "classification": "public-safe",
+  "parent_paper": {
+    "id": "W6-D1.R3.H7-v0.1",
+    "source": {
+      "path": "manuscript.md",
+      "sha256": "e0c5ab96b932e3f74f26042e837a7c36481c4dd20a01059b78bb0f79e4dde7a4"
+    },
+    "pdf": {
+      "path": "pdf/manuscript.pdf",
+      "sha256": "5d875ab8a3e6f2e3ea9786a0a114a056c427d204af0c586064c38c80ff7e4d86"
+    },
+    "reviewed": true,
+    "review_scope": "visual PDF layout only; scientific review unrecorded"
+  },
+  "components": [
+    {
+      "id": "W6-D1.R3.H7.R1",
+      "canonical_hypothesis_id": "W6-D1.R3.H7.R1.H1",
+      "kind": "reduction",
+      "parent_id": "W6-D1.R3.H7",
+      "depends_on": [],
+      "status": "conditional",
+      "statement": "Exact conditional product disintegration and coupling prerequisite: compare two full-rest kernels under a common paired-complement coupling at a shared prefix.",
+      "paper": {
+        "id": "W6-D1.R3.H7.R1-v0.1",
+        "source": {
+          "path": "companion/reduction-prefix.md",
+          "sha256": "bc4dfb91aa6bdf1d4d7c82b96adc032d9ea1d3a9632f1719295c9c587601f1c1"
+        },
+        "pdf": {
+          "path": "pdf/reduction-prefix.pdf",
+          "sha256": "35e262473ee88580a97754fb6e2d5472a4a262e4362ecb96f701c66e7bac9018"
+        },
+        "reviewed": true,
+        "review_scope": "visual PDF layout only; scientific review unrecorded"
+      },
+      "component_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/68",
+      "component_head": "eb926cd749e153e6768f519cb4d1216c50666050"
+    },
+    {
+      "id": "W6-D1.R3.H7.R1.H1",
+      "canonical_hypothesis_id": "W6-D1.R3.H7.R1.H1",
+      "kind": "hypothesis",
+      "parent_id": "W6-D1.R3.H7.R1",
+      "depends_on": [
+        "W6-D1.R3.H7.R1"
+      ],
+      "status": "conditional",
+      "statement": "Exact prefix conditional comparison from coupled distinct hidden-complement distributions; analytic proof under positivity/compactness; full Lean formalization open.",
+      "paper": {
+        "id": "W6-D1.R3.H7.R1.H1-review-v0.1",
+        "source": {
+          "path": "companion/mixture.md",
+          "sha256": "964db8550e569b8c8a6b3d5e66e06e46d36a3b0bf04bd17924bcb9bf218f9ae6"
+        },
+        "pdf": {
+          "path": "pdf/mixture.pdf",
+          "sha256": "abba0c691508df7d46720a6b53579a2f89ac14d6b57fce193b4ceee58d272a39"
+        },
+        "reviewed": true,
+        "review_scope": "visual PDF layout only; scientific review unrecorded"
+      },
+      "component_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/69",
+      "component_head": "f97fafc94947158f4ff1b81be76826a6426a4311"
+    },
+    {
+      "id": "W6-D1.R3.H7.R2",
+      "canonical_hypothesis_id": "W6-D1.R3.H7.R2.H1",
+      "kind": "reduction",
+      "parent_id": "W6-D1.R3.H7",
+      "depends_on": [
+        "W6-D1.R3.H7.R1.H1"
+      ],
+      "status": "conditional",
+      "statement": "Shared finite signed independent-link SU(2) Gibbs specification gives normalized linear full-complement staple conditionals; common endpoint map required.",
+      "paper": {
+        "id": "W6-D1.R3.H7.R2-v0.1",
+        "source": {
+          "path": "companion/reduction-staple.md",
+          "sha256": "9ef6eef58bca10b0b54516b25be3be12081541a4b9419679e96af2ba5d84c49b"
+        },
+        "pdf": {
+          "path": "pdf/reduction-staple.pdf",
+          "sha256": "e637d19111fde81c0955febb41e57f5a06b2509a44ee7ca5447d6b6075280169"
+        },
+        "reviewed": true,
+        "review_scope": "visual PDF layout only; scientific review unrecorded"
+      },
+      "component_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/70",
+      "component_head": "921ff34ca771276118340c845ef7a35b60b2e328"
+    },
+    {
+      "id": "W6-D1.R3.H7.R2.H1",
+      "canonical_hypothesis_id": "W6-D1.R3.H7.R2.H1",
+      "kind": "hypothesis",
+      "parent_id": "W6-D1.R3.H7.R2",
+      "depends_on": [
+        "W6-D1.R3.H7.R2",
+        "W6-D1.R3.H7.R1.H1"
+      ],
+      "status": "conditional",
+      "statement": "For finite shared link SU(2) signed Wilson Gibbs laws, local staple-KL coupling bound for full field and any common endpoint; physical endpoint representation and uniform budgets open.",
+      "paper": {
+        "id": "W6-D1.R3.H7.R2.H1-review-v0.1",
+        "source": {
+          "path": "companion/wilson.md",
+          "sha256": "c58b79f5b50932c7f29fd49758118d78af5dd380f352e40584cc42ac02ea53b7"
+        },
+        "pdf": {
+          "path": "pdf/wilson.pdf",
+          "sha256": "daadea1596e1e50c6f1ab86c06e67db2cb4e3f090804d82727896a4a61d2e02e"
+        },
+        "reviewed": true,
+        "review_scope": "visual PDF layout only; scientific review unrecorded"
+      },
+      "component_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/71",
+      "component_head": "d6a1b234a2c5175505fd2582f11468c929805f8e"
+    }
+  ],
+  "hypotheses": {
+    "R1.H1": "analytic under stated assumptions",
+    "R2.H1": "conditional analytic",
+    "R3.H1": "open",
+    "R3.H2": "open",
+    "R3.H3": "open"
+  },
+  "formal_candidates": [
+    {
+      "path": "formal/RevealBudget.lean",
+      "sha256": "650d509e0724bddf350000517cd104782fab96e9a3e8a63895894bd5ab996957"
+    }
+  ],
+  "kernel_verdict": "unexecuted",
+  "axiom_verdict": "unobserved",
+  "official_receipt": null
+}
