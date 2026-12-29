@@ -1,0 +1,16 @@
+{
+  "integer_moment_candidates": 184819,
+  "compatible_candidates": 2957,
+  "independently_enumerated_histograms": 3002,
+  "symmetric_rational_cases": 5150,
+  "mass_range": [
+    1,
+    6
+  ],
+  "symmetric_denominator_range": [
+    1,
+    100
+  ],
+  "status": "passed",
+  "scope": "synthetic arithmetic only"
+}
