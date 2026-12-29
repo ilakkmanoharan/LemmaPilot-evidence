@@ -1,0 +1,101 @@
+{
+  "id": "W6-D1.R3.H5",
+  "canonical_repository": "ilakkmanoharan/YangMillsResearch",
+  "canonical_ref": "63841374e4057fa6c78a8fc4c8ff6027b8525adf",
+  "canonical_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/64",
+  "files": [
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/MANIFEST.json",
+      "blob_sha": "fa61ab38b2083a1c9345e982f156e7bca6ef687f"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/manuscript.md",
+      "blob_sha": "53e7300229299a03c6968ebfcf89b7bcb62c0f6e"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/PUBLICATION_RECEIPTS.md",
+      "blob_sha": "04104a86f7e71305cfca9586548e34fd1881f8f6"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/VERIFICATION_MATRIX.md",
+      "blob_sha": "af1295d8168ed2f992912f96e94bd5fafe1761c7"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/README.md",
+      "blob_sha": "cb563b75e249f570fd4b862780394310354bbda8"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/SHA256SUMS",
+      "blob_sha": "dcb5e454145115a6c261ba009a8fd5479204b28b"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/HYPOTHESES.md",
+      "blob_sha": "e96f1e3c828a8b357dc588a297811a55565d3869"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/formal/lean-toolchain",
+      "blob_sha": "7aca1d8a939cc24c413eddd793671cdce7070b74"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/formal/lakefile.toml",
+      "blob_sha": "f600f5b2bba6d5c481dbb99cd460c2d7c4663093"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/formal/CurvatureBudget.lean",
+      "blob_sha": "7df1a19e7aa5efdc84f08ced158069e31d38e125"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/pdf/reduction-staple.pdf",
+      "blob_sha": "558169a27c4ff26811206f2f805d81063e13507d"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/pdf/reduction-local.pdf",
+      "blob_sha": "b1a396848e1b94ee2d17799b47efdcd623da165e"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/pdf/manuscript.pdf",
+      "blob_sha": "2c7622fc1d8b1ae56d73f418a8499a9a4a0452f9"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/pdf/history.pdf",
+      "blob_sha": "a38caac318acbb1214ed9fce1c723ae2b1c91d9d"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/pdf/curvature.pdf",
+      "blob_sha": "fa50c2e3d50d85672ad829b85f085899f39df614"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/experiments/curvature.py",
+      "blob_sha": "b6fe57f22d99970ef23fb0454d139223a3e9ef60"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/evidence/CHECKER_STATUS.md",
+      "blob_sha": "ec9073743add290e2aa2087d85cdddd8e2f6140e"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/evidence/synthetic.json",
+      "blob_sha": "cebb82114c84577662fa622aa47f8dda12bbb923"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/tests/test_curvature.py",
+      "blob_sha": "62841909e7f349fde4c160aa1d6ba9da13f15655"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/companion/curvature.md",
+      "blob_sha": "efa32b6b415b35d84c24bc41d9e3daa0d1b1dc68"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/companion/reduction-staple.md",
+      "blob_sha": "94314c4ed65cc298f97fa8892caa078d5325a871"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/companion/history.md",
+      "blob_sha": "e6e8297d1d1ffdbcaeee42abb274aac61fd0c8b0"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/companion/reduction-local.md",
+      "blob_sha": "9b60e12d5c3a540f32db55296014319733a6b898"
+    }
+  ],
+  "status": "public-safe archive: scoped analytic claims, unexecuted Lean candidates; no new proof or external venue receipt"
+}

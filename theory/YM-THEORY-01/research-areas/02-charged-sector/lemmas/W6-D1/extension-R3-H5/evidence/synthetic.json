@@ -1,0 +1,21 @@
+{
+  "scope": "synthetic numeric sanity checks, not a formal proof or gauge-ensemble observation",
+  "seed": 20261229,
+  "radial_grid_count": 512,
+  "r_min": 0.001,
+  "r_max": 1000.0,
+  "q_strictly_decreasing_on_grid": true,
+  "min_radial_variance": 1.4992488726909767e-06,
+  "max_radial_variance": 0.2499999687500023,
+  "staple_cases": 2048,
+  "product_telescoping_checks": 12288,
+  "good_cases_c_equal_1": 1957,
+  "bad_cases_c_equal_1": 91,
+  "max_kl_minus_envelope": -1.1913921062769408e-12,
+  "max_kl_to_envelope": 0.9999966986586049,
+  "max_product_difference_minus_telescope": -1.881493711299552e-05,
+  "antipodal_cases": 4,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0"
+}

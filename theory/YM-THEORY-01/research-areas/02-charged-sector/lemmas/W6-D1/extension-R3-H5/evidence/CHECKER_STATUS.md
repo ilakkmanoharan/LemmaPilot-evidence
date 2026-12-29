@@ -1,0 +1,7 @@
+# Exact execution scope
+
+Date: 2026-12-29. Six deterministic Python tests passed. The 512-point scaled-Bessel curvature grid, 2,048 synthetic staple configurations (12,288 quaternion product telescoping cases), 1,957 good-radius cases, 91 bad-radius cases and four antipodal cases passed the numerical bound checks. See synthetic.json for observed metrics and software versions. These are synthetic finite-dimensional sanity tests, not Wilson gauge ensemble data, a kernel proof or physical validation.
+
+Lean: no trusted included compiler or Mathlib checkout is available in this run. No dispatch (zero paid compute), no actual Lean or axiom verdict. Candidate pinned Lean 4.19.0 and Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b. Intended command from formal/ after permitted setup: `lake update` then `lake exe cache get` and `lake env lean CurvatureBudget.lean`; read all three print-axioms outputs and verify no sorryAx/unapproved axioms. No attempt was made to fetch dependencies or use a paid runner. Candidates only encode scalar inequalities; they do not prove either full scientific hypothesis. Exact source SHA256 is recorded in MANIFEST and VERIFICATION_MATRIX. Reconcile immutable source/packet commit after push.
+
+Physical path law and uniform low-staple probabilities, perturbation budget, initial/residual gauge control, W6-E1 contraction, and continuum existence/mass gap remain OPEN. No exact registered official target or delivery receipt.
