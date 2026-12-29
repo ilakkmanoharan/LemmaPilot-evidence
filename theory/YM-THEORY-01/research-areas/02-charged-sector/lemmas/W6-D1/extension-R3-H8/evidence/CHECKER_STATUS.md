@@ -1,0 +1,5 @@
+# Checker record, 2026-12-29
+
+Exact candidate formal/ScreenBudget.lean SHA256 2c845a4e3c2b68c89c0bc2e82c8bc019b2eaac97c433b7b368cea98c1d8a58bf. Pinned lean-toolchain v4.19.0, Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b. No installed lean or lake discovered in the authorized execution environment; no official check or hosted dispatch. No observed kernel or axiom verdict; source prints axioms on execution. No sorry/admit markers in file. Reproduce in this directory under trusted existing included compute: lake update; lake exe cache get; lake env lean formal/ScreenBudget.lean. Do not substitute helper verdict for H1.
+
+Executed python experiments/binary_screen.py; 4800 assertions (384 observed, 3968 conditional, 64 full, 384 distance) on binary analogue; evidence JSON exact SHA256 f553e73fb557b0dfe2a1bbed1c1eabf7df5da5d7aadf64a60e457513ad5270b0. No positive excess beyond selected tolerance. Not a Wilson numerical experiment. Renderer python render.py produces three readable PDFs, reviewed for layout; independent scientific review unrecorded.

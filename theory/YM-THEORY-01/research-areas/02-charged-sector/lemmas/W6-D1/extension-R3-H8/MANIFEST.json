@@ -1,0 +1,71 @@
+{
+  "schema": "lemmapilot.lemma-batch.v2",
+  "theory_id": "YM-THEORY-01",
+  "area_id": "02-charged-sector",
+  "question_id": "W6-D1",
+  "lemma_id": "W6-D1.R3.H8",
+  "classification": "public-safe",
+  "parent_paper": {
+    "id": "W6-D1.R3.H8-v0.1",
+    "source": {
+      "path": "manuscript.md",
+      "sha256": "7e9e306240b0983192477b22cdd38cf2a237b12851f6b43a1e43b7217227ee16"
+    },
+    "pdf": {
+      "path": "pdf/manuscript.pdf",
+      "sha256": "b8202e7f4aa985c383b71a6e941b304397b01b6cedecea426b17044846fcbaa7"
+    },
+    "reviewed": true,
+    "review_scope": "visual PDF layout and analytic scope only; independent scientific review unrecorded"
+  },
+  "components": [
+    {
+      "id": "W6-D1.R3.H8.R1",
+      "kind": "reduction",
+      "parent_id": "W6-D1.R3.H8",
+      "depends_on": [],
+      "status": "conditional",
+      "statement": "Common-prefix finite signed Wilson heat-bath coupling with both exact suffix marginals and mismatch envelope p(t) <= d_S + R^t 1, for 0 <= beta < 1/18.",
+      "paper": {
+        "id": "W6-D1.R3.H8.R1-v0.1",
+        "source": {
+          "path": "companion/coupling.md",
+          "sha256": "fcb9184a0e939462b07a45ba78662986555404dcaab911dbf06ae8be154fdb07"
+        },
+        "pdf": {
+          "path": "pdf/coupling.pdf",
+          "sha256": "9de6f0c88e2f03b527eb0cb1e206999cc7d2145e9129ea3a0edad480ce39f74d"
+        },
+        "reviewed": true,
+        "review_scope": "visual PDF layout and analytic scope only; independent scientific review unrecorded"
+      },
+      "component_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/73",
+      "component_head": "b48ed789059ad57fc03c34d0db4c975bd922438e"
+    },
+    {
+      "id": "W6-D1.R3.H8.R1.H1",
+      "kind": "hypothesis",
+      "parent_id": "W6-D1.R3.H8.R1",
+      "depends_on": [
+        "W6-D1.R3.H8.R1"
+      ],
+      "status": "conditional",
+      "statement": "For finite nondegenerate signed SU(2) fields with shared boundary at 0 <= beta < 1/18, D(P_A||Q_A) <= 12 beta sum_A d_i; full and distance bounds as in parent.",
+      "paper": {
+        "id": "W6-D1.R3.H8.R1.H1-v0.1",
+        "source": {
+          "path": "companion/entropy.md",
+          "sha256": "6b1e93c17cd40b604496e9a4b9acfffcebe65ce967274aa71f023ad37b5ab194"
+        },
+        "pdf": {
+          "path": "pdf/entropy.pdf",
+          "sha256": "492d2f89f252862ad9f2943ef6fc9d1c559f697735b586b12480e8d4e811d4da"
+        },
+        "reviewed": true,
+        "review_scope": "visual PDF layout and analytic scope only; independent scientific review unrecorded"
+      },
+      "component_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/74",
+      "component_head": "1d9e802dd18db7bab6adaec9e3f8b906b50ff324"
+    }
+  ]
+}

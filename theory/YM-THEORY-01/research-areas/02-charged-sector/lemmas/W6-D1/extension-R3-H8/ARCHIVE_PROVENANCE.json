@@ -1,0 +1,115 @@
+{
+  "schema": "lemmapilot.archive-provenance.v1",
+  "canonical_repository": "ilakkmanoharan/YangMillsResearch",
+  "canonical_packet_commit": "d1344843554f2af70da893e43e2d9a75b833382f",
+  "canonical_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/75",
+  "classification": "public-safe",
+  "scope": "Exact 21-file conditional analytic packet, no Lean/axiom result or official delivery. Prior predecessor open; archive only.",
+  "files": [
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/HYPOTHESES.md",
+      "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/HYPOTHESES.md",
+      "blob_sha": "c6dd3f2edf5a3146ca216d11d019ed6d46167db3"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/PUBLICATION_RECEIPTS.md",
+      "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/PUBLICATION_RECEIPTS.md",
+      "blob_sha": "d2bc84b7b67af0d6ee23cefad267127bf38a12b2"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/VERIFICATION_MATRIX.md",
+      "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/VERIFICATION_MATRIX.md",
+      "blob_sha": "fdcb3e2687562f6622d7b64f6fb7cfb7b292a3c3"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/companion/coupling-VERIFICATION.md",
+      "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/companion/coupling-VERIFICATION.md",
+      "blob_sha": "16ab5e225129618ee58b9cbf98cdebdf431ed7c7"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/companion/coupling.md",
+      "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/companion/coupling.md",
+      "blob_sha": "772411f54d516052c221f814baf03e138db193c4"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/companion/entropy-VERIFICATION.md",
+      "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/companion/entropy-VERIFICATION.md",
+      "blob_sha": "d3dde0729d9ff56e12658417499be2797518c7ea"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/companion/entropy.md",
+      "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/companion/entropy.md",
+      "blob_sha": "63c3c3935fc56227a0d66b2afd2af6c8b57ea122"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/evidence/CHECKER_STATUS.md",
+      "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/evidence/CHECKER_STATUS.md",
+      "blob_sha": "409b133d4d016a9d4f08006883e7b1e5eb68d1a3"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/evidence/binary_screen.json",
+      "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/evidence/binary_screen.json",
+      "blob_sha": "95a55068b905fde5d445a2c7651db34cf2c09f7e"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/experiments/binary_screen.py",
+      "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/experiments/binary_screen.py",
+      "blob_sha": "7dcda9ff50e94da5e1736e0c36c1c3b648aef5a9"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/formal/ScreenBudget.lean",
+      "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/formal/ScreenBudget.lean",
+      "blob_sha": "9864619f82cb1b4d078e2eda7e08944b25e66ca0"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/lakefile.toml",
+      "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/lakefile.toml",
+      "blob_sha": "b78e82d6cadc53cf890aa36eccd28a5e23462c31"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/lean-toolchain",
+      "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/lean-toolchain",
+      "blob_sha": "7aca1d8a939cc24c413eddd793671cdce7070b74"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/manuscript.md",
+      "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/manuscript.md",
+      "blob_sha": "5e9b64cb1175977416f82bbd0dffd9c488940f9d"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/pdf/coupling.pdf",
+      "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/pdf/coupling.pdf",
+      "blob_sha": "44e5c9d56b05420be45a57e7220dee5be032b2c5"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/pdf/entropy.pdf",
+      "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/pdf/entropy.pdf",
+      "blob_sha": "820b23f162a19ccbed2a1d3bdcc6466a7827d8dc"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/pdf/manuscript.pdf",
+      "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/pdf/manuscript.pdf",
+      "blob_sha": "a4da30d597224caeb04e0c18e8748a8306ca5b77"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/render.py",
+      "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/render.py",
+      "blob_sha": "b711d28ef95b2ac2d74f5afebe3fa81bfafb4987"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/MANIFEST.json",
+      "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/MANIFEST.json",
+      "blob_sha": "69559addd1d2e236cfec21979edd92e183ab6d1b"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/BATCH_REGISTRATION.json",
+      "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/BATCH_REGISTRATION.json",
+      "blob_sha": "9563a5f15f4b06f53855103facd4e7f7f2f4131d"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/SHA256SUMS",
+      "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H8/SHA256SUMS",
+      "blob_sha": "d8c3a72efd6c4ddd288b17787e40a0b78e7d6bb7"
+    }
+  ]
+}
