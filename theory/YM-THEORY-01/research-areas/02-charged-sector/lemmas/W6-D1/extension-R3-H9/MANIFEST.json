@@ -40,7 +40,7 @@
         "review_scope": "rendered PDF layout and analytic self-review; no independent scientific or formal approval"
       },
       "component_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/77",
-      "component_head": "a51fc6a3d014c998620950816dfcbb9ebd4c1c2b"
+      "component_head": "cffc314a27b885bff079ad57a1f2d5e68c3ecc34"
     },
     {
       "id": "W6-D1.R3.H9.R1.H1",
@@ -65,7 +65,8 @@
         "review_scope": "rendered PDF layout and analytic self-review; no independent scientific or formal approval"
       },
       "component_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/78",
-      "component_head": "e1bb54d7424f5f9406e9853fa6494d7863d11ea2"
+      "component_head": "d7d243934e4d040940e0289055b34454f4d8346a"
     }
-  ]
+  ],
+  "revision_note": "Same scientific manuscript and PDFs, now R1 evidence replay is self-contained; previous component receipt preserved in BATCH_REGISTRATION.json."
 }

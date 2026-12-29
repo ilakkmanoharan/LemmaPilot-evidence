@@ -40,7 +40,8 @@
         "review_scope": "PDF layout and analytic self-review only; independent science and exact kernel verification pending"
       },
       "component_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/81",
-      "component_head": "f1916ce863afc171f19cd704d82a0fc442651989"
+      "component_head": "bcabcbd19971ac34261684f3169405d8a205bc1c",
+      "previous_component_head": "f1916ce863afc171f19cd704d82a0fc442651989"
     },
     {
       "id": "W6-D1.R3.H10.R1.H1",
@@ -70,7 +71,8 @@
       },
       "kernel_status": "unexecuted",
       "component_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/82",
-      "component_head": "b633a8e577a1a094c5c402f59ef4827ed61a7bfd"
+      "component_head": "28eb9c0dcd31e665133999939175934053760b2a",
+      "previous_component_head": "b633a8e577a1a094c5c402f59ef4827ed61a7bfd"
     }
   ]
 }

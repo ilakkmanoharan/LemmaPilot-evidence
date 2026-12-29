@@ -1,7 +1,7 @@
 {
   "schema": "lemmapilot.archive-provenance.v1",
   "canonical_repository": "ilakkmanoharan/YangMillsResearch",
-  "canonical_commit": "a3464ecc237d3406afec5b88f86a38f1058b045f",
+  "canonical_commit": "4a2ecdb9b22264d332ec74e4b771daa3f99244cb",
   "canonical_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/83",
   "classification": "public-safe",
   "scope": "Staged analytic finite-volume research; exact source bytes only, not kernel verification or official submission.",
@@ -21,8 +21,8 @@
     {
       "destination_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H10/MANIFEST.json",
       "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H10/MANIFEST.json",
-      "source_blob_sha": "a045e8b4f5db13fba82178b5220d5252cd9cc349",
-      "sha256": "744b34dc4c29885a607ee79c1b0d3dd418141b689fb3203fe6e9cd97e48c2b65"
+      "source_blob_sha": "fd104d728cc6166b75f5bd67cb9741fc93a4c29f",
+      "sha256": "d204572c16b751e2ea636817bbb1123a77e26accdff63980f527eeb05346b75e"
     },
     {
       "destination_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H10/R1-SHA256SUMS",
@@ -135,14 +135,15 @@
     {
       "destination_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H10/BATCH_REGISTRATION.json",
       "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H10/BATCH_REGISTRATION.json",
-      "source_blob_sha": "376bc440e7e464be85965091e7fb52cda9e6f633",
-      "sha256": "9502706c9e36b28fae01c9711f9aec083099b65dafb9bf567f0703e4d275363a"
+      "source_blob_sha": "83118359b8c5609d8ace9804ab114115fe913f99",
+      "sha256": "2284fd50334179db8546def8ffd31132cb614a3219886dceed29ba38c170df14"
     },
     {
       "destination_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H10/SHA256SUMS",
       "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H10/SHA256SUMS",
-      "source_blob_sha": "e9108a9f39f81c7c70362a76d849a322b4bb37fc",
-      "sha256": "4c75817c57ced4be061921bfaec97afccb8550d25eb73103a8e5d4ecaf6efc93"
+      "source_blob_sha": "0ad013f78179451417fd75ae1df5ed9f29491791",
+      "sha256": "d1ac98403e6133a59aea0bd662160f42b31d6c550b53ad7cd905a2ec58487ea9"
     }
-  ]
+  ],
+  "previous_canonical_commit": "a3464ecc237d3406afec5b88f86a38f1058b045f"
 }
