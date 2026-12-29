@@ -1,0 +1,60 @@
+{
+  "schema": "lemmapilot.lemma-batch.v2",
+  "theory_id": "YM-THEORY-01",
+  "area_id": "02-charged-sector",
+  "question_id": "W6-D1",
+  "lemma_id": "W6-D1.R3.H6",
+  "classification": "public-safe",
+  "parent_paper": {
+    "id": "W6-D1.R3.H6-v0.1",
+    "source": {
+      "path": "manuscript.md",
+      "sha256": "871f106ab1d060fc44e77f0600fe5020244dbe01f7569836cf11721274f6675b"
+    },
+    "pdf": {
+      "path": "pdf/manuscript.pdf",
+      "sha256": "eba02438ffcc0f74e487db2ffcef9d22121d0241ef61110ff10033b9276b196c"
+    },
+    "reviewed": true,
+    "review_scope": "visual layout only; independent scientific peer review unrecorded"
+  },
+  "components": [
+    {
+      "id": "W6-D1.R3.H6.R1",
+      "kind": "reduction",
+      "parent_id": "W6-D1.R3.H6",
+      "depends_on": [],
+      "status": "conditional",
+      "statement": "Fixed-environment SU(2) radial cost bounded via Gamma reweighting; scientific hypothesis R1.H1 proved analytically, not kernel checked.",
+      "paper": {
+        "id": "W6-D1.R3.H6.R1.R1H1-review-v0.1",
+        "source": {
+          "path": "companion/radial.md",
+          "sha256": "0ee03f89998c99c0a80e0a4e3c1619edfb6697f48fd2058a85b4d03a6fa43923"
+        },
+        "pdf": {
+          "path": "pdf/radial.pdf",
+          "sha256": "d6cd62a1f1086c936ae22941fb9747868e5fee2514ba0daf46e403ea50a4765f"
+        },
+        "reviewed": true,
+        "review_scope": "visual layout only; independent scientific peer review unrecorded"
+      }
+    }
+  ],
+  "hypotheses": {
+    "R1.H1": "analytic",
+    "R2.H1": "conditional analytic; parent paper integrates dependent chain corollary",
+    "R3.H1": "open",
+    "R3.H2": "open",
+    "R3.H3": "open"
+  },
+  "formal_candidates": [
+    {
+      "path": "formal/RadiusBudget.lean",
+      "sha256": "8eebb64af1c0a85dc1a8cb13b89c215ea3bcf80e4ccd630840c0ea9bc75db583"
+    }
+  ],
+  "kernel_verdict": "unexecuted",
+  "axiom_verdict": "unobserved",
+  "official_receipt": null
+}
