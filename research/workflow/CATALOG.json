@@ -1,0 +1,26 @@
+{
+  "schema": "lemmapilot.consumer.catalog.v1",
+  "as_of": "2026-12-29",
+  "purpose": "Authorized public-safe research receipt and catalog links; no private source or claim of exhaustive inventory.",
+  "priority_order": [
+    {
+      "priority": 1,
+      "topic": "Yang–Mills",
+      "catalog": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/main/research/YM-THEORY-01/CATALOG.json"
+    },
+    {
+      "priority": 2,
+      "topic": "Collatz finite-window",
+      "catalog": "https://github.com/ilakkmanoharan/collatz-finite-odd-window/blob/main/research/COLLATZ-FINITE-ODD-WINDOW/CATALOG.json"
+    },
+    {
+      "priority": 3,
+      "topic": "Other authorized public results",
+      "catalogs": [
+        "https://github.com/ilakkmanoharan/ComputationalSpacetimeResearch/blob/main/ROADMAP.md",
+        "https://github.com/ilakkmanoharan/UniversalProbabilisticStateAssignmentModel/blob/main/research/UPSAM/CATALOG.json"
+      ]
+    }
+  ],
+  "policy": "P0 verified eligible missing official receipts before new research; central hourly worker only; consumer validates exact evidence and does not claim official acceptance."
+}

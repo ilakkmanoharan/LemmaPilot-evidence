@@ -218,3 +218,9 @@ A batch is a single submission unit, not a single mathematical proof. Every comp
 ### Author-profile reconciliation
 After actual publication, deduplicate and reconcile eligible public scholarly outputs with the author's ORCID and Google Scholar profiles; prefer canonical DOI/record, exact byline, date, version and public URL. Link public PR provenance to the corresponding scholarly work, not as artificial publications or duplicate citation records. Independently verify any added record, distinguish manually added Scholar profile entries from indexed papers and citations, and preserve privacy, genuine authorship, venue scope and existing records. Use a per-paper receipt/blocker and continue other eligible tasks.
 <!-- ilak-atomic-batch-v2:end -->
+
+
+<!-- lemmapilot-workflow-rollout-20261229:start -->
+## Unified research workflow — owner directive, 2026-12-29
+Follow [Rulebook](research/workflow/RULEBOOK.md), [Specification](research/workflow/SPECIFICATION.md), [Flowchart](research/workflow/FLOWCHART.md), and [implementation guide](research/workflow/README.md). These supersede earlier one-paper-only interpretations for new meaningful atoms: parent lemma paper and one integration PR plus meaningful atomic companion papers and stacked component PRs. Preserve existing history, exact check evidence, eligibility and privacy. Role: public-safe archive/evidence consumer. The central hourly cloud PR Watch is the sole official submission writer; no new paid API/Actions jobs, duplicated proofs, or private disclosures. Use the public-safe routing index; check actual evidence and preserve scope. See [catalog links](research/workflow/CATALOG.md).
+<!-- lemmapilot-workflow-rollout-20261229:end -->
