@@ -1,0 +1,4 @@
+# UPSAM research catalog
+The canonical continuously updated C1–C8 catalog is https://github.com/ilakkmanoharan/UniversalProbabilisticStateAssignmentModel/blob/main/research/UPSAM/CATALOG.md . Machine-readable: https://github.com/ilakkmanoharan/UniversalProbabilisticStateAssignmentModel/blob/main/research/UPSAM/CATALOG.json .
+
+Every ready next decisive objective is independently advanced by the cloud research workflow; no new owner prompt required. Preserve paper/companion/Lean/CI/PR/official receipt traceability and open empirical obligations. Do not duplicate external submissions or report ordinary quantum channels as new physics. For C7 the canonical public CI verified six restricted integer identities and 15,873 exact synthetic checks, not the full complex operator model: https://github.com/ilakkmanoharan/UniversalProbabilisticStateAssignmentModel/actions/runs/52472084968/job/162325936879 .
