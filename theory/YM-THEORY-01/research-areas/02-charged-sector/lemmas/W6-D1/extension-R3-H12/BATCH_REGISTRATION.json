@@ -1,0 +1,29 @@
+{
+  "id": "W6-D1.R3.H12",
+  "predecessor": {
+    "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/86",
+    "head": "327d5d3c0977c30456e2b90c967e6a73095f26b6"
+  },
+  "components": [
+    {
+      "pr": 87,
+      "head": "b9ee8d95686e3e06838c0d1cf7262979698870da",
+      "base": "batch/w6-d1.r3.h11",
+      "parent": "327d5d3c0977c30456e2b90c967e6a73095f26b6",
+      "ref": "research/w6-d1.r3.h12.r1",
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/87",
+      "tree": "3ae2db206448dcd489f60746fe84aea0c07729f5"
+    },
+    {
+      "pr": 88,
+      "head": "621d6d8b58aaffd8e9af1bb61a8b89df4c5492f6",
+      "base": "research/w6-d1.r3.h12.r1",
+      "parent": "b9ee8d95686e3e06838c0d1cf7262979698870da",
+      "ref": "research/w6-d1.r3.h12.r1.h1",
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/88",
+      "tree": "3f03d59c3f0b2b5707aaf770f0d2faf37d4b4c47"
+    }
+  ],
+  "integration": "one non-draft parent on H11 predecessor; no separate component merge",
+  "proof_status": "conditional finite analytic; scoped Lean unexecuted; no official target"
+}

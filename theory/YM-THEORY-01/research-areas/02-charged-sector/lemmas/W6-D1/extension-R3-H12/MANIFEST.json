@@ -1,0 +1,76 @@
+{
+  "schema": "lemmapilot.lemma-batch.v2",
+  "theory_id": "YM-THEORY-01",
+  "area_id": "02-charged-sector",
+  "question_id": "W6-D1",
+  "lemma_id": "W6-D1.R3.H12",
+  "classification": "public-safe",
+  "parent_paper": {
+    "id": "W6-D1.R3.H12-v0.1",
+    "source": {
+      "path": "manuscript.md",
+      "sha256": "82dbafb4a37f1d85814694167c5d5483742ad8592f7caf0d2f431d54043588e2"
+    },
+    "pdf": {
+      "path": "pdf/manuscript.pdf",
+      "sha256": "61d001c8616255b20626c0772ad7bfdcb02086a5cf3faf1983b4ed95ac20c047"
+    },
+    "reviewed": true,
+    "review_scope": "Local analytic self-review, rendered PDF inspection; no independent scientific or kernel verdict"
+  },
+  "components": [
+    {
+      "id": "W6-D1.R3.H12.R1",
+      "kind": "reduction",
+      "parent_id": "W6-D1.R3.H12",
+      "depends_on": [],
+      "status": "conditional",
+      "statement": "Finite SU(2) center quotient Haar disintegration gives independent uniform reference signs, conditional Wilson sign weights and center-invariant partial quotient fibers.",
+      "paper": {
+        "id": "W6-D1.R3.H12.R1-v0.1",
+        "source": {
+          "path": "companion/quotient-fiber.md",
+          "sha256": "f55e8e58f683810e872a9cda18ac257b71dc710bdb2161516d59ed46b2419ddd"
+        },
+        "pdf": {
+          "path": "pdf/quotient-fiber.pdf",
+          "sha256": "b5d0a48cf4f1c5f28f90d12ee6b0a2a9abe9c4cdeae80161f4a9d705e843461f"
+        },
+        "reviewed": true,
+        "review_scope": "Local analytic self-review, rendered PDF inspection; no independent scientific or kernel verdict"
+      },
+      "component_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/87",
+      "component_head": "b9ee8d95686e3e06838c0d1cf7262979698870da"
+    },
+    {
+      "id": "W6-D1.R3.H12.R1.H1",
+      "kind": "hypothesis",
+      "parent_id": "W6-D1.R3.H12.R1",
+      "depends_on": [
+        "W6-D1.R3.H12.R1"
+      ],
+      "status": "conditional",
+      "statement": "Fixed mixed histories restrict center transport only on full-link R. Forest R gives d_R=d_0 and uniform forest sign marginal given all quotient values. Physical charged endpoint and adaptive history open.",
+      "paper": {
+        "id": "W6-D1.R3.H12.R1.H1-v0.1",
+        "source": {
+          "path": "companion/mixed-history.md",
+          "sha256": "acc3603ae1aaff0e7cadee7f1f0a6112add9d2a0828dc522ce5a45025bd0035a"
+        },
+        "pdf": {
+          "path": "pdf/mixed-history.pdf",
+          "sha256": "4c7e158af179f69f4ff8fdc6813882d1680a6413b5e3cb59e763061a9fd5926c"
+        },
+        "reviewed": true,
+        "review_scope": "Local analytic self-review, rendered PDF inspection; no independent scientific or kernel verdict"
+      },
+      "candidate_lean": {
+        "path": "formal/QuotientBudget.lean",
+        "sha256": "0b8db8ddff6b9b3df56e7e86d1198fbd9bd48db87a4629e2a7f51d265e3d59e0"
+      },
+      "kernel_status": "unexecuted",
+      "component_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/88",
+      "component_head": "621d6d8b58aaffd8e9af1bb61a8b89df4c5492f6"
+    }
+  ]
+}
