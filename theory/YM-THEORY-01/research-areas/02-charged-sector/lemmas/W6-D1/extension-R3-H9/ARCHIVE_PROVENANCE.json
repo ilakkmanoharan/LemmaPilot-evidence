@@ -1,7 +1,7 @@
 {
   "schema": "lemmapilot.archive-provenance.v1",
   "source_repo": "ilakkmanoharan/YangMillsResearch",
-  "source_ref": "b1ba9110fc83df81a279340c4ef53d0fa390da75",
+  "source_ref": "0d1aa3cf02decf0b5563d48bc4e41a6767afb67d",
   "source_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/79",
   "classification": "public-safe",
   "scope": "immutable canonical packet only; no proof or full mirror verdict",
@@ -14,7 +14,7 @@
     {
       "destination": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H9/MANIFEST.json",
       "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H9/MANIFEST.json",
-      "blob_sha": "b2d09cee96b60d9b4b2e0c9e8e623a3f3337dc74"
+      "blob_sha": "6828e19164828c77264525b54bc6fc7139936c39"
     },
     {
       "destination": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H9/manuscript.md",
@@ -24,7 +24,7 @@
     {
       "destination": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H9/BATCH_REGISTRATION.json",
       "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H9/BATCH_REGISTRATION.json",
-      "blob_sha": "99c956f797ca86fc12208cf64063f897303ca5b9"
+      "blob_sha": "1d5bc560c4f5833042552166598c5704aedbabbe"
     },
     {
       "destination": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H9/lean-toolchain",
@@ -49,7 +49,7 @@
     {
       "destination": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H9/R1-SHA256SUMS",
       "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H9/R1-SHA256SUMS",
-      "blob_sha": "e7a04d23936d628f10bee1f1a4333a17fef0d34e"
+      "blob_sha": "2ad2468b229b548e74a6e877c0bd775054dcafe3"
     },
     {
       "destination": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H9/VERIFICATION_MATRIX.md",
@@ -59,7 +59,7 @@
     {
       "destination": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H9/SHA256SUMS",
       "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H9/SHA256SUMS",
-      "blob_sha": "3e8150e56d5c5e97819d7e018b00fa3dc5613b83"
+      "blob_sha": "23f3d5980bfa6cacb4c95e2bcc205808f081974e"
     },
     {
       "destination": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H9/HYPOTHESES.md",
@@ -114,12 +114,13 @@
     {
       "destination": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H9/companion/bianchi-VERIFICATION.md",
       "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H9/companion/bianchi-VERIFICATION.md",
-      "blob_sha": "a0493a94aaca52be614ba7cf6e2099982c35a64d"
+      "blob_sha": "36fc2ae102e298e58d63b4588870d3f5fd568f7d"
     },
     {
       "destination": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H9/companion/frustration.md",
       "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H9/companion/frustration.md",
       "blob_sha": "6010bc0da166761f7c1c7d14322d07ea8a8326a3"
     }
-  ]
+  ],
+  "previous_source_ref": "b1ba9110fc83df81a279340c4ef53d0fa390da75"
 }

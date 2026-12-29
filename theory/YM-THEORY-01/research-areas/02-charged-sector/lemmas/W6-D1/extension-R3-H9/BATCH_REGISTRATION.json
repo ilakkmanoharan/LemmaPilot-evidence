@@ -7,6 +7,30 @@
   "components": [
     {
       "number": 77,
+      "head": "cffc314a27b885bff079ad57a1f2d5e68c3ecc34",
+      "base": "542aa44186c4a7f539748f9b1e276f3f9ff9525f",
+      "branch": "research/w6-d1.r3.h9.r1",
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/77",
+      "author": "ilakkmanoharan",
+      "state": "open",
+      "draft": false
+    },
+    {
+      "number": 78,
+      "head": "d7d243934e4d040940e0289055b34454f4d8346a",
+      "base": "cffc314a27b885bff079ad57a1f2d5e68c3ecc34",
+      "branch": "research/w6-d1.r3.h9.r1.h1",
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/78",
+      "author": "ilakkmanoharan",
+      "state": "open",
+      "draft": false
+    }
+  ],
+  "scope": "analytic finite-volume result; unexecuted scalar Lean candidates, no full kernel or axiom verdict; integrate only via non-draft parent, predecessor still open",
+  "registration_scope": "observed component PR receipts; parent receipt recorded after creation",
+  "prior_component_receipts": [
+    {
+      "number": 77,
       "head": "a51fc6a3d014c998620950816dfcbb9ebd4c1c2b",
       "base": "542aa44186c4a7f539748f9b1e276f3f9ff9525f",
       "branch": "research/w6-d1.r3.h9.r1",
@@ -26,6 +50,5 @@
       "draft": false
     }
   ],
-  "scope": "analytic finite-volume result; unexecuted scalar Lean candidates, no full kernel or axiom verdict; integrate only via non-draft parent, predecessor still open",
-  "registration_scope": "observed component PR receipts; parent receipt recorded after creation"
+  "revision_note": "Reconciled R1 standalone shared experiment/evidence; source/PDF and mathematical claims unchanged; original packet b1ba9110fc83df81a279340c4ef53d0fa390da75 preserved."
 }
