@@ -1,0 +1,78 @@
+{
+  "schema": "lemmapilot.lemma-batch.v2",
+  "theory_id": "YM-THEORY-01",
+  "area_id": "02-charged-sector",
+  "question_id": "W6-D1",
+  "lemma_id": "W6-D1.R3.H10",
+  "classification": "public-safe",
+  "parent_paper": {
+    "id": "W6-D1.R3.H10-v0.1",
+    "source": {
+      "path": "manuscript.md",
+      "sha256": "cb9a9351eba12cb074b09a1f3bfdce9a39c6677065c7bc95392cc6e41c1c81c1"
+    },
+    "pdf": {
+      "path": "pdf/manuscript.pdf",
+      "sha256": "11a9f9c06e38c13ca13cfd647fb64b1c37313a86e74eb1786b1ba1a2b20db349"
+    },
+    "reviewed": true,
+    "review_scope": "PDF layout and analytic self-review only; independent science and exact kernel verification pending"
+  },
+  "components": [
+    {
+      "id": "W6-D1.R3.H10.R1",
+      "kind": "reduction",
+      "parent_id": "W6-D1.R3.H10",
+      "depends_on": [],
+      "status": "conditional",
+      "statement": "On a rectangular periodic 4-torus, each closed F_2 two-cochain differs from its six-flux sheet sum by an edge coboundary; analytic proof only.",
+      "paper": {
+        "id": "W6-D1.R3.H10.R1-v0.1",
+        "source": {
+          "path": "companion/flux-classification.md",
+          "sha256": "261464cd57f773958cd701408b98dccd503600e1377db8a3c278c2327f4f1e81"
+        },
+        "pdf": {
+          "path": "pdf/flux-classification.pdf",
+          "sha256": "fa1b853d0b39639521d2c9736f2b501965943f7c15f450897135191c5c6356d0"
+        },
+        "reviewed": true,
+        "review_scope": "PDF layout and analytic self-review only; independent science and exact kernel verification pending"
+      },
+      "component_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/81",
+      "component_head": "bcabcbd19971ac34261684f3169405d8a205bc1c",
+      "previous_component_head": "f1916ce863afc171f19cd704d82a0fc442651989"
+    },
+    {
+      "id": "W6-D1.R3.H10.R1.H1",
+      "kind": "hypothesis",
+      "parent_id": "W6-D1.R3.H10.R1",
+      "depends_on": [
+        "W6-D1.R3.H10.R1"
+      ],
+      "status": "conditional",
+      "statement": "For equal cube syndromes the optimal residual weight is the sum of transverse plane counts for odd relative fluxes; deterministic finite transported Gibbs log partition, KL and TV bounds follow. Analytic only.",
+      "paper": {
+        "id": "W6-D1.R3.H10.R1.H1-v0.1",
+        "source": {
+          "path": "companion/minimum-transport.md",
+          "sha256": "f495f49e08b97e09410b2a6b429bc86e03bdf7001b3549834c6339315b1eb9ff"
+        },
+        "pdf": {
+          "path": "pdf/minimum-transport.pdf",
+          "sha256": "c379a11954f4f556e2fbe0693e8cd72c0a76fb02f9262f4ebfadf565b718ad0f"
+        },
+        "reviewed": true,
+        "review_scope": "PDF layout and analytic self-review only; independent science and exact kernel verification pending"
+      },
+      "candidate_lean": {
+        "path": "formal/TwistQuota.lean",
+        "sha256": "cdeb2a38d495a4e468148e3baba72f167a48abf0c9cec931cefadff8e59d3aa6"
+      },
+      "kernel_status": "unexecuted",
+      "component_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/82",
+      "component_head": "28eb9c0dcd31e665133999939175934053760b2a",
+      "previous_component_head": "b633a8e577a1a094c5c402f59ef4827ed61a7bfd"
+    }
+  ]
+}

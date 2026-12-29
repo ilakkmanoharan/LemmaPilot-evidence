@@ -1,0 +1,56 @@
+{
+  "schema": "lemmapilot.lemma-batch-registration.v1",
+  "lemma_id": "W6-D1.R3.H10",
+  "classification": "public-safe",
+  "predecessor_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/79",
+  "predecessor_head": "a85240e475292a0a38b234cfba3a4655cbaf0110",
+  "components": [
+    {
+      "number": 81,
+      "head": "bcabcbd19971ac34261684f3169405d8a205bc1c",
+      "base": "a85240e475292a0a38b234cfba3a4655cbaf0110",
+      "branch": "research/w6-d1.r3.h10.r1",
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/81",
+      "author": "ilakkmanoharan",
+      "state": "open",
+      "draft": false
+    },
+    {
+      "number": 82,
+      "head": "28eb9c0dcd31e665133999939175934053760b2a",
+      "base": "bcabcbd19971ac34261684f3169405d8a205bc1c",
+      "branch": "research/w6-d1.r3.h10.r1.h1",
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/82",
+      "author": "ilakkmanoharan",
+      "state": "open",
+      "draft": false
+    }
+  ],
+  "scope": "Finite analytic topology and transport results; scalar Lean candidates unexecuted, no exact full theorem or permitted-axiom verdict; integrate through parent only after open predecessors.",
+  "registration_scope": "Observed component PR receipts; parent receipt recorded separately after creation.",
+  "previous_registration": {
+    "predecessor_head": "28b554bbcf4b496ac41de27a84142a0f41908d33",
+    "components": [
+      {
+        "number": 81,
+        "head": "f1916ce863afc171f19cd704d82a0fc442651989",
+        "base": "28b554bbcf4b496ac41de27a84142a0f41908d33",
+        "branch": "research/w6-d1.r3.h10.r1",
+        "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/81",
+        "author": "ilakkmanoharan",
+        "state": "open",
+        "draft": false
+      },
+      {
+        "number": 82,
+        "head": "b633a8e577a1a094c5c402f59ef4827ed61a7bfd",
+        "base": "f1916ce863afc171f19cd704d82a0fc442651989",
+        "branch": "research/w6-d1.r3.h10.r1.h1",
+        "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/82",
+        "author": "ilakkmanoharan",
+        "state": "open",
+        "draft": false
+      }
+    ]
+  }
+}
