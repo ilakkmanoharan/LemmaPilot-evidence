@@ -1,0 +1,19 @@
+{
+  "scope": "exact synthetic arithmetic; no experimental photon data",
+  "status": "PASS",
+  "checks": {
+    "gram_identity_grid": 14641,
+    "quadrature_grid": 2600,
+    "rational_duality_and_eraser": 15,
+    "all_herald_count_grid": 6561,
+    "calibration_error_grid": 5625
+  },
+  "total_cases": 29442,
+  "design": {
+    "alpha_measure": 0.025,
+    "component_radius": 0.01,
+    "heralds_per_phase": 50752,
+    "four_phases_total_heralds": 203008,
+    "vector_radius": 0.014142135623730952
+  }
+}

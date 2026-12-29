@@ -1,0 +1,23 @@
+2026-12-29T03:43:03.0865400Z Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+2026-12-29T03:43:03.0910523Z ae790ba2b2ef155bb446e41df139fc0d425a5728e41fa2fe4eb024a59de967fb  research/UPSAM-C4/lean/UPSAMC4.lean
+2026-12-29T03:43:03.6985782Z 'UPSAMC4.gram_identity' depends on axioms: [propext, Quot.sound]
+2026-12-29T03:43:03.6986328Z 'UPSAMC4.orthogonal_zero_fringe' depends on axioms: [propext]
+2026-12-29T03:43:03.6986784Z 'UPSAMC4.duality_budget' depends on axioms: [propext, Quot.sound]
+2026-12-29T03:43:03.6987375Z 'UPSAMC4.quadrature_midpoint_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T03:43:03.6988172Z 'UPSAMC4.port_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T03:43:03.6989340Z 'UPSAMC4.common_bias_cancels' depends on axioms: [propext, Quot.sound]
+2026-12-29T03:43:03.6989943Z 'UPSAMC4.differential_bias' depends on axioms: [propext, Quot.sound]
+2026-12-29T03:43:03.6990492Z 'UPSAMC4.eraser_cancel' depends on axioms: [propext, Quot.sound]
+2026-12-29T03:43:03.6991030Z 'UPSAMC4.complete_marker_marginal' does not depend on any axioms
+2026-12-29T03:43:03.6991496Z 'UPSAMC4.calibrated_witness_sound' depends on axioms: [propext, Quot.sound]
+2026-12-29T03:43:03.6992145Z 'UPSAMC4.two_sided_error_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T03:43:03.6993806Z 'UPSAMC4.outside_calibration_box' depends on axioms: [propext, Quot.sound]
+2026-12-29T03:43:03.6994403Z 'UPSAMC4.exhaustive_herald_count' depends on axioms: [propext, Quot.sound]
+2026-12-29T03:43:03.6995070Z 'UPSAMC4.signed_herald_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T03:43:03.6995719Z 'UPSAMC4.missing_score_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-29T03:43:03.7346603Z   "total_cases": 29442,
+2026-12-29T03:43:03.8119667Z test_exact (test_model.Tests.test_exact) ... ok
+2026-12-29T03:43:03.8216715Z test_independence_budget (test_model.Tests.test_independence_budget) ... ok
+2026-12-29T03:43:03.8314151Z test_total (test_model.Tests.test_total) ... ok
+2026-12-29T03:43:03.8315032Z Ran 3 tests in 0.029s
+2026-12-29T03:43:03.8315310Z OK
