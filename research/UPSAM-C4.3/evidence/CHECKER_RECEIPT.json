@@ -1,0 +1,194 @@
+{
+  "head": "db3120662b2ace780a98bb3f7bd2ba45194a8bad",
+  "run": "https://github.com/ilakkmanoharan/UniversalProbabilisticStateAssignmentModel/actions/runs/52476454947/job/162340268553",
+  "observed_utc": "2026-12-29T07:54:25Z",
+  "kernel": "success",
+  "lean": "4.19.0",
+  "mathlib": "v4.19.0",
+  "theorems": [
+    {
+      "theorem": "UPSAMConditional.positive_scalar_preserves_psd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "UPSAMConditional.outcome_trace_normalized",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "UPSAMConditional.conditional_density",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "UPSAMDephaseKraus.dephase_complete",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "UPSAMDephaseKraus.dephase_kraus_formula",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "UPSAMDephaseKraus.physical_weights",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "UPSAMDephaseKraus.physical_dephase_complete",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "UPSAMDephaseKraus.physical_dephase_formula",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "UPSAMKraus.kraus_positive",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "UPSAMKraus.kraus_trace_formula",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "UPSAMKraus.kraus_trace_preserving",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "UPSAMKraus.kraus_density_preserving",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "UPSAMKraus.lift_adjoint",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "UPSAMKraus.lift_mul",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "UPSAMKraus.ancilla_kraus_complete",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "UPSAMKraus.ancilla_positive",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "UPSAMKraus.ancilla_density_preserving",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "UPSAMProjectors.projector_idempotent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "UPSAMProjectors.projector_self_adjoint",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "theorem": "UPSAMProjectors.selected_outcome_positive",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "hashes": [
+    {
+      "file": "UPSAMConditional.lean",
+      "sha256": "58910640bc88620da255a769d95d40b7e530dfbf3001ca7f0391a282ae479c37"
+    },
+    {
+      "file": "UPSAMDephaseKraus.lean",
+      "sha256": "ea5d6142eef6767a3553b166225e02d5670d31d2054afeec1775c955ba7d4f5a"
+    },
+    {
+      "file": "UPSAMKraus.lean",
+      "sha256": "6fd7193aa55d7036ce50708ff4c5f194d23113fa53a7d652015decc87809bddd"
+    },
+    {
+      "file": "UPSAMProjectors.lean",
+      "sha256": "21f2250983d79341704d295ce45364b0d725e291409716c3b657ecfcc579879a"
+    }
+  ],
+  "scope": "Finite complex square operators, arbitrary finite ancilla, normalized positive-probability postselection, explicit dephasing; no empirical data, new-physics evidence or converse representation theorem.",
+  "canonical_batch": "https://github.com/ilakkmanoharan/UniversalProbabilisticStateAssignmentModel/pull/8",
+  "official_publication": {
+    "status": "blocked-or-ineligible",
+    "reason": "Standard mathematical formalization; no exact registered upstream target established. SciLayer upload field did not retain selected manuscript; no new publication claimed. Author/novelty/policy checks required for other venues."
+  }
+}
