@@ -38,12 +38,41 @@
         },
         "reviewed": true,
         "review_scope": "visual layout only; independent scientific peer review unrecorded"
-      }
+      },
+      "canonical_hypothesis_id": "W6-D1.R3.H6.R1.H1",
+      "component_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/65",
+      "component_head": "67c15e46057da37a3fd74ca29a0b49b9922a606d"
+    },
+    {
+      "id": "W6-D1.R3.H6.R2",
+      "canonical_hypothesis_id": "W6-D1.R3.H6.R2.H1",
+      "kind": "reduction",
+      "parent_id": "W6-D1.R3.H6",
+      "depends_on": [
+        "W6-D1.R3.H6.R1"
+      ],
+      "status": "conditional",
+      "statement": "Common-history conditional KL path bound including initial and residual terms and the adaptive radius and angular costs; physical representation and uniform budgets open.",
+      "paper": {
+        "id": "W6-D1.R3.H6.R2.H1-review-v0.1",
+        "source": {
+          "path": "companion/adaptive-chain.md",
+          "sha256": "391e792e0a10771e958e32d185f8e683271ce05308b53b5dad58dd171ef2e0d4"
+        },
+        "pdf": {
+          "path": "pdf/adaptive-chain.pdf",
+          "sha256": "ba08ad46fdb5257a2dc496ef48ee13310630505bcd40a0efdcef322b2de49d7c"
+        },
+        "reviewed": true,
+        "review_scope": "visual layout only"
+      },
+      "component_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/67",
+      "component_head": "f114c774959039ce62eaa2200a02174174af5c96"
     }
   ],
   "hypotheses": {
     "R1.H1": "analytic",
-    "R2.H1": "conditional analytic; parent paper integrates dependent chain corollary",
+    "R2.H1": "conditional analytic; separate component; actual physical hypotheses open",
     "R3.H1": "open",
     "R3.H2": "open",
     "R3.H3": "open"

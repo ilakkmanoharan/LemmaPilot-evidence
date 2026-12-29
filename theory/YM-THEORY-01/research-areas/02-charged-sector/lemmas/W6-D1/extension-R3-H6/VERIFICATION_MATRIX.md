@@ -4,3 +4,5 @@
 - R3.H1–H3: open.
 - WilsonAdaptiveRadial.adaptive_radial and WilsonAdaptiveRadial.adaptive_total in formal/RadiusBudget.lean: unexecuted scalar candidates only, no axiom verdict. Imports Mathlib; pinned project files supplied. No claim that candidates imply R1.H1 or R2.H1.
 - 3 synthetic Python tests passed; 15 radii and 225 ordered pairs. No physical gauge ensemble or experimental validation.
+
+Per-hypothesis records: [R1.H1](companion/radial-VERIFICATION.md), [R2.H1](companion/chain-VERIFICATION.md); local synthetic evidence explicitly not a full chain proof.

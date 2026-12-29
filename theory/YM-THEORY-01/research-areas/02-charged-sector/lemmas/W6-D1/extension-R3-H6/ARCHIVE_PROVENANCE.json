@@ -1,15 +1,28 @@
 {
   "schema": "lemmapilot.archive-provenance.v1",
   "canonical_repo": "ilakkmanoharan/YangMillsResearch",
-  "canonical_head": "d81be61a998669d2a17f6edf57ac0ec9711d0cc3",
+  "canonical_head": "f6c8d581e3f35a2c07400b09640f77a59f56477f",
   "canonical_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/66",
-  "component_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/65",
-  "scope": "conditional analytic, no Lean kernel or axiom verdict",
+  "component_prs": [
+    {
+      "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/65",
+      "head": "67c15e46057da37a3fd74ca29a0b49b9922a606d"
+    },
+    {
+      "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/67",
+      "head": "f114c774959039ce62eaa2200a02174174af5c96"
+    }
+  ],
+  "scope": "conditional analytic, Lean unexecuted/no axiom verdict",
+  "historical_source": {
+    "head": "d81be61a998669d2a17f6edf57ac0ec9711d0cc3",
+    "packet_file_count": 18
+  },
   "files": [
     {
       "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H6/README.md",
       "destination": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H6/README.md",
-      "blob_sha": "e3f353f8a8ccfe94abae4f7314dac6d4f213ecfd"
+      "blob_sha": "a1c8a60b17741a21ee3cf8730afaa8588503b4b9"
     },
     {
       "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H6/HYPOTHESES.md",
@@ -19,7 +32,7 @@
     {
       "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H6/VERIFICATION_MATRIX.md",
       "destination": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H6/VERIFICATION_MATRIX.md",
-      "blob_sha": "f6ec4879c0f317ebf0ad9a1bd65ec7c698ca9b63"
+      "blob_sha": "c8e8f7d6a6493a361a691655d84d72fc1f2f70d8"
     },
     {
       "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H6/PUBLICATION_RECEIPTS.md",
@@ -29,7 +42,7 @@
     {
       "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H6/MANIFEST.json",
       "destination": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H6/MANIFEST.json",
-      "blob_sha": "ca43624a4d01e846a423c851a2758b75c892cec0"
+      "blob_sha": "f4a079f1885478f4bd194e8b8791875c75ab1178"
     },
     {
       "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H6/manuscript.md",
@@ -92,9 +105,39 @@
       "blob_sha": "58031c7370fb887c635496bea381ff8953e59645"
     },
     {
+      "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H6/companion/radial-VERIFICATION.md",
+      "destination": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H6/companion/radial-VERIFICATION.md",
+      "blob_sha": "59090e51ba965cce231a0720dc2307e5e5524116"
+    },
+    {
+      "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H6/companion/adaptive-chain.md",
+      "destination": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H6/companion/adaptive-chain.md",
+      "blob_sha": "54dc36029bacbe579b0d4585237a2edeccfd867a"
+    },
+    {
+      "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H6/pdf/adaptive-chain.pdf",
+      "destination": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H6/pdf/adaptive-chain.pdf",
+      "blob_sha": "006663355713d8eb556e1f84001be18d9b98ab9f"
+    },
+    {
+      "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H6/companion/chain-VERIFICATION.md",
+      "destination": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H6/companion/chain-VERIFICATION.md",
+      "blob_sha": "a53be3b3600aae64520b90e0f215f4d1674e11bc"
+    },
+    {
+      "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H6/render-chain.py",
+      "destination": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H6/render-chain.py",
+      "blob_sha": "ae81d448ed51d3e3bead1aeff2388b504f7121fc"
+    },
+    {
+      "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H6/BATCH_REGISTRATION.json",
+      "destination": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H6/BATCH_REGISTRATION.json",
+      "blob_sha": "a6e05e876ce4ada40518bb4718715a46e4e28683"
+    },
+    {
       "source_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H6/SHA256SUMS",
       "destination": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H6/SHA256SUMS",
-      "blob_sha": "c300e27436da98a997a3cec95cbb64f6215c3479"
+      "blob_sha": "d537d6c74d234eff8c3517184df9bbea85add85d"
     }
   ]
 }
