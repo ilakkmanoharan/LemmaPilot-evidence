@@ -1,0 +1,55 @@
+{
+  "schema": "lemmapilot.component-verification-supplement.v1",
+  "canonical_packet": "63841374e4057fa6c78a8fc4c8ff6027b8525adf",
+  "canonical_metadata_head": "d9b80606de9e45540587406242ed08db7cc85563",
+  "canonical_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/64",
+  "scope": "Supplies per-component hypothesis/status matrices; prior 23 checked packet blobs unchanged; no Lean kernel or axiom verdict.",
+  "files": [
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/companion/R1-VERIFICATION_MATRIX.md",
+      "blob_sha": "9791fcbd7ba44baf2e691a73b5ae4462416b9424"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/companion/R1.H1-VERIFICATION_MATRIX.md",
+      "blob_sha": "4e1fe45ef1978d4dd64d7745912b45f74d21e831"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/companion/R2-VERIFICATION_MATRIX.md",
+      "blob_sha": "ed60494bf93371987a87b609aa08e11ef279deee"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/companion/R2.H1-VERIFICATION_MATRIX.md",
+      "blob_sha": "6708daddaf49289efbcb282f1c6a0cad20ae83d5"
+    }
+  ],
+  "components": [
+    {
+      "id": "W6-D1.R3.H5.R1",
+      "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/60",
+      "original_head": "afb4f9136b8d118921e19eb6009a23d7a6d66c7e",
+      "current_head": "fd5fd78a284c842ce59a044389dd8e988255bc7e",
+      "matrix": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/fd5fd78a284c842ce59a044389dd8e988255bc7e/theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/companion/R1-VERIFICATION_MATRIX.md"
+    },
+    {
+      "id": "W6-D1.R3.H5.R1.H1",
+      "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/61",
+      "original_head": "efb3593ee5c63ad51152eb9d61046d5468d5505b",
+      "current_head": "fcf5b03acec7223e9e4accc3cd5ab4f116b9ea8b",
+      "matrix": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/fcf5b03acec7223e9e4accc3cd5ab4f116b9ea8b/theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/companion/R1.H1-VERIFICATION_MATRIX.md"
+    },
+    {
+      "id": "W6-D1.R3.H5.R2",
+      "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/62",
+      "original_head": "f03ad95d07952ae6d0bedbd9ba562554e75b9782",
+      "current_head": "33d370123c27703147167fad2352bf9796788631",
+      "matrix": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/33d370123c27703147167fad2352bf9796788631/theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/companion/R2-VERIFICATION_MATRIX.md"
+    },
+    {
+      "id": "W6-D1.R3.H5.R2.H1",
+      "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/63",
+      "original_head": "0caaf602dc8bb871e8497d4caf63c8373b27ea83",
+      "current_head": "e220e2b5cf0095e47951f2fd07f4119642c1c02f",
+      "matrix": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/e220e2b5cf0095e47951f2fd07f4119642c1c02f/theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H5/companion/R2.H1-VERIFICATION_MATRIX.md"
+    }
+  ]
+}
