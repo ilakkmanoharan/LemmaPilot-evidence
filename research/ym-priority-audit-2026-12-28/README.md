@@ -59,3 +59,83 @@ Only mathematical declaration/axiom output copied below; no credential, lease, r
 GitHub connector search of relevant private research/mirror repositories and accessible general archives; PR metadata and changed-file lists for spectral and Yang–Mills candidates; named historical source branches, exact old commits and original job logs were inspected. Searches for Baire, BaireSpace, nonempty_interior_of_iUnion_of_closed, idempotent_row_vanishes, slab_bound, blocks_of_slab, Banach-Steinhaus and sampling-schedule terminology did not identify an earlier exact match. Some broad searches were rate limited; targeted searches were retried successfully. This is not an exhaustive all-ref git object scan; inaccessible, unindexed, deleted or unexamined historical revisions may contain additional evidence. No new Lean run or proof is claimed. No official duplicate submission is appropriate: #399266 merged, #400903 checker accepted. Other theorem repositories and scholarly deposition venues are not appropriate for a duplicate proof or a new DOI solely for an attribution audit; the existing papers and archive remain available. The physical H1 and full Yang–Mills mass gap remain open.
 
 **Attribution:** cite Manoharan for #336178 and the earlier verified related spectral reductions, Alex-Bouchet for the state-dependent sampling reduction, Xavier Butler for the Baire-category proof, and William7743 for the imported real-time/spectral invariance results. The records support a request for documented contribution lineage and fair credit, not a claim that the later contributors copied or that the exact new proofs were already independently completed.
+
+## Supplemental source coverage (same audit)
+
+After the initial publication, directly fetched all 74 .lean file occurrences listed in 27 targeted private LemmaPilot PRs (#70, #71, #72, #73, #74, #75, #77, #78, #92, #97, #99, #101, #103, #110–113, #132–135, #143–146, #149–150), using immutable PR-head commits. All 74 reads succeeded. Also fetched 32 .lean file occurrences at public LemmaLib #23 head f7528bc88e19c55e7c370e3264674f8e006d7976. Case-insensitive source screening for Baire, idempotent, countable, nonempty_interior, slab_bound, blocks_of_slab, uniform boundedness, Banach-Steinhaus and sampling schedule gave no match in those 106 file occurrences. Source occurrence counts include duplicates/mirrors; this is a targeted source screen, not a proof of absence throughout every past revision. The earlier lower-gap, raw band, and Fourier arguments were separately read for semantic comparison above. This supplement is not a new verification pass.
+
+Private PR-head file/commit/blob inventory (source locations, no private code or raw log included):
+- PR #70 | head `36cb874f6d9fa3fa343c66ed756d09bf7944d99f` | `research/yang-mills-multiscale/ScaleObstructions.lean` | blob `4425a55f3ccc50dbe1c32ef10118e0709c6b5068`
+- PR #71 | head `86cfabc73cf7c42ba26c1e165938444fa5080d13` | `research/yang-mills-multiscale/MixedBlockGraphCertificates.lean` | blob `64034dd74947f6c0061e5196a52649ee4f28b0ce`
+- PR #71 | head `86cfabc73cf7c42ba26c1e165938444fa5080d13` | `research/yang-mills-multiscale/RecursiveCertificates.lean` | blob `bf7aa214fcb5b033322ff526602a1294bd108013`
+- PR #72 | head `2d013c6d991b35fae7a9468b77efd41772c3b722` | `research/yang-mills-multiscale/LowerGapReduction.lean` | blob `13e537f4d9f7b005d599ecec38c7d0510dedbe86`
+- PR #73 | head `bcc26ef02fd09f18a06d21b79b5a1ab63e166626` | `research/yang-mills-wilson-2026-12-24/ActionBudgetScalar.lean` | blob `d6f7ff66cf0c93b5ec21ad18b7c997da0c19f589`
+- PR #73 | head `bcc26ef02fd09f18a06d21b79b5a1ab63e166626` | `research/yang-mills-wilson-2026-12-24/CollarRemovalScalar.lean` | blob `570d3c5a9f402dff48f162412848990f2b84f036`
+- PR #73 | head `bcc26ef02fd09f18a06d21b79b5a1ab63e166626` | `research/yang-mills-wilson-2026-12-24/LabelRGScalar.lean` | blob `491cfba67c1d4afd47d017226302928a9ce3abf1`
+- PR #73 | head `bcc26ef02fd09f18a06d21b79b5a1ab63e166626` | `research/yang-mills-wilson-2026-12-24/LocalizedMidpointScalar.lean` | blob `f5daa6a53c69b87e11aaef8eba2dc459dae2bceb`
+- PR #73 | head `bcc26ef02fd09f18a06d21b79b5a1ab63e166626` | `research/yang-mills-wilson-2026-12-24/LocalizedScalarCertificates.lean` | blob `d697f069fb2ee1c6488cafcd324f459b8a133da6`
+- PR #73 | head `bcc26ef02fd09f18a06d21b79b5a1ab63e166626` | `research/yang-mills-wilson-2026-12-24/MicroscopicCollectiveScalar.lean` | blob `b99b3fcc99a3cf0147a8832ee6f6e1578efd0c7b`
+- PR #73 | head `bcc26ef02fd09f18a06d21b79b5a1ab63e166626` | `research/yang-mills-wilson-2026-12-24/MidpointObstructionScalar.lean` | blob `86650cb6463aa7af6c46a4858c2fc90c6020b4e9`
+- PR #73 | head `bcc26ef02fd09f18a06d21b79b5a1ab63e166626` | `research/yang-mills-wilson-2026-12-24/MultiscaleScalar.lean` | blob `f8e7ba1a9524fba3a6774a7d5fbe0b855962a6b2`
+- PR #73 | head `bcc26ef02fd09f18a06d21b79b5a1ab63e166626` | `research/yang-mills-wilson-2026-12-24/PhysicalScaleScalar.lean` | blob `de7842343362e6125954daa219374b6096237a71`
+- PR #73 | head `bcc26ef02fd09f18a06d21b79b5a1ab63e166626` | `research/yang-mills-wilson-2026-12-24/SectorTwistScalar.lean` | blob `038743dd2317a3d28b2de2e2f39cdb407205a730`
+- PR #73 | head `bcc26ef02fd09f18a06d21b79b5a1ab63e166626` | `research/yang-mills-wilson-2026-12-24/SignedTransportScalar.lean` | blob `f85f340dbb48f8f59db986df2bca5deab2df9045`
+- PR #73 | head `bcc26ef02fd09f18a06d21b79b5a1ab63e166626` | `research/yang-mills-wilson-2026-12-24/WeakCouplingScalar.lean` | blob `504ca7fe61b71ff34f735fc57a39d333372e61cc`
+- PR #73 | head `bcc26ef02fd09f18a06d21b79b5a1ab63e166626` | `research/yang-mills-wilson-2026-12-24/early-certified-lemmas/FourierAveraging.lean` | blob `d9cf6518332c26c5694e1d5bd63bdf561c490756`
+- PR #73 | head `bcc26ef02fd09f18a06d21b79b5a1ab63e166626` | `research/yang-mills-wilson-2026-12-24/early-certified-lemmas/LowerGapReduction.lean` | blob `13e537f4d9f7b005d599ecec38c7d0510dedbe86`
+- PR #73 | head `bcc26ef02fd09f18a06d21b79b5a1ab63e166626` | `research/yang-mills-wilson-2026-12-24/early-certified-lemmas/MixedBlockGraphCertificates.lean` | blob `64034dd74947f6c0061e5196a52649ee4f28b0ce`
+- PR #73 | head `bcc26ef02fd09f18a06d21b79b5a1ab63e166626` | `research/yang-mills-wilson-2026-12-24/early-certified-lemmas/RawLaplaceBand.lean` | blob `f1e2ae391c356da1cb64105cf78ba602d8f66b36`
+- PR #73 | head `bcc26ef02fd09f18a06d21b79b5a1ab63e166626` | `research/yang-mills-wilson-2026-12-24/early-certified-lemmas/RecursiveCertificates.lean` | blob `bf7aa214fcb5b033322ff526602a1294bd108013`
+- PR #73 | head `bcc26ef02fd09f18a06d21b79b5a1ab63e166626` | `research/yang-mills-wilson-2026-12-24/early-certified-lemmas/ScaleObstructions.lean` | blob `4425a55f3ccc50dbe1c32ef10118e0709c6b5068`
+- PR #73 | head `bcc26ef02fd09f18a06d21b79b5a1ab63e166626` | `research/ym-53b7d-h2-w-l5/L5A/lean/L5A.lean` | blob `f77976079a27552fed1ac0740115bcf5bf3bf46d`
+- PR #73 | head `bcc26ef02fd09f18a06d21b79b5a1ab63e166626` | `research/ym-53b7d-h2-w-l5/L5B/lean/L5B.lean` | blob `40ffb3580729faf0f5f15eb00128d2f0bb65d9df`
+- PR #73 | head `bcc26ef02fd09f18a06d21b79b5a1ab63e166626` | `research/ym-53b7d-h2-w-l5/L5C/lean/L5C.lean` | blob `cec33cd986ab059d74e978c6389e1d83196199a2`
+- PR #73 | head `bcc26ef02fd09f18a06d21b79b5a1ab63e166626` | `research/ym-53b7d-h2-w-l5/L5D/lean/L5D.lean` | blob `762df5ee7e8bdb2ef86de86eed59ea15071c48bb`
+- PR #73 | head `bcc26ef02fd09f18a06d21b79b5a1ab63e166626` | `research/ym-53b7d-h2-w-l5/L5E/lean/L5E.lean` | blob `b0efba4a3024925d92b33f5fa24d3a30a275a614`
+- PR #73 | head `bcc26ef02fd09f18a06d21b79b5a1ab63e166626` | `research/ym-53b7d-h2-w-l5/L5F/lean/L5F.lean` | blob `7a09077665bc2135cca1cf4ba1eaf587271a2e44`
+- PR #73 | head `bcc26ef02fd09f18a06d21b79b5a1ab63e166626` | `research/ym-uniform-continuum-20261227/L5C2/lean/L5C2.lean` | blob `341103ae9698f763f110b7f842c80a2544726e7e`
+- PR #73 | head `bcc26ef02fd09f18a06d21b79b5a1ab63e166626` | `research/ym-uniform-continuum-20261227/L5D3/lean/L5D3.lean` | blob `fe669f0a5bc966010be6180b9fbf23fbb1471999`
+- PR #73 | head `bcc26ef02fd09f18a06d21b79b5a1ab63e166626` | `research/ym-uniform-continuum-20261227/L5E3/lean/L5E3.lean` | blob `a303cb9f703bb3dd378198399536624e32fd9c32`
+- PR #73 | head `bcc26ef02fd09f18a06d21b79b5a1ab63e166626` | `research/ym-uniform-continuum-20261227/YM-54/lean/YM54.lean` | blob `d23fbbd6578e2db398b6436f65f134d0d6fb6350`
+- PR #73 | head `bcc26ef02fd09f18a06d21b79b5a1ab63e166626` | `research/ym-uniform-continuum-20261227/YM-55/lean/YM55.lean` | blob `db7f69001014c164bdc8b60b94e14330e6fe2cba`
+- PR #74 | head `f06e7a47988fa0dece164bc006670e90d0593da2` | `research/yang-mills-real-time-escape/FourierAveraging.lean` | blob `d9cf6518332c26c5694e1d5bd63bdf561c490756`
+- PR #74 | head `f06e7a47988fa0dece164bc006670e90d0593da2` | `research/yang-mills-real-time-escape/reductions/wpc-yang-mills-existence-and-mass-gap.R1.H2.R1.H2.R1.H2.R1.lean` | blob `5639d3bd8da7831e5ddb1cfca385f4a8435a1298`
+- PR #75 | head `bc2fb084ac14c2ce33ec50e729f99dee3493b279` | `research/yang-mills-single-field-band/RawLaplaceBand.lean` | blob `f1e2ae391c356da1cb64105cf78ba602d8f66b36`
+- PR #75 | head `bc2fb084ac14c2ce33ec50e729f99dee3493b279` | `research/yang-mills-single-field-band/reductions/wpc-yang-mills-existence-and-mass-gap.R1.H2.R1.H2.R1.H1.R1.lean` | blob `a4eaf9bf7adf6d297e5b9292939a5f439f6bcfc8`
+- PR #77 | head `b131656131aaa35a648efba41b73c9e341453ba8` | `research/yang-mills-single-field-band/proofs/wpc-yang-mills-existence-and-mass-gap.R1.H2.R1.H2.R1.H1.R1.H2.lean` | blob `e8298596b1931928f950d426c2d790ce0d2a6486`
+- PR #78 | head `a1c12614b82942e739a3f772266f3d6802cbe4df` | `research/yang-mills-real-time-escape/proofs/wpc-yang-mills-existence-and-mass-gap.R1.H2.R1.H2.R1.H2.R1.H2.lean` | blob `4d34bc2664c9a14c23d6dfcddce34d35dbacf2ec`
+- PR #92 | head `44a450ad061f3f9aa9e7b3c7f6519d20923c8e8b` | `theory/interaction-rotation-curvature/IRC.lean` | blob `e21991d9f2be1d072be3a4e1a9c9ba1b916b9df5`
+- PR #92 | head `44a450ad061f3f9aa9e7b3c7f6519d20923c8e8b` | `theory/interaction-rotation-curvature/ym-gr-followup/ym-gr-01/StressEnergy.lean` | blob `e1d12061dab98c0e48fc7d9042df22dd80e960d2`
+- PR #92 | head `44a450ad061f3f9aa9e7b3c7f6519d20923c8e8b` | `theory/interaction-rotation-curvature/ym-gr-followup/ym-gr-04/Feedback.lean` | blob `e3bc21637ee2d8594902acf6a3ad42402846082a`
+- PR #92 | head `44a450ad061f3f9aa9e7b3c7f6519d20923c8e8b` | `theory/interaction-rotation-curvature/ym-gr-followup/ym-gr-05/Spectral.lean` | blob `f0d291eb34fb76faaf6d99a42711f359a87861a8`
+- PR #92 | head `44a450ad061f3f9aa9e7b3c7f6519d20923c8e8b` | `theory/interaction-rotation-curvature/ym-gr-followup/ym-gr-06/Collapse.lean` | blob `a93c0972bbbb30a519da5bc4f38063ec1292b796`
+- PR #97 | head `3286c6879736c895c35ed7a62c1fea655ac9409f` | `research/ym-wilson-actual-20261227/L5D3-W/lean/ChargedCut.lean` | blob `7268d3a02977da35a2eaa1ee13cfd0e6d00bc712`
+- PR #97 | head `3286c6879736c895c35ed7a62c1fea655ac9409f` | `research/ym-wilson-actual-20261227/L5E3-W/lean/WilsonInfluence.lean` | blob `b688971ff08c7afbec96f688ed0792e9da00fb64`
+- PR #97 | head `3286c6879736c895c35ed7a62c1fea655ac9409f` | `research/ym-wilson-actual-20261227/YM-54-W/lean/ActionEntropy.lean` | blob `52a33746ca342bf3b1b05a2b5e5077c4b0dc2892`
+- PR #97 | head `3286c6879736c895c35ed7a62c1fea655ac9409f` | `research/ym-wilson-actual-20261227/YM-55-W/lean/TimeSemigroup.lean` | blob `a81895b4f98f3bb5719ace894a11737013ff415a`
+- PR #99 | head `752a71f04a8b429860a121d0e28f4dc5d5c32de9` | `research/ym-wilson-w2-20261227/L5D3-W2/lean/Certificates.lean` | blob `09255eb95dbdcc0d241a4c81b8d123503a705efe`
+- PR #99 | head `752a71f04a8b429860a121d0e28f4dc5d5c32de9` | `research/ym-wilson-w2-20261227/L5E3-W2/lean/Certificates.lean` | blob `9ab5c49564b26f091d0497ad2c1e39b61fc4025a`
+- PR #99 | head `752a71f04a8b429860a121d0e28f4dc5d5c32de9` | `research/ym-wilson-w2-20261227/YM-54-W2/lean/Certificates.lean` | blob `a8c9b45f61fbc9ff522c49b74bf4952f4c2371b1`
+- PR #99 | head `752a71f04a8b429860a121d0e28f4dc5d5c32de9` | `research/ym-wilson-w2-20261227/YM-55-W2/lean/Certificates.lean` | blob `325e3ae380a5833a1a936e8901b107a33030eea8`
+- PR #101 | head `47e8c5407f502713ea891829e5c98d797931bfdd` | `research/ym-wilson-w3-20261228/L5D3-W3/lean/Certificates.lean` | blob `6645d5787c8a4d89560f9697736023aed8dc6498`
+- PR #101 | head `47e8c5407f502713ea891829e5c98d797931bfdd` | `research/ym-wilson-w3-20261228/L5E3-W3/lean/Certificates.lean` | blob `c853759ce5678f8d9130b75f0dfc50b01862f008`
+- PR #101 | head `47e8c5407f502713ea891829e5c98d797931bfdd` | `research/ym-wilson-w3-20261228/YM-54-W3/lean/Certificates.lean` | blob `74df65f18ebcb52877c238b8522141dbb49e7ba8`
+- PR #101 | head `47e8c5407f502713ea891829e5c98d797931bfdd` | `research/ym-wilson-w3-20261228/YM-55-W3/lean/Certificates.lean` | blob `ce4ba71e2db245019f26942e13f15821dcf9e73b`
+- PR #103 | head `f2d236b52d94d61c642c7332185db2dc531189fc` | `research/ym-wilson-w4-20261228/L5D3-W4/lean/Certificates.lean` | blob `71dece8642bde0756a85bff77c23756db8808eae`
+- PR #103 | head `f2d236b52d94d61c642c7332185db2dc531189fc` | `research/ym-wilson-w4-20261228/L5E3-W4/lean/Certificates.lean` | blob `b75229d897a055c0679dd8a4a86a13b2c40cef6d`
+- PR #103 | head `f2d236b52d94d61c642c7332185db2dc531189fc` | `research/ym-wilson-w4-20261228/YM-54-W4/lean/Certificates.lean` | blob `7321cd853c40456835002399a47868a643f45aef`
+- PR #103 | head `f2d236b52d94d61c642c7332185db2dc531189fc` | `research/ym-wilson-w4-20261228/YM-55-W4/lean/Certificates.lean` | blob `3365ef25c6ee9874fedfb7d648cdccc03c181a70`
+- PR #110 | head `9286f712aea8728c724751981930579ef377708e` | `research/ym-wilson-w4-20261228/YM-54-W4/lean/Certificates.lean` | blob `7321cd853c40456835002399a47868a643f45aef`
+- PR #111 | head `2892d32fcd9ec32ee329b85cf419adf6ebd55992` | `research/ym-wilson-w4-20261228/L5D3-W4/lean/Certificates.lean` | blob `71dece8642bde0756a85bff77c23756db8808eae`
+- PR #112 | head `8b41066063359c2a3a06568e22aab63227322f26` | `research/ym-wilson-w4-20261228/YM-55-W4/lean/Certificates.lean` | blob `3365ef25c6ee9874fedfb7d648cdccc03c181a70`
+- PR #113 | head `15ed0e71434853bff26dd74c883b074cfbb2d237` | `research/ym-wilson-w4-20261228/L5E3-W4/lean/Certificates.lean` | blob `b75229d897a055c0679dd8a4a86a13b2c40cef6d`
+- PR #132 | head `5f9b01f611c2a9d3a115d301e5496fc3238cc19e` | `research/ym-wilson-w5-20261228/W5-55/lean/Certificates.lean` | blob `f59cbe4c67043fb5432086a1bc2d34804cc279d0`
+- PR #133 | head `16c5a70de5266d22c6eee64d081f1c88f13219bb` | `research/ym-wilson-w5-20261228/W5-D1/lean/Certificates.lean` | blob `8ed5ecb3e93e8e5a3e792d1fd40a12952b01d2c3`
+- PR #134 | head `63976937e3cac9ab99cf493cf049ced0a8116634` | `research/ym-wilson-w5-20261228/W5-54/lean/Certificates.lean` | blob `aef321264fadb928baecc371b4e80e9179ddc1ca`
+- PR #135 | head `8e6f7ae5bf72fb57bddcab9529ce97722be5cb67` | `research/ym-wilson-w5-20261228/W5-E1/lean/Certificates.lean` | blob `6c5681f7c3ddd15fc0df499089b44c8bee7ddbf2`
+- PR #143 | head `b5d6b9cbb33e240a8010ed9b9d75a0699340b9a2` | `research/ym-wilson-w6-20261228/W6-54/lean/Certificates.lean` | blob `9afded784510b915237f8cdc85e659616d241603`
+- PR #144 | head `c295bfe9230bb96c5edab8a5ef926979e28d88ff` | `research/ym-wilson-w6-20261228/W6-55/lean/Certificates.lean` | blob `125cfe58814b782d0bbba1c4804c14c49d970542`
+- PR #145 | head `017ca7b213b004641f333cbc8f333febcd01c9c7` | `research/ym-wilson-w6-20261228/W6-E1/lean/Certificates.lean` | blob `151448dfdc5e63bc886c7a330808d5aa67061269`
+- PR #146 | head `726bb6515371e8422a5326af45f925eda36a93db` | `research/ym-wilson-w6-20261228/W6-D1/lean/Certificates.lean` | blob `e05dc76597756395a82c33b81973e0dd104e2fdb`
+- PR #149 | head `48bcdcf021566cc6e23c44ad22d5be3ef3e1c921` | `theory/YM-THEORY-01/research-areas/03-neutral-sector/lemmas/YM-53B4B/packet/lean/WeakCouplingScalar.lean` | blob `504ca7fe61b71ff34f735fc57a39d333372e61cc`
+- PR #150 | head `c8f2c8f35c78e7263abb5f0a2d2493f01e7ba22a` | `theory/YM-THEORY-01/research-areas/04-spectral-assembly/lemmas/YM-53B6F/packet/lean/ActionBudgetScalar.lean` | blob `d6f7ff66cf0c93b5ec21ad18b7c997da0c19f589`
