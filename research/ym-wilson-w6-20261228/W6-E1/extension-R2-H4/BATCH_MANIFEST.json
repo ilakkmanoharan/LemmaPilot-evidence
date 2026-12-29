@@ -1,0 +1,100 @@
+{
+  "schema": "lemmapilot.lemma-batch.v2-extension",
+  "theory_id": "YM-THEORY-01",
+  "area_id": "03-neutral-sector",
+  "question_id": "uniform-innovation-gram-contraction",
+  "lemma_id": "W6-E1",
+  "classification": "public-safe",
+  "predecessor": {
+    "component": "W6-E1.R2",
+    "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/10",
+    "head": "97758619b3a887a3f2b5d1441556b752ad440a93",
+    "source_blob": "e4d0e7776841b0dbf0a897900d38152acdb44be3"
+  },
+  "parent_paper": {
+    "id": "W6-E1.R2.H4-INTEGRATION-v0.1",
+    "source": {
+      "path": "manuscript.md",
+      "sha256": "2188ccda718be62a638acda046a4db6701622895e72f52740fad0067c764f9f9"
+    },
+    "pdf": {
+      "path": "pdf/manuscript.pdf",
+      "sha256": "9873b0d44957127ae30b153a710adcbdb727a05a71a9c4aff3f657719c63f6e4"
+    },
+    "render_review": true,
+    "independent_review": false
+  },
+  "components": [
+    {
+      "id": "W6-E1.R2.H4",
+      "kind": "hypothesis",
+      "parent_id": "W6-E1.R2",
+      "status": "conditional",
+      "statement": "For 0<alpha<1, 0<kappa<=1, eta>=E(c*h^2), eta>=kappa*Var(h), E(h^2)=1, h>=0, 0<=c<=1, E(c)=alpha: eta>=alpha*kappa/(1+kappa+2*sqrt(kappa*(1-alpha))). Sharp under scalar assumptions; alpha=1 gives eta>=1.",
+      "paper": {
+        "id": "W6-E1.R2.H4-COMPANION-v0.1",
+        "source": {
+          "path": "companion/proof.md",
+          "sha256": "d27cdfc1277cb1a07c81588dddde653a0d6a9a25441f5e94e031bcf49acd985c"
+        },
+        "pdf": {
+          "path": "companion/proof.pdf",
+          "sha256": "1ef32f1f57b523e4dbda6520f2cb6acfaea5673bac243bbeb03a901dec5491fd"
+        },
+        "render_review": true,
+        "independent_review": false
+      },
+      "proof_reuse": "same companion contains analytic derivation; no separate redundant proof PR",
+      "lean_source": {
+        "path": "lean/ChargedBudget.lean",
+        "sha256": "415974d5aebbf2a624bafed015becd52d43319874e66c01c2a000621c7e08b6e"
+      },
+      "verification": {
+        "verdict": "not_run",
+        "statement_match": false,
+        "axiom_policy_pass": null,
+        "scope": "scalar implication only"
+      }
+    }
+  ],
+  "gate": "manual equivalent dependency and hash checks for existing predecessor; offline gate cannot represent reuse of external already-staged R2 component. Not a kernel receipt.",
+  "files": [
+    {
+      "path": "companion/proof.md",
+      "sha256": "d27cdfc1277cb1a07c81588dddde653a0d6a9a25441f5e94e031bcf49acd985c"
+    },
+    {
+      "path": "companion/proof.pdf",
+      "sha256": "1ef32f1f57b523e4dbda6520f2cb6acfaea5673bac243bbeb03a901dec5491fd"
+    },
+    {
+      "path": "lean/ChargedBudget.lean",
+      "sha256": "415974d5aebbf2a624bafed015becd52d43319874e66c01c2a000621c7e08b6e"
+    },
+    {
+      "path": "tests/test_charged_budget.py",
+      "sha256": "3d4f97dc4b65a813dbcf1f07f73c842cb01be1f0f88f1090ccd99f6375208e62"
+    },
+    {
+      "path": "evidence/CHECKER_STATUS.md",
+      "sha256": "54dc3f0790f7d9bce9169b271d2e4f6db27f6585daa4cd791d01eed89382f8ad"
+    },
+    {
+      "path": "manuscript.md",
+      "sha256": "2188ccda718be62a638acda046a4db6701622895e72f52740fad0067c764f9f9"
+    },
+    {
+      "path": "pdf/manuscript.pdf",
+      "sha256": "9873b0d44957127ae30b153a710adcbdb727a05a71a9c4aff3f657719c63f6e4"
+    },
+    {
+      "path": "OPEN_PROBLEMS.md",
+      "sha256": "07f203679db938ee2eb8575b1b646df453cbf36a92502f576b6ffef2508e54c5"
+    },
+    {
+      "path": "README.md",
+      "sha256": "d80bc124a779f8c5931bb64e06ca59c8bd1dc6a0e3b7f822928ad11bf6ded56b"
+    }
+  ],
+  "official_receipt": null
+}
