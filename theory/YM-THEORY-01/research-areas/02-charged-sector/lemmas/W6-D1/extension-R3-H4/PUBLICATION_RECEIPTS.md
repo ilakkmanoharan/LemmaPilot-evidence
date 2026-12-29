@@ -1,0 +1,3 @@
+# Venue state — W6-D1.R3.H4 v0.1
+
+One canonical scholarly record; two review-only supporting modules. As of 2026-12-29, manuscript source and PDFs prepared, GitHub review staging planned. No external venue submitted, DOI issued, accepted record or publication verified. LeftToSolve: no matching eligible exact registered target demonstrated, scalar Lean helpers not executed; no official send. Mathlib/CSLib/DeepMind: no eligible exact novelty/statement match demonstrated. SciLayer, Zenodo, alphaXiv and other scholarly venues: not submitted; require exact venue policies, review and receipt reconciliation. Existing unrelated records are not receipts for this claim.

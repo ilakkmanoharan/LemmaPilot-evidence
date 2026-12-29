@@ -1,0 +1,25 @@
+{
+  "schema": "lemmapilot.scientific-identity.v1",
+  "canonical_claims": [
+    {
+      "id": "W6-D1.R3.H4.R1.H1",
+      "reduction": "W6-D1.R3.H4.R1",
+      "source": "companion/local.md",
+      "pdf": "pdf/local.pdf",
+      "statement": "Fixed-environment normalized Haar SU(2) staple conditional KL radial/directional decomposition.",
+      "workflow_alias": "W6-D1.R3.H4.R1"
+    },
+    {
+      "id": "W6-D1.R3.H4.R2.H1",
+      "reduction": "W6-D1.R3.H4.R2",
+      "source": "companion/chain.md",
+      "pdf": "pdf/chain.pdf",
+      "statement": "Common-history finite conditional path budget, contingent on endpoint representation and initial/residual control.",
+      "depends_on": [
+        "W6-D1.R3.H4.R1.H1"
+      ],
+      "workflow_alias": "W6-D1.R3.H4.R1.H2"
+    }
+  ],
+  "rule": "Workflow aliases only preserve the two already-created batch-gate stack positions. They are not scientific identifiers or new hypotheses. Never resolve R1.H1 to the path theorem. Original manuscript IDs preserved."
+}
