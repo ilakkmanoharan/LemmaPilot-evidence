@@ -1,0 +1,71 @@
+{
+  "schema": "lemmapilot.lemma-batch.v2",
+  "theory_id": "YM-THEORY-01",
+  "area_id": "02-charged-sector",
+  "question_id": "W6-D1",
+  "lemma_id": "W6-D1.R3.H9",
+  "classification": "public-safe",
+  "parent_paper": {
+    "id": "W6-D1.R3.H9-v0.1",
+    "source": {
+      "path": "manuscript.md",
+      "sha256": "356fb0a6989482908d63db281f39be16af42d295ded97a916faf08a394554449"
+    },
+    "pdf": {
+      "path": "pdf/manuscript.pdf",
+      "sha256": "d348a5d1b1ac2d5f37fede512de49681abeb56ac69bd907c415ab8ee8e633fe0"
+    },
+    "reviewed": true,
+    "review_scope": "rendered PDF layout and analytic self-review; no independent scientific or formal approval"
+  },
+  "components": [
+    {
+      "id": "W6-D1.R3.H9.R1",
+      "kind": "reduction",
+      "parent_id": "W6-D1.R3.H9",
+      "depends_on": [],
+      "status": "conditional",
+      "statement": "The tree-transported six cube faces have ordered product I, with isolated-cube reconstruction for every ordered tuple having product I; analytical only, full formalization open.",
+      "paper": {
+        "id": "W6-D1.R3.H9.R1-v0.1",
+        "source": {
+          "path": "companion/bianchi.md",
+          "sha256": "fcbaa55eccdfed65cb3b46acda342fa622bbbe27d7cfe223addb11efcb867844"
+        },
+        "pdf": {
+          "path": "pdf/bianchi.pdf",
+          "sha256": "7a2b951e71553dfae1006b9a20e6cdf0c68bfe3f8516146bd129d2ac9f06f300"
+        },
+        "reviewed": true,
+        "review_scope": "rendered PDF layout and analytic self-review; no independent scientific or formal approval"
+      },
+      "component_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/77",
+      "component_head": "a51fc6a3d014c998620950816dfcbb9ebd4c1c2b"
+    },
+    {
+      "id": "W6-D1.R3.H9.R1.H1",
+      "kind": "hypothesis",
+      "parent_id": "W6-D1.R3.H9.R1",
+      "depends_on": [
+        "W6-D1.R3.H9.R1"
+      ],
+      "status": "conditional",
+      "statement": "Odd cube energy >= 6-3 sqrt(3), sharp on an isolated cube; global U_sigma >= (6-3 sqrt(3)) N_odd/4 on a nondegenerate 4D lattice; analytical only, full formalization open.",
+      "paper": {
+        "id": "W6-D1.R3.H9.R1.H1-v0.1",
+        "source": {
+          "path": "companion/frustration.md",
+          "sha256": "c8185d7dc808c35dfc84ef976a9ca59d765b78458e94c1e89706cc1422eeb904"
+        },
+        "pdf": {
+          "path": "pdf/frustration.pdf",
+          "sha256": "a3bc8b5581175612fc4943a92fce15e7e83a34384dd1aa9afaa51c0c0b527a2a"
+        },
+        "reviewed": true,
+        "review_scope": "rendered PDF layout and analytic self-review; no independent scientific or formal approval"
+      },
+      "component_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/78",
+      "component_head": "e1bb54d7424f5f9406e9853fa6494d7863d11ea2"
+    }
+  ]
+}

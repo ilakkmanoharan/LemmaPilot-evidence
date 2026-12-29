@@ -1,0 +1,31 @@
+{
+  "schema": "lemmapilot.lemma-batch-registration.v1",
+  "lemma_id": "W6-D1.R3.H9",
+  "classification": "public-safe",
+  "predecessor_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/75",
+  "predecessor_head": "542aa44186c4a7f539748f9b1e276f3f9ff9525f",
+  "components": [
+    {
+      "number": 77,
+      "head": "a51fc6a3d014c998620950816dfcbb9ebd4c1c2b",
+      "base": "542aa44186c4a7f539748f9b1e276f3f9ff9525f",
+      "branch": "research/w6-d1.r3.h9.r1",
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/77",
+      "author": "ilakkmanoharan",
+      "state": "open",
+      "draft": false
+    },
+    {
+      "number": 78,
+      "head": "e1bb54d7424f5f9406e9853fa6494d7863d11ea2",
+      "base": "a51fc6a3d014c998620950816dfcbb9ebd4c1c2b",
+      "branch": "research/w6-d1.r3.h9.r1.h1",
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/78",
+      "author": "ilakkmanoharan",
+      "state": "open",
+      "draft": false
+    }
+  ],
+  "scope": "analytic finite-volume result; unexecuted scalar Lean candidates, no full kernel or axiom verdict; integrate only via non-draft parent, predecessor still open",
+  "registration_scope": "observed component PR receipts; parent receipt recorded after creation"
+}

@@ -1,0 +1,12 @@
+{
+  "seed": 20261229,
+  "random_cubes": 250,
+  "odd_sign_energy_checks": 8000,
+  "isolated_sharpness_checks": 32,
+  "center_edge_sign_parity_checks": 4096,
+  "max_bianchi_error": 1.1102230246251565e-15,
+  "minimum_sample_energy_margin": 1.3575021444320567,
+  "max_sharpness_reconstruction_error": 6.106226635438361e-16,
+  "constant": 0.803847577293368,
+  "scope": "floating synthetic quaternion checks; no Gibbs samples, no Lean or axiom verdict"
+}
