@@ -1,0 +1,8 @@
+# Publication and upstream routing (2026-12-30)
+Parent and two companions are owner research preprints, not refereed or accepted publications. Exact GitHub PRs registered in batch metadata.
+- LeftToSolve priority: official #333550 and #336178 are merged; no new exact registered eligible target found for the H-A physical assertion or scalar helpers. The unresolved physical target is not a completed proof. Central PR Watch is sole official writer; no duplicate submission.
+- LemmaPilot/LemmaLib/YangMillsMassGapLab/matching backup: route the exact packet to stacked owner archive PRs/passive backup branches and verify blobs.
+- Mathlib: general reusable, nonduplicate theorem with exact current upstream-pin build required; scalar ring and finite sum helpers are project-specific or routine and not justified separately. No official PR.
+- Journal of Mathematical Physics (AIP): scope appropriate in principle, but manuscript-specific critical author review, literature novelty review, AI disclosure and editorial correctness/originality are required before journal submission. https://pubs.aip.org/aip/jmp/pages/policies ; https://publishing.aip.org/resources/researchers/policies-and-ethics/ai-policy/ . No journal submission, fees, copyright/license agreement, editorial or referee acceptance claimed.
+- SciLayer: eligible public preprint route; reconcile actual matching title/receipt before publishing. No receipt in this packet at initial commit.
+- Zenodo, alphaXiv, arXiv, Figshare: not submitted by this packet; check author/venue gates and duplicate records. ORCID/Google Scholar: no profile change or indexing credited without actual receipt.

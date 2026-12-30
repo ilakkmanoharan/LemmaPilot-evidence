@@ -1,0 +1,1 @@
+R2.H1, R2.H2, R3.H1: analytic finite comparison q<1 and restricted scaling, conditional W6-E1 integration. row_majorant and overlap_gap_mono checked scalar/finite-sum scoped declarations. Actual weak-coupling and neutral contraction OPEN.

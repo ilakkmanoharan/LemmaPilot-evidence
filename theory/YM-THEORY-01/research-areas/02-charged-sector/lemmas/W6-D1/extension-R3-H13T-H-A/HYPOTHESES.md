@@ -1,0 +1,5 @@
+# H13T-H-A index
+- **R1.H1 / H1:** finite actual interacting Wilson two-defect response and exact projected second moment/entropy identities. Analytic proof; response_square and response_sum check the coefficient algebra only. Full bridge integration, measurable sector and covariance identities not formally verified.
+- **R2.H1 / H2:** signed Wilson link influence bound q=18 beta, connected spatial/temporal covariance decay and boundary sector damping for q<1. Analytic comparison proof restricted to strong coupling; row_majorant is checked arithmetic only.
+- **R2.H2 / H3:** uniform bound for beta<=beta_0<1/18, polynomial sheet sizes, fixed positive physical time thickness as a tends to zero. Analytic restricted implication. Actual running coupling at increasing beta and required physical volumes remain OPEN. Exact signed-response second moment and weak expected-log-odds targets are given in the paper.
+- **R3.H1 / H4:** conditional insertion of uniform common overlap into independent W6-E1 neutral contraction; overlap_gap_mono checked scalar arithmetic. No proof of actual neutral innovation Gram criterion or continuum reconstruction.

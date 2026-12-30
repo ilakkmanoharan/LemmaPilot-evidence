@@ -1,0 +1,112 @@
+{
+  "research_id": "W6-D1.R3.H13T-H-A",
+  "date": "2026-12-30",
+  "canonical": {
+    "packet_commit": "d3708b259c1199e38526c66d2ccd6fa25f0b219d",
+    "packet_path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H-A",
+    "parent_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/121",
+    "components": [
+      {
+        "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/119",
+        "head": "feb29a8c39fb9bd28c6d3d7566b9c1388b2fd961"
+      },
+      {
+        "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/120",
+        "head": "20ddf3c20e2fb702d64df08f6d895c562ea2706e"
+      }
+    ],
+    "packet_blobs": {
+      "BATCH_REGISTRATION.json": "a1bb4e533e040470e054f8b5a2c70f136edfbfbf",
+      "CATALOG_ENTRY.json": "b7b23dd395eff93f8f4fa4020050d68bc98b3040",
+      "HYPOTHESES.md": "1d102b6419d5c81c45e711cdacad420da26d6f0e",
+      "MANIFEST.json": "18e4746150b9c4f618a2ed4097d582a329b23303",
+      "OPEN_PROBLEMS.md": "64c9b82776d27f641bbb0e33ae1475b3a32165f0",
+      "PUBLICATION_RECEIPTS.md": "2b8ceab8bec3d0428fe44b56352de254be59e8f9",
+      "README.md": "177bff8dd2c803e3fda8ff784d64cc28d8ec246b",
+      "SHA256SUMS": "17ad08e3fcb4261a4b5d9d96f5bab0e016ae8f7e",
+      "VERIFICATION_MATRIX.md": "927bbe8daee5e8c0ed91daaaf850afeedf695132",
+      "companion/mixed-defect-response-VERIFICATION.md": "2b89bee2295914e083c51f6cd680fee15728bccd",
+      "companion/mixed-defect-response.md": "c2a870c1e041bef5332a953abc01cd9ac906dc3d",
+      "companion/strong-coupling-comparison-VERIFICATION.md": "efd938a15ebfba26228d6b559b77a3229976f8ed",
+      "companion/strong-coupling-comparison.md": "341091cf016a78a445923aee946e4f3da99aa2f6",
+      "evidence/CHECKER_STATUS.md": "0d92463515ede64acec65f466b6819e672a2716e",
+      "evidence/KERNEL_RECEIPT.json": "7d42de3269d99586ad4331045f8604beae770b52",
+      "evidence/check.json": "cddf3df0d27534910294fffa77edc5a0adf69a7f",
+      "experiments/check.py": "1ad20af99f95fcdf498a72bbf64c67918beca689",
+      "formal/SeparatedResponse.lean": "132c890da8a1d2db52730edbad13288ff25710f0",
+      "lakefile.toml": "3c9bcc32357b4d426bcaaf695b939ef002179bbd",
+      "lean-toolchain": "7aca1d8a939cc24c413eddd793671cdce7070b74",
+      "manuscript.md": "9c9fd4fe5fa97f9e84e14fe26b0676c2f74162c7",
+      "pdf/manuscript.pdf": "d7f24393c247efd8cf25f62036ec580235ac30e7",
+      "pdf/mixed-defect-response.pdf": "9ebe81ba4b95d363e7a176a9563ca2c4cf6d0578",
+      "pdf/strong-coupling-comparison.pdf": "538c5e3c8067b6e1ee1188bdb320a88a62f526f7",
+      "render.py": "1f67eee68401c8f6db66c877efd5e4508473b69e",
+      "render.sh": "6a0e7a3c10e65d2c8d4bb79bce050c5014717837"
+    }
+  },
+  "scilayer": {
+    "status": "published_preprint; live article label and actual five-page PDF observed",
+    "article": "https://sci-layer.vercel.app/articles/ym-w6-d1-r3-h13t-h-a-separated-response",
+    "pdf": "https://sci-layer.vercel.app/papers/ym-w6-d1-r3-h13t-h-a-separated-response/Research_Paper.pdf",
+    "git_commit": "2d67844cd8f4719be801be2858b4fae1ac60f41a",
+    "git_pdf_blob": "d7f24393c247efd8cf25f62036ec580235ac30e7",
+    "deployment": "https://vercel.com/ilakkmanoharans-projects/sci-layer/C3Z132zXF7WfpoEHC9TuPTfi5gVR",
+    "license": "CC-BY-4.0",
+    "review": "not peer reviewed"
+  },
+  "scope": "finite interacting mixed-response analytic identity and explicit strong-coupling bound; conditional W6-E1 only; actual weak coupling and continuum open",
+  "lean": {
+    "job": "https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/52701337249/job/163101224553",
+    "declarations": 4,
+    "scope": "scalar and finite sum only"
+  },
+  "public_archives": [
+    {
+      "repository": "YangMillsResearch",
+      "packet_commit": "d3708b259c1199e38526c66d2ccd6fa25f0b219d",
+      "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/121",
+      "matched_files": 26
+    },
+    {
+      "repository": "lemmalib",
+      "packet_commit": "9d82a00bf449662a0c21a1c1cfd3b69294e3a816",
+      "pr": "https://github.com/ilakkmanoharan/lemmalib/pull/119",
+      "matched_files": 26
+    },
+    {
+      "repository": "YangMillsMassGapLab",
+      "packet_commit": "c7b3f5e35da31baf9574035282e5193240b993b7",
+      "pr": "https://github.com/ilakkmanoharan/YangMillsMassGapLab/pull/66",
+      "matched_files": 26
+    },
+    {
+      "repository": "LemmaPilot-evidence",
+      "packet_commit": "b2850f02e4c726228bee6ee40938877a22e4e2e6",
+      "pr": "https://github.com/ilakkmanoharan/LemmaPilot-evidence/pull/89",
+      "matched_files": 26
+    },
+    {
+      "repository": "ilak-conjectures",
+      "packet_commit": "851842cba552e1b6843c7860540dd214b03f893d",
+      "pr": "https://github.com/ilakkmanoharan/ilak-conjectures/pull/113",
+      "matched_files": 26
+    },
+    {
+      "repository": "book_writing",
+      "packet_commit": "61e4876e424272fefee0604e917ef1ab51b9f8aa",
+      "pr": "https://github.com/ilakkmanoharan/book_writing/pull/87",
+      "matched_files": 26
+    }
+  ],
+  "private_preservation": "three passive private backups plus private primary archive verified; no full-repository replication or private links asserted",
+  "official": {
+    "LeftToSolve": "earlier #333550 and #336178 merged; no exact registered eligible new proof demonstrated; no competing upstream submission",
+    "Mathlib": "routine scalar/finite sums, no distinct upstream candidate",
+    "JMP": "not submitted; author critical review, novelty assessment and disclosure required",
+    "Zenodo": "no verified deposit",
+    "alphaXiv": "no verified deposit",
+    "ORCID": "no profile modification verified",
+    "GoogleScholar": "no indexing or profile modification verified"
+  },
+  "next": "H13T-I: actual signed mixed response in weak-coupling twice-defected Wilson bridges; separately W6-E1 neutral contraction"
+}

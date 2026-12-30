@@ -1,0 +1,13 @@
+{
+  "id": "W6-D1.R3.H13T-H-A",
+  "title": "Separated winding-defect response in interacting four-dimensional Wilson bridges",
+  "department": "YM-THEORY-01/02-charged-sector",
+  "parent": "W6-D1.R3.H13T-H",
+  "parent_head": "2348d2ba5b955f22523f93de1c1d3f0a408260e3",
+  "scope": "finite analytic mixed response and restricted strong-coupling comparison; weak coupling/open; conditional W6-E1 integration",
+  "proof_status": "four scoped Lean algebra declarations passed; full analytical and physical obligations not checker accepted",
+  "source": "manuscript.md",
+  "pdf": "pdf/manuscript.pdf",
+  "receipt": "evidence/KERNEL_RECEIPT.json",
+  "next": "OPEN_PROBLEMS.md"
+}
