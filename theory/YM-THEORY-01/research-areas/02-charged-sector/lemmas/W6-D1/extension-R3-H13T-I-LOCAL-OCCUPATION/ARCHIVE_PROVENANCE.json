@@ -1,0 +1,98 @@
+{
+  "schema": "lemmapilot.public-safe-archive-provenance.v1",
+  "source_repo": "ilakkmanoharan/YangMillsResearch",
+  "source_commit": "944a56b021ce7c7811638a52d70febfa2610bebb",
+  "source_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/146",
+  "scope": "Finite conditional analytic center convolution and neutral coalescence; 9074 exact synthetic checks; no kernel verdict, physical uniform bounds, or official acceptance",
+  "files": [
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-LOCAL-OCCUPATION/BATCH_REGISTRATION.json",
+      "source_blob": "1f22538edc6ff595c21be989372b2144c4646cad"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-LOCAL-OCCUPATION/CATALOG_ENTRY.json",
+      "source_blob": "7f5d865021672fd518d859cbe7e1ccd1882ad2ea"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-LOCAL-OCCUPATION/evidence/check.json",
+      "source_blob": "109d90d5325382101822c211ca6448897ce972c4"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-LOCAL-OCCUPATION/experiments/check.py",
+      "source_blob": "e91c2e773827ac19c1473976f908c709171b628e"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-LOCAL-OCCUPATION/experiments/render_pdf.py",
+      "source_blob": "7cf27c220542e306f97bb4915f8f461b413af92d"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-LOCAL-OCCUPATION/formal/lakefile.toml",
+      "source_blob": "944dfe5501e4f98dcbc6b0621ea0faedcef46d8b"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-LOCAL-OCCUPATION/formal/lean-toolchain",
+      "source_blob": "7aca1d8a939cc24c413eddd793671cdce7070b74"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-LOCAL-OCCUPATION/formal/LocalOccupation.lean",
+      "source_blob": "a20956e7744cf6fb9dc8057c79a9089609530baf"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-LOCAL-OCCUPATION/MANIFEST.json",
+      "source_blob": "60546f639aa3a55320ede502a75ff74604e4fde0"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-LOCAL-OCCUPATION/manuscript.md",
+      "source_blob": "a291c6ae7d21a48481ed13ac48fd53cb5c86b610"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-LOCAL-OCCUPATION/papers/r01.h01.md",
+      "source_blob": "ee253a93ecd3457f6dceaaaf2d6eb34834269510"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-LOCAL-OCCUPATION/papers/r01.md",
+      "source_blob": "67fe0f71b333738df5f764d5081eebcca6f397cd"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-LOCAL-OCCUPATION/papers/r02.h01.md",
+      "source_blob": "5ff1a1b7edb0434c4184a88bc88f1afe19949980"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-LOCAL-OCCUPATION/papers/r02.md",
+      "source_blob": "e9b125db58fb53dc2795836281f288493db7adf7"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-LOCAL-OCCUPATION/pdf/manuscript.pdf",
+      "source_blob": "1afd1141634d681038959ab709f293419f4a5285"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-LOCAL-OCCUPATION/pdf/r01.h01.pdf",
+      "source_blob": "fb3ad55f57234e8b95f9c1210b6afe5d09686d19"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-LOCAL-OCCUPATION/pdf/r01.pdf",
+      "source_blob": "1e23531fa6a6e05635a4c9290e902c305357b4ed"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-LOCAL-OCCUPATION/pdf/r02.h01.pdf",
+      "source_blob": "fcc41504ef96e19d36b8871e3fd2ac855a9bc738"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-LOCAL-OCCUPATION/pdf/r02.pdf",
+      "source_blob": "61165fee027facfb7355b6885f631a3e0ded2f25"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-LOCAL-OCCUPATION/PUBLICATION_RECEIPTS.md",
+      "source_blob": "0683cccf16e8f79f27d8b457749a321925e03723"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-LOCAL-OCCUPATION/SHA256SUMS",
+      "source_blob": "bb1ab15dc60f2da348ae4710dab495abccd782cb"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-LOCAL-OCCUPATION/VERIFICATION_MATRIX.md",
+      "source_blob": "5f0d6bed9a40d7db4888239bca79c12ff72fb870"
+    }
+  ],
+  "official_submission": false
+}

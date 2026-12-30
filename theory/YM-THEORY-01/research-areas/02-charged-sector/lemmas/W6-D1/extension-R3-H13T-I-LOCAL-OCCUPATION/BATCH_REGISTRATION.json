@@ -1,0 +1,40 @@
+{
+  "schema": "lemmapilot.batch-registration.v3",
+  "lemma_id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION",
+  "component_prs": [
+    {
+      "id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION.R01",
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/142",
+      "head": "8cabd1cbf87e515d45a6edf2c776632ac3f4357d",
+      "base_sha": "8b99af582ed911a2d3c0c1abcd68fe9767bade0a",
+      "paper": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/8cabd1cbf87e515d45a6edf2c776632ac3f4357d/theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-LOCAL-OCCUPATION/pdf/r01.pdf"
+    },
+    {
+      "id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION.R02",
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/143",
+      "head": "5720838dc25ecc1e128de0eead45077683d92159",
+      "base_sha": "8cabd1cbf87e515d45a6edf2c776632ac3f4357d",
+      "paper": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/5720838dc25ecc1e128de0eead45077683d92159/theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-LOCAL-OCCUPATION/pdf/r02.pdf"
+    },
+    {
+      "id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION.R01.H01",
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/144",
+      "head": "0e2fc9f195d93176844e89c7affda508aa74279e",
+      "base_sha": "5720838dc25ecc1e128de0eead45077683d92159",
+      "paper": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/0e2fc9f195d93176844e89c7affda508aa74279e/theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-LOCAL-OCCUPATION/pdf/r01.h01.pdf"
+    },
+    {
+      "id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION.R02.H01",
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/145",
+      "head": "2fea7a3f37c82e284e1ef8bebebfc8f87bc794ca",
+      "base_sha": "0e2fc9f195d93176844e89c7affda508aa74279e",
+      "paper": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/2fea7a3f37c82e284e1ef8bebebfc8f87bc794ca/theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-LOCAL-OCCUPATION/pdf/r02.h01.pdf"
+    }
+  ],
+  "predecessor": {
+    "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/141",
+    "head": "8b99af582ed911a2d3c0c1abcd68fe9767bade0a"
+  },
+  "integration": "component immutable refs; parent integration review pending",
+  "scope": "finite conditional analytics, exact synthetic replay; physical constants and Lean candidates unexecuted; no official or external acceptance"
+}

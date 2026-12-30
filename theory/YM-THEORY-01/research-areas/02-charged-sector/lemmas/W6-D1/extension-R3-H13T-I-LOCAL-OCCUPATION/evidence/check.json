@@ -1,0 +1,8 @@
+{
+  "convolution_pairs": 1475,
+  "convolution_triples": 1243,
+  "bridge_concavity": 5900,
+  "conditional_tower": 256,
+  "two_state_norm": 200,
+  "scope": "Exact finite rational regressions only; no Wilson measures or Lean kernel."
+}

@@ -1,0 +1,163 @@
+{
+  "schema": "lemmapilot.lemma-batch.v3",
+  "lemma_id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION",
+  "theory_id": "YM-THEORY-01",
+  "area_id": "02-charged-sector",
+  "question_id": "W6-D1",
+  "classification": "public-safe",
+  "parent_status": "conditional",
+  "parent_paper": {
+    "id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION.paper",
+    "source": {
+      "path": "manuscript.md",
+      "sha256": "5239d76ac9ca2fd74823be5a052552ebee959265aefbe895fdf510d977c13bb6"
+    },
+    "pdf": {
+      "path": "pdf/manuscript.pdf",
+      "sha256": "0fa40af06cec16790c758d73319d53252b72ab2ae62b78d4ecc7beee4e4ef15f"
+    },
+    "reviewed": true,
+    "context": {
+      "kind": "parent",
+      "theory_id": "YM-THEORY-01",
+      "area_id": "02-charged-sector",
+      "question_id": "W6-D1",
+      "lemma_id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION",
+      "component_id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION",
+      "reduction_id": null,
+      "hypothesis_id": null,
+      "proof_id": null,
+      "status": "conditional"
+    }
+  },
+  "components": [
+    {
+      "id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION.R01",
+      "kind": "reduction",
+      "parent_id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION",
+      "status": "conditional",
+      "statement": "Reduce endpoint winding-sector overlap to a conditional local regeneration budget.",
+      "depends_on": [],
+      "paper": {
+        "id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION.R01.paper",
+        "source": {
+          "path": "papers/r01.md",
+          "sha256": "ad60f26fd2bcf89a748baabff1350923a171b1d3466d901d7d1e5f2337eaa270"
+        },
+        "pdf": {
+          "path": "pdf/r01.pdf",
+          "sha256": "47077fa75a18f5748d813d5a4ff24e581164f79349255f16af5486eb9d3f7bde"
+        },
+        "reviewed": true,
+        "context": {
+          "kind": "reduction",
+          "theory_id": "YM-THEORY-01",
+          "area_id": "02-charged-sector",
+          "question_id": "W6-D1",
+          "lemma_id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION",
+          "component_id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION.R01",
+          "reduction_id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION.R01",
+          "hypothesis_id": null,
+          "proof_id": null,
+          "status": "conditional"
+        }
+      }
+    },
+    {
+      "id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION.R01.H01",
+      "kind": "hypothesis",
+      "parent_id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION.R01",
+      "status": "conditional",
+      "statement": "Finite conditional convolution and tower bound A_n >= 1-exp(-sum epsilon_j q_j) under actual conditional step probability premise.",
+      "depends_on": [],
+      "paper": {
+        "id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION.R01.H01.paper",
+        "source": {
+          "path": "papers/r01.h01.md",
+          "sha256": "3cd84670b71e295d78d8c83b93c24925f83f372f98937a55a8005c8198d9f135"
+        },
+        "pdf": {
+          "path": "pdf/r01.h01.pdf",
+          "sha256": "a3056a2c976fdb6de4b6e93452cb4ddeb494975605166a7d98945824a30d03d5"
+        },
+        "reviewed": true,
+        "context": {
+          "kind": "hypothesis",
+          "theory_id": "YM-THEORY-01",
+          "area_id": "02-charged-sector",
+          "question_id": "W6-D1",
+          "lemma_id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION",
+          "component_id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION.R01.H01",
+          "reduction_id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION.R01",
+          "hypothesis_id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION.R01.H01",
+          "proof_id": null,
+          "status": "conditional"
+        }
+      }
+    },
+    {
+      "id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION.R02",
+      "kind": "reduction",
+      "parent_id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION",
+      "status": "conditional",
+      "statement": "Reduce independent neutral centered contraction to conditional pair coalescence, not charged overlap.",
+      "depends_on": [],
+      "paper": {
+        "id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION.R02.paper",
+        "source": {
+          "path": "papers/r02.md",
+          "sha256": "5e9ad40af62093fbe823d4590c1b5bddc3c1f3501d1b49c7b98506d04136d036"
+        },
+        "pdf": {
+          "path": "pdf/r02.pdf",
+          "sha256": "8bd50b746bf6e4f4a46e170228ac90cc3c6aceb6536b10912ad9ecf3f6bb8f50"
+        },
+        "reviewed": true,
+        "context": {
+          "kind": "reduction",
+          "theory_id": "YM-THEORY-01",
+          "area_id": "02-charged-sector",
+          "question_id": "W6-D1",
+          "lemma_id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION",
+          "component_id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION.R02",
+          "reduction_id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION.R02",
+          "hypothesis_id": null,
+          "proof_id": null,
+          "status": "conditional"
+        }
+      }
+    },
+    {
+      "id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION.R02.H01",
+      "kind": "hypothesis",
+      "parent_id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION.R02",
+      "status": "conditional",
+      "statement": "Finite reversible coalescent coupling criterion yields squared norm <= exp(-2 sum delta_j q_j); average-only occupation insufficient.",
+      "depends_on": [],
+      "paper": {
+        "id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION.R02.H01.paper",
+        "source": {
+          "path": "papers/r02.h01.md",
+          "sha256": "946c69852643f210e8de43734623d804f81e3f0e33728a47c559f669c74a62bb"
+        },
+        "pdf": {
+          "path": "pdf/r02.h01.pdf",
+          "sha256": "c0dc5821393a32ac9ea5f229bd09ae4a400e14771e509449dabf937fbbe9967f"
+        },
+        "reviewed": true,
+        "context": {
+          "kind": "hypothesis",
+          "theory_id": "YM-THEORY-01",
+          "area_id": "02-charged-sector",
+          "question_id": "W6-D1",
+          "lemma_id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION",
+          "component_id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION.R02.H01",
+          "reduction_id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION.R02",
+          "hypothesis_id": "W6-D1.R3.H13T-I-LOCAL-OCCUPATION.R02.H01",
+          "proof_id": null,
+          "status": "conditional"
+        }
+      }
+    }
+  ]
+}
