@@ -1,0 +1,25 @@
+{
+  "scope":"exact six scoped finite scalar and real-power finite-sum declarations; not full disintegration, layer cake, conditional bridge, circle spectral proof or physical continuum",
+  "audit_commit":"602f22405bc968388a5abadb03354374edd1fe6f",
+  "run":"https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/52696665623",
+  "job":"https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/52696665623/job/163086001028",
+  "completed":"2026-12-30T06:43:14Z",
+  "result":"success, read back actual job log and exact 3 source Git blobs",
+  "lean":"4.19.0 (6caaee842e94)",
+  "mathlib":"c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source":"formal/PosteriorBudget.lean",
+  "source_sha256":"81f82c4c23bd471bcf7b0ae00db0ff09731fd5edbff38efb5449f4dda3b5d7b1",
+  "source_git_blob":"28e03e7552ee427178c2af3ebaf4b01b26a880db",
+  "lean_toolchain_sha256":"55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+  "lakefile_sha256":"f0cc257c7f7f606dfbb3ae28e6572a1b935af9245917ebf881a6c20ef37c48af",
+  "declarations":{
+    "WilsonPosterior.sector_reciprocal_upper":["propext","Classical.choice","Quot.sound"],
+    "WilsonPosterior.sector_reciprocal_lower":["propext","Classical.choice","Quot.sound"],
+    "WilsonPosterior.finite_moment_comparison":["propext","Classical.choice","Quot.sound"],
+    "WilsonPosterior.overlap_lower":["propext","Classical.choice","Quot.sound"],
+    "WilsonPosterior.contrast_square":["propext","Classical.choice","Quot.sound"],
+    "WilsonPosterior.tail_budget_scalar":["propext","Classical.choice","Quot.sound"]
+  },
+  "not_official_submission":true,
+  "runner":"public standard ubuntu-latest (no paid runner requested)"
+}

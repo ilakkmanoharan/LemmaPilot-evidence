@@ -1,0 +1,25 @@
+{
+  "counts": {
+    "actual_circle_kernel": 1029,
+    "actual_circle_screening": 1029,
+    "bessel_ratio": 560,
+    "entropy_identity": 560,
+    "entropy_lower": 120,
+    "exact_geometric": 16,
+    "exact_midpoint": 700,
+    "exact_moment": 2240,
+    "exact_overlap": 120,
+    "exact_twist_endpoint": 700,
+    "fundamental_bound": 7,
+    "interpolation_curvature": 700,
+    "interpolation_log_odds": 700,
+    "one_step_haar_formula": 196,
+    "projected_covariance": 30,
+    "tail_arithmetic": 240
+  },
+  "scope": {
+    "exact": "rational sector and paired midpoint checks; exact geometric-tail identity",
+    "floating": "synthetic entropy/interpolation quadrature and actual reduced 1+1D Wilson character formulas using scipy; not interval-certified or 3+1D data"
+  },
+  "status": "PASS"
+}
