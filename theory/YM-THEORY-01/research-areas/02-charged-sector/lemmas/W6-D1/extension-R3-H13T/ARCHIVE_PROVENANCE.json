@@ -1,0 +1,99 @@
+{
+  "schema": "lemmapilot.archive-provenance.v1",
+  "lemma_id": "W6-D1.R3.H13T",
+  "source_repo": "ilakkmanoharan/YangMillsResearch",
+  "source_ref": "c561f51bae6d8d0d81010fdc6a4ee83da779921a",
+  "canonical_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/92",
+  "classification": "public-safe",
+  "scope": "Exact canonical 22-file packet, archive not new verification/publication.",
+  "canonical_files": [
+    {
+      "path": "HYPOTHESES.md",
+      "blob_sha": "3f727bdcc191d94e079c5cc7fb91bdc776dbf2c6"
+    },
+    {
+      "path": "PUBLICATION_RECEIPTS.md",
+      "blob_sha": "484bbda55fbbdd5e5bc0692a673daab9a13abfd0"
+    },
+    {
+      "path": "companion/cut-variance-VERIFICATION.md",
+      "blob_sha": "5a97bc72cdaa9e7cb84402730f4cf4d2da9baab7"
+    },
+    {
+      "path": "companion/transfer-lift-VERIFICATION.md",
+      "blob_sha": "879dbfe785ca4358a355aa0ebe2bcd3d529a3b26"
+    },
+    {
+      "path": "evidence/CHECKER_STATUS.md",
+      "blob_sha": "33564e5a577bcd1b1bac13170a8fba5f11ccddb5"
+    },
+    {
+      "path": "evidence/cut-score-check.json",
+      "blob_sha": "b197acd5a443c2dae142f68a7cf0caadc8e10e85"
+    },
+    {
+      "path": "experiments/cut_score_check.py",
+      "blob_sha": "a435d7395286603ecbc6fb0f900ba324ec1beb15"
+    },
+    {
+      "path": "formal/CutScoreBudget.lean",
+      "blob_sha": "fb7e5567cad91913e3b13d13a6cab0bfb7880ff4"
+    },
+    {
+      "path": "lakefile.toml",
+      "blob_sha": "4451f6f2fd7c987a0f3149570640729bb2835890"
+    },
+    {
+      "path": "lean-toolchain",
+      "blob_sha": "7aca1d8a939cc24c413eddd793671cdce7070b74"
+    },
+    {
+      "path": "render.sh",
+      "blob_sha": "6a0e7a3c10e65d2c8d4bb79bce050c5014717837"
+    },
+    {
+      "path": "companion/transfer-lift.md",
+      "blob_sha": "550ed247fe82bc8bcb9e4896de9710c2c1a90e72"
+    },
+    {
+      "path": "companion/cut-variance.md",
+      "blob_sha": "33d027571b971ba38baccc1a2d8409ca982563d2"
+    },
+    {
+      "path": "manuscript.md",
+      "blob_sha": "e76a538de8632927572253d18fa762ead624d392"
+    },
+    {
+      "path": "VERIFICATION_MATRIX.md",
+      "blob_sha": "35ee75dab27f1c6ee138255f201c740df10f7679"
+    },
+    {
+      "path": "pdf/cut-variance.pdf",
+      "blob_sha": "17e3a8a74b83a7a82c3766606649664b9c8092d6"
+    },
+    {
+      "path": "pdf/transfer-lift.pdf",
+      "blob_sha": "e311cb3ea23d6c4c4d683c2d107c65989f0e84b5"
+    },
+    {
+      "path": "pdf/manuscript.pdf",
+      "blob_sha": "f40a18d3a4ed5461ae630045d248d9df17da277a"
+    },
+    {
+      "path": "render.py",
+      "blob_sha": "58a7df83c59b69f5c3b2956f5f467060fba51994"
+    },
+    {
+      "path": "MANIFEST.json",
+      "blob_sha": "34f0d9c9b598edf5bf326e0419d1ad5d67c89200"
+    },
+    {
+      "path": "SHA256SUMS",
+      "blob_sha": "84586bf9f1eeb42d1626b20230c8fcb7f8266fc3"
+    },
+    {
+      "path": "BATCH_REGISTRATION.json",
+      "blob_sha": "d7d656062f70674b8bad691cb11de1b692ee8387"
+    }
+  ]
+}
