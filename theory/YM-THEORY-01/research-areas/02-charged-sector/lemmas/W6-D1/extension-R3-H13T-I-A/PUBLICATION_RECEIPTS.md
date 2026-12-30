@@ -1,0 +1,2 @@
+# Publication status at packet seal
+GitHub packet and PR integration are tracked by the batch registration and subsequent external receipt. No journal acceptance, DOI, alphaXiv record, Mathlib or official LeftToSolve acceptance claimed. No duplicate upstream submission. Cross-ratio finite generic lemma is a candidate for upstream screening, not the physical theorem. AIP JMP manuscript requires human critical review, novelty/prior art and submission declarations. No paid compute.
