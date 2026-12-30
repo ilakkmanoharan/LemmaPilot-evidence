@@ -1,0 +1,17 @@
+{
+  "source_commit": "a8001113dd066b524422533fc0a0ac8b945c6476",
+  "source_sha256": "d7cabcc0846bafab08d66ba7d2082cd05b0fb82c70982ba67dbefbf19b6855c1",
+  "run": 52825673411,
+  "job": 163522298556,
+  "conclusion": "success",
+  "verified_utc": "2026-12-30T19:42:25Z",
+  "toolchain": "leanprover/lean4:v4.19.0",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "axiom_declarations": 11,
+  "excerpt_sha256": "faf7e0bfa88f1e44b28cd71635ec908f64885bcadc069b10f96565d6439d8a66",
+  "prior_failed_runs": [
+    52824664945,
+    52825202934
+  ],
+  "scope": "conditional scalar geometry and event-moment theorem; physical realization open"
+}

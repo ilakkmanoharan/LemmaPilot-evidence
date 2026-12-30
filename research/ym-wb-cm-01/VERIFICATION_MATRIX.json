@@ -1,0 +1,195 @@
+[
+  {
+    "id": "R1.H1",
+    "declaration": "WilsonBridgeObstruction.first_field_coefficient",
+    "statement": "theorem first_field_coefficient : (-1 + 1/20 + 1/20 + 1 - 1 + 1 : ℝ) = 1/10",
+    "file": "Obstruction.lean",
+    "status": "kernel_verified_exact_scope",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "dependencies": [],
+    "source_sha256": "d7cabcc0846bafab08d66ba7d2082cd05b0fb82c70982ba67dbefbf19b6855c1",
+    "source_commit": "a8001113dd066b524422533fc0a0ac8b945c6476",
+    "job": "https://github.com/ilakkmanoharan/YangMillsMassGapLab/actions/runs/52825673411/job/163522298556",
+    "verified_utc": "2026-12-30T19:42:25Z"
+  },
+  {
+    "id": "R1.H2",
+    "declaration": "WilsonBridgeObstruction.signed_positive_upper",
+    "statement": "theorem signed_positive_upper {x z r : ℝ} (h : Geometry x z r) (hx : 0 ≤ x) :\n    exponent x z r ≤ -3/10",
+    "file": "Obstruction.lean",
+    "status": "kernel_verified_exact_scope",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "dependencies": [],
+    "source_sha256": "d7cabcc0846bafab08d66ba7d2082cd05b0fb82c70982ba67dbefbf19b6855c1",
+    "source_commit": "a8001113dd066b524422533fc0a0ac8b945c6476",
+    "job": "https://github.com/ilakkmanoharan/YangMillsMassGapLab/actions/runs/52825673411/job/163522298556",
+    "verified_utc": "2026-12-30T19:42:25Z"
+  },
+  {
+    "id": "R1.H3",
+    "declaration": "WilsonBridgeObstruction.near_negative_cap_lower",
+    "statement": "theorem near_negative_cap_lower {x z r δ : ℝ} (h : Geometry x z r) (hr : r ≤ δ) :\n    -1/10-δ ≤ exponent x z r",
+    "file": "Obstruction.lean",
+    "status": "kernel_verified_exact_scope",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "dependencies": [],
+    "source_sha256": "d7cabcc0846bafab08d66ba7d2082cd05b0fb82c70982ba67dbefbf19b6855c1",
+    "source_commit": "a8001113dd066b524422533fc0a0ac8b945c6476",
+    "job": "https://github.com/ilakkmanoharan/YangMillsMassGapLab/actions/runs/52825673411/job/163522298556",
+    "verified_utc": "2026-12-30T19:42:25Z"
+  },
+  {
+    "id": "R1.H4",
+    "declaration": "WilsonBridgeObstruction.chord_transverse_gap",
+    "statement": "theorem chord_transverse_gap {x z r : ℝ} (h : Geometry x z r) (hx : -1/2 ≤ x) :\n    (1+x)/4 ≤ r-z",
+    "file": "Obstruction.lean",
+    "status": "kernel_verified_exact_scope",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "dependencies": [],
+    "source_sha256": "d7cabcc0846bafab08d66ba7d2082cd05b0fb82c70982ba67dbefbf19b6855c1",
+    "source_commit": "a8001113dd066b524422533fc0a0ac8b945c6476",
+    "job": "https://github.com/ilakkmanoharan/YangMillsMassGapLab/actions/runs/52825673411/job/163522298556",
+    "verified_utc": "2026-12-30T19:42:25Z"
+  },
+  {
+    "id": "R1.H5",
+    "declaration": "WilsonBridgeObstruction.orbit_event_upper",
+    "statement": "theorem orbit_event_upper {x z r : ℝ} (h : Geometry x z r) (hx : -1/2 ≤ x) :\n    exponent x z r ≤ -7/40",
+    "file": "Obstruction.lean",
+    "status": "kernel_verified_exact_scope",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "dependencies": [
+      "R1.H4"
+    ],
+    "source_sha256": "d7cabcc0846bafab08d66ba7d2082cd05b0fb82c70982ba67dbefbf19b6855c1",
+    "source_commit": "a8001113dd066b524422533fc0a0ac8b945c6476",
+    "job": "https://github.com/ilakkmanoharan/YangMillsMassGapLab/actions/runs/52825673411/job/163522298556",
+    "verified_utc": "2026-12-30T19:42:25Z"
+  },
+  {
+    "id": "R1.H6",
+    "declaration": "WilsonBridgeObstruction.residual_far_upper",
+    "statement": "theorem residual_far_upper {x z r : ℝ} (h : Geometry x z r) (hx : 1/2 ≤ x) :\n    exponent x z r ≤ -29/40",
+    "file": "Obstruction.lean",
+    "status": "kernel_verified_exact_scope",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "dependencies": [],
+    "source_sha256": "d7cabcc0846bafab08d66ba7d2082cd05b0fb82c70982ba67dbefbf19b6855c1",
+    "source_commit": "a8001113dd066b524422533fc0a0ac8b945c6476",
+    "job": "https://github.com/ilakkmanoharan/YangMillsMassGapLab/actions/runs/52825673411/job/163522298556",
+    "verified_utc": "2026-12-30T19:42:25Z"
+  },
+  {
+    "id": "R1.H7",
+    "declaration": "WilsonBridgeObstruction.witness_exponent_lower",
+    "statement": "theorem witness_exponent_lower (z r : ℝ) (hz : 0 ≤ z) (hr : 0 ≤ r)\n    (hzsq : z^2 = 15/16) (hrsq : r^2 = 5/2) :\n    -5/8 ≤ exponent (1/4) z r",
+    "file": "Obstruction.lean",
+    "status": "kernel_verified_exact_scope",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "dependencies": [],
+    "source_sha256": "d7cabcc0846bafab08d66ba7d2082cd05b0fb82c70982ba67dbefbf19b6855c1",
+    "source_commit": "a8001113dd066b524422533fc0a0ac8b945c6476",
+    "job": "https://github.com/ilakkmanoharan/YangMillsMassGapLab/actions/runs/52825673411/job/163522298556",
+    "verified_utc": "2026-12-30T19:42:25Z"
+  },
+  {
+    "id": "R1.H8",
+    "declaration": "WilsonBridgeObstruction.gaps",
+    "statement": "theorem gaps :\n    (-3/10 : ℝ) < -3/20 ∧ (-7/40 : ℝ) < -1/8 ∧ (-29/40 : ℝ) < -5/8",
+    "file": "Obstruction.lean",
+    "status": "kernel_verified_exact_scope",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "dependencies": [],
+    "source_sha256": "d7cabcc0846bafab08d66ba7d2082cd05b0fb82c70982ba67dbefbf19b6855c1",
+    "source_commit": "a8001113dd066b524422533fc0a0ac8b945c6476",
+    "job": "https://github.com/ilakkmanoharan/YangMillsMassGapLab/actions/runs/52825673411/job/163522298556",
+    "verified_utc": "2026-12-30T19:42:25Z"
+  },
+  {
+    "id": "R2.H1",
+    "declaration": "WilsonBridgeObstruction.event_holder",
+    "statement": "theorem event_holder {α : Type*} [MeasurableSpace α] (μ : Measure α) (E : Set α)\n    {p q : ℝ} (hpq : p.HolderConjugate q) (D : α → ℝ≥0∞) (hD : Measurable D) :\n    (∫⁻ a in E, D a ∂μ) ≤\n      (∫⁻ a, D a ^ p ∂μ) ^ (1/p) * (μ E) ^ (1/q)",
+    "file": "Obstruction.lean",
+    "status": "kernel_verified_exact_scope",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "dependencies": [],
+    "source_sha256": "d7cabcc0846bafab08d66ba7d2082cd05b0fb82c70982ba67dbefbf19b6855c1",
+    "source_commit": "a8001113dd066b524422533fc0a0ac8b945c6476",
+    "job": "https://github.com/ilakkmanoharan/YangMillsMassGapLab/actions/runs/52825673411/job/163522298556",
+    "verified_utc": "2026-12-30T19:42:25Z"
+  },
+  {
+    "id": "R2.H2",
+    "declaration": "WilsonBridgeObstruction.no_uniform_moment_bound",
+    "statement": "theorem no_uniform_moment_bound {α : Type*} [MeasurableSpace α]\n    (μ : ℕ → Measure α) (E : ℕ → Set α) (D : ℕ → α → ℝ≥0∞)\n    {p q : ℝ} (hpq : p.HolderConjugate q) (hD : ∀ n, Measurable (D n))\n    (hsmall : Tendsto (fun n => μ n (E n)) atTop (𝓝 0))\n    (hlarge : ∀ᶠ n in atTop, (1/2 : ℝ≥0∞) ≤ ∫⁻ a in E n, D n a ∂μ n) :\n    ¬ ∃ K : ℝ≥0∞, K ≠ ⊤ ∧ ∀ n, (∫⁻ a, D n a ^ p ∂μ n) ≤ K",
+    "file": "Obstruction.lean",
+    "status": "kernel_verified_exact_scope",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "dependencies": [
+      "R2.H1"
+    ],
+    "source_sha256": "d7cabcc0846bafab08d66ba7d2082cd05b0fb82c70982ba67dbefbf19b6855c1",
+    "source_commit": "a8001113dd066b524422533fc0a0ac8b945c6476",
+    "job": "https://github.com/ilakkmanoharan/YangMillsMassGapLab/actions/runs/52825673411/job/163522298556",
+    "verified_utc": "2026-12-30T19:42:25Z"
+  },
+  {
+    "id": "R2.H3",
+    "declaration": "WilsonBridgeObstruction.no_uniform_moment_bound_of_one_lt",
+    "statement": "theorem no_uniform_moment_bound_of_one_lt {α : Type*} [MeasurableSpace α]\n    (μ : ℕ → Measure α) (E : ℕ → Set α) (D : ℕ → α → ℝ≥0∞)\n    {p : ℝ} (hp : 1 < p) (hD : ∀ n, Measurable (D n))\n    (hsmall : Tendsto (fun n => μ n (E n)) atTop (𝓝 0))\n    (hlarge : ∀ᶠ n in atTop, (1/2 : ℝ≥0∞) ≤ ∫⁻ a in E n, D n a ∂μ n) :\n    ¬ ∃ K : ℝ≥0∞, K ≠ ⊤ ∧ ∀ n, (∫⁻ a, D n a ^ p ∂μ n) ≤ K",
+    "file": "Obstruction.lean",
+    "status": "kernel_verified_exact_scope",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "dependencies": [
+      "R2.H2"
+    ],
+    "source_sha256": "d7cabcc0846bafab08d66ba7d2082cd05b0fb82c70982ba67dbefbf19b6855c1",
+    "source_commit": "a8001113dd066b524422533fc0a0ac8b945c6476",
+    "job": "https://github.com/ilakkmanoharan/YangMillsMassGapLab/actions/runs/52825673411/job/163522298556",
+    "verified_utc": "2026-12-30T19:42:25Z"
+  }
+]
