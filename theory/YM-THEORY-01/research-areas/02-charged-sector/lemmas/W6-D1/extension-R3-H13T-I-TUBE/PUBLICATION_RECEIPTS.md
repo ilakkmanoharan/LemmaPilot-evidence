@@ -1,0 +1,4 @@
+# Publication and delivery status — H13T-I-TUBE
+
+Canonical public staged review packet and companion manuscripts; no DOI, scholarly acceptance, indexing, peer review, or author attestation asserted. Exact standard public runner check: https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/52705509429/job/163114880605 (three scalar declarations only).
+LeftToSolve / Mathlib / CSLib / Formal Conjectures / Formal Papers: no distinct registered exact eligible target established, no submission; elementary helpers not treated as new upstream library results. Continuum proof remains open. Public archives are staged copies, not official submissions. SciLayer, alphaXiv, Zenodo, arXiv, other scholarly venues and author-profile reconciliation remain unassessed/blocked on current venue requirements, human attestation if required, duplicate control and exact delivery read-back. Do not fabricate or duplicate receipts.

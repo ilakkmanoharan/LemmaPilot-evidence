@@ -1,0 +1,8 @@
+{
+  "quaternion_cases": 343,
+  "axis_cases": 169,
+  "simplex_rational_cases": 80,
+  "total": 592,
+  "verdict": "pass",
+  "scope": "deterministic rational identities only; not Haar or Wilson simulation"
+}

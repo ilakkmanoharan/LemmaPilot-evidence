@@ -1,0 +1,54 @@
+{
+  "schema": "lemmapilot.scoped-kernel-receipt.v1",
+  "scope": "Three scalar coordinate/obstruction declarations only; no SU(2) Haar, conditional law, full H13T-I-TUBE hypothesis or physical mass gap formalized",
+  "verdict": "pass",
+  "run_id": 52705509429,
+  "job_id": 163114880605,
+  "checker_url": "https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/52705509429/job/163114880605",
+  "head_sha": "9cb3b61c36939c77a24952c8d8cf2147b730f802",
+  "toolchain": "leanprover/lean4:v4.19.0 (6caaee842e94)",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "checked_at": "2026-12-30T07:46:12.9353482Z",
+  "files": [
+    {
+      "path": "formal/CycleTube.lean",
+      "blob": "b1975716817bb7f6f4c6f6315be32477df6d952f",
+      "hash": "621b720c6d1ad3edaf0cea20fb71fa07ccd50fa7df0a5d8c893bb3894efb6bb7"
+    },
+    {
+      "path": "formal/lakefile.toml",
+      "blob": "69140e648f426b99b1342b94023e98f961165a8c",
+      "hash": "6c7935e548c0aa1f6757176a3bd08b22c96f17a0210ce70f959037b670fa8529"
+    },
+    {
+      "path": "formal/lean-toolchain",
+      "blob": "7aca1d8a939cc24c413eddd793671cdce7070b74",
+      "hash": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+    }
+  ],
+  "declarations": [
+    "WilsonCycleTube.plus_minus_squares",
+    "WilsonCycleTube.two_axis_squared_obstruction",
+    "WilsonCycleTube.sum_defects_ge_two"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "statement_match": "scalar scope only",
+  "axiom_policy_pass": true,
+  "source_matches": true,
+  "logs_excerpt": [
+    "2026-12-30T07:44:53.2635570Z Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+    "2026-12-30T07:44:53.2692055Z CycleTube.lean: OK",
+    "2026-12-30T07:44:53.2692589Z lakefile.toml: OK",
+    "2026-12-30T07:44:53.2692888Z lean-toolchain: OK",
+    "2026-12-30T07:46:08.1905097Z Mathlib commit: c44e0c8ee63ca166450922a373c7409c5d26b00b",
+    "2026-12-30T07:46:12.8265191Z 'WilsonCycleTube.plus_minus_squares' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-30T07:46:12.8266098Z 'WilsonCycleTube.two_axis_squared_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-30T07:46:12.8266803Z 'WilsonCycleTube.sum_defects_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-30T07:46:12.9348712Z 'WilsonCycleTube.plus_minus_squares' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-30T07:46:12.9353482Z Exact scoped declarations accepted with permitted axioms; full mathematical hypotheses remain open."
+  ]
+}
