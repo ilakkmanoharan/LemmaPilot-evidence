@@ -1,0 +1,28 @@
+{
+  "schema": "lemmapilot.lemma-batch-registration.v1",
+  "lemma_id": "W6-D1.R3.H13T",
+  "classification": "public-safe",
+  "predecessor_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/89",
+  "predecessor_head": "ae2bdcf2f033aded84c9083c81e8dfacb86da3d0",
+  "components": [
+    {
+      "number": 90,
+      "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/90",
+      "head": "90af70d84534cd17efff2ea67b5daf92b8173bcc",
+      "base": "ae2bdcf2f033aded84c9083c81e8dfacb86da3d0",
+      "branch": "research/w6-d1.r3.h13.r1"
+    },
+    {
+      "number": 91,
+      "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/91",
+      "head": "62231bb6597ab5a1fe8fce9caa7333de67bb94b3",
+      "base": "90af70d84534cd17efff2ea67b5daf92b8173bcc",
+      "branch": "research/w6-d1.r3.h13.r2"
+    }
+  ],
+  "parent_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/92",
+  "initial_packet_head": "7aa6ab2f93f6d2113ee55639b12954b393d02908",
+  "scope": "Observed non-draft open PRs; current scientific and kernel gates not discharged. Parent contains exact component ancestry; integrate only once.",
+  "prior_naming_packet": "500d83c3cd49bb3d56d0d0eaf24cc5f8a28040f4",
+  "identity_revision": "H13T current stable transfer-slab identity. Same three open PRs; original name/path preserved in commit ancestry, no duplicate PR."
+}

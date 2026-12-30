@@ -1,0 +1,107 @@
+{
+  "results": [
+    {
+      "cases": [
+        {
+          "bound": "45632/6375",
+          "chi_square": "45632/6375",
+          "cuts": 1,
+          "endpoint_cut_equalities": 16,
+          "mixed_moment_checks": 2,
+          "paths": 16,
+          "variance": "45632/6375"
+        },
+        {
+          "bound": "22816/6375",
+          "chi_square": "44315347331/17290319200",
+          "cuts": 2,
+          "endpoint_cut_equalities": 32,
+          "mixed_moment_checks": 4,
+          "paths": 64,
+          "variance": "45632/6375"
+        },
+        {
+          "bound": "45632/19125",
+          "chi_square": "17822883414454459703282/14526942100523466439917",
+          "cuts": 3,
+          "endpoint_cut_equalities": 48,
+          "mixed_moment_checks": 8,
+          "paths": 256,
+          "variance": "45632/6375"
+        },
+        {
+          "bound": "11408/6375",
+          "chi_square": "15529952971588794847819850275/23636242370780467152754089984",
+          "cuts": 4,
+          "endpoint_cut_equalities": 64,
+          "mixed_moment_checks": 16,
+          "paths": 1024,
+          "variance": "45632/6375"
+        },
+        {
+          "bound": "45632/31875",
+          "chi_square": "2303865502162903409088864695214898365076313/6195565877311549973114622836742217456547328",
+          "cuts": 5,
+          "endpoint_cut_equalities": 80,
+          "mixed_moment_checks": 32,
+          "paths": 4096,
+          "variance": "45632/6375"
+        }
+      ],
+      "nonindependent_squared_score_cases": 4,
+      "states": 4
+    },
+    {
+      "cases": [
+        {
+          "bound": "901/900",
+          "chi_square": "901/900",
+          "cuts": 1,
+          "endpoint_cut_equalities": 16,
+          "mixed_moment_checks": 2,
+          "paths": 16,
+          "variance": "901/900"
+        },
+        {
+          "bound": "901/1800",
+          "chi_square": "92636252/547586325",
+          "cuts": 2,
+          "endpoint_cut_equalities": 32,
+          "mixed_moment_checks": 4,
+          "paths": 64,
+          "variance": "901/900"
+        },
+        {
+          "bound": "901/2700",
+          "chi_square": "11805886237322993/348598026388706094",
+          "cuts": 3,
+          "endpoint_cut_equalities": 48,
+          "mixed_moment_checks": 8,
+          "paths": 256,
+          "variance": "901/900"
+        },
+        {
+          "bound": "901/3600",
+          "chi_square": "1280265717298473530795428/182336933882157442267613643",
+          "cuts": 4,
+          "endpoint_cut_equalities": 64,
+          "mixed_moment_checks": 16,
+          "paths": 1024,
+          "variance": "901/900"
+        },
+        {
+          "bound": "901/4500",
+          "chi_square": "5204906969801560654488092828/3550716087028779413448364166793",
+          "cuts": 5,
+          "endpoint_cut_equalities": 80,
+          "mixed_moment_checks": 32,
+          "paths": 4096,
+          "variance": "901/900"
+        }
+      ],
+      "nonindependent_squared_score_cases": 4,
+      "states": 4
+    }
+  ],
+  "scope": "exact rational finite reversible transfer analog; no Wilson simulation"
+}

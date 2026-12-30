@@ -1,0 +1,156 @@
+{
+  "schema": "lemmapilot.lemma-batch.v2",
+  "theory_id": "YM-THEORY-01",
+  "area_id": "02-charged-sector",
+  "question_id": "W6-D1",
+  "lemma_id": "W6-D1.R3.H13T",
+  "classification": "public-safe",
+  "parent_paper": {
+    "id": "W6-D1.R3.H13T-v0.1",
+    "source": {
+      "path": "manuscript.md",
+      "sha256": "afc6012d81ea0b085547bd5a348ef6da52905451a12c5189609f6463d59ee7b7"
+    },
+    "pdf": {
+      "path": "pdf/manuscript.pdf",
+      "sha256": "bdbd7e5735617b63ddcdeecb2be5217fa25fd9daa8e386d6d207e43c80ba69ff"
+    },
+    "reviewed": true,
+    "review_scope": "Local analytic self-review and inspected PDF; no independent author/scientific review or kernel verdict"
+  },
+  "components": [
+    {
+      "id": "W6-D1.R3.H13T.R1",
+      "kind": "reduction",
+      "parent_id": "W6-D1.R3.H13T",
+      "depends_on": [],
+      "status": "conditional",
+      "statement": "Exact finite stationary ground-state-weighted Wilson slab and common full gauge-quotient endpoint map.",
+      "paper": {
+        "id": "W6-D1.R3.H13T.R1-v0.1",
+        "source": {
+          "path": "companion/transfer-lift.md",
+          "sha256": "caec86f4f76e9048a1bd2b872533791372e2c86dc9267ea1bcc546ab1293545b"
+        },
+        "pdf": {
+          "path": "pdf/transfer-lift.pdf",
+          "sha256": "eed5d39ee19bf6fcb552e6e1a8c7de3b47b4985ee326bebc478ffebfa8b7785f"
+        },
+        "reviewed": true,
+        "review_scope": "Local analytic self-review and inspected PDF; no independent author/scientific review or kernel verdict"
+      },
+      "component_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/90",
+      "component_head": "90af70d84534cd17efff2ea67b5daf92b8173bcc"
+    },
+    {
+      "id": "W6-D1.R3.H13T.R1.H1",
+      "kind": "hypothesis",
+      "parent_id": "W6-D1.R3.H13T.R1",
+      "depends_on": [
+        "W6-D1.R3.H13T.R1"
+      ],
+      "status": "conditional",
+      "statement": "Under the specified finite stationary transfer law the slab has exactly the required endpoint pushforward.",
+      "paper": {
+        "id": "W6-D1.R3.H13T.R1-v0.1",
+        "source": {
+          "path": "companion/transfer-lift.md",
+          "sha256": "caec86f4f76e9048a1bd2b872533791372e2c86dc9267ea1bcc546ab1293545b"
+        },
+        "pdf": {
+          "path": "pdf/transfer-lift.pdf",
+          "sha256": "eed5d39ee19bf6fcb552e6e1a8c7de3b47b4985ee326bebc478ffebfa8b7785f"
+        },
+        "reviewed": true,
+        "review_scope": "Local analytic self-review and inspected PDF; no independent author/scientific review or kernel verdict"
+      },
+      "component_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/90",
+      "component_head": "90af70d84534cd17efff2ea67b5daf92b8173bcc",
+      "reuse_reason": "R1 and H1 are the same atomic analytic paper; no duplicate"
+    },
+    {
+      "id": "W6-D1.R3.H13T.R2",
+      "kind": "reduction",
+      "parent_id": "W6-D1.R3.H13T",
+      "depends_on": [
+        "W6-D1.R3.H13T.R1.H1"
+      ],
+      "status": "conditional",
+      "statement": "Distinct-cut center transforms provide exact same-endpoint likelihood scores; covariance cancellation yields v_g/b.",
+      "paper": {
+        "id": "W6-D1.R3.H13T.R2-v0.1",
+        "source": {
+          "path": "companion/cut-variance.md",
+          "sha256": "eef3d00e3733143001a4d44c4677a003e6192ec22afd0c9b0268842e27623f5c"
+        },
+        "pdf": {
+          "path": "pdf/cut-variance.pdf",
+          "sha256": "2e28a5f0a5e12e31c8540cf1be716314f40883ff5c95995dabbe76fd85e3e917"
+        },
+        "reviewed": true,
+        "review_scope": "Local analytic self-review and inspected PDF; no independent author/scientific review or kernel verdict"
+      },
+      "component_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/91",
+      "component_head": "62231bb6597ab5a1fe8fce9caa7333de67bb94b3"
+    },
+    {
+      "id": "W6-D1.R3.H13T.R2.H1",
+      "kind": "hypothesis",
+      "parent_id": "W6-D1.R3.H13T.R2",
+      "depends_on": [
+        "W6-D1.R3.H13T.R2"
+      ],
+      "status": "conditional",
+      "statement": "The finite endpoint chi-square and p=1 mixture inverse moment obey the stated bound.",
+      "paper": {
+        "id": "W6-D1.R3.H13T.R2-v0.1",
+        "source": {
+          "path": "companion/cut-variance.md",
+          "sha256": "eef3d00e3733143001a4d44c4677a003e6192ec22afd0c9b0268842e27623f5c"
+        },
+        "pdf": {
+          "path": "pdf/cut-variance.pdf",
+          "sha256": "2e28a5f0a5e12e31c8540cf1be716314f40883ff5c95995dabbe76fd85e3e917"
+        },
+        "reviewed": true,
+        "review_scope": "Local analytic self-review and inspected PDF; no independent author/scientific review or kernel verdict"
+      },
+      "component_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/91",
+      "component_head": "62231bb6597ab5a1fe8fce9caa7333de67bb94b3",
+      "candidate_lean": {
+        "path": "formal/CutScoreBudget.lean",
+        "sha256": "8c87b6433e63a3ae39481480824db863536073417937e8088ed1a432f68a57ad"
+      },
+      "kernel_status": "unexecuted",
+      "reuse_reason": "Same coherent companion; scalar candidates do not discharge full hypothesis"
+    },
+    {
+      "id": "W6-D1.R3.H13T.R2.H2",
+      "kind": "hypothesis",
+      "parent_id": "W6-D1.R3.H13T.R2",
+      "depends_on": [
+        "W6-D1.R3.H13T.R2.H1"
+      ],
+      "status": "open",
+      "statement": "Uniform running-coupling v_g(a)/b(a) bound is still open; finite variance inequalities are analytic.",
+      "paper": {
+        "id": "W6-D1.R3.H13T.R2-v0.1",
+        "source": {
+          "path": "companion/cut-variance.md",
+          "sha256": "eef3d00e3733143001a4d44c4677a003e6192ec22afd0c9b0268842e27623f5c"
+        },
+        "pdf": {
+          "path": "pdf/cut-variance.pdf",
+          "sha256": "2e28a5f0a5e12e31c8540cf1be716314f40883ff5c95995dabbe76fd85e3e917"
+        },
+        "reviewed": true,
+        "review_scope": "Local analytic self-review and inspected PDF; no independent author/scientific review or kernel verdict"
+      },
+      "component_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/91",
+      "component_head": "62231bb6597ab5a1fe8fce9caa7333de67bb94b3",
+      "reuse_reason": "Same companion includes exact finite bounds and explicit open scaling obligation"
+    }
+  ],
+  "scope": "Finite analytic partial result; no full Lean/kernel/axiom result; weak coupling and conditional budget open. Distinct papers not duplicated merely for subordinate IDs.",
+  "identity_revision": "H13T distinguishes this transfer-slab result; original H13-labelled commits preserved in ancestry. Mathematical statements unchanged."
+}
