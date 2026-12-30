@@ -1,0 +1,19 @@
+{
+  "research_id": "W6-D1.R3.H13T-H",
+  "theory": "YM-THEORY-01",
+  "area": "02-charged-sector",
+  "question": "W6-D1",
+  "title": "Neutral bridge damping of winding-sector posterior odds",
+  "predecessor": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/115",
+  "status": "finite analytic reduction with three scoped algebraic kernel declarations; physical weak-coupling estimate open",
+  "paper": "pdf/manuscript.pdf",
+  "hypotheses": [
+    "R1.H1",
+    "R1.H2",
+    "R2.H1",
+    "R2.H2"
+  ],
+  "checker": "https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/52697439641/job/163088517132",
+  "next": "Quantify physical neutral bridge good-step occupation or signed path cancellation, without assuming a mass gap.",
+  "theoretical_dependency": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/111"
+}

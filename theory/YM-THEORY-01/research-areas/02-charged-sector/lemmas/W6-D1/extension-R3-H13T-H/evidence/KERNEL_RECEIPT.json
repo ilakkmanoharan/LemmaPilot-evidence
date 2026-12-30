@@ -1,0 +1,68 @@
+{
+  "research_id": "W6-D1.R3.H13T-H",
+  "scope": "three exact algebraic declarations only; no kernel formalization of group projections/convolution/bridge, physical estimates or continuum",
+  "run": "https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/52697439641",
+  "job": "https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/52697439641/job/163088517132",
+  "audit_head": "d96bfe9917301865a7cf40483d36ce02352f5a66",
+  "observed_at": "2026-12-30T06:50:17Z",
+  "verdict": "pass-scoped-only",
+  "lean_toolchain": "Lean 4.19.0 (6caaee842e94)",
+  "mathlib_commit": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "sha256": "a33acf9b1521925cabef0103dfeb00472bda565d28e8d1ee1d1e481a89cb98dd",
+  "source_blob": "139de52432f87ccd2718385141d1f5c6d3e27d92",
+  "files": [
+    {
+      "path": "BridgeBudget.lean",
+      "sha": "139de52432f87ccd2718385141d1f5c6d3e27d92",
+      "match": true
+    },
+    {
+      "path": "lean-toolchain",
+      "sha": "7aca1d8a939cc24c413eddd793671cdce7070b74",
+      "match": true
+    },
+    {
+      "path": "lakefile.toml",
+      "sha": "3d2257812f70a5bcd270ab46f5b0bb10482eb37e",
+      "match": true
+    },
+    {
+      "path": "SHA256SUMS",
+      "sha": "a3b7a0ae703102cdb7b0136b3036ee2d64beb8ee",
+      "match": true
+    }
+  ],
+  "declarations": [
+    {
+      "declaration": "WilsonBridge.pair_contrast_scaled",
+      "verdict": "pass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "WilsonBridge.product_majorant",
+      "verdict": "pass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "WilsonBridge.prefix_contrast_scaled",
+      "verdict": "pass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "no_sorry_admit": true,
+  "full_statement": "unformalized",
+  "standard_runner": "ubuntu-latest public repository, no paid API; no artifact uploaded",
+  "audit_workflow_label": "H13T-G temporary audit label; H13T-G was assigned by another worker during the run. Exact BridgeBudget.lean is distinct from G and registered as H13T-H; no rerun."
+}
