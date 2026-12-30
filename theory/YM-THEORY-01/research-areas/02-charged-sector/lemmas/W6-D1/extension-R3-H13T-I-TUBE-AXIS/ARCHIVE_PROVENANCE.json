@@ -1,0 +1,114 @@
+{
+  "schema": "lemmapilot.public-safe-archive-provenance.v1",
+  "source_repo": "ilakkmanoharan/YangMillsResearch",
+  "source_commit": "1fdd1820698136048327e209e748d157e3cfdb15",
+  "source_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/136",
+  "scope": "finite analytic four scoped scalar helpers verified; full geometric/Haar/conditional/physical hypotheses open in Lean",
+  "files": [
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS/BATCH_REGISTRATION.json",
+      "source_blob": "0a36ae511991d1b5bbe150a6103f0121a45fb266"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS/CATALOG_ENTRY.json",
+      "source_blob": "41f54fc72de2e9c7f50c78fac96e36cd085c4502"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS/HYPOTHESES.md",
+      "source_blob": "85a23cadf7b7e55867abab050a7300378ebe1523"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS/MANIFEST.json",
+      "source_blob": "8152336049bd749118ba71a7d7395dd337bdb9d7"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS/PUBLICATION_RECEIPTS.md",
+      "source_blob": "83babbd2b59867a9e5bee91cbfebaacf5bb2a371"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS/R01-SHA256SUMS",
+      "source_blob": "2cbae385d3be4426bdb326249c445897ef852eb0"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS/R01-VERIFICATION.md",
+      "source_blob": "1543cb89d2cf4b955df8e6add28db8fc9265939e"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS/R02-SHA256SUMS",
+      "source_blob": "af006c1c46fb6a5befe6b2bc71ef9a4c29cc50d2"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS/R02-VERIFICATION.md",
+      "source_blob": "02bb3222eff3030031a2466c420ce27a629a3e53"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS/SHA256SUMS",
+      "source_blob": "f9484009992d6fd1ae3419d05610c4a0c509190e"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS/VERIFICATION_MATRIX.md",
+      "source_blob": "b89c6bdf6ba051a93d1d822bf1cdd97c3f9f7b1a"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS/companion/conditional-pair-tail.md",
+      "source_blob": "678766afce06922b32a1f8d5306660982ecabe6f"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS/companion/connection-energy.md",
+      "source_blob": "dd00cb0bb16e407707d1a41a31af97568854e738"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS/evidence/CHECKER_STATUS.md",
+      "source_blob": "cab5c288b6964da4486f1715c647c73c80d6eb05"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS/evidence/KERNEL_RECEIPT.json",
+      "source_blob": "d57b2a2d51295a06150fe412f5c731ea02e1af56"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS/evidence/check.json",
+      "source_blob": "f4a015a7f86bc863d8f13405bf9c2f80e2500190"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS/experiments/check.py",
+      "source_blob": "8f894578af1c0876ee2c0532b36fd42b717b95b5"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS/experiments/render_pdf.py",
+      "source_blob": "de03e5f53d8647b48ad206c1a56864c2e31ac433"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS/formal/AxisFrustration.lean",
+      "source_blob": "3dddd8d3650f31e4e373616123b0c5b98fe9e74e"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS/formal/SHA256SUMS",
+      "source_blob": "07736e50a246018845ed6413344ca4ac902f5f04"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS/formal/lakefile.toml",
+      "source_blob": "f427de52415439debeb0fb2733deae8883fc7e89"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS/formal/lean-toolchain",
+      "source_blob": "7aca1d8a939cc24c413eddd793671cdce7070b74"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS/manuscript.md",
+      "source_blob": "9a2bfdaa37c041d4befb45f04dc60756fbc3f9a1"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS/pdf/conditional-pair-tail.pdf",
+      "source_blob": "0afb78ef1dbfa5c01a61edf1bf9baadc348bc5fb"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS/pdf/connection-energy.pdf",
+      "source_blob": "3604f557e3e043d3a69ef6c64df499ed1c91809a"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS/pdf/manuscript.pdf",
+      "source_blob": "2b97ced36b0624fcf6d13defa021987b1ffa7ede"
+    }
+  ],
+  "official_submission": false
+}

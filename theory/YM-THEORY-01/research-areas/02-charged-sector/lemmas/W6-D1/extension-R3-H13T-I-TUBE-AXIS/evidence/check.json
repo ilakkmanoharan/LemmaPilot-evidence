@@ -1,0 +1,19 @@
+{
+  "method": "deterministic exact rational (Fraction); no Wilson samples",
+  "counts": {
+    "orthogonality": 5,
+    "rayleigh": 8100,
+    "walk": 8100,
+    "tree_upper": 500,
+    "gauge": 8100,
+    "pair_bound": 18,
+    "scalar": 1225
+  },
+  "total": 26048,
+  "root_walk_congestion": "3253/770",
+  "half_turn_K_diagonal": [
+    4,
+    4,
+    8
+  ]
+}
