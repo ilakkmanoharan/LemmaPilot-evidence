@@ -1,0 +1,111 @@
+{
+  "schema": "lemmapilot.exact-source-kernel-receipt.v1",
+  "date": "2026-12-29",
+  "source_repo": "ilakkmanoharan/YangMillsResearch",
+  "audit_commit": "615d7db9ebe42196ae5640d40f56d63df4f6bfda",
+  "run": "https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/52649756920",
+  "run_conclusion": "success",
+  "entries": [
+    {
+      "pr": 52,
+      "pr_head_tested": "6615b7f4a1d24df3a1d1b1c839ad3c0c35994689",
+      "source": "theory/YM-THEORY-01/research-areas/03-neutral-sector/lemmas/W6-E1/extension-R2-H4/lean/ChargedBudget.lean",
+      "source_blob": "84e716283cad2966e557cd8896dcdf3de3e6ba49",
+      "audit_blob_readback": "84e716283cad2966e557cd8896dcdf3de3e6ba49",
+      "source_blob_match": true,
+      "declarations": [
+        "W6E1R2H4.refinedChargedBoundAlgebra"
+      ],
+      "toolchain": "leanprover/lean4:v4.19.0",
+      "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+      "audit_commit": "615d7db9ebe42196ae5640d40f56d63df4f6bfda",
+      "run_url": "https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/52649756920",
+      "job_url": "https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/52649756920/job/162931865433",
+      "verdict": "success",
+      "axiom_policy": "workflow enforced allowlist propext, Classical.choice, Quot.sound and rejected sorryAx; direct job log download unavailable",
+      "full_statement_match": false,
+      "scope": "only listed scalar/conditional declarations, not full physical or measure-theoretic hypotheses",
+      "official_submission": null,
+      "publication_receipt": null
+    },
+    {
+      "pr": 54,
+      "pr_head_tested": "4dffe1830cbbdf1a9ac7292320e0c42424bab234",
+      "source": "theory/YM-THEORY-01/research-areas/05-continuum-correlations/lemmas/W6-54/extension-R2-H2/lean/SharpProbe.lean",
+      "source_blob": "8a99ab8361f07e16b19c2cede84b628b21cade5d",
+      "audit_blob_readback": "8a99ab8361f07e16b19c2cede84b628b21cade5d",
+      "source_blob_match": true,
+      "declarations": [
+        "W654R2H2.sharpProbeInversion",
+        "W654R2H2.equalityPair"
+      ],
+      "toolchain": "leanprover/lean4:v4.19.0",
+      "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+      "audit_commit": "615d7db9ebe42196ae5640d40f56d63df4f6bfda",
+      "run_url": "https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/52649756920",
+      "job_url": "https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/52649756920/job/162931865433",
+      "verdict": "success",
+      "axiom_policy": "workflow enforced allowlist propext, Classical.choice, Quot.sound and rejected sorryAx; direct job log download unavailable",
+      "full_statement_match": false,
+      "scope": "only listed scalar/conditional declarations, not full physical or measure-theoretic hypotheses",
+      "official_submission": null,
+      "publication_receipt": null
+    },
+    {
+      "pr": 56,
+      "pr_head_tested": "d7f62d43b58b9a3a0c192639cfcf14475bc00211",
+      "source": "theory/YM-THEORY-01/research-areas/06-relativistic-reconstruction/lemmas/W6-55/extension-R3-H2/lean/LocalDensity.lean",
+      "source_blob": "f64d90242003a41e0f063addf31d22c6b9742f11",
+      "audit_blob_readback": "f64d90242003a41e0f063addf31d22c6b9742f11",
+      "source_blob_match": true,
+      "declarations": [
+        "W655R3H2.futureTimeChoice",
+        "W655R3H2.propagateRectangle"
+      ],
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "audit_commit": "615d7db9ebe42196ae5640d40f56d63df4f6bfda",
+      "run_url": "https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/52649756920",
+      "job_url": "https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/52649756920/job/162931865019",
+      "verdict": "success",
+      "axiom_policy": "workflow enforced allowlist propext, Classical.choice, Quot.sound and rejected sorryAx; direct job log download unavailable",
+      "full_statement_match": false,
+      "scope": "only listed scalar/conditional declarations, not full physical or measure-theoretic hypotheses",
+      "official_submission": null,
+      "publication_receipt": null
+    },
+    {
+      "pr": 59,
+      "pr_head_tested": "4d648f8c0160aafdf5334d936f164ef54fc89ed2",
+      "source": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H4/formal/StapleBudget.lean",
+      "source_blob": "fbb79f5bf54c07dbc364fdb1a0c7cf67595abb72",
+      "audit_blob_readback": "fbb79f5bf54c07dbc364fdb1a0c7cf67595abb72",
+      "source_blob_match": true,
+      "declarations": [
+        "WilsonStapleBudget.directional_bound",
+        "WilsonStapleBudget.angular_radial_budget",
+        "WilsonStapleBudget.equal_radius_cost"
+      ],
+      "toolchain": "leanprover/lean4:v4.19.0",
+      "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+      "audit_commit": "615d7db9ebe42196ae5640d40f56d63df4f6bfda",
+      "run_url": "https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/52649756920",
+      "job_url": "https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/52649756920/job/162931865433",
+      "verdict": "success",
+      "axiom_policy": "workflow enforced allowlist propext, Classical.choice, Quot.sound and rejected sorryAx; direct job log download unavailable",
+      "full_statement_match": false,
+      "scope": "only listed scalar/conditional declarations, not full physical or measure-theoretic hypotheses",
+      "official_submission": null,
+      "publication_receipt": null
+    }
+  ],
+  "scope": "Eight exact support declarations; all four actual W6 physical objectives remain open; archived PDF/companion versions not changed.",
+  "upstream": {
+    "state": "open",
+    "merged": false,
+    "head": "0ff8b74305fb7512a12721d03b8694d50d9cf5cb",
+    "title": "[batch] 2 files: fixed-angle-ring-nonacute-flat-connected.R3, wpc-yang-mills-existence-and-mass-gap.R1.H2.R1.H2.R1.H1.R1.H1.R1",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/402841",
+    "status": "pending, no official exact proof target eligibility established"
+  }
+}
