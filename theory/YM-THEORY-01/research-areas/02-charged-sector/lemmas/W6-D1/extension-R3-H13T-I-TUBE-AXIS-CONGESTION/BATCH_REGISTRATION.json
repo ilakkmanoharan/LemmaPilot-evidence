@@ -1,0 +1,40 @@
+{
+  "schema": "lemmapilot.batch-registration.v3",
+  "lemma_id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION",
+  "component_prs": [
+    {
+      "id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION.R01",
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/137",
+      "head": "05f9366ce70e6ea411ac62534a9280a7d01fa2c0",
+      "base_sha": "a7faeb304d276e6d72bb8f974596f1e2a161ac77",
+      "paper": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/05f9366ce70e6ea411ac62534a9280a7d01fa2c0/theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS-CONGESTION/pdf/r01.pdf"
+    },
+    {
+      "id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION.R01.H01",
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/138",
+      "head": "b2cea4875248596934bee1f2f67907b0f065404f",
+      "base_sha": "05f9366ce70e6ea411ac62534a9280a7d01fa2c0",
+      "paper": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/b2cea4875248596934bee1f2f67907b0f065404f/theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS-CONGESTION/pdf/r01.h01.pdf"
+    },
+    {
+      "id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION.R02",
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/139",
+      "head": "4c9c6a36074c78a57b84f5057b767f9ba7ff5d68",
+      "base_sha": "b2cea4875248596934bee1f2f67907b0f065404f",
+      "paper": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/4c9c6a36074c78a57b84f5057b767f9ba7ff5d68/theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS-CONGESTION/pdf/r02.pdf"
+    },
+    {
+      "id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION.R02.H01",
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/140",
+      "head": "c1519c984291a3db00d7a5c6ac3262eb2a717e95",
+      "base_sha": "4c9c6a36074c78a57b84f5057b767f9ba7ff5d68",
+      "paper": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/c1519c984291a3db00d7a5c6ac3262eb2a717e95/theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS-CONGESTION/pdf/r02.h01.pdf"
+    }
+  ],
+  "predecessor": {
+    "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/136",
+    "head": "a7faeb304d276e6d72bb8f974596f1e2a161ac77"
+  },
+  "integration": "Current repaired stack; immutable component refs; original proof scope unchanged",
+  "scope": "conditional analytic; unverified Lean candidate; no official target or publication receipt"
+}

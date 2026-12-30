@@ -1,0 +1,167 @@
+{
+  "schema": "lemmapilot.lemma-batch.v3",
+  "lemma_id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION",
+  "theory_id": "YM-THEORY-01",
+  "area_id": "02-charged-sector",
+  "question_id": "W6-D1",
+  "classification": "public-safe",
+  "parent_status": "conditional",
+  "parent_paper": {
+    "id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION.paper",
+    "source": {
+      "path": "manuscript.md",
+      "sha256": "fbd3a1a783c5c337f8d98d111dc9c73d692bd1ddcef7b106b67650fca9213124"
+    },
+    "pdf": {
+      "path": "pdf/manuscript.pdf",
+      "sha256": "f0bfcd59fd718d7968db8cbabfb7f23ae8ac6d1f819fa96620350a490eeaebfd"
+    },
+    "reviewed": true,
+    "context": {
+      "kind": "parent",
+      "theory_id": "YM-THEORY-01",
+      "area_id": "02-charged-sector",
+      "question_id": "W6-D1",
+      "lemma_id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION",
+      "component_id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION",
+      "reduction_id": null,
+      "hypothesis_id": null,
+      "proof_id": null,
+      "status": "conditional"
+    }
+  },
+  "components": [
+    {
+      "id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION.R01",
+      "kind": "reduction",
+      "parent_id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION",
+      "status": "conditional",
+      "statement": "Reduce global covariant energy lower tail to edge-disjoint local pair energy by explicit forest extension.",
+      "depends_on": [],
+      "paper": {
+        "id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION.R01.paper",
+        "source": {
+          "path": "papers/r01.md",
+          "sha256": "70b33b0fe8eb1414e03661b568ec9085ac7ab2b81f4dcb9be45878d18a97e13e"
+        },
+        "pdf": {
+          "path": "pdf/r01.pdf",
+          "sha256": "5be58dd6aa88e5dac8cf3af2f70b2bff96d31330989c07fb63017fa4a68ba812"
+        },
+        "reviewed": true,
+        "context": {
+          "kind": "reduction",
+          "theory_id": "YM-THEORY-01",
+          "area_id": "02-charged-sector",
+          "question_id": "W6-D1",
+          "lemma_id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION",
+          "component_id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION.R01",
+          "reduction_id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION.R01",
+          "hypothesis_id": null,
+          "proof_id": null,
+          "status": "conditional"
+        }
+      }
+    },
+    {
+      "id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION.R01.H01",
+      "kind": "hypothesis",
+      "parent_id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION.R01",
+      "status": "conditional",
+      "statement": "On a nondegenerate periodic cubic torus with side lengths at least three, there are k=floor(Lx/3) floor(Ly/2) Lz edge-disjoint two-plaquette boxes, each with two distinct untwisted chord coordinates of a common maximal tree and local pair congestion at most 8/w_min. The constrained covariant defect M is at least the sum of their normalized local pair eigenvalue lower bounds.",
+      "depends_on": [],
+      "paper": {
+        "id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION.R01.H01.paper",
+        "source": {
+          "path": "papers/r01.h01.md",
+          "sha256": "9f31b927f49dda51015991790ac0502d599f4faba508fd146db43dcab34a750d"
+        },
+        "pdf": {
+          "path": "pdf/r01.h01.pdf",
+          "sha256": "4c8a0ab481cddfc7f219167aa98e85ea6b99289b836081f4e674d435b83a1364"
+        },
+        "reviewed": true,
+        "context": {
+          "kind": "hypothesis",
+          "theory_id": "YM-THEORY-01",
+          "area_id": "02-charged-sector",
+          "question_id": "W6-D1",
+          "lemma_id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION",
+          "component_id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION.R01.H01",
+          "reduction_id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION.R01",
+          "hypothesis_id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION.R01.H01",
+          "proof_id": null,
+          "status": "conditional"
+        }
+      }
+    },
+    {
+      "id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION.R02",
+      "kind": "reduction",
+      "parent_id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION",
+      "status": "conditional",
+      "statement": "Transfer reference pair small-tail estimate using polynomial local normalization and conditional Laplace-product inequality.",
+      "depends_on": [
+        "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION.R01.H01"
+      ],
+      "paper": {
+        "id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION.R02.paper",
+        "source": {
+          "path": "papers/r02.md",
+          "sha256": "8826ccc8af3929e6ebdf5a3895e90934aacf5378c53da3cc57c775452ad24d31"
+        },
+        "pdf": {
+          "path": "pdf/r02.pdf",
+          "sha256": "8903627972b27099ca79a92d76e1d264460695697bb39604b47f1c48fe2c5d3d"
+        },
+        "reviewed": true,
+        "context": {
+          "kind": "reduction",
+          "theory_id": "YM-THEORY-01",
+          "area_id": "02-charged-sector",
+          "question_id": "W6-D1",
+          "lemma_id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION",
+          "component_id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION.R02",
+          "reduction_id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION.R02",
+          "hypothesis_id": null,
+          "proof_id": null,
+          "status": "conditional"
+        }
+      }
+    },
+    {
+      "id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION.R02.H01",
+      "kind": "hypothesis",
+      "parent_id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION.R02",
+      "status": "conditional",
+      "statement": "For the finite neutral Wilson midpoint law, each chosen two-chord conditional density relative to product Haar is bounded by D=min(exp(24 beta), e^2 (3 pi^3/8)^2 max(1,6 beta)^6). For k disjoint boxes, P(M<=eta | endpoints) <= min(1,(e D C eta/k)^k), where C=8/w_min, eta>0. This controls only the lower tail of the specified covariant defect.",
+      "depends_on": [
+        "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION.R01.H01"
+      ],
+      "paper": {
+        "id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION.R02.H01.paper",
+        "source": {
+          "path": "papers/r02.h01.md",
+          "sha256": "fdab34b3bf6e889311e0b27765cd2d4f58298fd1a3ef36e20fc3a3146806fdfd"
+        },
+        "pdf": {
+          "path": "pdf/r02.h01.pdf",
+          "sha256": "4be7b87e30ea5c03f9034e0e05173c5afd2bbb28410106e8f33347a48431ec9e"
+        },
+        "reviewed": true,
+        "context": {
+          "kind": "hypothesis",
+          "theory_id": "YM-THEORY-01",
+          "area_id": "02-charged-sector",
+          "question_id": "W6-D1",
+          "lemma_id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION",
+          "component_id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION.R02.H01",
+          "reduction_id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION.R02",
+          "hypothesis_id": "W6-D1.R3.H13T-I-TUBE-AXIS-CONGESTION.R02.H01",
+          "proof_id": null,
+          "status": "conditional"
+        }
+      }
+    }
+  ]
+}

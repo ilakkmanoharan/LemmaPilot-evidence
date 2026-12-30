@@ -1,0 +1,7 @@
+{
+  "shapes": 216,
+  "boxes": 4455,
+  "weighted_congestion_cases": 2187,
+  "dependent_pair_tower_cases": 125,
+  "scope": "exact finite graph and rational regressions only; no Wilson samples; no kernel"
+}

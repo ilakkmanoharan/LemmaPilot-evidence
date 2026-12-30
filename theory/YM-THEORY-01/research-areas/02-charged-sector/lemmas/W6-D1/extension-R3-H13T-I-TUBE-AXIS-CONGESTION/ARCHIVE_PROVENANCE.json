@@ -1,0 +1,98 @@
+{
+  "schema": "lemmapilot.public-safe-archive-provenance.v1",
+  "source_repo": "ilakkmanoharan/YangMillsResearch",
+  "source_commit": "8b99af582ed911a2d3c0c1abcd68fe9767bade0a",
+  "source_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/141",
+  "scope": "finite analytic; R01 corrected evidence scope; exact synthetic replay, no newly executed Lean candidate, no physical uniformity or official submission",
+  "files": [
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS-CONGESTION/BATCH_REGISTRATION.json",
+      "source_blob": "3f27b03a860dea12f5fc92b4d916fceb6e36c9c4"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS-CONGESTION/CATALOG_ENTRY.json",
+      "source_blob": "e1b540b5e7bec513496da70a44e1f5eca0ad9c68"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS-CONGESTION/evidence/check.json",
+      "source_blob": "462b7eb391ef1b423f7c602c6f7d59e88e2afd05"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS-CONGESTION/experiments/check.py",
+      "source_blob": "b72cf5672cec9650facab3e2a4547ac31b147baf"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS-CONGESTION/experiments/render_pdf.py",
+      "source_blob": "912d4743f128c4543d0259d11f444282ed30bf44"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS-CONGESTION/formal/lakefile.toml",
+      "source_blob": "a047d36dedb4269e58eaf130193fe3b2715c09c0"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS-CONGESTION/formal/lean-toolchain",
+      "source_blob": "7aca1d8a939cc24c413eddd793671cdce7070b74"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS-CONGESTION/formal/LocalCongestion.lean",
+      "source_blob": "801ced43c74e093480a31c3f47f13476668f5069"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS-CONGESTION/MANIFEST.json",
+      "source_blob": "87597420408a61855758dbc8a78ede909492ff36"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS-CONGESTION/manuscript.md",
+      "source_blob": "47720e1aaa427ab8dfc4014ea6c02981e616a9a2"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS-CONGESTION/papers/r01.h01.md",
+      "source_blob": "ec8852d446461d03bf6366de6463e4baee6a6ea1"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS-CONGESTION/papers/r01.md",
+      "source_blob": "82c6fdef893f5e94a265cbf0891c8babd1c4c1d0"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS-CONGESTION/papers/r02.h01.md",
+      "source_blob": "209c09e29b374358feeab919e3a58fd9877cf2b3"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS-CONGESTION/papers/r02.md",
+      "source_blob": "a453cf86d7817f88605a186d3ea99b9d4ce525d3"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS-CONGESTION/pdf/manuscript.pdf",
+      "source_blob": "0e5e2b44d2e60e8827d1ec1fe0079f10eff8cd1a"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS-CONGESTION/pdf/r01.h01.pdf",
+      "source_blob": "c0acc379890de37f576964a1e41ddd9e722ff061"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS-CONGESTION/pdf/r01.pdf",
+      "source_blob": "26bc3e7afbaaed73256c385555393d6dd0ee4cd9"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS-CONGESTION/pdf/r02.h01.pdf",
+      "source_blob": "e1a6f4f02bde2ebdf45e81011741bec15512640f"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS-CONGESTION/pdf/r02.pdf",
+      "source_blob": "1be818705f415ee9c78b2722846ba0066e59e43f"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS-CONGESTION/PUBLICATION_RECEIPTS.md",
+      "source_blob": "746aa8039f39a8965db277d4e723cfb236b761f1"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS-CONGESTION/SHA256SUMS",
+      "source_blob": "779a656df5501dd2db82d42754977034a17e43d5"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS-CONGESTION/VERIFICATION_MATRIX.md",
+      "source_blob": "b82080ff5af73780722817e41d8c5fc7907482eb"
+    }
+  ],
+  "official_submission": false
+}
