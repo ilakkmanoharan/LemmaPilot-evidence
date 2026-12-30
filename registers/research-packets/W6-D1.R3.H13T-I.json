@@ -1,0 +1,38 @@
+{
+  "canonical": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/124",
+  "canonical_latest_head": "0aa3a97148a287ac50a55760cfdff4a9f10a9089",
+  "components": [
+    {
+      "number": 122,
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/122",
+      "head": "a168eec7da00de573350747f86734c0cbc950ebc",
+      "branch": "batch/w6-d1.r3.h13t-i-r01",
+      "base": "batch/w6-d1.r3.h13t-h",
+      "paper": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/a168eec7da00de573350747f86734c0cbc950ebc/theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I/companion/center-fixed.md",
+      "pdf": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/a168eec7da00de573350747f86734c0cbc950ebc/theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I/pdf/center-fixed.pdf",
+      "draft": false
+    },
+    {
+      "number": 123,
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/123",
+      "head": "e5243f8bf6d29b3bd8577cabd46470cd9f093ae0",
+      "branch": "batch/w6-d1.r3.h13t-i-r02",
+      "base": "batch/w6-d1.r3.h13t-i-r01",
+      "paper": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/e5243f8bf6d29b3bd8577cabd46470cd9f093ae0/theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I/companion/occupation.md",
+      "pdf": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/e5243f8bf6d29b3bd8577cabd46470cd9f093ae0/theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I/pdf/occupation.pdf",
+      "draft": false
+    },
+    {
+      "head": "9b198b28ad3da9c7bff4493260be556f84471089",
+      "branch": "batch/w6-d1.r3.h13t-i-p01",
+      "number": 125,
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/125",
+      "pdf": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/9b198b28ad3da9c7bff4493260be556f84471089/theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I/pdf/PROOF-ADDENDUM.pdf",
+      "receipt": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/9b198b28ad3da9c7bff4493260be556f84471089/theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I/evidence/KERNEL_RECEIPT-v0.2.json"
+    }
+  ],
+  "checker": "https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/52702911203/job/163106379051",
+  "scope": "archive only, finite analytic and two Lean scalar helpers; not a novel standalone library contribution or continuum result",
+  "scilayer_git": "e04a4c05420f8d481c37ce7e13f6a8780b86a296",
+  "scilayer_status": "deployment pending at archive time"
+}
