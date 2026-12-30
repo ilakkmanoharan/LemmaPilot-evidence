@@ -1,0 +1,44 @@
+{
+  "packet": {
+    "canonical_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/129",
+    "sealed_commit": "16cedb2657b3939ea96fe5dd77dddfe76a45e849",
+    "files": 25
+  },
+  "preprint": {
+    "status": "published_preprint",
+    "article": "https://sci-layer.vercel.app/articles/ym-w6-d1-r3-h13t-i-a-boundary-cross-ratio",
+    "pdf": "https://sci-layer.vercel.app/papers/ym-w6-d1-r3-h13t-i-a-boundary-cross-ratio/Research_Paper.pdf",
+    "source_commit": "6008747b4e209a9fd55d6bae2b81ec16722f53d1",
+    "pdf_blob": "c4a242f9a730a67a9834a9d4419a3792cf2ec526",
+    "observations": "Vercel deployment success; browser readback of published preprint, six-page PDF and companion links; classification keyword metadata correction subsequently committed",
+    "classification_correction_commit": "d9b3bb9353583c9982bdbcbb873a937df6b802b1"
+  },
+  "checker": "https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/52705164680/job/163113757197",
+  "public_archives": [
+    {
+      "repo": "YangMillsMassGapLab",
+      "pr": "https://github.com/ilakkmanoharan/YangMillsMassGapLab/pull/68",
+      "packet_commit": "d562495825e88b2a9c326ae59856bc2086d338ad",
+      "exact_files": 25
+    },
+    {
+      "repo": "lemmalib",
+      "pr": "https://github.com/ilakkmanoharan/lemmalib/pull/121",
+      "packet_commit": "c3d1c7cf0f356de98e27da2b502a81d2ed230019",
+      "exact_files": 25
+    },
+    {
+      "repo": "LemmaPilot-evidence",
+      "pr": "https://github.com/ilakkmanoharan/LemmaPilot-evidence/pull/91",
+      "packet_commit": "c310e16cdb1ffb27edec848745b0f1ed87a1cd76",
+      "exact_files": 25
+    },
+    {
+      "repo": "ilak-conjectures",
+      "pr": "https://github.com/ilakkmanoharan/ilak-conjectures/pull/115",
+      "packet_commit": "8239f8faac17eb7d884e67a4473be51083377a2a",
+      "exact_files": 25
+    }
+  ],
+  "scope": "finite analytic and eight scoped Lean declarations; actual bounded strong coupling only; not referee accepted, no DOI or upstream receipt, physical weak coupling and mass gap open"
+}

@@ -1,0 +1,7 @@
+{
+  "canonical_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/129",
+  "canonical_packet_commit": "16cedb2657b3939ea96fe5dd77dddfe76a45e849",
+  "scope": "25 exact packet files; not full repository replication; finite analytic and scoped Lean only",
+  "checker": "https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/52705164680/job/163113757197",
+  "date": "2026-12-30"
+}

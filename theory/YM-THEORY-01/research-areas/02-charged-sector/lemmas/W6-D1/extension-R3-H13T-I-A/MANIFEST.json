@@ -1,0 +1,120 @@
+{
+  "scope": "sealed packet; excludes manifest and checksum list",
+  "files": [
+    {
+      "path": "BATCH_REGISTRATION.json",
+      "sha256": "8e056e0e63b9859f1e62d61ec23e7b24253a1fca084f69d4717b035eeaff80ba",
+      "size": 1148
+    },
+    {
+      "path": "CATALOG_ENTRY.json",
+      "sha256": "4aa177963e57dd0f74f144b8c866ed60c20de5d4f950c60e9098a3566d9c18fb",
+      "size": 381
+    },
+    {
+      "path": "HYPOTHESES.md",
+      "sha256": "d2daea16bb72616eb7b154b202fe736a1fb2d92aeae88192f3c6e83fc298720e",
+      "size": 904
+    },
+    {
+      "path": "OPEN_PROBLEMS.md",
+      "sha256": "a872cdf5d921a0ea1b4f857666ef619d3fc888cc404b4e38e49da9e0e28c71f2",
+      "size": 895
+    },
+    {
+      "path": "PUBLICATION_RECEIPTS.md",
+      "sha256": "c8cfdb809eafc29bc4ab62f055ef52b2b94bf439bca81eae49f67f7e089e4e19",
+      "size": 484
+    },
+    {
+      "path": "README.md",
+      "sha256": "d17268d2b6bcb179e8333d619f3571c0c79a5bc2ba2adc9e6ced33fecdfae641",
+      "size": 774
+    },
+    {
+      "path": "VERIFICATION_MATRIX.md",
+      "sha256": "ad76330a10be4bf394de1a3f6fb88b4f49ea7c9364129187410b3a4cf6588c6e",
+      "size": 618
+    },
+    {
+      "path": "companion/gauge-interior-block-comparison.md",
+      "sha256": "3c83edab4a925bc885d4bb638c7a401e3f0bbbfdc736372a78712f05cdefdba2",
+      "size": 10081
+    },
+    {
+      "path": "companion/neutral-innovation-contraction.md",
+      "sha256": "bb4983f64a1d643f2d4f2c09fa9140ebddb478c89e892fd5ed65dbb04eec9745",
+      "size": 12697
+    },
+    {
+      "path": "companion/two-boundary-response.md",
+      "sha256": "710b1f9244aa329693ef70a79bc88d36e17b5d87c97127acb6ed6e30828680da",
+      "size": 7952
+    },
+    {
+      "path": "evidence/CHECKER_STATUS.md",
+      "sha256": "820747c4dfefd346184099ac8f4229ecfcd2403eeb0d07e7c317ea265bb9af71",
+      "size": 1488
+    },
+    {
+      "path": "evidence/check.json",
+      "sha256": "3cdeb6ab05acc2534149e86e789c6a00a6c7e7401b660a006ba2b1d77761870a",
+      "size": 375
+    },
+    {
+      "path": "experiments/check.py",
+      "sha256": "7b20a2a448f240becf560548b537e5b12204e90fdf7b1193dca4fd95a74febc3",
+      "size": 4095
+    },
+    {
+      "path": "formal/BoundaryCrossRatio.lean",
+      "sha256": "d512b0705f8e4b3dc5e46a0cc759fca004b1642b692325ce7f928a10c6b8b4cc",
+      "size": 8712
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "fbc8d6ecacd56647409351eb2f7a546d7c9e4e83ecca310454a5f8171426f15c",
+      "size": 290
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+      "size": 25
+    },
+    {
+      "path": "manuscript.md",
+      "sha256": "49da04dca3a0962923918fda7fa09883f7b69878885fe6dcbe9a33556f753a74",
+      "size": 22572
+    },
+    {
+      "path": "pdf/gauge-interior-block-comparison.pdf",
+      "sha256": "adec05d72f9050d06066fd01ac81747a5358e65c88017fb7efca302292e80d4b",
+      "size": 156769
+    },
+    {
+      "path": "pdf/manuscript.pdf",
+      "sha256": "d315606752d585c8c9bef2de25ea7dd83d0f35024f76d7acf48c82a5cf5f4e69",
+      "size": 354837
+    },
+    {
+      "path": "pdf/neutral-innovation-contraction.pdf",
+      "sha256": "957e1ce916d644b4b39499d9f28e11e2806987c5bec787f92ec662170ba4aa97",
+      "size": 170448
+    },
+    {
+      "path": "pdf/two-boundary-response.pdf",
+      "sha256": "8ed1db18e5b77b4d0541d2dda1a80103178d414767a3e8dd92d21c7c3cae1df3",
+      "size": 202552
+    },
+    {
+      "path": "render.py",
+      "sha256": "09d46f36750794bdc77a7fedc013ab469ffe166789a4b060e91dea85521ee235",
+      "size": 4457
+    },
+    {
+      "path": "render.sh",
+      "sha256": "4bdd28a802b6ec2215a5967c99889dcdf787b27e787765e1119db26cba4699e9",
+      "size": 69
+    }
+  ]
+}

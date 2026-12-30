@@ -1,0 +1,12 @@
+{
+  "counts": {
+    "centered_contractions": 600,
+    "geometry_cases": 2,
+    "plaquettes_checked": 3003,
+    "rare_state_counterexamples": 6,
+    "rectangles": 27288,
+    "stationary_kernels": 60,
+    "twist_rectangles": 225
+  },
+  "scope": "exact synthetic rational kernels and combinatorial incidence only; no SU(2) field measurement, weak-coupling or continuum proof"
+}
