@@ -1,0 +1,51 @@
+{
+  "schema": "lemmapilot.two-level-batch.v2",
+  "research_id": "W6-D1.R3.H13T-H",
+  "predecessor": {
+    "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/115",
+    "head": "eaf22a39367681095c67c8feb52eb0902d198348"
+  },
+  "roles": [
+    {
+      "id": "W6-D1.R3.H13T-H.R1",
+      "kind": "reduction",
+      "hypotheses": [
+        "R1.H1",
+        "R1.H2"
+      ],
+      "paper": "companion/sector-bridge.pdf",
+      "source": "companion/sector-bridge.md",
+      "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/116",
+      "head": "6623379fa82650ab0024dc3fd670929717c3ff25",
+      "branch": "component/w6-d1.r3.h13t-h-r1",
+      "scope": "finite analytic projection and bridge; two scoped helper passes"
+    },
+    {
+      "id": "W6-D1.R3.H13T-H.R2",
+      "kind": "reduction",
+      "hypotheses": [
+        "R2.H1",
+        "R2.H2"
+      ],
+      "depends_on": [
+        "W6-D1.R3.H13T-H.R1"
+      ],
+      "paper": "companion/prefix-budget.pdf",
+      "source": "companion/prefix-budget.md",
+      "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/117",
+      "head": "b2467e206c8f73f81555d016402db2c021eed5fc",
+      "branch": "component/w6-d1.r3.h13t-h-r2",
+      "scope": "finite analytic prefix and conditional budget; one scoped helper pass"
+    }
+  ],
+  "parent": {
+    "id": "W6-D1.R3.H13T-H",
+    "source": "manuscript.md",
+    "paper": "pdf/manuscript.pdf",
+    "branch": "batch/w6-d1.r3.h13t-h",
+    "scope": "conditional finite analytic; no uniform physical proof",
+    "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/118",
+    "initial_packet": "3a325f427c5cf1363948d94efa0a643789df56e3"
+  },
+  "status": "review-only parts; integrate once; no upstream delivery"
+}

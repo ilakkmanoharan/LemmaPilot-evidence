@@ -1,0 +1,10 @@
+{
+  "kernels": 24,
+  "character_entries": 4032,
+  "bridge_entries": 3168,
+  "tail_bounds": 3168,
+  "posterior_prefixes": 3168,
+  "sharp_binary_powers": 7,
+  "verdict": "PASS",
+  "scope": "synthetic finite rational kernels, not Wilson SU(2) Haar or empirical data"
+}

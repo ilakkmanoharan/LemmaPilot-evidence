@@ -1,0 +1,125 @@
+{
+  "research_id": "W6-D1.R3.H13T-H",
+  "source_repo": "ilakkmanoharan/YangMillsResearch",
+  "source_commit": "2348d2ba5b955f22523f93de1c1d3f0a408260e3",
+  "source_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/118",
+  "source_files": [
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H/SHA256SUMS",
+      "sha": "e8c97fa579f5ce26f16907873b27ac2ea0febb1c"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H/MANIFEST.json",
+      "sha": "267b6362d05fcc7ec3c8cc38d3e03086d30b35b4"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H/BATCH_REGISTRATION.json",
+      "sha": "2a213d680f647f5036b9809cace6258aeca1ca65"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H/R2-SHA256SUMS",
+      "sha": "0177287192202864a2592e4d4a7314f1c8d52eaf"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H/R1-SHA256SUMS",
+      "sha": "22af01736180c87f3013cb77008936c22f483505"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H/CATALOG_ENTRY.json",
+      "sha": "5e4a1006674b4070f63f56c96e0877a73405ad00"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H/PUBLICATION_RECEIPTS.md",
+      "sha": "03fc66c7f9fbdf73ad86e99e1208220b5e9f693f"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H/VERIFICATION_MATRIX.md",
+      "sha": "6e37ee9cfe5c87f736e3205e72927c501abe92ad"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H/HYPOTHESES.md",
+      "sha": "c6bddc2d29e0b0252b3aab1964854b9ddac056b9"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H/README.md",
+      "sha": "dd438419c117ce5b404991e0e7a18f39ab8f958a"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H/manuscript.md",
+      "sha": "b34bc927bd3743d68f9b7914e0eeda6b2efc7730"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H/lakefile.toml",
+      "sha": "9a67555312d9c9007d3dd17d7d5de157a09df7ca"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H/lean-toolchain",
+      "sha": "7aca1d8a939cc24c413eddd793671cdce7070b74"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H/pdf/manuscript.pdf",
+      "sha": "fe624bad9d91589c6430c18e9774ab52625f21b9"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H/companion/prefix-budget-VERIFICATION.md",
+      "sha": "79b17736ba90556e5349e6a08d29e83751c5f3c9"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H/companion/sector-bridge-VERIFICATION.md",
+      "sha": "0f1f7739ada6bf25b93ea6495fc08e2b51dd3ca8"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H/companion/prefix-budget.pdf",
+      "sha": "42157528997eb60d522223cbb9fc1b9a94dd3bda"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H/companion/sector-bridge.pdf",
+      "sha": "3dc42da1547ebf2378e493335981339a224cdc37"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H/companion/prefix-budget.md",
+      "sha": "065e6022a749d43f6e1af20399f03507b5248bfa"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H/companion/sector-bridge.md",
+      "sha": "15d43f765a491be2ecee3682e01b30557acd60e6"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H/evidence/KERNEL_RECEIPT.json",
+      "sha": "87700ee3bb228f2bd666540d3d98ea21fd20b118"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H/evidence/check.json",
+      "sha": "fde30a0ba3bc1a1a35252de907920772278d4add"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H/experiments/render_pdf.py",
+      "sha": "13470164cc0521ab1f2c3a4e92dbbd6c00f4a8b5"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H/experiments/check.py",
+      "sha": "b8bea3f97c1a6a0f132e0b21fd203cfe7ec2c0ab"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H/formal/SHA256SUMS",
+      "sha": "a3b7a0ae703102cdb7b0136b3036ee2d64beb8ee"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H/formal/BridgeBudget.lean",
+      "sha": "139de52432f87ccd2718385141d1f5c6d3e27d92"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H/formal/lakefile.toml",
+      "sha": "3d2257812f70a5bcd270ab46f5b0bb10482eb37e"
+    },
+    {
+      "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H/formal/lean-toolchain",
+      "sha": "7aca1d8a939cc24c413eddd793671cdce7070b74"
+    }
+  ],
+  "scope": "finite analytic; exact three scoped algebraic helpers accepted; physical uniform bound open",
+  "paper": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-H/pdf/manuscript.pdf",
+  "audit": "https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/52697439641/job/163088517132",
+  "classification": "public-safe",
+  "role": "archive only; no official submission or journal publication"
+}

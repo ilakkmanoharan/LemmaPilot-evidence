@@ -1,0 +1,3 @@
+# R2 verification record
+
+R2.H1 actual finite conditional Fourier prefix, R2.H2 inverse budget: analytic reduction using R1 and H13T-F. WilsonBridge.prefix_contrast_scaled passed exact job https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/52697439641/job/163088517132; SHA256 a33acf9b1521925cabef0103dfeb00472bda565d28e8d1ee1d1e481a89cb98dd; Lean 4.19.0, Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b; propext, Classical.choice, Quot.sound only. Not entire R2. R2.H2 prior FiberBudget inverse moment helper at H13T-F audit job 163060698831. Synthetic prefix tests python3 experiments/check.py, evidence/check.json; no Haar or continuum proof. Actual physical bridge bound open.

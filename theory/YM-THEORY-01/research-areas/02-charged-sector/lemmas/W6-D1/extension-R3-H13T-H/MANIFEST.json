@@ -1,0 +1,37 @@
+{
+  "id": "W6-D1.R3.H13T-H",
+  "status": "finite analytic reduction; exact three scoped helpers accepted; physical cubic weak coupling open",
+  "files": {
+    "BATCH_REGISTRATION.json": "300c724d04f9755dd80565e81a901ee625e8f76b402baf7772f18f8190ae8a4c",
+    "CATALOG_ENTRY.json": "09b0376a5cf0255ce7b2452706ceb3881edec2a197bb0939f5f7f05faec6715a",
+    "HYPOTHESES.md": "d609334270dbfab0a03a1e65fbb2b9fe21f8c06b018e9784b89907d28f516766",
+    "PUBLICATION_RECEIPTS.md": "b1f2a60dddc30396c3b6dc57e102da1135601451600254bba4651ea74c7a4929",
+    "R1-SHA256SUMS": "cee00f66148adb5eb6ee4b4b1c9a7b0a228c7981d067a4aabc11d9d915dc349b",
+    "R2-SHA256SUMS": "4ce6832bfdd96f96919befa6eb1d5b28a827954f72770edcae3d330892c12734",
+    "README.md": "ad7f51cb0aa1e2db9bc5da4d40ce016adeb6a5072ffd2ce86d35854a761ab490",
+    "VERIFICATION_MATRIX.md": "1b2a37b2bf26a71cf818fc7728ab84ab8af390915097b79cf0fd9d5200a416cd",
+    "companion/prefix-budget-VERIFICATION.md": "c67a076c98ff2392d40ec6a6548757d8993f1433a9ff3deb0763da02abd81458",
+    "companion/prefix-budget.md": "79471e2bdafff34391dcbd89643fa85e41bf82b045cd5aadfc8026de6e50796d",
+    "companion/prefix-budget.pdf": "dac2ca13910a0d38525e7ed0c48b8b766d8f8d4679e4d98cc6bfbb9aff841cc0",
+    "companion/sector-bridge-VERIFICATION.md": "f55ff54890bcd3784c7bbe362a0a3cfa76cd3293f58821dafb82f55a7812181a",
+    "companion/sector-bridge.md": "d1ea26ecd68f6d5810eaf753cd35692108ab2619d161f9c3864303432967c1da",
+    "companion/sector-bridge.pdf": "fba735036dc594dedb5a58b57273011fa1d8ff4eeac43c26a1acea988b2b61e3",
+    "evidence/KERNEL_RECEIPT.json": "c8e279c85ba52ad34b7462787496c20c846a93ca4efe721630d3b049d3388cbd",
+    "evidence/check.json": "b1bccd07a272ccb1452a6f4c50c7c126d40f737aa124bad5d5ba055c384b07f6",
+    "experiments/check.py": "8951f6e2ef51f9876073b4b9c273da66b6325af27256e165d15edfca51cc8084",
+    "experiments/render_pdf.py": "7417b617a8f53091ffcb223ee343ea2d282d8fdda54502d46338e13418f1dd5b",
+    "formal/BridgeBudget.lean": "a33acf9b1521925cabef0103dfeb00472bda565d28e8d1ee1d1e481a89cb98dd",
+    "formal/SHA256SUMS": "339dcd181bc582595957f2507f5b84142ce9b4a8cde18fd94aef9cfab5021616",
+    "formal/lakefile.toml": "ce17252a13f1c4030dc7c198489b357e2cbde462dae5719701c748ba9bfae6f0",
+    "formal/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "lakefile.toml": "86d09f7544f50d195678fcf37083a039ebb8fbbddfa419dd584463dd7959cde3",
+    "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+    "manuscript.md": "a83f7c66d958c6a8c273fe3d4e823cd8b4467e784b13977712d61ee241a04323",
+    "pdf/manuscript.pdf": "78e47016c5365468e45ec00454a346bd4708b44001ff2da71138091179c7471c"
+  },
+  "component_prs": [
+    "https://github.com/ilakkmanoharan/YangMillsResearch/pull/116",
+    "https://github.com/ilakkmanoharan/YangMillsResearch/pull/117"
+  ],
+  "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/118"
+}
