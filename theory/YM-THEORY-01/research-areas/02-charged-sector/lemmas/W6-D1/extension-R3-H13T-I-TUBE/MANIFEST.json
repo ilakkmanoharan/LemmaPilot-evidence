@@ -1,0 +1,122 @@
+{
+  "schema": "lemmapilot.staged-research-packet.v1",
+  "id": "W6-D1.R3.H13T-I-TUBE",
+  "author": "Ilakkuvaselvi Manoharan, with ChatGPT research assistance",
+  "scope": "Finite analytic, exact scalar checks only; review-only staged partial integration, not an accepted full lemma",
+  "files": [
+    {
+      "path": "BATCH_REGISTRATION.json",
+      "sha256": "1019fe4f51c0ff79b11221d86cb14c889d909483b39cf392115146179a16cc75"
+    },
+    {
+      "path": "CATALOG_ENTRY.json",
+      "sha256": "76f63b8be6cee727fdef178b6d7c35036f6ec4890875707755894385a852e9da"
+    },
+    {
+      "path": "HYPOTHESES.md",
+      "sha256": "20594284f4d7bb77f92e3c47545bb6eaf0c61a7b1edabf16e933d99202c8fd30"
+    },
+    {
+      "path": "IDENTITIES.json",
+      "sha256": "10a117e1258a46dbd08b415f56cd80fe589e7bd4b20c82b00d506fcf7b47e6fc"
+    },
+    {
+      "path": "PUBLICATION_RECEIPTS.md",
+      "sha256": "92123a257a05ea1b9add11a55d22b8455bde88aac9e25e0692cac07e34e93469"
+    },
+    {
+      "path": "VERIFICATION_MATRIX.md",
+      "sha256": "7db78a4f889e27945a2a5f66962f9707eb32e6a52744fb9c06ba0587cd18afa0"
+    },
+    {
+      "path": "companion/conditional-tube.md",
+      "sha256": "358626c4c06d4efd913067627744dc27bf310605fdd1374bc7a15e1ac5bce3fb"
+    },
+    {
+      "path": "companion/cycle-tube.md",
+      "sha256": "8be989a196258ed80d362b91745b83937c3e40a89d5258f866678cb9f3598733"
+    },
+    {
+      "path": "companion/scalar-proof.md",
+      "sha256": "c957f0f551dae3dd5a6a924f48593cb12f5ab822fe02d4960edbe3f2c259a88c"
+    },
+    {
+      "path": "evidence/KERNEL_RECEIPT.json",
+      "sha256": "d8f18e26af50d3338560116904ffa55cd9904f0538f63dff782c5ea69c6acbb4"
+    },
+    {
+      "path": "evidence/check.json",
+      "sha256": "5655da6a2667c4f3970f4a1505ac4600ae9286d6385612277329706b5bf5759a"
+    },
+    {
+      "path": "experiments/check.py",
+      "sha256": "11b36121744d441f278103289082b2a94e9b77b9ebe80984df276e0ac3f2e554"
+    },
+    {
+      "path": "experiments/render_pdf.py",
+      "sha256": "fe5ffafd9432b583f3bf8473f50cf4085c00ff850ad7df30e36d21af3dc447aa"
+    },
+    {
+      "path": "formal/CycleTube.lean",
+      "sha256": "621b720c6d1ad3edaf0cea20fb71fa07ccd50fa7df0a5d8c893bb3894efb6bb7"
+    },
+    {
+      "path": "formal/SHA256SUMS",
+      "sha256": "e538c8ba41e298f027593807ba3933cb7429e6e57df20ad5a060404458c8c9fc"
+    },
+    {
+      "path": "formal/lakefile.toml",
+      "sha256": "6c7935e548c0aa1f6757176a3bd08b22c96f17a0210ce70f959037b670fa8529"
+    },
+    {
+      "path": "formal/lean-toolchain",
+      "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+    },
+    {
+      "path": "manuscript.md",
+      "sha256": "11f7269d1c1b49ca8c406ff5c7d1fca9079fc09519b782b686abe3701b10f391"
+    },
+    {
+      "path": "pdf/conditional-tube.pdf",
+      "sha256": "372c041b2c033d554320f7e27c55bd58768cb0ec9577367010e3b58f70ffbdbf"
+    },
+    {
+      "path": "pdf/cycle-tube.pdf",
+      "sha256": "5a80f777d2cee871a89a67c4bfe29acdaeb615c788489fa149e886ec9fb4f3c3"
+    },
+    {
+      "path": "pdf/manuscript.pdf",
+      "sha256": "6f23bdcf5880d36bb4d71959c56f95fd58b5a8afff155d7c12299baec27df199"
+    },
+    {
+      "path": "pdf/scalar-proof.pdf",
+      "sha256": "f625a16fb99c4afcfbefcd4b97a09b4ffa6a9cc5002e3ad80dfdc1f72ac78310"
+    }
+  ],
+  "papers": [
+    {
+      "source": "manuscript.md",
+      "pdf": "pdf/manuscript.pdf",
+      "source_sha256": "11f7269d1c1b49ca8c406ff5c7d1fca9079fc09519b782b686abe3701b10f391",
+      "pdf_sha256": "6f23bdcf5880d36bb4d71959c56f95fd58b5a8afff155d7c12299baec27df199"
+    },
+    {
+      "source": "companion/cycle-tube.md",
+      "pdf": "pdf/cycle-tube.pdf",
+      "source_sha256": "8be989a196258ed80d362b91745b83937c3e40a89d5258f866678cb9f3598733",
+      "pdf_sha256": "5a80f777d2cee871a89a67c4bfe29acdaeb615c788489fa149e886ec9fb4f3c3"
+    },
+    {
+      "source": "companion/scalar-proof.md",
+      "pdf": "pdf/scalar-proof.pdf",
+      "source_sha256": "c957f0f551dae3dd5a6a924f48593cb12f5ab822fe02d4960edbe3f2c259a88c",
+      "pdf_sha256": "f625a16fb99c4afcfbefcd4b97a09b4ffa6a9cc5002e3ad80dfdc1f72ac78310"
+    },
+    {
+      "source": "companion/conditional-tube.md",
+      "pdf": "pdf/conditional-tube.pdf",
+      "source_sha256": "358626c4c06d4efd913067627744dc27bf310605fdd1374bc7a15e1ac5bce3fb",
+      "pdf_sha256": "372c041b2c033d554320f7e27c55bd58768cb0ec9577367010e3b58f70ffbdbf"
+    }
+  ]
+}

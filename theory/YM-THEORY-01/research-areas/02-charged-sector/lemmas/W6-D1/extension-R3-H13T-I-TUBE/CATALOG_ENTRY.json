@@ -1,0 +1,9 @@
+{
+  "id": "W6-D1.R3.H13T-I-TUBE",
+  "parent": "W6-D1.R3.H13T-I",
+  "scope": "Finite tree-gauge Wilson midpoint tube and two-cycle obstruction; finite analytic results, three scalar helpers kernel-verified, uniform physical scale remains open.",
+  "status": "staged-partial",
+  "paper": "pdf/manuscript.pdf",
+  "evidence": "evidence/KERNEL_RECEIPT.json",
+  "next": "Covariant twisted connection Laplacian minimum defect and conditional measure localization; no circular use of physical mass gap."
+}
