@@ -1,0 +1,31 @@
+{
+  "schema": "lemmapilot.staged-batch-registration.v1",
+  "id": "W6-D1.R3.H13T-I-TUBE-AXIS",
+  "predecessor": {
+    "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/133",
+    "head": "58ba5c2b5060f627f0e88cd3c203dc37d6573bea",
+    "status": "open staged partial, previous R02 path/ancestry blocked"
+  },
+  "components": [
+    {
+      "id": "W6-D1.R3.H13T-I-TUBE-AXIS.R01",
+      "role": "review-only",
+      "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/134",
+      "head": "0d0aabe6ca020b8bab7578e8a0bdb48fe9980f8b",
+      "base": "batch/w6-d1.r3.h13t-i-tube",
+      "paper": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/0d0aabe6ca020b8bab7578e8a0bdb48fe9980f8b/theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS/pdf/connection-energy.pdf"
+    },
+    {
+      "id": "W6-D1.R3.H13T-I-TUBE-AXIS.R02",
+      "role": "review-only",
+      "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/135",
+      "head": "0e357f8b756e466f4638e9d5fd99bf3f8e33055a",
+      "base": "component/w6-d1.r3.h13t-i-tube-axis-r01",
+      "paper": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/0e357f8b756e466f4638e9d5fd99bf3f8e33055a/theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I-TUBE-AXIS/pdf/conditional-pair-tail.pdf"
+    }
+  ],
+  "status": "finite analytic four scoped scalar helpers verified; full geometric/Haar/conditional/physical hypotheses open in Lean",
+  "official": "no registered eligible exact target",
+  "integration_branch": "batch/w6-d1.r3.h13t-i-tube-axis",
+  "scope": "No component merge separately; parent integrated review only, not full proof or scholarly receipt."
+}

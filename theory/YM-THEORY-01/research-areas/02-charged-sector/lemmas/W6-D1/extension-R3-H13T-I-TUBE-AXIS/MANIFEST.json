@@ -1,0 +1,123 @@
+{
+  "schema": "lemmapilot.staged-research-packet.v1",
+  "id": "W6-D1.R3.H13T-I-TUBE-AXIS",
+  "scope": "finite analytic four scoped scalar helpers verified; full geometric/Haar/conditional/physical hypotheses open in Lean",
+  "files": [
+    {
+      "path": "BATCH_REGISTRATION.json",
+      "sha256": "4de6a49b3c030f5cd49ea6569ca88242233b213330d608c32a3eb8ea92cc58cf"
+    },
+    {
+      "path": "CATALOG_ENTRY.json",
+      "sha256": "1b046be45679a826b08a0ff3c99edcd086e9d23e0707ae8f1935f6023f5c4a55"
+    },
+    {
+      "path": "HYPOTHESES.md",
+      "sha256": "6db9fc3105a52e262e06c435cac9543700531821c06508a4c2658349e578690a"
+    },
+    {
+      "path": "PUBLICATION_RECEIPTS.md",
+      "sha256": "d78ef82476ca8ca9090e368b1bc577af1acc8b5524947e58ce09d45f56de6c50"
+    },
+    {
+      "path": "R01-SHA256SUMS",
+      "sha256": "fb8ed7dcb60fdc34929a0ba2bc37d6aed83b5442bad536238f099122c1dbed3c"
+    },
+    {
+      "path": "R01-VERIFICATION.md",
+      "sha256": "2cb22fa7295d5a519db28a7d0f26a2e399ca634fd438f25c16768596cdd87329"
+    },
+    {
+      "path": "R02-SHA256SUMS",
+      "sha256": "2fa78c1bab1eb3b519a5eaec5a53119118cc7f165be8a5a7fd0324918f71bd06"
+    },
+    {
+      "path": "R02-VERIFICATION.md",
+      "sha256": "f9c24973a1916d9547338d9c792928a366320f4512a5e13f4166eacf141b8033"
+    },
+    {
+      "path": "VERIFICATION_MATRIX.md",
+      "sha256": "b921dc486c7abbc3fd6ed95e74e9286755a34c5d2b61947cf7fed61009adacd7"
+    },
+    {
+      "path": "companion/conditional-pair-tail.md",
+      "sha256": "6a7ee6aa89ab93819d104d77329739d1488c347db8379617813a50d4f6a5ce68"
+    },
+    {
+      "path": "companion/connection-energy.md",
+      "sha256": "af9e3df18fdf754edc1734c93c2179c114ed917beb6ced1d78cd5bd55d21b665"
+    },
+    {
+      "path": "evidence/CHECKER_STATUS.md",
+      "sha256": "2783009ce0c1ce0c099b947b0dc64c46ea2b54b89581fc829a59772ac8818f02"
+    },
+    {
+      "path": "evidence/KERNEL_RECEIPT.json",
+      "sha256": "883e57f35efc9a571250c86cb21ec8752e8000ca3788020ce867fa17d311ddd0"
+    },
+    {
+      "path": "evidence/check.json",
+      "sha256": "8ffe6c1cecebf2ecfaed4c3264cb62c87a125e82af39cb33b193c2b6023e3332"
+    },
+    {
+      "path": "experiments/check.py",
+      "sha256": "25a47b0a543bfa0ba4457940185c2b55d44e79167cff9f2da932a317586e5a06"
+    },
+    {
+      "path": "experiments/render_pdf.py",
+      "sha256": "02657ea756901b8b7901b6bc77890eb87c71b1ec88cf1f22639d7d21d8ee718b"
+    },
+    {
+      "path": "formal/AxisFrustration.lean",
+      "sha256": "eac4472cd4e4de5dd2658b056ec553e2133800ab2b0c332604c465b367cb3a49"
+    },
+    {
+      "path": "formal/SHA256SUMS",
+      "sha256": "98f5276bd575bd866e9b75e3771193c6c20582feb641791880068e76b1c40834"
+    },
+    {
+      "path": "formal/lakefile.toml",
+      "sha256": "f57c5c73862923fe7bb25be29591e31b7f530011aa7a464a7ba6f63427fb34e6"
+    },
+    {
+      "path": "formal/lean-toolchain",
+      "sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+    },
+    {
+      "path": "manuscript.md",
+      "sha256": "f9f5b3b2941eb79b9a94f68ebb9bda3b2b3b0f8e6faca1ba3a5aa271fdaf2e43"
+    },
+    {
+      "path": "pdf/conditional-pair-tail.pdf",
+      "sha256": "02f14715872c82d1516eb3cad8d87c85cb07ae53d0186b87c7555ccc9ecfff21"
+    },
+    {
+      "path": "pdf/connection-energy.pdf",
+      "sha256": "fb5a07774b722db0562720bc28d33a5e7395bb441ebaebe0d1c7391eb5ed9cd4"
+    },
+    {
+      "path": "pdf/manuscript.pdf",
+      "sha256": "194289505926ddc7116fff957250c57e9116a5d7222176f53cb572943171426b"
+    }
+  ],
+  "papers": [
+    {
+      "source": "manuscript.md",
+      "pdf": "pdf/manuscript.pdf",
+      "source_sha256": "f9f5b3b2941eb79b9a94f68ebb9bda3b2b3b0f8e6faca1ba3a5aa271fdaf2e43",
+      "pdf_sha256": "194289505926ddc7116fff957250c57e9116a5d7222176f53cb572943171426b"
+    },
+    {
+      "source": "companion/connection-energy.md",
+      "pdf": "pdf/connection-energy.pdf",
+      "source_sha256": "af9e3df18fdf754edc1734c93c2179c114ed917beb6ced1d78cd5bd55d21b665",
+      "pdf_sha256": "fb5a07774b722db0562720bc28d33a5e7395bb441ebaebe0d1c7391eb5ed9cd4"
+    },
+    {
+      "source": "companion/conditional-pair-tail.md",
+      "pdf": "pdf/conditional-pair-tail.pdf",
+      "source_sha256": "6a7ee6aa89ab93819d104d77329739d1488c347db8379617813a50d4f6a5ce68",
+      "pdf_sha256": "02f14715872c82d1516eb3cad8d87c85cb07ae53d0186b87c7555ccc9ecfff21"
+    }
+  ]
+}

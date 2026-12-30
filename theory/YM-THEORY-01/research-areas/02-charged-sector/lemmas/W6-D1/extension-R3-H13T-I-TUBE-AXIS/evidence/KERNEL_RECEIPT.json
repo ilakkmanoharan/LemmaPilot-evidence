@@ -1,0 +1,30 @@
+{
+  "status": "success",
+  "scope": "only four named scalar declarations; not full graph, Haar, Wilson or continuum theorem",
+  "run": 52713638131,
+  "job": 163141739294,
+  "url": "https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/52713638131/job/163141739294",
+  "audit_commit": "324abbedde87156c6fa2bad2420f190a509ae0ff",
+  "observed_at": "2026-12-30T08:41:01Z",
+  "lean": "4.19.0 (6caaee842e94)",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source_git_blob": "3dddd8d3650f31e4e373616123b0c5b98fe9e74e",
+  "source_sha256": "eac4472cd4e4de5dd2658b056ec553e2133800ab2b0c332604c465b367cb3a49",
+  "declarations": [
+    "WilsonAxisFrustration.two_step_cauchy",
+    "WilsonAxisFrustration.determinant_lower",
+    "WilsonAxisFrustration.spherical_cap_bound",
+    "WilsonAxisFrustration.orthogonal_half_turns"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "sha256sum_verified": [
+    "AxisFrustration.lean",
+    "lean-toolchain",
+    "lakefile.toml"
+  ],
+  "human_review": false
+}

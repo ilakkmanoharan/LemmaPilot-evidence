@@ -1,0 +1,18 @@
+{
+  "id": "W6-D1.R3.H13T-I-TUBE-AXIS",
+  "parent": "W6-D1.R3.H13T-I-TUBE",
+  "title": "Covariant cycle-axis frustration and conditional Wilson midpoint tails",
+  "status": "finite analytic; four checked scalar helpers only; physical open",
+  "dependencies": [
+    "https://github.com/ilakkmanoharan/YangMillsResearch/pull/133"
+  ],
+  "hypotheses": [
+    "R01.H01",
+    "R01.H02",
+    "R02.H01",
+    "R02.H02"
+  ],
+  "checker_scope": "only four named scalar declarations; not full graph, Haar, Wilson or continuum theorem",
+  "checker": "https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/52713638131/job/163141739294",
+  "next_action": "Derive geometry-sensitive congestion and conditional pair marginal estimates at physical scaling; formalize full graph/measure statements."
+}
