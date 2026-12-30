@@ -1,0 +1,10 @@
+# Yang–Mills publication receipt
+
+## 2026-12-30 — W6-D1 H13T-D / H13T-E cross-venue receipt
+
+Both parent papers are SciLayer published preprints (CC BY 4.0) and manually added, verified Google Scholar profile records. Neither is independently peer reviewed or verified as indexed in Scholar.
+
+- **W6-D1.R3.H13T-D: Winding-bond screening of the finite Wilson center-twist endpoint likelihood** — [SciLayer](https://sci-layer.vercel.app/articles/ym-w6-d1-r3-h13t-d-winding-bond-screening) · [PDF](https://sci-layer.vercel.app/papers/ym-w6-d1-r3-h13t-d-winding-bond-screening/Research_Paper.pdf) · [Batch PR](https://github.com/ilakkmanoharan/YangMillsResearch/pull/105) · [Google Scholar profile record](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=15tm5G8AAAAJ&citation_for_view=15tm5G8AAAAJ:maZDTaKrznsC).
+- **W6-D1.R3.H13T-E: A weak-coupling obstruction to common-good-mass screening of finite Wilson center twists** — [SciLayer](https://sci-layer.vercel.app/articles/ym-w6-d1-r3-h13t-e-common-mass-obstruction) · [PDF](https://sci-layer.vercel.app/papers/ym-w6-d1-r3-h13t-e-common-mass-obstruction/Research_Paper.pdf) · [Batch PR](https://github.com/ilakkmanoharan/YangMillsResearch/pull/108) · [Google Scholar profile record](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=15tm5G8AAAAJ&citation_for_view=15tm5G8AAAAJ:M3NEmzRMIkIC).
+
+[Exact SciLayer source receipt](https://github.com/ilakkmanoharan/YangMillsResearch/blob/ca7c249a9c5a10e64e8a621daf2927198c11e411/registers/publication-receipts/2026-12-29-W6-H13T-D-E-SciLayer.json) · [Cross-venue receipt](https://github.com/ilakkmanoharan/LemmaPilot-evidence/blob/main/registers/publication-receipts/2026-12-30-W6-H13T-D-E-cross-venue.json) · [ORCID](https://orcid.org/0009-0008-8073-5416) (work addition pending authenticated access). alphaXiv AI Track submission pending a distinct eligible submission flow; Zenodo deposit pending evidence meeting its human-research policy; no new DOI or external submission receipt claimed. The analytic and Lean verification scope is unchanged; physical continuum/mass-gap obligations remain open.

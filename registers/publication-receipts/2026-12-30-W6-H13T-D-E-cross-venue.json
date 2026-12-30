@@ -1,0 +1,82 @@
+{
+  "schema": "lemmapilot.cross-venue-receipt.v1",
+  "date": "2026-12-30",
+  "timezone": "America/Chicago",
+  "author": "Ilakkuvaselvi Manoharan",
+  "orcid": "https://orcid.org/0009-0008-8073-5416",
+  "source_receipt": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/ca7c249a9c5a10e64e8a621daf2927198c11e411/registers/publication-receipts/2026-12-29-W6-H13T-D-E-SciLayer.json",
+  "records": [
+    {
+      "id": "W6-D1.R3.H13T-D",
+      "title": "Winding-bond screening of the finite Wilson center-twist endpoint likelihood",
+      "source_head": "021c5e10edf4b7bf64bd1a6837d0387d6ea0c62b",
+      "source_pdf_blob": "8a564dfd91913a0054e3452c5d8e2e9ba2d75bfb",
+      "batch_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/105",
+      "scilayer": {
+        "status": "published_preprint",
+        "url": "https://sci-layer.vercel.app/articles/ym-w6-d1-r3-h13t-d-winding-bond-screening",
+        "pdf": "https://sci-layer.vercel.app/papers/ym-w6-d1-r3-h13t-d-winding-bond-screening/Research_Paper.pdf",
+        "license": "CC BY 4.0",
+        "independent_peer_review": false
+      },
+      "google_scholar": {
+        "status": "manual_profile_record_verified",
+        "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=15tm5G8AAAAJ&citation_for_view=15tm5G8AAAAJ:maZDTaKrznsC",
+        "independent_indexing": "not_found_by_exact_title_at_time_of_addition",
+        "profile": "https://scholar.google.com/citations?hl=en&user=15tm5G8AAAAJ"
+      },
+      "orcid": {
+        "status": "work_addition_pending_authenticated_access",
+        "id": "0009-0008-8073-5416"
+      },
+      "alphaxiv": {
+        "status": "not_submitted",
+        "track": "AI Track",
+        "next": "separate eligible submission flow; preserve existing draft"
+      },
+      "zenodo": {
+        "status": "not_deposited",
+        "doi": null,
+        "next": "establish verifiable human-conducted research provenance; disclose substantive AI use",
+        "policy": "https://support.zenodo.org/help/en-gb/13-policies/227"
+      }
+    },
+    {
+      "id": "W6-D1.R3.H13T-E",
+      "title": "A weak-coupling obstruction to common-good-mass screening of finite Wilson center twists",
+      "source_head": "6066e96a19ff6a7a3c578d02c7b2c5a399ddcea0",
+      "source_pdf_blob": "35daded790db3bd991cd64c3db7502b67e220aa2",
+      "batch_pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/108",
+      "scilayer": {
+        "status": "published_preprint",
+        "url": "https://sci-layer.vercel.app/articles/ym-w6-d1-r3-h13t-e-common-mass-obstruction",
+        "pdf": "https://sci-layer.vercel.app/papers/ym-w6-d1-r3-h13t-e-common-mass-obstruction/Research_Paper.pdf",
+        "license": "CC BY 4.0",
+        "independent_peer_review": false
+      },
+      "google_scholar": {
+        "status": "manual_profile_record_verified",
+        "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=15tm5G8AAAAJ&citation_for_view=15tm5G8AAAAJ:M3NEmzRMIkIC",
+        "independent_indexing": "not_found_by_exact_title_at_time_of_addition",
+        "profile": "https://scholar.google.com/citations?hl=en&user=15tm5G8AAAAJ"
+      },
+      "orcid": {
+        "status": "work_addition_pending_authenticated_access",
+        "id": "0009-0008-8073-5416"
+      },
+      "alphaxiv": {
+        "status": "not_submitted",
+        "track": "AI Track",
+        "next": "separate eligible submission flow; preserve existing draft"
+      },
+      "zenodo": {
+        "status": "not_deposited",
+        "doi": null,
+        "next": "establish verifiable human-conducted research provenance; disclose substantive AI use",
+        "policy": "https://support.zenodo.org/help/en-gb/13-policies/227"
+      }
+    }
+  ],
+  "scope": "Prior finite results and scoped Lean verification are unchanged; neither paper proves continuum Yang–Mills mass gap. Manual profile record is not independent indexing or peer review.",
+  "reconciliation": "Use exact title and manuscript/source PDF blob as stable key; preserve prior receipts, deduplicate DOI and profile record, update all relevant catalogs upon readback of actual external record."
+}
