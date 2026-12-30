@@ -1,0 +1,54 @@
+{
+  "id": "W6-D1.R3.H13T-G",
+  "source_repository": "ilakkmanoharan/YangMillsResearch",
+  "canonical_packet": "8f09d6dcd19099afd3658d1e959e98af66ab19bd",
+  "canonical_parent": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/115",
+  "canonical_components": [
+    {
+      "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/112",
+      "head": "09fbceb3378441381059775f67a8a85e79692566"
+    },
+    {
+      "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/113",
+      "head": "38cfa570c246ef2043f4fccc69cd5089d7111d21"
+    },
+    {
+      "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/114",
+      "head": "3d939d200bad810041bcf50851be536d4ba21711"
+    }
+  ],
+  "path": "theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-G/",
+  "packet_file_count": 27,
+  "status": "finite analytic; actual 1+1D Wilson special case; six accepted scoped Lean declarations; full 3+1D OPEN",
+  "kernel_receipt": "https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/52696665623/job/163086001028",
+  "packet_blobs": {
+    "BATCH_REGISTRATION.json": "4cf9903788b708296753270406065112e6ed7194",
+    "HYPOTHESES.md": "a3359aaf10f4a6a124659b6e810008ef4f806c37",
+    "MANIFEST.json": "261662dcc357f0bc2bcce2cadeb68d115325859e",
+    "PUBLICATION_RECEIPTS.md": "88328e118b09c634f3d42fbca1f24f8afe1aca0a",
+    "README.md": "b060685a9aecaec2c8b67440a7861693ac9b248d",
+    "SHA256SUMS": "4c02b77f8daab7477c6c2aa9f39aa4a971648933",
+    "VERIFICATION_MATRIX.md": "d349e64be08c56d1ff3de090a4e1abd1fca41323",
+    "companion/circle-wilson-VERIFICATION.md": "b11fd12fda92dade74896639c927c94008413642",
+    "companion/circle-wilson.md": "4558c71acecac123e0598df4284a230aa92053c1",
+    "companion/defect-interpolation-VERIFICATION.md": "b11fd12fda92dade74896639c927c94008413642",
+    "companion/defect-interpolation.md": "04e77688988055515d196f01e756562253503b0b",
+    "companion/posterior-moments-VERIFICATION.md": "b11fd12fda92dade74896639c927c94008413642",
+    "companion/posterior-moments.md": "36a157ef64155593764589a731f44e2c7f7a20de",
+    "evidence/CHECKER_STATUS.md": "c49fb9cbc243c9fee7b93ee2ec2194c343fb4b19",
+    "evidence/KERNEL_RECEIPT.json": "6dd2dc2fed2ba7f75b425c8457525e95db0ad685",
+    "evidence/check.json": "5b62d8111789c4248f6e851f5d90197e86b6e19a",
+    "experiments/check.py": "187e9e825fe878b040b971a567ac68291fecb64f",
+    "formal/PosteriorBudget.lean": "28e03e7552ee427178c2af3ebaf4b01b26a880db",
+    "lakefile.toml": "d9e8c6511c48e0996917190fc1708c438922b7ac",
+    "lean-toolchain": "7aca1d8a939cc24c413eddd793671cdce7070b74",
+    "manuscript.md": "c9a3fdfac7e22b898ec387b457c2e5de7c25d259",
+    "pdf/circle-wilson.pdf": "1a932c4fc76ab11da3ddde53038a29665e0fe62e",
+    "pdf/defect-interpolation.pdf": "21065c886119375401e8f08dbb413d329609d10c",
+    "pdf/manuscript.pdf": "ad4acc8a1fd0d143559a1c71328e719344369382",
+    "pdf/posterior-moments.pdf": "5cf8321fa34e577086e0f6f1358eede064eef5be",
+    "render.py": "743f9af9e609da4d09b16930d74f5558d20f28b3",
+    "render.sh": "6a0e7a3c10e65d2c8d4bb79bce050c5014717837"
+  },
+  "dependency": "Canonical H13T-F #111; archive is packet preservation only"
+}
