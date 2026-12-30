@@ -1,0 +1,1 @@
+R1.H1: exact finite mixed-response analytic proof including spatial plaquettes. Lean response_square and response_sum passed scoped algebra only. See parent matrix/audit. Exact physical weak-coupling estimate OPEN.

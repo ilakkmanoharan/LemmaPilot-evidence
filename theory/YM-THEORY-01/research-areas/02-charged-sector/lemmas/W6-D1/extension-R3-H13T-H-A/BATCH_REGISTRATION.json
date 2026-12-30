@@ -1,0 +1,40 @@
+{
+  "schema": "lemmapilot.two-level-batch.v2",
+  "research_id": "W6-D1.R3.H13T-H-A",
+  "predecessor": {
+    "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/118",
+    "head": "2348d2ba5b955f22523f93de1c1d3f0a408260e3"
+  },
+  "components": [
+    {
+      "id": "R1",
+      "hypotheses": [
+        "R1.H1"
+      ],
+      "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/119",
+      "head": "feb29a8c39fb9bd28c6d3d7566b9c1388b2fd961",
+      "branch": "component/w6-d1.r3.h13t-h-a-r1",
+      "source": "companion/mixed-defect-response.md",
+      "paper": "pdf/mixed-defect-response.pdf"
+    },
+    {
+      "id": "R2",
+      "hypotheses": [
+        "R2.H1",
+        "R2.H2",
+        "R3.H1"
+      ],
+      "pr": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/120",
+      "head": "20ddf3c20e2fb702d64df08f6d895c562ea2706e",
+      "branch": "component/w6-d1.r3.h13t-h-a-r2",
+      "source": "companion/strong-coupling-comparison.md",
+      "paper": "pdf/strong-coupling-comparison.pdf"
+    }
+  ],
+  "parent": {
+    "branch": "batch/w6-d1.r3.h13t-h-a",
+    "paper": "pdf/manuscript.pdf",
+    "scope": "finite analytical, weak coupling and continuum open; exact four supporting Lean declarations accepted"
+  },
+  "status": "review-only components; parent integration once; no official upstream delivery"
+}

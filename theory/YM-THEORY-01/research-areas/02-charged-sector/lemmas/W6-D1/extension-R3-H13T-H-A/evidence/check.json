@@ -1,0 +1,11 @@
+{
+  "counts": {
+    "four_dimensional_geometries": 2,
+    "normalized_weight_derivatives": 112,
+    "overlap_gap_monotonicity": 1511,
+    "plaquette_incidences": 3549,
+    "row_power_entries": 7260,
+    "sector_response_variances": 96
+  },
+  "scope": "exact rational identities and synthetic/actual combinatorial lattice geometry only; no SU(2) integration or physical weak-coupling measurement"
+}

@@ -1,0 +1,22 @@
+{
+  "scope":"Four scoped algebraic declarations only; not full connected covariance, Haar disintegration, physical scaling or neutral contraction",
+  "audit_commit":"d1bf36290b11c4f56e33befc8c54a25e88c788bc",
+  "run":"https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/52701337249",
+  "job":"https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/52701337249/job/163101224553",
+  "completed":"2026-12-30T07:16:45Z",
+  "result":"success; actual job log and input Git blobs read back",
+  "source_sha256":"109a0eef0586ce44e3a3e49acfb133e46e775f836cc85a8a4e72f795033fd52c",
+  "source_git_blob":"132c890da8a1d2db52730edbad13288ff25710f0",
+  "lean_toolchain_sha256":"55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+  "lakefile_sha256":"f3a1bec1b7a2e233819cf45da61c14f4ff0c130f7c29e674078de2443c625eec",
+  "lean":"4.19.0 (6caaee842e94)",
+  "mathlib":"c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "declarations":{
+    "WilsonSeparatedResponse.response_square":["propext","Classical.choice","Quot.sound"],
+    "WilsonSeparatedResponse.response_sum":["propext","Classical.choice","Quot.sound"],
+    "WilsonSeparatedResponse.row_majorant":["propext","Classical.choice","Quot.sound"],
+    "WilsonSeparatedResponse.overlap_gap_mono":["propext","Classical.choice","Quot.sound"]
+  },
+  "runner":"public standard ubuntu-latest; no paid runner requested",
+  "official_upstream":false
+}

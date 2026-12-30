@@ -1,0 +1,4 @@
+# W6-D1.R3.H13T-H-A — Separated winding-defect response
+Read manuscript.md and pdf/manuscript.pdf, the two independent companion papers (mixed-defect-response, strong-coupling-comparison), HYPOTHESES.md and VERIFICATION_MATRIX.md. Built as a distinct extension of existing H13T-H #118 (neutral-bridge character majorant), not a duplicate or replacement.
+Reproduce: python3 experiments/check.py; compare stdout with evidence/check.json; sha256sum -c SHA256SUMS; lake update; lake exe cache get; lake env lean formal/SeparatedResponse.lean with pinned Lean/Mathlib. Actual scoped audit receipt and input blobs in evidence/KERNEL_RECEIPT.json. PDF generation: sh render.sh (ReportLab/Matplotlib).
+The finite analytic mixed response and the strong-coupling comparison are separate from the open uniform weak-coupling bound. No continuum mass-gap proof, formalized full bridge theorem, or independent review claimed. CC BY 4.0 owner preprint; AI assistance disclosed.
