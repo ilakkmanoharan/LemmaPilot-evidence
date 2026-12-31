@@ -278,3 +278,7 @@ flowchart TD
 ~~~
 
 Preserve the immediate exact eligible official-proof path: it must not wait on unrelated parent, mirror or reporting work. Preserve zero-paid-compute, private-release, repository-role and current single-writer gates. This policy is not authorization for another worker.
+
+## Latest owner integrated objective batch directive (v4, 2026-12-31)
+
+For new work, theory → research objective → scoped conjecture → numbered reductions → numbered hypotheses → exact Lean-verified proofs → **one integrated non-draft atomic batch PR per objective and eligible destination**, with one focused full-scope paper (editable source, reviewed PDF, exact formalization/axiom/verification supplement, explicit open obligations, reciprocal PR/paper links). Do not fragment reductions/hypotheses/proofs into separate PRs for the same objective. This supersedes older separate-component PR/paper mandates for new work only; retain old PRs, papers and receipts as historical evidence. Official target-specific formats remain subject to actual eligibility. Follow X1–X5, immediately email the owner through the existing authorized workflow upon detection of a closure or checker rejection with the actual reason and next action. The existing cloud writer continues on its hourly schedule without requiring a desktop or new prompt; independent monitor remains read-only. Preserve exact proof, role, privacy, receipt, cost and venue gates. No separate writer, automated unsolicited outreach, fabricated proof or unsupported submissions.
