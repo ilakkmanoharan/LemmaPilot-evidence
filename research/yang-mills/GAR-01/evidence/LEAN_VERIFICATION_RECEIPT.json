@@ -1,0 +1,74 @@
+{
+  "batch_id": "W6-D1.R3.H13T-I-NEUTRAL-ANCHOR.SPP-01.RLB-01.R04.H01.GAR-01",
+  "checked_at": "2027-01-01T05:09:21.8452873Z",
+  "run_id": 53092446430,
+  "job_id": 164406860671,
+  "checker_url": "https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/53092446430/job/164406860671",
+  "head_sha": "6c3cb4a8aed26b8d473f0b8c4c9f6c7b1eeafb27",
+  "toolchain": "leanprover/lean4:v4.19.0",
+  "lean_commit": "6caaee842e94",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "command": "lake env lean lean/GaugeAnchorRefresh.lean",
+  "source_path": "lean/GaugeAnchorRefresh.lean",
+  "source_sha256": "a337cfb11bcdf0a8335065729eb2e21582df6bd232a85a73fb6a67cc3f020c0d",
+  "source_git_blob": "a5a6e13864d512110facfa9db2c6f821ae6115e5",
+  "toolchain_sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+  "lakefile_sha256": "eac0f944bf9a605b2fdf0fd38cf692019b3c40a3aa132ec9a79e71fde164ba48",
+  "verdict": "pass",
+  "statement_match": true,
+  "axiom_policy_pass": true,
+  "declarations": [
+    {
+      "declaration": "GaugeAnchorRefresh.residual_interval",
+      "statement": "(x y ρ : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y)\n    (hρ : 0 ≤ ρ) :\n    (1-ρ)*x ≤ x-ρ*min x y ∧ x-ρ*min x y ≤ x",
+      "statement_sha256": "bccbe1146ef8846505e71108f2df5c5d596f83c98ff3e70a82fb76d78424867a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "scope": "scalar"
+    },
+    {
+      "declaration": "GaugeAnchorRefresh.normalized_residual_interval",
+      "statement": "(d a x r : ℝ) (hd : 0 < d)\n    (hda : d ≤ a) (ha : a ≤ 1) (hx : 0 ≤ x)\n    (hl : d*x ≤ r) (hr : r ≤ x) :\n    d*x ≤ r/a ∧ r/a ≤ x/d",
+      "statement_sha256": "ff22404ec2f624c28b1f31519b05d81dc04d6fd91f68eb309b5320a7fc301816",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "scope": "scalar"
+    },
+    {
+      "declaration": "GaugeAnchorRefresh.diagonal_min_ratio",
+      "statement": "(x y u v : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y)\n    (hu : 0 < u) (hv : 0 < v) :\n    (min x y)^2 / min u v ≤ x^2/u + y^2/v",
+      "statement_sha256": "61c1336a7472a9382a1717fe8783b29e6dbe472979ad2caff07daded02667f02",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "scope": "scalar"
+    },
+    {
+      "declaration": "GaugeAnchorRefresh.offdiag_ratio",
+      "statement": "(d F G r s : ℝ) (hd : 0 < d) (hF : 0 ≤ F)\n    (hG : 0 < G) (hr : 0 ≤ r) (hupper : r ≤ F/d)\n    (hlower : d^2*G ≤ s) :\n    r^2/s ≤ (F/d)^2/(d^2*G)",
+      "statement_sha256": "3584619db4c07e03c0e50ce412f0400f6f2c60b7f2dc86d4d19e8ec899ca28b1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "scope": "scalar"
+    }
+  ],
+  "regression": {
+    "status": "PASS",
+    "total": 23080,
+    "scope": "exact finite rational and Q8 subgroup geometry, no Wilson samples"
+  },
+  "original_sha256sums": "PASS",
+  "physical_R04_H01": "OPEN: original joint transfer and survivor-law equivalence",
+  "scope": "Four exact real scalar certificates; finite gauge geometry and integral analytic arguments not kernel formalized."
+}
