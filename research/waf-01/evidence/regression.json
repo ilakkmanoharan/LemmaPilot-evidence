@@ -1,0 +1,26 @@
+{
+  "approximate_su2_quadrature_checks": 1218,
+  "batch": "WAF-01",
+  "counts": {
+    "bellman_step_rational": 3000,
+    "chord_wedge_rational": 2001,
+    "gram_margin_rational": 3000,
+    "norm_deficit_rational": 3000,
+    "numerical_global_rate": 10,
+    "numerical_optimal_bound": 800,
+    "numerical_radial_first": 17,
+    "numerical_radial_second": 17,
+    "numerical_radial_variance": 17,
+    "numerical_tilt_segment": 340,
+    "numerical_transverse": 17,
+    "path_worst_budget_rational": 400,
+    "radial_moment_rational": 3000,
+    "rare_atom_rational": 1000,
+    "ratio_budget_rational": 3000,
+    "squared_path_rational": 400
+  },
+  "exact_rational_checks": 18801,
+  "scope": "Synthetic finite rational algebra/path checks; deterministic SU(2) one-link quadrature only; no original joint-law samples or physical uniform proof.",
+  "status": "PASS",
+  "total_checks": 20019
+}

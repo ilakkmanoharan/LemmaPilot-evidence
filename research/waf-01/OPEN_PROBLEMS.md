@@ -1,0 +1,2 @@
+# Next decisive physical gate
+Prove R04.H03.P1/P2 under the original interacting 3+1D Wilson joint law: common frame, actual selected law, high-radius and angular exponential tail with rate exceeding cost coefficient, and weighted low-field/opposed exception budget. Do not infer conditional tail from equilibrium tail alone. If in-scan path, match original Doob and reference kernels and show summable distortion plus predictable cost budgets. R04.H03.P3 reference second moment and P4 actual accumulation/neutral L² minorization still OPEN. End continuum W6-54/55 separate.
