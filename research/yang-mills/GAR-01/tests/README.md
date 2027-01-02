@@ -1,0 +1,1 @@
+Reproduce with python3 experiments/check.py. Counts are deterministic exact synthetic rational and Q8 checks (not Wilson samples). Re-run pinned Lean only in approved public or trusted dedicated checker; exact receipts supersede historical precheck.

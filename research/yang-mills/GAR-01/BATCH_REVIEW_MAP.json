@@ -1,0 +1,55 @@
+{
+  "batch_id": "W6-D1.R3.H13T-I-NEUTRAL-ANCHOR.SPP-01.RLB-01.R04.H01.GAR-01",
+  "parent": {
+    "pr": 163,
+    "head": "6c3cb4a8aed26b8d473f0b8c4c9f6c7b1eeafb27",
+    "base": "54653f4c72801f055484e4af46363e4e76abffec"
+  },
+  "components": [
+    {
+      "number": 160,
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/160",
+      "base": "research/rlb-01-r03-h03-manual-20261231",
+      "head": "research/gar-01-r04-h01-manual-20261231-r01",
+      "draft": false,
+      "sha": "d07b4c4263d4a3bc0942835eeff92435c21947f1",
+      "id": "R01",
+      "paper": "components/R01/Research_Paper.pdf",
+      "hypotheses": [
+        "R01.H01",
+        "R01.H02"
+      ]
+    },
+    {
+      "number": 161,
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/161",
+      "base": "research/gar-01-r04-h01-manual-20261231-r01",
+      "head": "research/gar-01-r04-h01-manual-20261231-r02",
+      "draft": false,
+      "sha": "b2c5fbbe3e961fc706cad2ca97c00f5734ad936d",
+      "id": "R02",
+      "paper": "components/R02/Research_Paper.pdf",
+      "hypotheses": [
+        "R02.H01"
+      ]
+    },
+    {
+      "number": 162,
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/162",
+      "base": "research/gar-01-r04-h01-manual-20261231-r02",
+      "head": "research/gar-01-r04-h01-manual-20261231-r03",
+      "draft": false,
+      "sha": "5af4f75575504d679d2e4e5bb2f15000859477cc",
+      "id": "R03",
+      "paper": "components/R03/Research_Paper.pdf",
+      "hypotheses": [
+        "R03.H01",
+        "R03.H02"
+      ]
+    }
+  ],
+  "reuse_reason": "Inseparable hypotheses and certificates use the same substantive companion document, not duplicate publication IDs. Strict unique-document manifest gate not certified. Original packet hash audit and exact ancestry checked.",
+  "status": "PARTIAL_REVIEWABLE",
+  "official_writer": "existing sole PR Watch",
+  "official_exact_target_search": "No R04.H01 anchor-defect refresh or GAR-01 exact issue/PR found on official LeftToSolve search; no official submission made."
+}

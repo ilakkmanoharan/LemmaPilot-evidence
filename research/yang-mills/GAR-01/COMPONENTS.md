@@ -1,0 +1,2 @@
+# One integrated GAR-01 batch and three companion reviews
+R01 tree gauge/coverage (H01/H02 are inseparable construction); R02 thinned pair likelihood (H01 and its four scalar certificates share the same derivation); R03 exceptional marked survival (H01/H02 share mechanism and limitation). Each companion includes its substantive editable source and PDF; reusable hypotheses/helpers are not split to inflate papers. Parent integration contains exact component commits once; prior RLB-01 #159 remains dependency. No claim of official writer lease.

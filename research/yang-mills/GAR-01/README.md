@@ -1,0 +1,2 @@
+# GAR-01 — R04.H01 gauge-compatible actual Wilson refresh candidate
+One integrated mathematical review batch. Exact finite gauge-fixed chord scan and marked thinned heat-bath coupling; actual original two-history transfer equivalence and weighted survival estimate remain OPEN. See parent and three substantive companion papers. Reproduce python3 experiments/check.py and pinned Lean/Mathlib command lake env lean lean/GaugeAnchorRefresh.lean; inspect actual kernel receipt.

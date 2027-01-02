@@ -1,0 +1,14 @@
+{
+  "seed": 20270101,
+  "counts": {
+    "marginals": 6000,
+    "thinned_pair_likelihood": 6000,
+    "residual_conditional_likelihood": 6000,
+    "maximal_support": 2000,
+    "marked_survival_recursion": 2984,
+    "tree_gauge_coverage": 96
+  },
+  "total": 23080,
+  "status": "PASS",
+  "scope": "exact rational finite marked distributions and Q8 subgroup lattice geometry; no Wilson sampling"
+}
