@@ -7,3 +7,6 @@
 - Exact scope: finite algebra/complex-coordinate/moment statements only. See HYPOTHESES.md; no end-to-end trace norm formalization, Wilson-transport or continuum claim.
 
 Reproduction: obtain Lean and Mathlib pins from their official repositories, fetch matching Mathlib caches or build included dependencies, then run the command and compare SHA256SUMS and axiom output. This used an interactive local runner, not a scheduled writer and not private paid CI.
+
+## Subsequent verification attempt — 2027-01-01 CST
+Two existing GitHub Codespaces were attempted, including the alternate BSD Lean verification workspace. Both failed to start the VS Code remote server due to low disk space; no terminal or new Lean run was obtained. The exact Lean and PDF bytes are unchanged from the successful local interactive verification. Do not describe this as a fresh Codespaces verification.
