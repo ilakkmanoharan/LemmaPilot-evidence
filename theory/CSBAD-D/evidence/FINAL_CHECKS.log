@@ -1,0 +1,36 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'CSBAD07D.constant_cancel' depends on axioms: [propext, Quot.sound]
+'CSBAD07D.affine_cancel' depends on axioms: [propext, Quot.sound]
+'CSBAD07D.alternating_response' depends on axioms: [propext, Quot.sound]
+'CSBAD07D.error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD07D.contrast_add' depends on axioms: [propext, Quot.sound]
+'CSBAD07D.signal_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD07D.no_signal_if_identical' does not depend on any axioms
+'CSBAD07D.contrast_ledger' depends on axioms: [propext]
+'CSBAD03D.step' does not depend on any axioms
+'CSBAD03D.positive' depends on axioms: [propext]
+'CSBAD03D.noncontracting' does not depend on any axioms
+'CSBAD03D.curvature_numerator' depends on axioms: [propext, Quot.sound]
+'CSBAD03D.curvature_nonnegative' depends on axioms: [propext]
+'CSBAD03D.edge_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD03D.rounding_floor_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD03D.duration_refine' depends on axioms: [propext]
+'CSBAD03D.budget_nonneg' depends on axioms: [propext, Quot.sound]
+'CSBAD03D.reach_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD04D.total_routes' does not depend on any axioms
+'CSBAD04D.nested_access' depends on axioms: [propext, Quot.sound]
+'CSBAD04D.loss_upper' depends on axioms: [propext, Quot.sound]
+'CSBAD04D.flag_balance' depends on axioms: [propext]
+'CSBAD04D.fidelity_numerator' depends on axioms: [propext, Quot.sound]
+'CSBAD04D.inaccessible_penalty' depends on axioms: [propext, Quot.sound]
+'CSBAD04D.distance_upper' depends on axioms: [propext, Quot.sound]
+'CSBAD04D.recovery_obstruction' depends on axioms: [propext, Quot.sound]
+'CSBAD04D.sequential_survival' depends on axioms: [propext, Quot.sound]
+07D illustrative 100 J mass-equivalent: 7.42616027e-24 m/s^2; assumed sigma=1e-12, B=10000, systematic=1e-13, alpha half-width=1.478557e+10
+03D h=1/8 reach=0.62500000, exact=0.63212056, R_h=1.77777778, tau=0.99285581
+03D h=1/16 reach=0.63281250, exact=0.63212056, R_h=1.88235294, tau=0.99214014
+03D h=1/32 reach=0.63183594, exact=0.63212056, R_h=1.93939394, tau=0.99173866
+03D h=1/64 reach=0.63159180, exact=0.63212056, R_h=1.96923077, tau=0.99152556
+03D h=1/128 reach=0.63214111, exact=0.63212056, R_h=1.98449612, tau=0.99141572
+03D h=1/256 reach=0.63203430, exact=0.63212056, R_h=1.99221790, tau=0.99135994
+PASS {'gravity': 109142, 'geometry': 8955, 'quantum': 3481} TOTAL 121578

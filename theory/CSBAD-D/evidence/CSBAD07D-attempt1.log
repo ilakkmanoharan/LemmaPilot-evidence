@@ -1,0 +1,8 @@
+'CSBAD07D.constant_cancel' depends on axioms: [propext, Quot.sound]
+'CSBAD07D.affine_cancel' depends on axioms: [propext, Quot.sound]
+'CSBAD07D.alternating_response' depends on axioms: [propext, Quot.sound]
+'CSBAD07D.error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD07D.contrast_add' depends on axioms: [propext, Quot.sound]
+'CSBAD07D.signal_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSBAD07D.no_signal_if_identical' does not depend on any axioms
+'CSBAD07D.contrast_ledger' depends on axioms: [propext]

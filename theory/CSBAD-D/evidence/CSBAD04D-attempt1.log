@@ -1,0 +1,23 @@
+lean/CSBAD04D.lean:14:5: error: unknown tactic
+lean/CSBAD04D.lean:13:23: error: unsolved goals
+a b d : Nat
+hd : 1 ≤ d
+⊢ b ≤ b * d
+lean/CSBAD04D.lean:11:23: error: unsolved goals
+a b d : Nat
+hd : 1 ≤ d
+hb : b ≤ b * d
+⊢ a * d + b ≤ a * d + b * d
+lean/CSBAD04D.lean:20:5: warning: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+lean/CSBAD04D.lean:20:16: warning: unused variable `hq`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'CSBAD04D.total_routes' does not depend on any axioms
+'CSBAD04D.nested_access' depends on axioms: [propext, Quot.sound]
+'CSBAD04D.loss_upper' depends on axioms: [propext, Quot.sound]
+'CSBAD04D.flag_balance' depends on axioms: [propext]
+'CSBAD04D.fidelity_numerator' depends on axioms: [propext, sorryAx]
+'CSBAD04D.inaccessible_penalty' depends on axioms: [propext, Quot.sound]
+'CSBAD04D.distance_upper' does not depend on any axioms
+'CSBAD04D.recovery_obstruction' depends on axioms: [propext, Quot.sound]
+'CSBAD04D.sequential_survival' depends on axioms: [propext, Quot.sound]

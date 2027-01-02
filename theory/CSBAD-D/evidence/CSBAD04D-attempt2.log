@@ -1,0 +1,9 @@
+'CSBAD04D.total_routes' does not depend on any axioms
+'CSBAD04D.nested_access' depends on axioms: [propext, Quot.sound]
+'CSBAD04D.loss_upper' depends on axioms: [propext, Quot.sound]
+'CSBAD04D.flag_balance' depends on axioms: [propext]
+'CSBAD04D.fidelity_numerator' depends on axioms: [propext, Quot.sound]
+'CSBAD04D.inaccessible_penalty' depends on axioms: [propext, Quot.sound]
+'CSBAD04D.distance_upper' depends on axioms: [propext, Quot.sound]
+'CSBAD04D.recovery_obstruction' depends on axioms: [propext, Quot.sound]
+'CSBAD04D.sequential_survival' depends on axioms: [propext, Quot.sound]
