@@ -1,0 +1,6 @@
+'CSAD16.sum_le_count' depends on axioms: [propext, Quot.sound]
+'CSAD16.shell_mass_bound' depends on axioms: [propext, Quot.sound]
+'CSAD16.cleared_prefix' depends on axioms: [propext]
+'CSAD16.positive_atom' depends on axioms: [propext, Quot.sound]
+'CSAD16.strict_mass_certificate' depends on axioms: [propext, Quot.sound]
+'CSAD16.tilted_ratio_strict' does not depend on any axioms

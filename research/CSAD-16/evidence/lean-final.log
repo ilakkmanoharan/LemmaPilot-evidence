@@ -1,0 +1,10 @@
+2026-12-28T09:21:19Z
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+d763d1715fc9e2fc77fe8a26d253664aa3b73248516a460046253097e1481ef0  csad-next/16/DyadicDecay.lean
+'CSAD16.sum_le_count' depends on axioms: [propext, Quot.sound]
+'CSAD16.shell_mass_bound' depends on axioms: [propext, Quot.sound]
+'CSAD16.cleared_prefix' depends on axioms: [propext]
+'CSAD16.positive_atom' depends on axioms: [propext, Quot.sound]
+'CSAD16.strict_mass_certificate' depends on axioms: [propext, Quot.sound]
+'CSAD16.tilted_ratio_strict' does not depend on any axioms
+exit=0

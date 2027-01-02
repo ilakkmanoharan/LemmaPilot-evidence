@@ -1,0 +1,47 @@
+{
+  "seeds": 262142,
+  "cap": 1024,
+  "shell_checks": 15,
+  "rows": [
+    {
+      "L": 7,
+      "cutoff": 128,
+      "certified_prefix_horizon": 59,
+      "record_seed": 27,
+      "tail_bound": 0.014544292732521339,
+      "exact_tail_bound": "823543/56623104"
+    },
+    {
+      "L": 10,
+      "cutoff": 1024,
+      "certified_prefix_horizon": 81,
+      "record_seed": 703,
+      "tail_bound": 0.0018180365915651674,
+      "exact_tail_bound": "823543/452984832"
+    },
+    {
+      "L": 14,
+      "cutoff": 16384,
+      "certified_prefix_horizon": 105,
+      "record_seed": 10087,
+      "tail_bound": 0.00010576822554463652,
+      "exact_tail_bound": "678223072849/6412351813189632"
+    },
+    {
+      "L": 17,
+      "cutoff": 131072,
+      "certified_prefix_horizon": 135,
+      "record_seed": 35655,
+      "tail_bound": 1.3221028193079565e-05,
+      "exact_tail_bound": "678223072849/51298814505517056"
+    },
+    {
+      "L": 18,
+      "cutoff": 262144,
+      "certified_prefix_horizon": 135,
+      "record_seed": 35655,
+      "tail_bound": 6.610514096539783e-06,
+      "exact_tail_bound": "678223072849/102597629011034112"
+    }
+  ]
+}
