@@ -1,0 +1,2 @@
+# Publication
+New F01 paper not yet externally submitted. Author approval for prior B manuscripts does not imply review of this new work. Intended license CC BY 4.0 for manuscript and approved original research artifacts; upstream Apache terms require appropriate authorization. LeftToSolve target https://lefttosolve.com/physics/p/relative-equilibria-eight-identical-point-vortices — supporting reduction only.
