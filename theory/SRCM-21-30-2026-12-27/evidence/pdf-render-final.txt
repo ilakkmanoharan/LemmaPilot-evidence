@@ -1,0 +1,43 @@
+warning: texput.tex:342: Underfull \hbox (badness 10000) in paragraph at lines 336--342
+warning: texput.tex:601: Underfull \hbox (badness 10000) in paragraph at lines 596--601
+warning: texput.tex:713: Underfull \hbox (badness 1259) in paragraph at lines 709--713
+warning: texput.tex:342: Underfull \hbox (badness 10000) in paragraph at lines 336--342
+warning: texput.tex:601: Underfull \hbox (badness 10000) in paragraph at lines 596--601
+warning: texput.tex:713: Underfull \hbox (badness 1259) in paragraph at lines 709--713
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+warning: texput.tex:199: Underfull \hbox (badness 1259) in paragraph at lines 195--199
+warning: texput.tex:199: Underfull \hbox (badness 1259) in paragraph at lines 195--199
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+warning: texput.tex:190: Underfull \hbox (badness 1259) in paragraph at lines 186--190
+warning: texput.tex:190: Underfull \hbox (badness 1259) in paragraph at lines 186--190
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+warning: texput.tex:192: Underfull \hbox (badness 1259) in paragraph at lines 188--192
+warning: texput.tex:192: Underfull \hbox (badness 1259) in paragraph at lines 188--192
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+warning: texput.tex:145: Underfull \hbox (badness 10000) in paragraph at lines 139--145
+warning: texput.tex:192: Underfull \hbox (badness 1259) in paragraph at lines 188--192
+warning: texput.tex:145: Underfull \hbox (badness 10000) in paragraph at lines 139--145
+warning: texput.tex:192: Underfull \hbox (badness 1259) in paragraph at lines 188--192
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+warning: texput.tex:188: Underfull \hbox (badness 1259) in paragraph at lines 184--188
+warning: texput.tex:188: Underfull \hbox (badness 1259) in paragraph at lines 184--188
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+warning: texput.tex:186: Underfull \hbox (badness 1259) in paragraph at lines 182--186
+warning: texput.tex:186: Underfull \hbox (badness 1259) in paragraph at lines 182--186
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+warning: texput.tex:190: Underfull \hbox (badness 1259) in paragraph at lines 186--190
+warning: texput.tex:190: Underfull \hbox (badness 1259) in paragraph at lines 186--190
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+warning: texput.tex:187: Underfull \hbox (badness 1259) in paragraph at lines 183--187
+warning: texput.tex:187: Underfull \hbox (badness 1259) in paragraph at lines 183--187
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+warning: texput.tex:141: Underfull \hbox (badness 10000) in paragraph at lines 136--141
+warning: texput.tex:188: Underfull \hbox (badness 1259) in paragraph at lines 184--188
+warning: texput.tex:141: Underfull \hbox (badness 10000) in paragraph at lines 136--141
+warning: texput.tex:188: Underfull \hbox (badness 1259) in paragraph at lines 184--188
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+warning: texput.tex:68: Underfull \hbox (badness 6125) in paragraph at lines 68--68
+warning: texput.tex:196: Underfull \hbox (badness 1259) in paragraph at lines 192--196
+warning: texput.tex:68: Underfull \hbox (badness 6125) in paragraph at lines 68--68
+warning: texput.tex:196: Underfull \hbox (badness 1259) in paragraph at lines 192--196
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.

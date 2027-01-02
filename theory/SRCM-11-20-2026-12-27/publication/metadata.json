@@ -1,0 +1,12 @@
+{
+  "research_id": "SRCM-11-20-2026-12-27",
+  "title": "Single-Reality Commit Model II: Operational Records, Reversibility, and the Limits of Ontological Inference",
+  "author": "Ilakkuvaselvi Manoharan",
+  "orcid": "0009-0008-8073-5416",
+  "date": "2026-12-27",
+  "version": "1.0",
+  "license": "CC BY 4.0",
+  "parent_doi": "10.5281/zenodo.25704142",
+  "ai_assistance": "Author conceptual motivation; ChatGPT extensive mathematics, formalization, experiments, manuscript drafting.",
+  "status": "AI-assisted preprint; 28 scoped supporting declarations; 18026 synthetic cases; no global exclusion proof; no human independent review"
+}

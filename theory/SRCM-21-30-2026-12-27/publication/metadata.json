@@ -1,0 +1,52 @@
+{
+  "title": "Single-Reality Commit Model III: Calibrated Tests, Covariant Record Dynamics and Conditional Model Exclusion",
+  "author": "Ilakkuvaselvi Manoharan",
+  "orcid": "0009-0008-8073-5416",
+  "date": "2026-12-27",
+  "version": "1.0",
+  "license": "CC BY 4.0 where eligible",
+  "status": "preprint; not peer reviewed",
+  "AI": "Extensive AI assistance for mathematical development, Lean, synthetic experiments, citations and drafting; author supplied original concept and questions, independent review not asserted.",
+  "modules": [
+    {
+      "id": "SRCM-21",
+      "title": "Calibrated environmental noise and collapse identifiability"
+    },
+    {
+      "id": "SRCM-22",
+      "title": "Covariant record instruments and foliation independence"
+    },
+    {
+      "id": "SRCM-23",
+      "title": "Lorentz-invariant stochastic commit-event reduction"
+    },
+    {
+      "id": "SRCM-24",
+      "title": "Conditional Born-rule derivation by refinement"
+    },
+    {
+      "id": "SRCM-25",
+      "title": "Conservation constraints and collapse heating"
+    },
+    {
+      "id": "SRCM-26",
+      "title": "Observer-independent record consistency and gluing"
+    },
+    {
+      "id": "SRCM-27",
+      "title": "Nested-observer reversal and contextuality"
+    },
+    {
+      "id": "SRCM-28",
+      "title": "Macroscopic interference threshold and parameter bounds"
+    },
+    {
+      "id": "SRCM-29",
+      "title": "Statistical model discrimination and observational equivalence"
+    },
+    {
+      "id": "SRCM-30",
+      "title": "Conditional exclusion theorem and ontology non-identification"
+    }
+  ]
+}

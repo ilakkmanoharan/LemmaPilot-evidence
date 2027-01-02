@@ -1,0 +1,6 @@
+test_all_modules (test_model.TestModel.test_all_modules) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.106s
+
+OK
