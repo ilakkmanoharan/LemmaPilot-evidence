@@ -1,0 +1,17 @@
+test_accumulated_loss (__main__.TestIRC.test_accumulated_loss) ... ok
+test_archive_information (__main__.TestIRC.test_archive_information) ... ok
+test_characteristic (__main__.TestIRC.test_characteristic) ... ok
+test_compactness (__main__.TestIRC.test_compactness) ... ok
+test_energy (__main__.TestIRC.test_energy) ... ok
+test_gap_perturbation (__main__.TestIRC.test_gap_perturbation) ... ok
+test_graph (__main__.TestIRC.test_graph) ... ok
+test_horizon_proxy_counterexample (__main__.TestIRC.test_horizon_proxy_counterexample) ... ok
+test_pressure (__main__.TestIRC.test_pressure) ... ok
+test_torque (__main__.TestIRC.test_torque) ... ok
+test_transfer (__main__.TestIRC.test_transfer) ... ok
+test_vortex (__main__.TestIRC.test_vortex) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.008s
+
+OK
