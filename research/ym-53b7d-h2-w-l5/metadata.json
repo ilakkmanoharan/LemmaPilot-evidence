@@ -1,0 +1,38 @@
+{
+  "L5A": {
+    "title": "Center-equivariant label hierarchies and exact collective observables",
+    "abstract": "An equivariant finite observation hierarchy is constructed at every finite cutoff. A sufficiently fine center-refined partition carries a free center action on raw links, giving an exact orbit/relative-increment representation of the compressed two-time law. The construction preserves the prior action-budget comparison but does not establish an efficient physical blocking or any uniform affinity bound.",
+    "open": "**Open A3/A4.** Uniform physical-scale effective action and gauge-compatible quantitative locality are not proved. Exact free finite raw labels and nested observation construction are analytical results.",
+    "proof": "Finite free-label construction and orbit/relative-increment law; conditional applicability of prior action-budget comparison."
+  },
+  "L5B": {
+    "title": "An exact unit seed affinity and a binary collective-information diagnostic",
+    "abstract": "The center-blind endpoint orbit pair has identical marginals for the original and terminal-twisted Wilson pair laws. Its seed affinity is exactly one at every cutoff, irrespective of coupling or volume. For a Z2 twist, the complete pair affinity is exactly twice the mean square-root conditional Bernoulli variance. This reduces the remaining charge problem to nondegeneracy of the relative orientation.",
+    "open": "**Open B3.** A uniform positive mass of mixed relative-center fibers (or uniform full pair overlap) is not proved; the exact center-blind seed is resolved.",
+    "proof": "Unit seed affinity; exact Z2 affinity/overlap formulas and conditional nondegeneracy criterion."
+  },
+  "L5C": {
+    "title": "Exceptional-fiber budgets for renormalized midpoint affinity",
+    "abstract": "We prove a refinement criterion that permits exceptional fibers without requiring global bounded log likelihood. The criterion gives quantitative uniform affinity from bounded total expected good-fiber oscillation and bad-fiber probabilities, provided no single stage loses almost all overlap. It isolates the remaining interacting weak-coupling task.",
+    "open": "**Open C2.** Construct the actual running-coupling renormalized conditional likelihood estimates and uniform midpoint exceptional-field budget, including collective tail.",
+    "proof": "Exceptional-fiber splitting, finite product certificate, strict slack and finite-prefix/tail reduction."
+  },
+  "L5D": {
+    "title": "Matched-transition overlap and a charged-sector coercivity certificate",
+    "abstract": "We derive a direct comparison on the compressed stationary edge weights for any character of a finite cyclic center. Matching a relative increment with its twist yields a rigorous weighted lower bound on charged energy; a neutral Poincare inequality then converts averaged overlap into a charged gap without a pointwise uniform overlap or path-congestion estimate.",
+    "open": "**Open D3/D4.** Actual interacting uniform charged overlap/coercivity, all collective modes and neutral gap are still missing.",
+    "proof": "Exact character-sector form; matched transition dominance; explicit charged coercivity from averaged overlap and neutral Poincare."
+  },
+  "L5E": {
+    "title": "Relative boundary energy and a scale-preserving neutral Poincare reduction",
+    "abstract": "We establish a neutral quotient Poincare comparison using orthogonal variance decomposition and an explicit relative boundary-error constant. This avoids multiplying the restriction and aggregate gaps when each is small at microscopic scale. An exit-rate condition makes the relative constant directly testable; uniform estimates on actual Wilson modes remain open.",
+    "open": "**Open E3/E4.** Actual uniform neutral Poincare gap, physical partition, restriction/aggregate and relative energy estimates are not established.",
+    "proof": "Neutral restriction/aggregate comparison with relative boundary error and scale-preserving explicit exit criterion."
+  },
+  "L5F": {
+    "title": "Conditional microscopic and physical spectral-gap assembly",
+    "abstract": "We assemble the preceding finite-cutoff reductions into an explicit conditional Wilson physical-time and microscopic spectral bound. A uniform neutral estimate and a uniform complete sector overlap (or direct charged estimate), combined with the finite-cutoff action-budget comparison, would imply the desired lattice gap scaling. A separate conditional passage to a reconstructed continuum theory is stated precisely; existence and nontriviality remain unresolved.",
+    "open": "**Open F3\u2013F5.** All needed uniform interacting neutral/charged estimates, continuum existence, nontriviality and relativistic reconstruction remain unproved.",
+    "proof": "Conditional spectral assembly, physical-time cutoff-independent lower bound and continuum passage conditional on a constructed compatible limit."
+  }
+}
