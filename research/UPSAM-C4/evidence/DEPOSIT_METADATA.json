@@ -1,0 +1,13 @@
+{
+  "title": "UPSAM-C4: Calibrated Residual Quantum Coherence",
+  "subtitle": "A two-path operational null, complementarity witness, and preregistered discrimination protocol",
+  "creator": {"name": "Manoharan, Ilakkuvaselvi", "orcid": "0009-0008-8073-5416", "affiliation": "Independent Researcher, Naperville, Illinois, USA"},
+  "publication_date": "2026-12-28",
+  "version": "0.1",
+  "type": "preprint",
+  "license": "CC-BY-4.0",
+  "keywords": ["quantum coherence", "which-path information", "complementarity", "Lean", "measurement", "finite-sample inference"],
+  "description": "Conditional calibrated interference witness, fifteen kernel-checked finite algebraic/logical declarations, 29442 synthetic checks and prospective all-herald protocol. No laboratory observations. Physical alternative remains open. Extensive AI assistance disclosed.",
+  "related_identifiers": ["https://github.com/ilakkmanoharan/UniversalProbabilisticStateAssignmentModel/pull/1", "https://github.com/ilakkmanoharan/UniversalProbabilisticStateAssignmentModel/actions/runs/52443038162"],
+  "deposit_status": "Prepared; no DOI requested, no new author attestation submitted, no external acceptance claimed."
+}
