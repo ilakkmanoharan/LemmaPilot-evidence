@@ -1,0 +1,37 @@
+{
+  "checks": 131056,
+  "rows": [
+    {
+      "m": 1,
+      "k": 7,
+      "admissible_words": 29,
+      "density": 0.2265625,
+      "tilted_bound": 0.9308347348813657,
+      "observed_survivors": 3328
+    },
+    {
+      "m": 2,
+      "k": 14,
+      "admissible_words": 3473,
+      "density": 0.21197509765625,
+      "tilted_bound": 0.8664533036616624,
+      "observed_survivors": 1468
+    },
+    {
+      "m": 3,
+      "k": 21,
+      "admissible_words": 401930,
+      "density": 0.19165515899658203,
+      "tilted_bound": 0.8065248312009871,
+      "observed_survivors": 720
+    },
+    {
+      "m": 4,
+      "k": 28,
+      "admissible_words": 46295513,
+      "density": 0.17246422544121742,
+      "tilted_bound": 0.750741327426209,
+      "observed_survivors": 426
+    }
+  ]
+}

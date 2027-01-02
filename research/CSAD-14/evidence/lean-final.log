@@ -1,0 +1,19 @@
+2026-12-28T09:21:17Z
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+768a2839fabdf5a514beeaebc478c1a1503bfbdfc449e73faa36ac2be3d4b3c0  csad-next/14/ArithmeticDrift.lean
+'CSAD14.total_append' depends on axioms: [propext]
+'CSAD14.total_scale' depends on axioms: [propext]
+'CSAD14.wordWeights_total' depends on axioms: [propext, Quot.sound]
+'CSAD14.count_weight_bound' depends on axioms: [propext, Quot.sound]
+'CSAD14.tilted_word_count_bound' depends on axioms: [propext, Quot.sound]
+'CSAD14.scaled_odd_requirement' depends on axioms: [propext, Quot.sound]
+'CSAD14.block_odd_threshold' depends on axioms: [propext, Quot.sound]
+'CSAD14.survivor_block_threshold' depends on axioms: [propext, Quot.sound]
+'CSAD14.even_step' depends on axioms: [propext, Quot.sound]
+'CSAD14.odd_step_upper' depends on axioms: [propext, Quot.sound]
+'CSAD14.trajectory_factor' depends on axioms: [propext, Quot.sound]
+'CSAD14.factor_scaled' depends on axioms: [propext, Quot.sound]
+'CSAD14.survivor_factor' depends on axioms: [propext, Quot.sound]
+'CSAD14.seven_step_threshold_constant' does not depend on any axioms
+'CSAD14.tilted_count_constant' does not depend on any axioms
+exit=0
