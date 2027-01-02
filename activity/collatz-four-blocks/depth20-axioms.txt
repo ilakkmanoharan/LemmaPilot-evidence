@@ -1,0 +1,15 @@
+Lean 4.33.1 (x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+2026-12-19: foundation compile and FastTwenty.lean replay exited 0
+
+'CollatzFourBlocks.excludesBelowFast_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzFourBlocks.cutoff_witness20Fast' does not depend on any axioms
+'CollatzFourBlocks.exactCertificate20Fast' depends on axioms: [exactCertificate20Fast._native.native_decide.ax_1_1]
+'CollatzFourBlocks.exactMinimum20Fast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ exactCertificate20Fast._native.native_decide.ax_1_1]
+
+Independent checked-arithmetic C++ replay (exit 0):
+depth=15 witness=1 min=53348784896091 nodes=1625237 pruned=1218928 smaller_leaves=0
+depth=20 witness=1 min=3192207524617274395 nodes=116025013 pruned=87018760 smaller_leaves=0
