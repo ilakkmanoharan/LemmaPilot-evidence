@@ -1,0 +1,158 @@
+[
+  {
+    "id": "BHVE-01.R1.H1",
+    "lean": "BHVE.BHVE_01_R1_H1",
+    "file": "lean/BHVE.lean",
+    "statement": "(A r : \u211d) (hr : r \u2260 0) : r*(-A/r) = -A",
+    "scope": "Cancel nonzero r in r*(-A/r).",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "BHVE-04.R1.H1",
+    "lean": "BHVE.BHVE_04_R1_H1",
+    "file": "lean/BHVE.lean",
+    "statement": "(B r : \u211d) (hr : r \u2260 0) : r*(B/r)=B",
+    "scope": "Cancel nonzero r in r*(B/r).",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "BHVE-05.R1.H1",
+    "lean": "BHVE.BHVE_05_R1_H1",
+    "file": "lean/BHVE.lean",
+    "statement": "(B r1 r2 : \u211d) (hB : 0 < B) (h1 : 0 < r1) (h12 : r1 < r2) :     B/r2 < B/r1",
+    "scope": "Multiply both sides by positive r1*r2; monotonicity follows from B>0 and r1<r2.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "BHVE-06.R1.H1",
+    "lean": "BHVE.BHVE_06_R1_H1",
+    "file": "lean/BHVE.lean",
+    "statement": "(B r rho : \u211d) :     rho*(B/r)^2/r = rho*B^2/r^3",
+    "scope": "Normalize the rational power expression rho*(B/r)^2/r.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "BHVE-07.R1.H1",
+    "lean": "BHVE.BHVE_07_R1_H1",
+    "file": "lean/BHVE.lean",
+    "statement": "(rho B r pInf : \u211d) (hr : 0 < r) (hd : 0 < rho) (hB : B \u2260 0) :     pInf-rho*B^2/(2*r^2) < pInf",
+    "scope": "The pressure deficit is strictly positive by rho>0, B^2>0 and r>0.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "BHVE-09.R1.H1",
+    "lean": "BHVE.BHVE_09_R1_H1",
+    "file": "lean/BHVE.lean",
+    "statement": "(B R : \u211d) (hR : R \u2260 0) : B*R/R^2 = B/R",
+    "scope": "At r=R, cancel nonzero R to match B/R.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "BHVE-13.R1.H1",
+    "lean": "BHVE.BHVE_13_R1_H1",
+    "file": "lean/BHVE.lean",
+    "statement": "(A cs : \u211d) (hA : A \u2260 0) (hc : cs \u2260 0) :     -A/(A/cs) = -cs",
+    "scope": "Substitute r=A/cs, with A and cs nonzero.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "BHVE-14.R1.H1",
+    "lean": "BHVE.BHVE_14_R1_H1",
+    "file": "lean/BHVE.lean",
+    "statement": "(A B cs : \u211d) (hc : 0 < cs) :     (A/cs)^2 \u2264 (A^2+B^2)/cs^2",
+    "scope": "After multiplying by cs^2>0, the inequality is A^2<=A^2+B^2.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "BHVE-17.R1.H1",
+    "lean": "BHVE.BHVE_17_R1_H1",
+    "file": "lean/BHVE.lean",
+    "statement": "(A cs : \u211d) (hA : 0 < A) (hc : 0 < cs) :     0 < A/cs \u2227 -A/(A/cs) = -cs",
+    "scope": "A/cs>0 and the radial speed identity follow from positivity and BHVE-13.R1.H1.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "BHVE-18.R1.H1",
+    "lean": "BHVE.BHVE_18_R1_H1",
+    "file": "lean/BHVE.lean",
+    "statement": "(B mu r : \u211d) (hr : r \u2260 0) (hm : mu \u2260 0)     (h1 : B^2=mu*r) : B^2 \u2260 mu*(2*r)",
+    "scope": "Subtract two matching conditions to obtain mu*r=0, contradicting nonzero factors.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "BHVE-18.R1.H2",
+    "lean": "BHVE.BHVE_18_R1_H2",
+    "file": "lean/BHVE.lean",
+    "statement": "(v mu r : \u211d) (h : v^2=mu/r) :     v^2/r=mu/r^2",
+    "scope": "Substitute the prescribed Kepler speed, then normalize the fraction.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "BHVE-15.R1.H1",
+    "lean": "BHVE.BHVE_15_R1_H1",
+    "file": "lean/BHVE.lean",
+    "statement": "(c v G M r : \u211d) (h : v^2=2*G*M/r) :     -(c^2-v^2) = -c^2+2*G*M/r",
+    "scope": "Substitute the assumed escape-speed square into the coefficient.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+]
