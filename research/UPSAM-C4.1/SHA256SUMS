@@ -1,0 +1,7 @@
+c54e527520ee3e7441f6b9ac7b1de06eb6756afef907fec6a6edacf7016535ac  ./formal/UPSAMInstruments.lean
+0e422b9de0e0f858d0ff3833f8fb0d4ad81a17ba10de394bc98407c274e004ab  ./formal/lakefile.toml
+55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea  ./formal/lean-toolchain
+cce1ddf70497c11f0516936d4c58f209f41dd9801b18ce96ee8dcd3aa171ef4c  ./manuscript.md
+89b5fc15bf1826a0aabb11b0338d3cdd497c8e88ce7abfe299ac206de58af30f  ./papers/C4.1-R1-H1.md
+3d2b9e5e0420d9a3c986a0af59645729b4fde9f1ad0da0b6dfdee6f296e64811  ./papers/C4.1-R2-H1.md
+79ac09cc865dcd2f79b37088bc240d60672ddd01f0b497e168555ae01437e07f  ./papers/C4.1-R3-H1.md
