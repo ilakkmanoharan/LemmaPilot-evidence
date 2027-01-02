@@ -1,0 +1,41 @@
+{
+  "checks": 262080,
+  "certificates": 178689,
+  "examples": [
+    {
+      "n": 2,
+      "prefix": 0,
+      "suffix": 1,
+      "H": 1,
+      "y": 1
+    },
+    {
+      "n": 2,
+      "prefix": 0,
+      "suffix": 3,
+      "H": 1,
+      "y": 1
+    },
+    {
+      "n": 2,
+      "prefix": 0,
+      "suffix": 5,
+      "H": 1,
+      "y": 1
+    },
+    {
+      "n": 2,
+      "prefix": 0,
+      "suffix": 7,
+      "H": 1,
+      "y": 1
+    },
+    {
+      "n": 2,
+      "prefix": 0,
+      "suffix": 9,
+      "H": 1,
+      "y": 1
+    }
+  ]
+}
