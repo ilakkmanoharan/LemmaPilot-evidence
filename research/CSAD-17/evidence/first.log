@@ -1,0 +1,76 @@
+research/CSAD-17/lean/PrefixClearance.lean:32:5: error: unknown tactic
+research/CSAD-17/lean/PrefixClearance.lean:31:2: error: unsolved goals
+case mpr
+n K : Nat
+h : ¬Clear n K
+j : Nat
+hj : j ≤ K
+⊢ n ≤ orbit n j
+research/CSAD-17/lean/PrefixClearance.lean:82:25: error: type mismatch, term
+  hj
+after simplification has type
+  j < K + 1 : Prop
+but is expected to have type
+  j ≤ K : Prop
+research/CSAD-17/lean/PrefixClearance.lean:93:33: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  d ≥ 0
+  d ≤ 0
+  c ≥ 0
+  c - e ≥ 1
+  c + d - e ≥ 1
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 0
+where
+ a := ↑K
+ b := ↑i
+ c := ↑n
+ d := ↑B
+ e := ↑(f i)
+research/CSAD-17/lean/PrefixClearance.lean:112:11: error: unknown tactic
+research/CSAD-17/lean/PrefixClearance.lean:110:47: error: unsolved goals
+n B : Nat
+hc : ¬Clear n B
+he : ¬∃ j, j ≤ B ∧ n + B ≤ orbit n j
+hr : ¬∃ i j, i < j ∧ j ≤ B ∧ orbit n i = orbit n j
+hlo : Survive n B
+j : Nat
+hj : j ≤ B
+⊢ orbit n j < n + B
+research/CSAD-17/lean/PrefixClearance.lean:108:6: error: unsolved goals
+case neg
+n B : Nat
+hc : ¬Clear n B
+he : ¬∃ j, j ≤ B ∧ n + B ≤ orbit n j
+hr : ¬∃ i j, i < j ∧ j ≤ B ∧ orbit n i = orbit n j
+hlo : Survive n B
+hhi : ∀ (j : Nat), j ≤ B → orbit n j < n + B
+⊢ False
+research/CSAD-17/lean/PrefixClearance.lean:129:3: error: unknown tactic
+research/CSAD-17/lean/PrefixClearance.lean:126:46: error: unsolved goals
+C a L : Nat
+hEscape :
+  ∀ (n : Nat),
+    2 ≤ n → n < 2 ^ L → Survive n (C * 2 ^ (a * L)) → ∀ (j : Nat), j ≤ C * 2 ^ (a * L) → orbit n j < n + C * 2 ^ (a * L)
+hCycle :
+  ∀ (n : Nat),
+    2 ≤ n → n < 2 ^ L → Survive n (C * 2 ^ (a * L)) → ∀ (i j : Nat), i < j → j ≤ C * 2 ^ (a * L) → orbit n i ≠ orbit n j
+n : Nat
+hn : 2 ≤ n
+hL : n < 2 ^ L
+⊢ Clear n (C * 2 ^ (a * L))
+'CSAD17.orbit_add' depends on axioms: [propext]
+'CSAD17.step_pos' depends on axioms: [propext, Quot.sound]
+'CSAD17.orbit_pos' depends on axioms: [propext, Quot.sound]
+'CSAD17.survive_iff_not_clear' depends on axioms: [propext, sorryAx, Quot.sound]
+'CSAD17.repeat_persists' depends on axioms: [propext, Quot.sound]
+'CSAD17.nodup_subset_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CSAD17.interval_injective_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CSAD17.finite_window_trichotomy' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CSAD17.conditional_prefix_bound' depends on axioms: [sorryAx]
+'CSAD17.descent_implies_collatz' depends on axioms: [propext, Quot.sound]
+'CSAD17.odd_step' depends on axioms: [propext, Quot.sound]
+'CSAD17.odd_prefix' depends on axioms: [propext, Quot.sound]
+'CSAD17.odd_seed_survives' depends on axioms: [propext, Quot.sound]

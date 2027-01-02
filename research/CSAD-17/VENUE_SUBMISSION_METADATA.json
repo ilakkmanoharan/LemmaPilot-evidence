@@ -1,0 +1,27 @@
+{
+  "title": "CSAD-17: Uniform arithmetic prefix clearance via finite-window trichotomy",
+  "creators": [
+    {
+      "name": "Manoharan, Ilakkuvaselvi",
+      "orcid": "0009-0008-8073-5416",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "date": "2026-12-28",
+  "version": "0.1",
+  "type": "preprint",
+  "license": "CC-BY-4.0",
+  "abstract": "Finite-window trichotomy for first-descent time; conditional polynomial clearance, exact all-odd lower bound, and executable finite certificate. 21 local Lean declarations and finite testing over 1,048,574 seeds. Universal Collatz and the requested uniform upper bound open.",
+  "keywords": [
+    "Collatz conjecture",
+    "shortcut Collatz",
+    "first descent",
+    "finite-window trichotomy",
+    "formal verification"
+  ],
+  "canonical_source": "https://github.com/ilakkmanoharan/ilak-conjectures/pull/71",
+  "related_paper": "https://sci-layer.vercel.app/articles/csad-16-dyadic-survivor-decay",
+  "doi": null,
+  "ai_assistance": "ChatGPT substantially assisted derivation, drafting, Lean construction, code and validation; independent human review not asserted.",
+  "status": "Prepared only; no DOI or external publication receipt."
+}
