@@ -1,0 +1,3 @@
+# Publication and routing checkpoint
+
+No official upstream submission, journal submission, external archive publication, DOI, or independent acceptance recorded for this new packet at creation. Review-ready partial analytic owner batch, not a completed proof. Journal of Mathematical Physics is first selective candidate **after** substantive proof review and actual author accountability/eligibility. LeftToSolve/Mathlib require exact eligible checked targets; no exact target established at this checkpoint. Continue archive and route reconciliation, apply no fees and no false author attestation. Actual PRs and backup readback to be recorded in a separate versioned receipt.

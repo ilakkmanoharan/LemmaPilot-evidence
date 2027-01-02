@@ -1,0 +1,80 @@
+{
+  "parent": {
+    "number": 124,
+    "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/124",
+    "head": "09915c54b2a5802bd68c030896d2d5858eb7cb18",
+    "branch": "batch/w6-d1.r3.h13t-i",
+    "base": "batch/w6-d1.r3.h13t-h",
+    "paper": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/09915c54b2a5802bd68c030896d2d5858eb7cb18/theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I/manuscript.md",
+    "pdf": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/09915c54b2a5802bd68c030896d2d5858eb7cb18/theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I/pdf/manuscript.pdf",
+    "draft": false
+  },
+  "components": [
+    {
+      "number": 122,
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/122",
+      "head": "a168eec7da00de573350747f86734c0cbc950ebc",
+      "branch": "batch/w6-d1.r3.h13t-i-r01",
+      "base": "batch/w6-d1.r3.h13t-h",
+      "paper": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/a168eec7da00de573350747f86734c0cbc950ebc/theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I/companion/center-fixed.md",
+      "pdf": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/a168eec7da00de573350747f86734c0cbc950ebc/theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I/pdf/center-fixed.pdf",
+      "draft": false
+    },
+    {
+      "number": 123,
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/123",
+      "head": "e5243f8bf6d29b3bd8577cabd46470cd9f093ae0",
+      "branch": "batch/w6-d1.r3.h13t-i-r02",
+      "base": "batch/w6-d1.r3.h13t-i-r01",
+      "paper": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/e5243f8bf6d29b3bd8577cabd46470cd9f093ae0/theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I/companion/occupation.md",
+      "pdf": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/e5243f8bf6d29b3bd8577cabd46470cd9f093ae0/theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I/pdf/occupation.pdf",
+      "draft": false
+    },
+    {
+      "head": "9b198b28ad3da9c7bff4493260be556f84471089",
+      "branch": "batch/w6-d1.r3.h13t-i-p01",
+      "number": 125,
+      "url": "https://github.com/ilakkmanoharan/YangMillsResearch/pull/125",
+      "pdf": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/9b198b28ad3da9c7bff4493260be556f84471089/theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I/pdf/PROOF-ADDENDUM.pdf",
+      "receipt": "https://github.com/ilakkmanoharan/YangMillsResearch/blob/9b198b28ad3da9c7bff4493260be556f84471089/theory/YM-THEORY-01/research-areas/02-charged-sector/lemmas/W6-D1/extension-R3-H13T-I/evidence/KERNEL_RECEIPT-v0.2.json"
+    }
+  ],
+  "checker": {
+    "scope": "Only two scalar supporting declarations; full finite Wilson geometry and integration unformalized; physical continuum task open",
+    "verdict": "pass",
+    "job_id": 163106379051,
+    "run_id": 52702911203,
+    "checker_url": "https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/52702911203/job/163106379051",
+    "head_sha": "806a306dd612f1a64f161005c0227fc345ad533f",
+    "canonical_packet_head": "09915c54b2a5802bd68c030896d2d5858eb7cb18",
+    "source_blob_sha": "011ea4c4c4e10fb963c68c45457a7f9d105e6576f",
+    "source_sha256": "324ab73cb4d17eb93b25c8225eef962c54418436f23763dc55b31625bd472c99",
+    "toolchain": "Lean 4.19.0",
+    "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+    "declarations": [
+      "WilsonMidpoint.two_edge_good",
+      "WilsonMidpoint.conditional_mixture"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_matches": true,
+    "statements_match_scalar_scope": true,
+    "axiom_policy_pass": true,
+    "checker_completed": true,
+    "logs": [
+      "2026-12-30T07:26:36.5010319Z Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+      "2026-12-30T07:26:36.5048012Z MidpointBudget.lean: OK",
+      "2026-12-30T07:27:56.6489836Z Mathlib commit: c44e0c8ee63ca166450922a373c7409c5d26b00b",
+      "2026-12-30T07:27:59.4874360Z 'WilsonMidpoint.two_edge_good' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-12-30T07:27:59.4874970Z 'WilsonMidpoint.conditional_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-12-30T07:27:59.5554447Z 'WilsonMidpoint.two_edge_good' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-12-30T07:27:59.5555828Z 'WilsonMidpoint.conditional_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-12-30T07:27:59.5556622Z Exact scoped declarations accepted with permitted axioms; full mathematical hypotheses remain open."
+    ]
+  },
+  "scope": "Partial finite analytic; scoped Lean helper proofs checked; physical occupation open",
+  "original_packet": "Immutable v0.1; v0.2 addendum supersedes unchecked scalar candidate status only"
+}

@@ -1,0 +1,7 @@
+{
+  "scope": "exact rational scalar regression, not physical or Lean proof",
+  "two_edge": 506,
+  "conditional_mixture": 726,
+  "independent_bernoulli_product": 968,
+  "total": 2200
+}
