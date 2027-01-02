@@ -1,0 +1,15 @@
+2026-12-30T19:42:16.2935073Z Obstruction.lean: OK
+2026-12-30T19:42:16.2935734Z lean-toolchain: OK
+2026-12-30T19:42:16.2936141Z lakefile.toml: OK
+2026-12-30T19:42:25.8115105Z 'WilsonBridgeObstruction.first_field_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T19:42:25.8116251Z 'WilsonBridgeObstruction.signed_positive_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T19:42:25.8117479Z 'WilsonBridgeObstruction.near_negative_cap_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T19:42:25.8118637Z 'WilsonBridgeObstruction.chord_transverse_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T19:42:25.8120014Z 'WilsonBridgeObstruction.orbit_event_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T19:42:25.8121113Z 'WilsonBridgeObstruction.residual_far_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T19:42:25.8122115Z 'WilsonBridgeObstruction.witness_exponent_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T19:42:25.8123885Z 'WilsonBridgeObstruction.gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T19:42:25.8124823Z 'WilsonBridgeObstruction.event_holder' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T19:42:25.8125999Z 'WilsonBridgeObstruction.no_uniform_moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T19:42:25.8127344Z 'WilsonBridgeObstruction.no_uniform_moment_bound_of_one_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-30T19:42:25.8582056Z Eleven declarations requested and permitted axiom verdicts observed. Scope: geometric inequalities and conditional measure theorem only.
