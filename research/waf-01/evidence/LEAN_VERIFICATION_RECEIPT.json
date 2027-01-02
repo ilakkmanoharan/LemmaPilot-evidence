@@ -1,0 +1,105 @@
+{
+  "batch_id": "W6-D1.WSB-01.R04.H03.WAF-01",
+  "checked_at": "2027-01-01T06:04:34.9273612Z",
+  "run_id": 53098032153,
+  "job_id": 164424363850,
+  "checker_url": "https://github.com/ilakkmanoharan/YangMillsResearch/actions/runs/53098032153/job/164424363850",
+  "head_sha": "725a98e1df5173ed6324fbd77a404c4c77c44436",
+  "toolchain": "leanprover/lean4:v4.19.0",
+  "lean_commit": "6caaee842e94",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "command": "lake env lean lean/WeightedActionFluctuations.lean",
+  "source_path": "lean/WeightedActionFluctuations.lean",
+  "source_sha256": "86af514f598d95cfaf74af016d8c31c67a2454970c0df7ee88adf16a9f5b9135",
+  "source_git_blob": "05c43df0ae5c1fdb9dfe158faf042c00a64d454c",
+  "toolchain_sha256": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+  "lakefile_sha256": "43c00eda8525811b104f68d5a332a3beb740742c18bd973d75c90132edcf477f",
+  "verdict": "pass",
+  "statement_match": true,
+  "axiom_policy_pass": true,
+  "declarations": [
+    {
+      "declaration": "WeightedActionFluctuations.radial_second_moment",
+      "statement": "(r m\u2081 m\u2082 : \u211d) (hr : 0 < r)\n    (h\u2081 : r*m\u2081 \u2264 3/2) (h\u2082 : r*m\u2082 \u2264 (5/2)*m\u2081) :\n    r^2*m\u2082 \u2264 15/4",
+      "statement_sha256": "eb00782433ba7bd4b223ae22c8978e4c7c641cc3ea1ee65706b58f262087bceb",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "scope": "scalar"
+    },
+    {
+      "declaration": "WeightedActionFluctuations.chord_wedge",
+      "statement": "(d : \u211d) :\n    1-d^2 \u2264 2*(1-d)",
+      "statement_sha256": "9be50e1a6bdb810dc530ac0bfa9a0e59cb008f153a42e9c55c41b6f14b7b05cb",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "scope": "scalar"
+    },
+    {
+      "declaration": "WeightedActionFluctuations.ratio_budget",
+      "statement": "(n N r s : \u211d) (hr : 0 < r) (hrs : r \u2264 s)\n    (hn : 0 \u2264 n) (hN : n \u2264 N) : n/s \u2264 N/r",
+      "statement_sha256": "04d5fea1b5f95f67becdaf9df4fc80f7bb6bf6cd8b60a952e053265c587d4000",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "scope": "scalar"
+    },
+    {
+      "declaration": "WeightedActionFluctuations.norm_deficit",
+      "statement": "(r s t b : \u211d) (ht : t \u2264 2*r+s) (hs : s \u2264 b) :\n    t+s-2*r \u2264 2*b",
+      "statement_sha256": "06bdd3bf2dc728a7950ec6ca7cb9aa16b4a0198b0253e6ff9cb742c44d46d173",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "scope": "scalar"
+    },
+    {
+      "declaration": "WeightedActionFluctuations.weighted_bellman_step",
+      "statement": "{\u03b9 : Type*} (I : Finset \u03b9)\n    (w r v : \u03b9 \u2192 \u211d) (C M : \u211d)\n    (hw : \u2200 i \u2208 I, 0 \u2264 w i*r i) (hv : \u2200 i \u2208 I, v i \u2264 M)\n    (hC : \u2211 i \u2208 I, w i*r i \u2264 C) (hM : 0 \u2264 M) :\n    \u2211 i \u2208 I, w i*r i*v i \u2264 C*M",
+      "statement_sha256": "75ad844868ee806ac0ae0a2bb0385f66c94f864ad731c1256b6e917b46116c22",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "scope": "finite sum"
+    },
+    {
+      "declaration": "WeightedActionFluctuations.rare_atom_cost",
+      "statement": "(n : \u211d) (hn : 0 < n) :\n    (1-1/n^2) + (1/n^2)*n^3 = 1-1/n^2+n",
+      "statement_sha256": "284947aa73121aeacf3be8c9b986a1e0a1608b63ef6855eb830457c2b3f14689",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "scope": "scalar"
+    },
+    {
+      "declaration": "WeightedActionFluctuations.gram_margin",
+      "statement": "(x y k c : \u211d) (hk : 0 \u2264 k) (hc : c \u2264 k*x*y) :\n    x^2+y^2-2*c \u2265 (1-k)*(x^2+y^2)",
+      "statement_sha256": "5330be1b59ae0193f32b6d6a08c23e2acc595b66e8fd20e8a35fa88a917208f0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "scope": "scalar"
+    }
+  ],
+  "exact_rational_checks": 18801,
+  "approximate_su2_quadrature_checks": 1218,
+  "regression_status": "PASS",
+  "original_packet_checksums": "PASS",
+  "physical_R04_H03": "OPEN",
+  "note": "One harmless tactic linter warning, no sorryAx; exact source remote readback matched."
+}

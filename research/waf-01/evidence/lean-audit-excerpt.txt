@@ -1,0 +1,30 @@
+2027-01-01T06:03:14.1244770Z Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+2027-01-01T06:04:29.2381333Z 86af514f598d95cfaf74af016d8c31c67a2454970c0df7ee88adf16a9f5b9135  lean/WeightedActionFluctuations.lean
+2027-01-01T06:04:34.8184083Z lean/WeightedActionFluctuations.lean:44:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2027-01-01T06:04:34.8186486Z 'WeightedActionFluctuations.radial_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+2027-01-01T06:04:34.8187793Z 'WeightedActionFluctuations.chord_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+2027-01-01T06:04:34.8189035Z 'WeightedActionFluctuations.ratio_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+2027-01-01T06:04:34.8190276Z 'WeightedActionFluctuations.norm_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2027-01-01T06:04:34.8191454Z 'WeightedActionFluctuations.weighted_bellman_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+2027-01-01T06:04:34.8192486Z 'WeightedActionFluctuations.rare_atom_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+2027-01-01T06:04:34.8193196Z 'WeightedActionFluctuations.gram_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+2027-01-01T06:04:34.9273612Z Seven exact declarations; permitted axiom dependencies only
+2027-01-01T06:04:35.9239059Z   "approximate_su2_quadrature_checks": 1218,
+2027-01-01T06:04:35.9246554Z   "exact_rational_checks": 18801,
+2027-01-01T06:04:35.9247335Z   "scope": "Synthetic finite rational algebra/path checks; deterministic SU(2) one-link quadrature only; no original joint-law samples or physical uniform proof.",
+2027-01-01T06:04:35.9248150Z   "status": "PASS",
+2027-01-01T06:04:35.9248394Z   "total_checks": 20019
+2027-01-01T06:04:35.9264738Z ./CONJECTURES.md: OK
+2027-01-01T06:04:35.9265150Z ./OPEN_PROBLEMS.md: OK
+2027-01-01T06:04:35.9265553Z ./PUBLICATION_RECEIPTS.md: OK
+2027-01-01T06:04:35.9265954Z ./README.md: OK
+2027-01-01T06:04:35.9266304Z ./REDUCTIONS.md: OK
+2027-01-01T06:04:35.9266670Z ./Research_Paper.pdf: OK
+2027-01-01T06:04:35.9267067Z ./VERIFICATION_MATRIX.md: OK
+2027-01-01T06:04:35.9267497Z ./evidence/regression.json: OK
+2027-01-01T06:04:35.9267920Z ./experiments/check.py: OK
+2027-01-01T06:04:35.9268308Z ./lakefile.toml: OK
+2027-01-01T06:04:35.9272076Z ./lean-toolchain: OK
+2027-01-01T06:04:35.9272721Z ./lean/WeightedActionFluctuations.lean: OK
+2027-01-01T06:04:35.9273230Z ./manuscript.md: OK
+2027-01-01T06:04:35.9273585Z ./tests/README.md: OK
