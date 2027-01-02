@@ -1,0 +1,145 @@
+[
+  {
+    "id": "WMCS-07.R1.H1",
+    "lean": "WMCS.WMCS_07_R1_H1",
+    "file": "lean/WMCS.lean",
+    "statement": "(w k c u : \u211d) (hu : u \u2260 0)     (h : -w^2*u=c^2*(-k^2*u)) : w^2=c^2*k^2",
+    "scope": "Rearrange mode identity to (w^2-c^2*k^2)*u=0; cancel nonzero u.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "WMCS-11.R1.H1",
+    "lean": "WMCS.WMCS_11_R1_H1",
+    "file": "lean/WMCS.lean",
+    "statement": "(a b x y : \u211d) (h : intensity a b+intensity x y=1) :     0 \u2264 intensity a b \u2227 intensity a b \u2264 1 \u2227 0 \u2264 intensity x y \u2227 intensity x y \u2264 1",
+    "scope": "Each square is nonnegative and the two sums add to 1; subtract the other nonnegative sum to get upper bounds.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "WMCS-13.R1.H1",
+    "lean": "WMCS.WMCS_13_R1_H1",
+    "file": "lean/WMCS.lean",
+    "statement": "(s : \u211d \u00d7 \u211d) : project0 (project0 s)=project0 s",
+    "scope": "Apply P0 twice; the discarded coordinate is already zero.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "WMCS-13.R1.H2",
+    "lean": "WMCS.WMCS_13_R1_H2",
+    "file": "lean/WMCS.lean",
+    "statement": "(s : \u211d \u00d7 \u211d) : project1 (project1 s)=project1 s",
+    "scope": "Apply P1 twice; the discarded coordinate is already zero.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "WMCS-14.R1.H1",
+    "lean": "WMCS.WMCS_14_R1_H1",
+    "file": "lean/WMCS.lean",
+    "statement": "(c s : \u211d) (h : c^2+s^2=1) (hs : s \u2260 0) :     (c,s) \u2260 ((1:\u211d),0) \u2227 intensity c s=1",
+    "scope": "The second coordinate differs from zero and intensity is normalized.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "WMCS-18.R1.H1",
+    "lean": "WMCS.WMCS_18_R1_H1",
+    "file": "lean/WMCS.lean",
+    "statement": "(a b : \u211d) : (a+b)^2 - (a^2+b^2)=2*a*b",
+    "scope": "Expand the square and subtract individual intensities.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "WMCS-18.R1.H2",
+    "lean": "WMCS.WMCS_18_R1_H2",
+    "file": "lean/WMCS.lean",
+    "statement": ":     (1:\u211d)^2=(-1:\u211d)^2 \u2227 ((1:\u211d)+1)^2 \u2260 ((1:\u211d)+(-1))^2",
+    "scope": "Compute the two signs and sums directly.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "WMCS-19.R1.H1",
+    "lean": "WMCS.WMCS_19_R1_H1",
+    "file": "lean/WMCS.lean",
+    "statement": "(a0 a1 b0 b1 : Bool) :     (sign a0*(sign b0+sign b1)+sign a1*(sign b0-sign b1))^2 = 4",
+    "scope": "Exhaust the sixteen binary sign assignments; equivalently, one of b0+b1 or b0-b1 is zero and the other is +/-2.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "WMCS-19.R1.H2",
+    "lean": "WMCS.WMCS_19_R1_H2",
+    "file": "lean/WMCS.lean",
+    "statement": "(a0 a1 b0 b1 : Bool) :     (sign a0*(sign b0+sign b1)+sign a1*(sign b0-sign b1))^2 \u2260 8",
+    "scope": "The preceding identity is incompatible with squared score 8.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "WMCS-19.R2.H1",
+    "lean": "WMCS.WMCS_19_R2_H1",
+    "file": "lean/WMCS.lean",
+    "statement": "{\u03a9 : Type} (S : Finset \u03a9) (p f : \u03a9 \u2192 \u211d)     (hn : \u2211 x \u2208 S, p x = 1)     (hp : \u2200 x \u2208 S, 0 \u2264 p x)     (hf : \u2200 x \u2208 S, -2 \u2264 f x \u2227 f x \u2264 2) :     -2 \u2264 \u2211 x \u2208 S, p x*f x \u2227 \u2211 x \u2208 S, p x*f x \u2264 2",
+    "scope": "Multiply each score bound by its nonnegative weight, sum over S, and use total weight 1.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  {
+    "id": "WMCS-22.R1.H1",
+    "lean": "WMCS.WMCS_22_R1_H1",
+    "file": "lean/WMCS.lean",
+    "statement": "{\u03a9 : Type} (S : Finset \u03a9) (p q f : \u03a9 \u2192 \u211d)     (h : \u2200 x \u2208 S, p x=q x) :     \u2211 x \u2208 S, p x*f x = \u2211 x \u2208 S, q x*f x",
+    "scope": "Apply equality of summands to the finite sum via congruence.",
+    "status": "kernel-checked",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+]
