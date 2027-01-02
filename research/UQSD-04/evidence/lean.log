@@ -1,0 +1,2 @@
+'UQSD04.orthogonal_record_cross_zero' depends on axioms: [propext]
+'UQSD04.identical_record_cross' depends on axioms: [propext]
