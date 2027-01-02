@@ -1,0 +1,5 @@
+UQSD/lean/UQSD03.lean:5:31: error: unsolved goals
+a : Int
+⊢ a + -a = 0
+'UQSD03.antisymmetric_dark_mode' depends on axioms: [propext, sorryAx]
+'UQSD03.mode_nonzero' does not depend on any axioms
