@@ -1,0 +1,48 @@
+lts-csad/12/FiniteMoment.lean:26:24: error: failed to synthesize
+  Decidable (Survive n k)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+lts-csad/12/FiniteMoment.lean:31:14: error: unsolved goals
+case succ
+n : Nat
+h : ∀ (k : Nat), Survive n k
+k : Nat
+ih : trunc n k = k
+⊢ sorry () = 1
+lts-csad/12/FiniteMoment.lean:31:17: warning: declaration uses 'sorry'
+lts-csad/12/FiniteMoment.lean:36:18: warning: unused variable `hb`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+lts-csad/12/FiniteMoment.lean:58:9: error: unknown tactic
+lts-csad/12/FiniteMoment.lean:57:37: error: unsolved goals
+h : ∀ (n : Nat), 2 ≤ n → ∃ a b B, 0 < a ∧ 0 < b ∧ ∀ (K : Nat), a * trunc n K ≤ B * b
+n : Nat
+ih : ∀ (m : Nat), m < n → 0 < m → ∃ k, iter m k = 1
+hp : 0 < n
+hn : ¬n = 1
+hn2 : 2 ≤ n
+a b B : Nat
+ha : 0 < a
+hb : 0 < b
+hbound : ∀ (K : Nat), a * trunc n K ≤ B * b
+hnop : ¬∀ (k : Nat), Survive n k
+⊢ ∃ k, iter n k < n
+lts-csad/12/FiniteMoment.lean:53:4: error: unsolved goals
+case neg.intro.intro.intro.intro.intro
+h : ∀ (n : Nat), 2 ≤ n → ∃ a b B, 0 < a ∧ 0 < b ∧ ∀ (K : Nat), a * trunc n K ≤ B * b
+n : Nat
+ih : ∀ (m : Nat), m < n → 0 < m → ∃ k, iter m k = 1
+hp : 0 < n
+hn : ¬n = 1
+hn2 : 2 ≤ n
+a b B : Nat
+ha : 0 < a
+hb : 0 < b
+hbound : ∀ (K : Nat), a * trunc n K ≤ B * b
+hnop : ¬∀ (k : Nat), Survive n k
+hd : ∃ k, iter n k < n
+⊢ ∃ k, iter n k = 1
+'CSAD12.iter_add' depends on axioms: [propext]
+'CSAD12.iter_pos' depends on axioms: [propext, Quot.sound]
+'CSAD12.persistent_trunc' depends on axioms: [sorryAx]
+'CSAD12.rational_moment_excludes_persistent' depends on axioms: [propext, sorryAx, Quot.sound]
+'CSAD12.universal_moment_implies_collatz' depends on axioms: [sorryAx]
