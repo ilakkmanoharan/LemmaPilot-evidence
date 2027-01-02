@@ -1,0 +1,2 @@
+'UQSD05.momentum_balance' depends on axioms: [propext, Quot.sound]
+'UQSD05.detection_need_not_stop' does not depend on any axioms
