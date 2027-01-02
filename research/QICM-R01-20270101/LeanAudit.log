@@ -1,0 +1,11 @@
+Verification UTC: 2027-01-02T01:24:39Z
+Compiler: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib tag v4.33.1 commit: 0df444a360eaa60ab8c11dca51a86af692955474
+Command: lake env lean CoherenceComplex.lean (within pinned Mathlib checkout)
+'QICM.finite_affinity_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QICM.affinity_second_moment_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QICM.partial_trace_off_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QICM.rank_two_characteristic_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QICM.rank_two_complementarity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QICM.phase_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0
