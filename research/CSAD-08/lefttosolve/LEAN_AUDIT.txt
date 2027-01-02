@@ -1,0 +1,6 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+UTC verification: 2026-12-28T08:38:56Z
+SHA-256: 058755aa8a93dc33797812d48bbdb7d9d84128fab475bd3d15d6b9d0754f3eef
+'CSAD08.split_removed' depends on axioms: [propext, Quot.sound]
+'CSAD08.telescoping' depends on axioms: [propext, Quot.sound]
+Compiler exit: 0; olean generated.

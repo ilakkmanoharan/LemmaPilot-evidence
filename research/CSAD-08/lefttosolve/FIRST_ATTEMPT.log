@@ -1,0 +1,2 @@
+'CSAD08.split_removed' depends on axioms: [propext, Quot.sound]
+'CSAD08.telescoping' depends on axioms: [propext, Quot.sound]
