@@ -1,0 +1,10 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+UTC verification: 2026-12-28T08:38:57Z
+SHA-256: 5149feb0d91730577c88fa7c9caab808ab82abc0a3a0c020a22a060741e890f5
+'CSAD11.lane_index_iff' depends on axioms: [propext, Quot.sound]
+'CSAD11.empty_lane' depends on axioms: [propext, Quot.sound]
+'CSAD11.cap_iff' depends on axioms: [propext, Quot.sound]
+'CSAD11.excluded_lift' depends on axioms: [propext, Quot.sound]
+'CSAD11.lane_index_bound' depends on axioms: [propext, Quot.sound]
+'CSAD11.inherited_cap' depends on axioms: [propext]
+Compiler exit: 0; olean generated.
