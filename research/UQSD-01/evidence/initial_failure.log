@@ -1,0 +1,11 @@
+UQSD/lean/UQSD01.lean:12:4: error: unsolved goals
+case pos
+s : Nat → Int
+i j : Nat
+x y : Int
+h : i ≠ j
+k : Nat
+hi : ¬k = i
+hj : k = j
+⊢ y = if j = i then x else y
+'UQSD01.disjoint_updates_commute' depends on axioms: [propext, sorryAx, Quot.sound]
