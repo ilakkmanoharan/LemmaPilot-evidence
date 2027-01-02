@@ -1,0 +1,8 @@
+UQSD/lean/UQSD08.lean:8:22: error: unsolved goals
+f : Int → Int
+k : Int
+h : f (-k) = -f k
+hz : f 0 = 0
+⊢ f k + -f k = 0
+'UQSD08.stencil_even' depends on axioms: [propext, Quot.sound]
+'UQSD08.odd_cancel' depends on axioms: [propext, sorryAx]
