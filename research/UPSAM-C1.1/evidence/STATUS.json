@@ -1,0 +1,78 @@
+{
+  "theory_id": "UPSAM",
+  "objective_id": "UPSAM-C1.1",
+  "area": "UPSAM-A2",
+  "question": "When do overlapping classical finite local record tables admit a global joint distribution?",
+  "lemma": "C1.1",
+  "status": "Five scoped rational Lean declarations kernel verified; classical analytical proofs and synthetic checks; physical interpretation open",
+  "checked_experiment": "evidence/synthetic.json",
+  "scope": "Three binary variables with common singleton probabilities; no physical or novelty claim.",
+  "hypotheses": [
+    {
+      "id": "C1.1-R1-H1",
+      "statement": "Global joint existence iff the triple-event moment lies in the nonempty interval [L,U].",
+      "dependencies": [
+        "Common record identity",
+        "Normalized shared singleton moments"
+      ],
+      "analytical": "proved in companion paper",
+      "lean_declarations": [
+        "UPSAMMarginals.interval_iff",
+        "UPSAMMarginals.atoms_sum",
+        "UPSAMMarginals.reproduce_moments"
+      ],
+      "lean_scope": "rational pointwise inequalities and reconstruction identities, not a separately quantified probability-space theorem",
+      "kernel": "verified scoped declarations only",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "next": "Verify exact source; extend to full interval nonemptiness if useful.",
+      "verification_ref": "https://github.com/ilakkmanoharan/UniversalProbabilisticStateAssignmentModel/actions/runs/52474690961/job/162334481817"
+    },
+    {
+      "id": "C1.1-R2-H1",
+      "statement": "Symmetric unbiased three-bit tables have a joint iff disagreement q ≤ 2/3.",
+      "dependencies": [
+        "C1.1-R1-H1",
+        "Unbiased bits",
+        "Equal pair disagreement probabilities"
+      ],
+      "analytical": "sharp bound and explicit witness proved in companion paper",
+      "lean_declarations": [
+        "UPSAMMarginals.disagreement_budget",
+        "UPSAMMarginals.symmetric_bound"
+      ],
+      "lean_scope": "necessity only; converse analytical and tested",
+      "kernel": "verified scoped declarations only",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "next": "Formalize exact mixture sufficiency and context hypergraph gluing.",
+      "verification_ref": "https://github.com/ilakkmanoharan/UniversalProbabilisticStateAssignmentModel/actions/runs/52474690961/job/162334481817"
+    }
+  ],
+  "toolchain": "leanprover/lean4:v4.19.0",
+  "mathlib": "v4.19.0",
+  "official_submission": "not eligible: no registered exact open target or novel theorem demonstrated",
+  "physical_claim": "open; no experimental observations",
+  "verification": {
+    "checked_pr_head": "4aed3a20580a13e447f3781db51715dbcfb1040f",
+    "merge_checkout": "0c58a1e8a831f663486900b89e0e14db0ddfbb3d",
+    "source_sha256": "f02d4cd18278bc10a08a5991d4c277cb480d18b14a32ee504dc43ba52622543d",
+    "source_git_blob": "996975b474dff153401e1d601ea6388055911b1a",
+    "lean": "4.19.0",
+    "mathlib": "v4.19.0",
+    "utc": "2026-12-29T07:41:36Z",
+    "run": "https://github.com/ilakkmanoharan/UniversalProbabilisticStateAssignmentModel/actions/runs/52474690961/job/162334481817",
+    "verdict": "success",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
