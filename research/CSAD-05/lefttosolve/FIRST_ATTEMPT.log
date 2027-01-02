@@ -1,0 +1,3 @@
+'CSAD05.doubled_step' depends on axioms: [propext, Quot.sound]
+'CSAD05.orbit_affine' depends on axioms: [propext, Quot.sound]
+'CSAD05.scaled_survival' depends on axioms: [propext, Quot.sound]
